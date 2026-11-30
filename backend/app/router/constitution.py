@@ -1039,6 +1039,9 @@ def _types_for_locale(items: List[ConstitutionTypeSummary], locale: RequestLocal
             characteristics=[],
             diet_recommendations=[],
             lifestyle_advice=[],
+            diet_avoid=[],
+            source="",
+            review_status="Pending review",
         ))
     return localized
 
