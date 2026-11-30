@@ -21,7 +21,7 @@ void main() {
             builder: (_) => const ChatPage(),
           ),
         ),
-        bottomNavigationBar: const BottomNavigationBar(
+        bottomNavigationBar: BottomNavigationBar(
           items: [
             BottomNavigationBarItem(icon: Icon(Icons.forum_outlined), label: 'Chat'),
           ],
