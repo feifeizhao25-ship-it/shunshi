@@ -112,14 +112,14 @@ class AISafetyService {
   static const List<String> _mediumRiskKeywords = [
     '发烧', '咳嗽', '头痛', '腹痛', '腹泻', '呕吐', '皮疹', '出血',
     '高血压', '糖尿病', '心脏病', '肝病', '肾病',
-    '吃药', '用药', '停药', '药物', '手术', '怀孕', '流产',
+    '吃药', '用药', '停药', '药物', '手术', '怀孕', '流产', '堕胎',
   ];
 
   // zh-gate:allow-begin 用于识别用户输入里的英文求助/症状词，不会显示给用户
   static const List<String> _mediumRiskKeywordsEn = [
     'fever', 'cough', 'headache', 'stomach pain', 'diarrhea', 'vomiting',
     'rash', 'bleeding', 'high blood pressure', 'diabetes', 'heart disease',
-    'pregnancy', 'medication', 'surgery',
+    'pregnancy', 'pregnant', 'miscarriage', 'abortion', 'medication', 'surgery',
   ];
   // zh-gate:allow-end
 

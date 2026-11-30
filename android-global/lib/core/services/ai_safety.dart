@@ -115,7 +115,7 @@ class AISafetyService {
   static const List<String> _mediumRiskKeywordsEn = [
     'fever', 'cough', 'headache', 'stomach pain', 'diarrhea', 'vomiting',
     'rash', 'bleeding', 'high blood pressure', 'diabetes', 'heart disease',
-    'pregnancy', 'medication', 'surgery',
+    'pregnancy', 'pregnant', 'miscarriage', 'abortion', 'medication', 'surgery',
   ];
 
   /// 评估输入的健康风险等级

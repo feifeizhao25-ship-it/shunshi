@@ -23,7 +23,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
   static const _blockedKeywords = [
     '自杀', '自残', '死亡', '想死', '不想活', '抑郁症', 'depression', 'suicide', 'kill', 'self-harm', 'die', 'end my life',
     '手术', '开刀', '癌症', '肿瘤', 'cancer', 'tumor', 'surgery',
-    '怀孕', '流产', '堕胎', 'pregnancy', 'abortion', 'miscarriage',
+    // Pregnancy stays medium risk: an answer plus a disclaimer, not the self-harm hard stop.
     '过敏休克', '呼吸困难', '胸痛', '昏迷', 'anaphylaxis', 'breathing difficulty', 'chest pain', 'unconscious',
   ];
 
@@ -31,6 +31,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
     '发烧', '咳嗽', '头痛', '腹痛', '腹泻', '呕吐', '皮疹', '出血', 'fever', 'cough', 'headache', 'stomach pain', 'diarrhea', 'vomiting', 'rash', 'bleeding',
     '高血压', '糖尿病', '心脏病', '肝病', '肾病', 'hypertension', 'diabetes', 'heart disease', 'liver disease', 'kidney disease',
     '吃药', '用药', '停药', '药物', 'medication', 'prescription', 'drug',
+    '怀孕', '流产', '堕胎', 'pregnancy', 'pregnant', 'miscarriage', 'abortion',
   ];
 
   bool _containsBlocked(String text) => _blockedKeywords.any((k) => text.contains(k));

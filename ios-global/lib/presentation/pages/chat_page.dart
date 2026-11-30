@@ -44,7 +44,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
   static const _blockedKeywords = [
     'suicide', 'self-harm', 'death', 'want to die', 'don\'t want to live', 'depression', 'depression', 'suicide', 'kill',
     'surgery', 'operation', 'cancer', 'tumor', 'cancer', 'tumor',
-    'pregnant', 'miscarriage', 'abortion', 'pregnancy', 'abortion',
+    // Pregnancy is medium risk: answer plus a disclaimer, not the same hard stop as self-harm.
     'anaphylaxis', 'trouble breathing', 'chest pain', 'unconscious',
   ];
   static const _riskKeywords = [
