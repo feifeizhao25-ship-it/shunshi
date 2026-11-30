@@ -77,11 +77,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
     '肿瘤',
     'cancer',
     'tumor',
-    '怀孕',
-    '流产',
-    '堕胎',
-    'pregnancy',
-    'abortion',
+    // 怀孕、流产不在这里整句拦截。它们按中风险走：照常回答，并加上免责声明。
     '过敏休克',
     '呼吸困难',
     '胸痛',
