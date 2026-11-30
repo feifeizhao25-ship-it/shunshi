@@ -35,10 +35,9 @@ void main() {
             builder: (_) => ChatPage(client: dio),
           ),
         ),
-        bottomNavigationBar: BottomNavigationBar(
-          items: [
-            BottomNavigationBarItem(icon: Icon(Icons.forum_outlined), label: '对话'),
-          ],
+        bottomNavigationBar: const SizedBox(
+          height: 56,
+          child: Center(child: Text('对话')),
         ),
       ),
     ));
