@@ -4,7 +4,6 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../../design_system/theme.dart';
 
 class SolarTermAIDetailPage extends StatelessWidget {
