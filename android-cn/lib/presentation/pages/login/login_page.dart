@@ -3,6 +3,7 @@
 // 顺时登录页 — 手机号验证码 / 邮箱 / 微信 / Apple / 游客
 // V2: 墨绿下划线Tab, 圆角16输入框, 渐变登录按钮, 虚线游客按钮, 圆形第三方图标
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
