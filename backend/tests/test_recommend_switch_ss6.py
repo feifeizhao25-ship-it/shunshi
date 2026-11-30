@@ -27,6 +27,11 @@ def _brief(cards):
     return [(card["id"], card["title"], card["reason"], card["basis"], card["why_label"]) for card in cards]
 
 
+def _same_cards(cards):
+    """关掉个性化之后要比卡片内容，不把「为什么推荐给你」这句文案算进差异。"""
+    return [(card["id"], card["title"], card["reason"], card["basis"]) for card in cards]
+
+
 def _setup(client, headers, *, province, goal):
     assert client.post("/api/v1/settings/region", json={"province": province}, headers=headers).status_code == 200
     assert client.post(
@@ -50,7 +55,7 @@ def test_turning_personalization_off_matches_the_shared_default(client, monkeypa
     for board in (on_chengdu, on_guangzhou):
         assert board["suggestions"]
         for card in board["suggestions"]:
-            assert card["why_label"] == "为什么推荐"
+            assert card["why_label"] == "为什么推荐给你"
             assert card["reason"]
 
     for headers in (chengdu, guangzhou):
@@ -66,8 +71,9 @@ def test_turning_personalization_off_matches_the_shared_default(client, monkeypa
     expected = home_cards.nonpersonalized_cards(WHEN.date())
     assert off_chengdu["personalization"]["enabled"] is False
     assert off_chengdu["hero"] is None
-    assert _brief(off_chengdu["suggestions"]) == _brief(expected)
-    assert _brief(off_guangzhou["suggestions"]) == _brief(expected)
+    assert _same_cards(off_chengdu["suggestions"]) == _same_cards(expected)
+    assert _same_cards(off_guangzhou["suggestions"]) == _same_cards(expected)
+    assert all(card["why_label"] == "为什么推荐给你" for card in off_chengdu["suggestions"])
     assert all(card["basis"] in {"solar_term", "holiday_calendar", "weekday"} for card in expected)
     assert "四川" not in str(off_chengdu["suggestions"])
     assert "广东" not in str(off_guangzhou["suggestions"])
@@ -96,5 +102,6 @@ def test_not_recommend_hides_one_card_for_that_user_only(client, monkeypatch):
     client.post("/api/v1/seasons/profile/preferences", json={"personalization_enabled": False}, headers=one)
     off = client.get("/api/v1/seasons/home/dashboard", headers=one).json()
     expected = home_cards.nonpersonalized_cards(WHEN.date())
-    assert _brief(off["suggestions"]) == _brief(expected)
+    assert _same_cards(off["suggestions"]) == _same_cards(expected)
+    assert all(card["why_label"] == "为什么推荐给你" for card in off["suggestions"])
     assert target in [card["id"] for card in expected]
