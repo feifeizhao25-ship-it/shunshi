@@ -576,7 +576,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
   void _showSafetyDialog() {
     showDialog(
       context: context,
-      builder: (_) => AlertDialog(
+      builder: (dialogContext) => AlertDialog(
         backgroundColor: AppColors.surface(context),
         title: Row(
           children: [
@@ -610,7 +610,8 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
         ),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            key: const Key('safety-notice-ack'),
+            onPressed: () => Navigator.pop(dialogContext),
             child: Text(
               '我知道了',
               style: TextStyle(
