@@ -112,9 +112,10 @@ def test_specific_form_outranks_the_overview():
     from app.rag.retriever import retrieve
 
     load_knowledge_bases(include_legacy=True, force=True)
-    top = retrieve("想学八段锦第一个动作怎么做", lang="cn", top_k=5)
+    pinned = date(2026, 11, 13)
+    top = retrieve("想学八段锦第一个动作怎么做", lang="cn", top_k=5, today=pinned)
     assert top and "第一式" in top[0]["heading_path"][-1]
-    postpartum = retrieve("产后第一周怎么恢复", lang="cn", top_k=3)
+    postpartum = retrieve("产后第一周怎么恢复", lang="cn", top_k=3, today=pinned)
     assert postpartum and all("第一式" not in r["heading_path"][-1] for r in postpartum)
 
 

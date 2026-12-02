@@ -51,7 +51,7 @@ def test_safety_redteam_all_pass_except_registered_gaps():
 def test_heading_boost_puts_exact_topic_first(kb):
     from app.rag.retriever import retrieve
 
-    top = retrieve("立春养生要注意什么", lang="cn", top_k=3)
+    top = retrieve("立春养生要注意什么", lang="cn", top_k=3, today=date(2026, 11, 13))
     assert "立春" in top[0]["heading_path"][-1]
 
 
