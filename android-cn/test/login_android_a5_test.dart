@@ -24,31 +24,41 @@ void main() {
   });
 
   testWidgets('安卓登录页不显示 Apple，登录和获取验证码有无障碍名', (tester) async {
+    final semantics = tester.ensureSemantics();
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
-    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    await tester.binding.setSurfaceSize(const Size(900, 2200));
+    try {
+      await tester.pumpWidget(const MaterialApp(home: LoginPage()));
+      await tester.pump();
 
-    await tester.pumpWidget(const MaterialApp(home: LoginPage()));
-    await tester.pump();
+      expect(find.text('Apple'), findsNothing);
+      expect(find.text('微信'), findsOneWidget);
+      expect(find.bySemanticsLabel('登录'), findsOneWidget);
+      expect(find.bySemanticsLabel('获取验证码'), findsOneWidget);
+      expect(tester.takeException(), isNull);
 
-    expect(find.text('Apple'), findsNothing);
-    expect(find.text('微信'), findsOneWidget);
-    expect(find.bySemanticsLabel('登录'), findsOneWidget);
-    expect(find.bySemanticsLabel('获取验证码'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-
-    await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(const SizedBox());
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+      await tester.binding.setSurfaceSize(null);
+      semantics.dispose();
+    }
   });
 
   testWidgets('iOS 登录页保留 Apple 入口', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
-    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    await tester.binding.setSurfaceSize(const Size(900, 2200));
+    try {
+      await tester.pumpWidget(const MaterialApp(home: LoginPage()));
+      await tester.pump();
 
-    await tester.pumpWidget(const MaterialApp(home: LoginPage()));
-    await tester.pump();
+      expect(find.text('Apple'), findsOneWidget);
+      expect(tester.takeException(), isNull);
 
-    expect(find.text('Apple'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-
-    await tester.pumpWidget(const SizedBox());
+      await tester.pumpWidget(const SizedBox());
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+      await tester.binding.setSurfaceSize(null);
+    }
   });
 }

@@ -718,8 +718,10 @@ class _GradientButtonState extends State<_GradientButton>
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
+      container: true,
       enabled: widget.onPressed != null && !widget.isLoading,
       label: widget.label,
+      child: ExcludeSemantics(
       child: GestureDetector(
       onTapDown: widget.onPressed != null
           ? (_) => _pressController.forward()
@@ -768,7 +770,8 @@ class _GradientButtonState extends State<_GradientButton>
           ),
         ),
       ),
-    ),
+      ),
+      ),
     );
   }
 }
