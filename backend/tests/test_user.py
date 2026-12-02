@@ -60,6 +60,27 @@ def test_profile_setup_saves_nickname_for_the_signed_in_user(client, auth_header
     assert saved.json()["saved"] is True
     assert saved.json()["nickname"] == "阿时"
 
+    again = client.get("/api/v1/user/profile", headers=auth_headers)
+    assert again.status_code == 200, again.text
+    body = again.json()
+    assert body["complete"] is True
+    assert body["profile"]["nickname"] == "阿时"
+    assert body["profile"]["gender"] == "female"
+    assert body["profile"]["birth_year"] == 1990
+    assert body["profile"]["constitution_type"] == "平和质"
+
+
+def test_profile_without_constitution_is_not_complete(client, auth_headers):
+    saved = client.post(
+        "/api/v1/user/profile",
+        headers=auth_headers,
+        json={"nickname": "阿时", "gender": "female", "birth_year": 1990},
+    )
+    assert saved.status_code == 200
+    again = client.get("/api/v1/user/profile", headers=auth_headers)
+    assert again.status_code == 200
+    assert again.json()["complete"] is False
+
 
 def test_sms_endpoints_fail_closed_when_provider_unconfigured(client):
     send = client.post("/api/v1/auth/sms/send", json={"phone": "13800138000"})
