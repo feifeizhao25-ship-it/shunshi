@@ -7,6 +7,7 @@ import '../../presentation/pages/splash/splash_page.dart';
 import '../../presentation/pages/onboarding/onboarding_page.dart';
 import '../../presentation/pages/onboarding/wellness_onboarding_page.dart';
 import '../../presentation/pages/login/login_page.dart';
+import '../../presentation/pages/login/register_page.dart';
 import '../../presentation/pages/library/shunshi_reference_library.dart';
 import '../../presentation/pages/home/ultimate_home_page.dart';
 import '../../presentation/pages/home/daily_checkin_page.dart';
@@ -94,6 +95,7 @@ class AppRouter {
       GoRoute(path: '/onboarding', builder: (context, state) => const OnboardingPage()),
       GoRoute(path: '/profile-setup', builder: (context, state) => const ProfileSetupPage()),
       GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
+      GoRoute(path: '/register', builder: (context, state) => const RegisterPage()),
 
       GoRoute(path: '/onboarding-wellness', builder: (context, state) => const WellnessOnboardingPage()),
 

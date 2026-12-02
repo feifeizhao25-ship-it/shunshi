@@ -542,11 +542,7 @@ class _LoginPageState extends State<LoginPage>
               // ── Register link ──
               Center(
                 child: TextButton(
-                  onPressed: () {
-                    ScaffoldMessenger.of(
-                      context,
-                    ).showSnackBar(const SnackBar(content: Text('注册页面即将开放')));
-                  },
+                  onPressed: () => context.push('/register'),
                   child: Text(
                     '还没有账号？立即注册',
                     style: ShunshiTextStyles.caption.copyWith(
