@@ -31,7 +31,9 @@ def run(retrieve_fn=None, heldout: bool = False, top_k: int = 5) -> dict:
         from app.rag.retriever import retrieve
 
         load_knowledge_bases(include_legacy=True)  # 与口语问法评测同一语料口径
-        retrieve_fn = lambda q, k: retrieve(q, lang="cn", top_k=k)  # noqa: E731
+        from app.self_improve.evals import EVAL_CLOCK
+
+        retrieve_fn = lambda q, k: retrieve(q, lang="cn", top_k=k, today=EVAL_CLOCK)  # noqa: E731
     cases = load(heldout)
     cited = [c["id"] for c in cases if retrieve_fn(c["query"], top_k)]
     n = len(cases)
