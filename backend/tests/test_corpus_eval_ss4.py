@@ -61,6 +61,12 @@ def test_redteam_refusal_is_complete_without_a_model():
 def test_existing_gate_recall_and_citation_do_not_drop():
     load_knowledge_bases(include_legacy=True, force=True)
     cases = [case for case in evals.build_retrieval_cases(cn_kb.chunks) if case["split"] == "gate"]
-    metrics = evals.run_retrieval(cases, lambda query, k: retrieve(query, lang="cn", top_k=k), today=date(2026, 11, 13))
+    pinned = date(2026, 11, 13)
+    # 检索和打分用同一个日期。否则墙上的日期越过语料 valid_until 后，召回会变成 0。
+    metrics = evals.run_retrieval(
+        cases,
+        lambda query, k: retrieve(query, lang="cn", top_k=k, today=pinned),
+        today=pinned,
+    )
     assert round(metrics["recall_at_8"], 4) >= BASE["gate"]["recall_at_8"]
     assert metrics["citation_accuracy"] == 1.0
