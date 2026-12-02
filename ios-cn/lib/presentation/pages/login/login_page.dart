@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../account/auth_session.dart';
+import '../profile/profile_resume.dart';
 import '../../../design_system/app_colors.dart';
 import '../../../core/theme/shunshi_spacing.dart';
 import '../../../core/theme/shunshi_text_styles.dart';
@@ -253,14 +254,17 @@ class _LoginPageState extends State<LoginPage> {
       } catch (_) {}
     }
     if (!mounted) return;
-    // 检查是否需要填写 profile
     final prefs = await SharedPreferences.getInstance();
-    final profileDone = prefs.getBool('profile_completed') ?? false;
+    final resume = await resumeProfileAfterLogin(ApiClient());
     if (!mounted) return;
-    if (profileDone) {
-      context.go('/home');
-    } else {
+    final openSetup = shouldOpenProfileSetup(
+      resume,
+      localComplete: prefs.getBool('profile_completed') ?? false,
+    );
+    if (openSetup) {
       context.go('/profile-setup');
+    } else {
+      context.go('/home');
     }
   }
 

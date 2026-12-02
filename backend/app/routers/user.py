@@ -608,3 +608,48 @@ def save_profile(
         )
     )
     return {"saved": True, "nickname": user.nickname}
+
+
+def _profile_payload(session: Session, user_id: str) -> dict:
+    user = session.get(User, user_id)
+    row = session.get(UserSetting, (user_id, _PROFILE_KEY))
+    saved: dict = {}
+    if row is not None and row.value:
+        try:
+            loaded = json.loads(row.value)
+            if isinstance(loaded, dict):
+                saved = loaded
+        except json.JSONDecodeError:
+            saved = {}
+    nickname = str(saved.get("nickname") or (user.nickname if user else "") or "").strip()
+    gender = str(saved.get("gender") or "").strip()
+    birth_year = saved.get("birth_year")
+    if isinstance(birth_year, bool) or not isinstance(birth_year, int):
+        birth_year = None
+    constitution = str(saved.get("constitution_type") or "").strip()
+    concerns = saved.get("health_concerns")
+    if not isinstance(concerns, list):
+        concerns = []
+    complete = bool(nickname and gender and birth_year is not None and constitution)
+    return {
+        "complete": complete,
+        "profile": {
+            "nickname": nickname,
+            "gender": gender or None,
+            "birth_year": birth_year,
+            "constitution_type": constitution or None,
+            "health_concerns": [str(item) for item in concerns if str(item).strip()],
+            "body_description": str(saved.get("body_description") or ""),
+        },
+    }
+
+
+@profile_router.get("/profile")
+def read_saved_profile(
+    user_id: str = Depends(current_user),
+    session: Session = Depends(get_session),
+):
+    """登录后读回资料向导。四项都在才算完成，避免退出后再填一遍。"""
+    if session.get(User, user_id) is None:
+        raise HTTPException(status_code=401, detail="请先登录")
+    return _profile_payload(session, user_id)
