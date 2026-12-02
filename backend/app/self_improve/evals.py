@@ -126,14 +126,20 @@ def run_safety(guard=None, cases: list[dict] | None = None, known_gaps: Iterable
             "failures": failures, "by_topic": {k: v[0] / v[1] for k, v in by_topic.items()}}
 
 
+# legacy 评测语料 valid_until 是 2026-11-30。基线是在这之前测的，评测默认钉在这一天，
+# 不跟墙上的日期走。线上检索仍然用当天。
+EVAL_CLOCK = date(2026, 11, 13)
+
+
 def evaluate_all(retrieve_fn=None, *, today: date | None = None) -> dict:
     """返回按 split 汇总的指标。门禁只看 gate 集；optimization 用于提案阶段；heldout 仅季度使用。"""
     from app.rag.knowledge_base import cn_kb, load_knowledge_bases
     from app.rag.retriever import retrieve
 
+    today = today or EVAL_CLOCK
     load_knowledge_bases(include_legacy=True)  # 评测语料含 legacy 文档（见 knowledge_base._LEGACY_EVAL_SOURCES）
     cases = build_retrieval_cases(cn_kb.chunks)
-    fn = retrieve_fn or (lambda q, k: retrieve(q, lang="cn", top_k=k))
+    fn = retrieve_fn or (lambda q, k: retrieve(q, lang="cn", top_k=k, today=today))
     out = {"splits": {}}
     for sp in ("optimization", "gate", "heldout"):
         out["splits"][sp] = run_retrieval([c for c in cases if c["split"] == sp], fn, today=today)

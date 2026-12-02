@@ -3,6 +3,7 @@
 // 顺时登录页 — 手机号验证码 / 邮箱 / 微信 / Apple / 游客
 // V2: 墨绿下划线Tab, 圆角16输入框, 渐变登录按钮, 虚线游客按钮, 圆形第三方图标
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -424,6 +425,7 @@ class _LoginPageState extends State<LoginPage>
                     SizedBox(
                       height: 52,
                       child: TextButton(
+                        key: const Key('login-send-code'),
                         onPressed: _codeSent && _countdown > 0
                             ? null
                             : _sendCode,
@@ -522,13 +524,16 @@ class _LoginPageState extends State<LoginPage>
                     color: const Color(0xFF07C160),
                     onTap: _wechatLogin,
                   ),
-                  const SizedBox(width: 32),
-                  _SocialCircleButton(
-                    icon: Icons.apple,
-                    label: 'Apple',
-                    color: Colors.black,
-                    onTap: _appleLogin,
-                  ),
+                  // 安卓没有 Apple 登录。只在 iOS 上露出这个入口。
+                  if (defaultTargetPlatform == TargetPlatform.iOS) ...[
+                    const SizedBox(width: 32),
+                    _SocialCircleButton(
+                      icon: Icons.apple,
+                      label: 'Apple',
+                      color: Colors.black,
+                      onTap: _appleLogin,
+                    ),
+                  ],
                 ],
               ),
 
@@ -711,7 +716,13 @@ class _GradientButtonState extends State<_GradientButton>
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return Semantics(
+      button: true,
+      container: true,
+      enabled: widget.onPressed != null && !widget.isLoading,
+      label: widget.label,
+      child: ExcludeSemantics(
+      child: GestureDetector(
       onTapDown: widget.onPressed != null
           ? (_) => _pressController.forward()
           : null,
@@ -758,6 +769,8 @@ class _GradientButtonState extends State<_GradientButton>
                   ),
           ),
         ),
+      ),
+      ),
       ),
     );
   }

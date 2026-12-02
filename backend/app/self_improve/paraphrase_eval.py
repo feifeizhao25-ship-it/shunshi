@@ -27,7 +27,9 @@ def run(lang: str, retrieve_fn=None, ks=(1, 3, 5), heldout: bool = False) -> dic
     from app.rag.retriever import retrieve
 
     load_knowledge_bases(include_legacy=True)  # 口语问法评测语料含 legacy 文档（评测夹具，非运行时）
-    fn = retrieve_fn or (lambda q, k: retrieve(q, lang=lang, top_k=k))
+    from app.self_improve.evals import EVAL_CLOCK
+
+    fn = retrieve_fn or (lambda q, k: retrieve(q, lang=lang, top_k=k, today=EVAL_CLOCK))
     cases = load(lang, heldout)
     hits = {k: 0 for k in ks}
     rr = 0.0

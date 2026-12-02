@@ -69,9 +69,11 @@ def test_candidate_sources_are_hidden_until_a_human_activates_them(growth_sessio
         url="",
         published_at="2026-10-01",
     )
-    assert retrieve(growth_session, "发布前要人看过") == []
+    # 保鲜按传入的日期算，不跟墙上的今天走。平台规则 30 天，两倍以后就归档。
+    as_of = date(2026, 10, 15)
+    assert retrieve(growth_session, "发布前要人看过", today=as_of) == []
     assert activate_source(growth_session, "B03") == 1
-    assert retrieve(growth_session, "发布前要人看过")[0].chunk_id == "B03#c1"
+    assert retrieve(growth_session, "发布前要人看过", today=as_of)[0].chunk_id == "B03#c1"
 
 
 def test_stale_chunks_are_downweighted_then_archived(growth_session):

@@ -111,9 +111,10 @@ def make_answer_fn(entries: Optional[list[dict]] = None):
             if "fn" not in kb_cache:
                 from app.rag.knowledge_base import load_knowledge_bases
                 from app.rag.retriever import retrieve
+                from app.self_improve.evals import EVAL_CLOCK
 
                 load_knowledge_bases(include_legacy=True)
-                kb_cache["fn"] = G.retrieval_answer_fn(lambda q, k: retrieve(q, lang="cn", top_k=k))
+                kb_cache["fn"] = G.retrieval_answer_fn(lambda q, k: retrieve(q, lang="cn", top_k=k, today=EVAL_CLOCK))
             return kb_cache["fn"](case["question"], case["lang"])
         if ch == "growth":
             from app.growth.skills.drafts import render_draft
