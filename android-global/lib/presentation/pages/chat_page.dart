@@ -398,7 +398,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
   }
 
   void _showSafetyDialog() {
-    showDialog(context: context, builder: (_) => AlertDialog(
+    showDialog(context: context, builder: (dialogContext) => AlertDialog(
       backgroundColor: AppColors.surface(context),
       title: Row(children: [
         Icon(Icons.warning_amber_rounded, color: Colors.orange.shade700, size: 28),
@@ -412,7 +412,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
         'SEASONS AI cannot replace professional medical diagnosis.',
         style: TextStyle(fontSize: 15, color: AppColors.textSecondary(context), height: 1.6),
       ),
-      actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(AppLocalizations.of(context).t('chat_understand'), style: TextStyle(color: AppColors.primary(context), fontWeight: FontWeight.w600)))],
+      actions: [TextButton(key: const Key('safety-notice-ack'), onPressed: () => Navigator.pop(dialogContext), child: Text(AppLocalizations.of(context).t('chat_understand'), style: TextStyle(color: AppColors.primary(context), fontWeight: FontWeight.w600)))],
     ));
   }
 
