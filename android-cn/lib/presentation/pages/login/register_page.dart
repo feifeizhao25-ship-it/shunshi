@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/shunshi_colors.dart';
 import '../../../data/network/api_client.dart';
 
-/// 备案号由主人提供。空着时页脚不展示任何号码，也不写「待填写」。
+/// 备案号由主人提供。空着时页脚不展示任何号码。
 const String icpFilingNumber = '';
 
 /// 生成式人工智能备案号同样等主人给，默认空。
