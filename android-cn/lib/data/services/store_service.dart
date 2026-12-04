@@ -173,7 +173,6 @@ class StoreService {
           connectTimeout: const Duration(seconds: 10),
           headers: {
             'Content-Type': 'application/json',
-            'ngrok-skip-browser-warning': 'true',
           },
         ),
       );
@@ -216,7 +215,6 @@ class StoreService {
           connectTimeout: const Duration(seconds: 15),
           headers: {
             'Content-Type': 'application/json',
-            'ngrok-skip-browser-warning': 'true',
           },
         ),
       );

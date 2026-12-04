@@ -2,6 +2,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import '../../../core/config/build_info.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/compliance/operator.dart';
 import '../../../design_system/theme.dart';
@@ -34,7 +35,7 @@ class AboutPage extends StatelessWidget {
             const SizedBox(height: 16),
             Text('顺时', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 24, fontWeight: FontWeight.bold, color: ShunShiColors.textPrimary)),
             const SizedBox(height: 4),
-            Text('版本 1.0.0', style: TextStyle(fontSize: 14, color: ShunShiColors.textTertiary)),
+            Text(BuildInfo.label, style: TextStyle(fontSize: 14, color: ShunShiColors.textTertiary)),
           ])),
           const SizedBox(height: 32),
 

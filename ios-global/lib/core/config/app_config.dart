@@ -10,10 +10,8 @@ class AppConfig {
 
   // ─── API ──────────────────────────────────────────────────────────────────
   /// 后端服务源地址（不含 /api/v1）
-  static const String apiBaseUrl = String.fromEnvironment(
-    'API_BASE_URL',
-    defaultValue: 'https://api.seasonsapp.com',
-  );
+  /// Injected at build time (--dart-define=API_BASE_URL=https://...); empty when not supplied.
+  static const String apiBaseUrl = String.fromEnvironment('API_BASE_URL');
 
   // ─── 应用变体 ──────────────────────────────────────────────────────────────
   /// 平台变体标识（ios-cn / android-cn / ios-global / android-global）

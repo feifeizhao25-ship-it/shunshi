@@ -1,5 +1,5 @@
 /// 应用编译时配置
-/// 通过 --dart-define 在构建时注入，开发环境回退至本地地址。
+/// 通过 --dart-define 在构建时注入；不注入时为空，不回退到任何本机或正式地址。
 ///
 /// 用法示例:
 ///   flutter run --dart-define=API_BASE_URL=https://api.example.com
@@ -10,12 +10,9 @@ class AppConfig {
 
   // ─── API ──────────────────────────────────────────────────────────────────
   /// 后端服务源地址（不含 /api/v1）
-  /// 未传编译参数时只连本机。正式包必须传入已备案的 API 域名。
+  /// 未传编译参数时为空（请求会失败并提示），正式包必须传入已备案的 API 域名。
   /// 不要默认指向 shunshi.app / shunshi.ai。
-  static const String apiBaseUrl = String.fromEnvironment(
-    'API_BASE_URL',
-    defaultValue: 'http://127.0.0.1:4000',
-  );
+  static const String apiBaseUrl = String.fromEnvironment('API_BASE_URL');
 
   // ─── 应用变体 ──────────────────────────────────────────────────────────────
   /// 平台变体标识（ios-cn / android-cn / ios-global / android-global）

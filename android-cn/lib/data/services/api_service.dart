@@ -8,7 +8,7 @@ class ApiService {
     baseUrl: ApiClient.baseUrl,
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 30),
-    headers: {'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true'},
+    headers: {'Content-Type': 'application/json'},
   ));
   
   // 重试次数
