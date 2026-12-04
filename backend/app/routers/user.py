@@ -585,14 +585,32 @@ def save_profile(
     if nickname:
         user.nickname = nickname
         _mirror_to_record_store(user_id, nickname=nickname)
+    # 只覆盖这次请求里带了的字段。登录页登录后会单独 POST {"phone": ...}，
+    # 以前这一下把已存的性别、出生年、体质清成空，下次登录又被要求重填四步（P0-12 / R3）。
+    sent = body.model_fields_set
+    previous: dict = {}
+    row = session.get(UserSetting, (user_id, _PROFILE_KEY))
+    if row is not None and row.value:
+        try:
+            loaded = json.loads(row.value)
+            if isinstance(loaded, dict):
+                previous = loaded
+        except json.JSONDecodeError:
+            previous = {}
     concerns = [item.strip()[:32] for item in body.health_concerns if item.strip()]
     payload = {
         "nickname": user.nickname,
-        "gender": body.gender,
-        "birth_year": body.birth_year,
-        "constitution_type": body.constitution_type,
-        "health_concerns": concerns,
-        "body_description": (body.body_description or "").strip()[:500],
+        "gender": body.gender if "gender" in sent else previous.get("gender"),
+        "birth_year": body.birth_year if "birth_year" in sent else previous.get("birth_year"),
+        "constitution_type": (
+            body.constitution_type if "constitution_type" in sent else previous.get("constitution_type")
+        ),
+        "health_concerns": concerns if "health_concerns" in sent else previous.get("health_concerns", []),
+        "body_description": (
+            (body.body_description or "").strip()[:500]
+            if "body_description" in sent
+            else previous.get("body_description", "")
+        ),
     }
     if body.birth_year is not None:
         from datetime import date
