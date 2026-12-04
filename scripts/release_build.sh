@@ -73,7 +73,7 @@ build_android() {
   url=$(url_for "$edition")
   version=$(awk '/^version:/{print $2; exit}' "$edition/pubspec.yaml")
   package=$(awk -F'"' '/applicationId *=/{print $2; exit}' "$edition/android/app/build.gradle.kts")
-  ( cd "$edition" && flutter pub get && flutter build apk --release --no-pub \
+  ( cd "$edition" && flutter pub get && flutter build apk --release \
       --dart-define=API_BASE_URL="$url" --dart-define=APP_VERSION="$version" --dart-define=APP_COMMIT="$COMMIT" \
       --dart-define=APP_VARIANT="$edition" )
   apk="$edition/build/app/outputs/flutter-apk/app-release.apk"
