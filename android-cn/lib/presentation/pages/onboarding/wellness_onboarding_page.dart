@@ -100,6 +100,19 @@ class _WellnessOnboardingPageState extends State<WellnessOnboardingPage>
     if (mounted) _nextPage();
   }
 
+  /// 顶部返回键（P0-12b）：有上一页才弹出；欢迎流程在栈底（`/` 或启动页 go 进来）时，
+  /// 退回上一屏；第一屏又没有上一页就不显示返回键，免得弹掉最后一页变成黑屏。
+  bool get _canGoBack => Navigator.of(context).canPop() || _page > 0;
+
+  void _goBack() {
+    final navigator = Navigator.of(context);
+    if (navigator.canPop()) {
+      navigator.pop();
+      return;
+    }
+    if (_page > 0) _animateToPage(() => setState(() => _page--));
+  }
+
   Future<void> _finish() async {
     _confettiAnim.forward();
     final prefs = await SharedPreferences.getInstance();
@@ -122,11 +135,14 @@ class _WellnessOnboardingPageState extends State<WellnessOnboardingPage>
       children: [
         Scaffold(
           appBar: AppBar(
-            leading: IconButton(
-              tooltip: '返回',
-              icon: const Icon(Icons.arrow_back_ios_new),
-              onPressed: () => Navigator.of(context).pop(),
-            ),
+            automaticallyImplyLeading: false,
+            leading: _canGoBack
+                ? IconButton(
+                    tooltip: '返回',
+                    icon: const Icon(Icons.arrow_back_ios_new),
+                    onPressed: _goBack,
+                  )
+                : null,
             elevation: 0,
           ),
           backgroundColor: bg,

@@ -184,10 +184,33 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
     } catch (_) {}
   }
 
+  /// 顶部返回键（P0-12b）：有上一页才弹出；登录后用 context.go 进来时栈底只有本页，
+  /// 这时退回上一步；第一步又没有上一页就不显示返回键，免得弹掉最后一页变成黑屏。
+  bool get _canGoBack => Navigator.of(context).canPop() || _currentStep > 0;
+
+  void _goBack() {
+    final navigator = Navigator.of(context);
+    if (navigator.canPop()) {
+      navigator.pop();
+      return;
+    }
+    if (_currentStep > 0) {
+      _pageController.previousPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+      setState(() => _currentStep--);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-  appBar: AppBar(leading: CnBackButton(icon: const Icon(Icons.arrow_back_ios_new), onPressed: () => Navigator.of(context).pop()), elevation: 0),
+  appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leading: _canGoBack ? CnBackButton(icon: const Icon(Icons.arrow_back_ios_new), onPressed: _goBack) : null,
+        elevation: 0,
+      ),
       backgroundColor: ShunshiColors.background,
       body: SafeArea(
         child: Column(
