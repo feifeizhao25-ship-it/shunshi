@@ -47,7 +47,6 @@ class ApiClient {
         receiveTimeout: const Duration(seconds: 30),
         headers: {
           'Content-Type': 'application/json',
-          'ngrok-skip-browser-warning': 'true',
         },
       ),
     );
@@ -56,8 +55,6 @@ class ApiClient {
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) {
-          // ngrok 免费版跳过浏览器警告
-          options.headers['ngrok-skip-browser-warning'] = 'true';
           options.headers.addAll(domesticRequestHeaders());
           // 自动添加 Token
           final token = StorageManager.user.getToken();

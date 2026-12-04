@@ -2,6 +2,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import '../../../core/config/build_info.dart';
 import '../../../design_system/app_colors.dart';
 import '../../../core/theme/shunshi_colors.dart';
 import '../../../core/theme/app_localizations.dart';
@@ -31,7 +32,7 @@ class AboutPage extends StatelessWidget {
             const SizedBox(height: 16),
             Text(AppLocalizations.of(context).get('about_app_name'), style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.textPrimary(context))),
             const SizedBox(height: 4),
-            Text(AppLocalizations.of(context).get('about_version'), style: TextStyle(fontSize: 14, color: AppColors.textTertiary(context))),
+            Text(BuildInfo.label, style: TextStyle(fontSize: 14, color: AppColors.textTertiary(context))),
           ])),
           const SizedBox(height: 32),
 

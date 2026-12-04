@@ -38,6 +38,8 @@ jobs:
         run: python scripts/verify_i18n_keys.py
       - name: Reject banned medical claims in CN app copy
         run: python scripts/verify_banned_claims.py
+      - name: Release gate (INTERNET permission, no local/tunnel or baked-in API addresses)
+        run: python scripts/verify_release_gate.py
       - name: Verify mobile API origin/version contract
         run: python scripts/verify_mobile_api_contract.py
       - name: Verify repository and CI integrity

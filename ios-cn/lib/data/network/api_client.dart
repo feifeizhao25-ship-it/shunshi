@@ -44,14 +44,12 @@ class ApiClient {
       baseUrl: baseUrl,
       connectTimeout: const Duration(seconds: 10),
       receiveTimeout: const Duration(seconds: 30),
-      headers: {'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true'},
+      headers: {'Content-Type': 'application/json'},
     ));
     
     // 添加拦截器
     _dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) {
-        // ngrok 免费版跳过浏览器警告
-        options.headers['ngrok-skip-browser-warning'] = 'true';
         options.headers.addAll(domesticRequestHeaders());
         // 自动添加 Token
         final token = StorageManager.user.getToken();
