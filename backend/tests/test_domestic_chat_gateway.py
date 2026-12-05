@@ -103,7 +103,8 @@ def test_falls_back_to_siliconflow_when_deepseek_fails():
 
     env = {"SHUNSHI_DEEPSEEK_API_KEY": "k1", "SHUNSHI_SILICONFLOW_API_KEY": "k2"}
     assert asyncio.run(gw.complete(MESSAGES, client=_mock(handler), env=env)) == "备用供应商的回答"
-    assert hosts == ["api.deepseek.com", "api.siliconflow.cn"]
+    # P0-01：瞬时故障先在 DeepSeek 重试（1 次首发 + 3 次重试），用尽后才换硅基流动。
+    assert hosts == ["api.deepseek.com"] * 4 + ["api.siliconflow.cn"]
 
 
 def test_all_providers_failing_is_502_without_leaking_provider_bodies():
