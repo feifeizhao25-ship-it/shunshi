@@ -61,10 +61,11 @@ def test_bulk_question_uses_deepseek_flash_then_doubao_then_qwen():
         )
     )
     assert text == "早点睡"
-    assert hosts[0][0] == "api.deepseek.com" and hosts[0][1] == "deepseek-flash"
-    assert hosts[1][0] == "ark.cn-beijing.volces.com"
-    assert hosts[1][1] == "doubao-seed-2-0-lite-260428"
-    assert hosts[2] == ("dashscope.aliyuncs.com", "qwen-plus")
+    # P0-01：每一家先重试（1 次首发 + 3 次重试）再换下一家，顺序不变。
+    assert hosts[:4] == [("api.deepseek.com", "deepseek-flash")] * 4
+    assert hosts[4:8] == [("ark.cn-beijing.volces.com", "doubao-seed-2-0-lite-260428")] * 4
+    assert hosts[8] == ("dashscope.aliyuncs.com", "qwen-plus")
+    assert len(hosts) == 9
 
 
 def test_symptom_question_does_not_call_a_provider():

@@ -19,13 +19,18 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
+import random
+import time
 from dataclasses import dataclass
 from typing import Any
 
 import httpx
 from fastapi import HTTPException
+
+from app.llm.breaker import CircuitOpen, breaker
 
 logger = logging.getLogger(__name__)
 
@@ -110,6 +115,41 @@ def llm_timeout(env: dict | None = None) -> float:
     return min(max(value, 1.0), 60.0)
 
 
+# P0-01：模型上游一次断连不能直接变成用户侧失败。瞬时故障（网络错误、超时、408/409/425/429、5xx）
+# 先在同一家按指数退避重试，用尽后才换下一家；其他 4xx（鉴权、参数）重试只会同样失败，不重试。
+_TRANSIENT_STATUS = frozenset({408, 409, 425, 429})
+
+
+def is_transient_status(code: int) -> bool:
+    return code in _TRANSIENT_STATUS or 500 <= code <= 599
+
+
+def _float_env(source: dict, name: str, default: float) -> float:
+    raw = (source.get(name) or "").strip()
+    if not raw:
+        return default
+    try:
+        value = float(raw)
+    except ValueError:
+        return default
+    return value if value >= 0 else default
+
+
+def retry_policy(env: dict | None = None) -> tuple[int, float, float, float]:
+    """返回 (最多重试几次, 退避基数秒, 单次退避上限秒, 总预算秒)。
+
+    重试次数下限 2：配成 0 或 1 等于没有重试，30% 上游故障下用户侧失败率会远高于 2%。
+    单测里（PYTEST_CURRENT_TEST）退避基数缺省为 0，不真的等待。
+    """
+    source = os.environ if env is None else env
+    retries = max(2, int(_float_env(source, "SHUNSHI_LLM_MAX_RETRIES", 3)))
+    base_default = 0.0 if "PYTEST_CURRENT_TEST" in os.environ else 0.5
+    base = _float_env(source, "SHUNSHI_LLM_RETRY_BASE_SECONDS", base_default)
+    cap = _float_env(source, "SHUNSHI_LLM_RETRY_MAX_SECONDS", 8.0)
+    budget = _float_env(source, "SHUNSHI_LLM_RETRY_BUDGET_SECONDS", 45.0)
+    return retries, base, cap, budget
+
+
 def _model_for(provider: Provider, env: dict) -> str:
     if provider.model_env:
         override = (env.get(provider.model_env) or "").strip()
@@ -190,19 +230,38 @@ async def _post_provider(
         failures.append(f"{provider.name}:offshore")
         return None
     body = _payload(provider, model or _model_for(provider, env), messages, tier)
-    try:
-        response = await client.post(
-            url,
-            json=body,
-            headers={"Authorization": f"Bearer {key}"},
-            timeout=timeout,
+    retries, base, cap, budget = retry_policy(env)
+    started = time.monotonic()
+    response: httpx.Response | None = None
+    for attempt in range(retries + 1):
+        reason = ""
+        try:
+            response = await client.post(
+                url,
+                json=body,
+                headers={"Authorization": f"Bearer {key}"},
+                timeout=timeout,
+            )
+        except httpx.HTTPError as exc:
+            response = None
+            reason = type(exc).__name__
+        else:
+            if response.status_code == 200:
+                break
+            reason = str(response.status_code)
+            if not is_transient_status(response.status_code):
+                failures.append(f"{provider.name}:{reason}")
+                return None
+        delay = min(cap, base * (2**attempt)) * (0.75 + random.random() * 0.5)
+        if attempt >= retries or time.monotonic() - started + delay >= budget:
+            failures.append(f"{provider.name}:{reason}")
+            return None
+        logger.warning(
+            "%s transient failure (%s); retry %d/%d in %.2fs", provider.name, reason, attempt + 1, retries, delay
         )
-    except httpx.HTTPError as exc:
-        failures.append(f"{provider.name}:{type(exc).__name__}")
-        return None
-    if response.status_code != 200:
-        failures.append(f"{provider.name}:{response.status_code}")
-        return None
+        if delay > 0:
+            await asyncio.sleep(delay)
+    assert response is not None
     try:
         text, truncated = _extract_answer(response.json())
     except ValueError:
@@ -293,6 +352,16 @@ EMPTY_REPLY_EN = (
 )
 
 
+def _has_transient_failure(failures: list[str]) -> bool:
+    for item in failures:
+        reason = item.split(":", 1)[1] if ":" in item else ""
+        if reason.startswith("empty"):
+            continue
+        if not reason.isdigit() or is_transient_status(int(reason)):
+            return True
+    return False
+
+
 async def complete(
     messages: list[dict[str, str]],
     tier: str = "free",
@@ -314,10 +383,28 @@ async def complete(
             },
         )
 
+    source = os.environ if env is None else env
+    try:
+        breaker.before_call(source)
+    except CircuitOpen:
+        # 熔断期内快速失败：不打上游，给可重试的提示。
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "detail": (
+                    "The AI service is temporarily unavailable. Please try again in a moment."
+                    if _is_english(messages)
+                    else "模型暂时不可用，请稍后再试"
+                ),
+                "code": "MODEL_UNAVAILABLE",
+                "retryable": True,
+                "circuit_open": True,
+            },
+        ) from None
+
     owns_client = client is None
     timeout = llm_timeout(env)
     client = client or httpx.AsyncClient(timeout=timeout)
-    source = os.environ if env is None else env
     failures: list[str] = []
     try:
         for provider, key in providers:
@@ -325,6 +412,7 @@ async def complete(
                 client, provider, key, messages, tier, source, failures, timeout
             )
             if text:
+                breaker.success()
                 return text
     finally:
         if owns_client:
@@ -332,10 +420,24 @@ async def complete(
 
     # 不把供应商返回的原文带给客户端，只记日志。
     logger.warning("domestic model providers all failed: %s", ", ".join(failures))
+    if _has_transient_failure(failures):
+        breaker.failure(source)
+    else:
+        breaker.release_trial()
     if failures and all(item.split(":", 1)[1].startswith("empty") for item in failures):
         # 供应商都回了 200，只是没给正文：这不是“服务不可用”，给用户一句能看懂的话。
         return EMPTY_REPLY_EN if _is_english(messages) else EMPTY_REPLY_ZH
+    english = _is_english(messages)
     raise HTTPException(
         status_code=502,
-        detail={"detail": "模型暂时不可用，请稍后再试", "providers_tried": len(failures)},
+        detail={
+            "detail": (
+                "The AI service is temporarily unavailable. Please try again in a moment."
+                if english
+                else "模型暂时不可用，请稍后再试"
+            ),
+            "code": "MODEL_UNAVAILABLE",
+            "retryable": True,
+            "providers_tried": len(failures),
+        },
     )
