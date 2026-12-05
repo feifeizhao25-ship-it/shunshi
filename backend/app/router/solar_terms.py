@@ -913,8 +913,9 @@ async def get_enhanced_current_term(
     constitution: Optional[str] = Query(None),
     life_stage: Optional[str] = Query(None),
 ):
-    """获取当前节气（含倒计时和进度）。带上体质或人生阶段时附上人群提示。"""
-    data = solar_term_enhanced_service.get_current_term()
+    """获取当前节气（含倒计时和进度）。带上体质或人生阶段时附上人群提示。
+    测试环境可被 X-Shunshi-Test-Now 钉住（与 /current 同一个钟）；其他环境忽略该头。"""
+    data = solar_term_enhanced_service.get_current_term(_test_clock_day(request))
     cons, stage = _resolve_audience(request, constitution, life_stage)
     if cons or stage:
         from app.services.solar_audience import filter_solar_term
