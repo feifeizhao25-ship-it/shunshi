@@ -107,7 +107,8 @@ def test_chat_injects_only_verified_current_rag_and_returns_sources(gateway_clie
         for message in conversation["messages"]:
             messages_db.pop(message["id"], None)
     assert body["sources"]
-    assert all("官方资料已核验" in source for source in body["sources"])
+    # verified_cn.md 没有具名审核人：来源卡标「待审核」，不出现「已核验」（诊断报告 P1-03 / P1-09）。
+    assert all("待审核" in source and "已核验" not in source for source in body["sources"])
     assert all(
         detail["evidence_status"] == "verified_official"
         for detail in body["source_details"]

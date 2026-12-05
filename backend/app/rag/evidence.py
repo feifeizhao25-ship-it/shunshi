@@ -134,6 +134,9 @@ def _details(picked, default_title: str, today: date | None = None, citation_dep
             "url": _first_link(chunk.content),
             "principle_only": bool(meta.get("principle_only")),
             "review_status": meta.get("review_status") or "",
+            # 只有带具名审核记录（approved/ 清单里的 reviewer）的条目才算「有审核记录」。
+            # verified_cn.md / verified_global.md 的「顺时复核日期」是整理日期，没有审核人，不能显示成「已核验」。
+            "reviewer_named": bool(str(meta.get("reviewer") or "").strip()),
             "citation_depth": citation_depth,
             "edition": edition_of(chunk.content, meta),
         }
@@ -152,7 +155,11 @@ def _first_link(content: str) -> str | None:
 
 
 def _label_cn(item: dict) -> str:
-    text = f"{item['title']}｜官方资料已核验｜复核日期 {item['reviewed_at']}"
+    # 徽标由审核记录驱动：没有具名审核记录时不出现「已核验」，标成「待审核」（诊断报告 P1-03 / P1-09）。
+    if item.get("reviewer_named"):
+        text = f"{item['title']}｜官方资料已核验｜复核日期 {item['reviewed_at']}"
+    else:
+        text = f"{item['title']}｜官方来源摘录｜待审核｜整理日期 {item['reviewed_at']}"
     if item.get("edition"):
         text += f"｜{item['edition']}版"
     if item["freshness"] == "review_due":
@@ -161,7 +168,11 @@ def _label_cn(item: dict) -> str:
 
 
 def _label_en(item: dict) -> str:
-    text = f"{item['title']} | Official source, verified | Reviewed {item['reviewed_at']}"
+    # Badge driven by review records: without a named reviewer the label never says "verified".
+    if item.get("reviewer_named"):
+        text = f"{item['title']} | Official source, verified | Reviewed {item['reviewed_at']}"
+    else:
+        text = f"{item['title']} | Official source excerpt | Pending review | Compiled {item['reviewed_at']}"
     if item["freshness"] == "review_due":
         text += f" | Review due soon (valid until {item['valid_until']})"
     return text
