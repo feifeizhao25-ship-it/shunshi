@@ -31,10 +31,14 @@ import '../../../data/network/progress_api.dart';
 import '../../../data/storage/storage_manager.dart';
 import '../../../design_system/app_colors.dart';
 import '../../account/account_surface.dart';
+import '../../account/settings_account.dart';
 import '../../widgets/status_bar_area.dart';
 
 class ProfilePageV2 extends StatefulWidget {
-  const ProfilePageV2({super.key});
+  const ProfilePageV2({super.key, this.readMembership});
+
+  /// 测试注入会员状态读取；默认读 `GET /api/v1/subscription/status`。
+  final Future<bool?> Function()? readMembership;
 
   @override
   State<ProfilePageV2> createState() => _ProfilePageV2State();
@@ -47,6 +51,8 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
   int? _points;
   String? _userName;
   String? _subscriptionTier;
+  /// 服务端会员状态：true 会员、false 免费版、null 没读到。
+  bool? _membershipActive;
 
   @override
   void initState() {
@@ -76,6 +82,23 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
           setState(() => _userName = name);
         }
       } catch (_) {}
+    }
+
+    // 档位以服务端权益为准（诊断报告 P2-05b：原来只读本地 subscription，
+    // 而本地从没人写入，登录后档位恒为「—」）。读不到显示「状态待查询」。
+    if (loggedIn) {
+      bool? active;
+      try {
+        active = await (widget.readMembership ?? readMembershipStatus)();
+      } catch (_) {
+        active = null;
+      }
+      if (mounted) {
+        setState(() {
+          _membershipActive = active;
+          _subscriptionTier = membershipLabel(loggedIn: true, active: active);
+        });
+      }
     }
 
     // 未登录就不去查收藏——原来这里写死 `user_id: 'guest'`，
@@ -397,6 +420,7 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
   /// 档位名里出现这些词才当作付费档。读不到就按未付费处理——
   /// 宁可少给一个金色徽章，也不要给未付费用户一个"尊贵"的视觉暗示。
   bool get _isPaidTier {
+    if (_membershipActive != null) return _membershipActive!;
     final t = _subscriptionTier ?? '';
     if (t.isEmpty) return false;
     const freeWords = ['免费', 'free', 'Free', 'FREE']; // zh-gate:allow 匹配后端档位名，不显示
