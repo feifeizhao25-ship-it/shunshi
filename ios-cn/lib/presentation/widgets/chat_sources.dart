@@ -14,6 +14,7 @@ class ChatSource {
     this.citationDepth = 'basic',
     this.excerpt,
     this.reviewStatus,
+    this.reviewerNamed,
   });
 
   final String title;
@@ -33,8 +34,12 @@ class ChatSource {
   final String? excerpt;
   final String? reviewStatus;
 
+  /// Backend `reviewer_named`: true only when the source has a named review record.
+  /// false means no reviewer on record, so the chip must not read as verified (diagnosis P1-03 / P1-09).
+  final bool? reviewerNamed;
+
   bool get fullCitation => citationDepth == 'full';
-  bool get pendingReview => reviewStatus == '待审核' || reviewStatus == 'pending_review';
+  bool get pendingReview => reviewStatus == '待审核' || reviewStatus == 'pending_review' || reviewerNamed == false;
 
   bool get reviewDue => freshness == 'review_due';
 
@@ -54,6 +59,7 @@ class ChatSource {
         if (citationDepth != 'basic') 'citation_depth': citationDepth,
         if (excerpt != null) 'excerpt': excerpt,
         if (reviewStatus != null) 'review_status': reviewStatus,
+        if (reviewerNamed != null) 'reviewer_named': reviewerNamed,
       };
 
   static String? _s(dynamic v) => v is String && v.trim().isNotEmpty ? v.trim() : null;
@@ -77,6 +83,7 @@ class ChatSource {
         citationDepth: d['citation_depth'] == 'full' ? 'full' : 'basic',
         excerpt: _s(d['excerpt']),
         reviewStatus: _s(d['review_status']),
+        reviewerNamed: d['reviewer_named'] is bool ? d['reviewer_named'] as bool : null,
       ));
     }
     return out;
@@ -88,6 +95,7 @@ class _S {
   static const heading = '资料来源';
   static const official = '官方健康资料';
   static String verified(String d) => '最近核验：$d';
+  static String compiled(String d) => '整理日期：$d';
   static String validUntil(String d) => '有效期至 $d';
   static const reviewDueShort = '即将到期，需重新复核';
   static const reviewDue = '这份资料的有效期快到了，需要重新复核；请以官方最新说明为准。';
@@ -95,6 +103,7 @@ class _S {
   static const noDate = '未提供核验日期';
   static const close = '关闭';
   static String knowledgeVersion(String v) => '知识版本 $v';
+  static String dateLine(ChatSource s) => s.reviewerNamed == false ? compiled(s.lastVerifiedAt!) : verified(s.lastVerifiedAt!);
   static const pending = '待审核，不能单独作为依据';
 }
 
@@ -122,7 +131,7 @@ class ChatSourcesBar extends StatelessWidget {
         for (var i = 0; i < sources.length; i++)
           Semantics(
             button: true,
-            label: '${sources[i].title}. ${sources[i].lastVerifiedAt == null ? _S.noDate : _S.verified(sources[i].lastVerifiedAt!)}${sources[i].reviewDue ? '. ${_S.reviewDueShort}' : ''}',
+            label: '${sources[i].title}. ${sources[i].lastVerifiedAt == null ? _S.noDate : _S.dateLine(sources[i])}${sources[i].reviewDue ? '. ${_S.reviewDueShort}' : ''}',
             excludeSemantics: true,
             child: InkWell(
               key: Key('chat-source-$i'),
@@ -143,7 +152,7 @@ class ChatSourcesBar extends StatelessWidget {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                       Text(sources[i].title, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.labelMedium?.copyWith(fontWeight: FontWeight.w600)),
                       if (sources[i].lastVerifiedAt != null)
-                        Text(_S.verified(sources[i].lastVerifiedAt!), key: Key('chat-source-verified-$i'), style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
+                        Text(_S.dateLine(sources[i]), key: Key('chat-source-verified-$i'), style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
                       if (sources[i].knowledgeVersion != null)
                         Text(_S.knowledgeVersion(sources[i].knowledgeVersion!), key: Key('chat-source-version-$i'), style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
                       if (sources[i].pendingReview)
@@ -178,7 +187,7 @@ class ChatSourcesBar extends StatelessWidget {
               Row(children: [
                 Icon(Icons.event_available_outlined, size: 18, color: scheme.primary),
                 const SizedBox(width: 8),
-                Text(s.lastVerifiedAt == null ? _S.noDate : _S.verified(s.lastVerifiedAt!), key: const Key('chat-source-detail-verified')),
+                Text(s.lastVerifiedAt == null ? _S.noDate : _S.dateLine(s), key: const Key('chat-source-detail-verified')),
               ]),
               if (s.knowledgeVersion != null) ...[
                 const SizedBox(height: 6),
