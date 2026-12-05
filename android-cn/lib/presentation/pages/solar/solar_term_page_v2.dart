@@ -21,6 +21,10 @@ import '../../widgets/cn_back_button.dart';
 /// 头图上日期和「距下一节气 N 天」两个小标签的底色和字色（问题 47）。
 /// 以前倒计时用季节强调色字压在同色系渐变上，对比度不到 2:1；现在白字配半透明黑底，
 /// 四个季节的渐变上都 ≥ 4.5:1（见 test/solar_hero_chip_contrast_test.dart）。
+/// 节气页没有数据 / 加载失败时的中文提示。
+const String solarEmptyText = '暂时没有节气内容，请稍后再来看看。';
+const String solarLoadFailedText = '节气内容加载失败，请检查网络后重试。';
+
 const Color solarHeroChipScrim = Color(0x73000000); // 黑色 45%
 const Color solarHeroChipText = Colors.white;
 
@@ -97,6 +101,8 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
   List<String> _audienceNotes = const [];
   bool _loading = true;
   bool _showLoading = false;
+  // 请求失败且手上没有任何节气数据：显示错误提示而不是空白页
+  bool _failed = false;
 
   // Tab & animation state
   int _wellnessTab = 0;
@@ -212,6 +218,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
       if (mounted) {
         setState(() {
           _loading = false;
+          _failed = false;
           _showLoading = _loadingDelay.showLoading;
         });
         _staggerController.forward(from: 0);
@@ -221,9 +228,38 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
       if (!mounted) return;
       setState(() {
         _loading = false;
+        _failed = true;
         _showLoading = _loadingDelay.showLoading;
       });
     }
+  }
+
+  void _retry() {
+    setState(() {
+      _loading = true;
+      _failed = false;
+    });
+    _fetchData();
+  }
+
+  /// 没有任何节气数据时的空状态 / 错误提示（不再只剩一个默认 50% 的进度环）。
+  Widget _buildEmptyState() {
+    return SafeArea(
+      child: Column(
+        key: const ValueKey('solar-empty-state'),
+        children: [
+          const SizedBox(height: 24),
+          Text('节气', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: ShunShiColors.textPrimary)),
+          Expanded(
+            child: ErrorView(
+              icon: _failed ? Icons.cloud_off_rounded : Icons.eco_outlined,
+              message: _failed ? solarLoadFailedText : solarEmptyText,
+              onRetry: _retry,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   void _applyData(Map<String, dynamic> data) {
@@ -258,12 +294,18 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
     final bg = isDark ? ShunShiColors.darkBackground : ShunShiColors.background;
     final season = _SeasonColors.forName(_term['name']?.toString());
 
+    // 作为底栏「节气」根页面时没有上一页：不显示返回键（以前点了会弹掉最后一页，整屏黑屏）。
+    final canPop = Navigator.of(context).canPop();
+
     return Scaffold(
       appBar: AppBar(
-        leading: CnBackButton(
-          icon: const Icon(Icons.arrow_back_ios_new),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
+        automaticallyImplyLeading: false,
+        leading: canPop
+            ? CnBackButton(
+                icon: const Icon(Icons.arrow_back_ios_new),
+                onPressed: () => Navigator.of(context).maybePop(),
+              )
+            : null,
         elevation: 0,
         backgroundColor: Colors.transparent,
       ),
@@ -271,6 +313,8 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
       extendBodyBehindAppBar: true,
       body: _loading && _showLoading
           ? const LoadingSkeleton()
+          : !_loading && _term.isEmpty
+          ? _buildEmptyState()
           : CustomScrollView(
               physics: const BouncingScrollPhysics(),
               slivers: [
