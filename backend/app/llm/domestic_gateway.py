@@ -30,6 +30,8 @@ from typing import Any
 import httpx
 from fastapi import HTTPException
 
+from app.llm.breaker import CircuitOpen, breaker
+
 logger = logging.getLogger(__name__)
 
 
@@ -350,6 +352,16 @@ EMPTY_REPLY_EN = (
 )
 
 
+def _has_transient_failure(failures: list[str]) -> bool:
+    for item in failures:
+        reason = item.split(":", 1)[1] if ":" in item else ""
+        if reason.startswith("empty"):
+            continue
+        if not reason.isdigit() or is_transient_status(int(reason)):
+            return True
+    return False
+
+
 async def complete(
     messages: list[dict[str, str]],
     tier: str = "free",
@@ -371,10 +383,28 @@ async def complete(
             },
         )
 
+    source = os.environ if env is None else env
+    try:
+        breaker.before_call(source)
+    except CircuitOpen:
+        # 熔断期内快速失败：不打上游，给可重试的提示。
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "detail": (
+                    "The AI service is temporarily unavailable. Please try again in a moment."
+                    if _is_english(messages)
+                    else "模型暂时不可用，请稍后再试"
+                ),
+                "code": "MODEL_UNAVAILABLE",
+                "retryable": True,
+                "circuit_open": True,
+            },
+        ) from None
+
     owns_client = client is None
     timeout = llm_timeout(env)
     client = client or httpx.AsyncClient(timeout=timeout)
-    source = os.environ if env is None else env
     failures: list[str] = []
     try:
         for provider, key in providers:
@@ -382,6 +412,7 @@ async def complete(
                 client, provider, key, messages, tier, source, failures, timeout
             )
             if text:
+                breaker.success()
                 return text
     finally:
         if owns_client:
@@ -389,6 +420,10 @@ async def complete(
 
     # 不把供应商返回的原文带给客户端，只记日志。
     logger.warning("domestic model providers all failed: %s", ", ".join(failures))
+    if _has_transient_failure(failures):
+        breaker.failure(source)
+    else:
+        breaker.release_trial()
     if failures and all(item.split(":", 1)[1].startswith("empty") for item in failures):
         # 供应商都回了 200，只是没给正文：这不是“服务不可用”，给用户一句能看懂的话。
         return EMPTY_REPLY_EN if _is_english(messages) else EMPTY_REPLY_ZH
