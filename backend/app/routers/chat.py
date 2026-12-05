@@ -334,6 +334,10 @@ async def chat(
     except BaseException:
         await refund(settings.redis_url, reservation)
         raise
+    # 诊断报告 N6：饮食习惯写进了提示词，模型仍可能推荐冲突食物（清真用户收到排骨汤）。服务端再查一遍。
+    from ..services.diet_conflict import filter_answer as _diet_filter
+
+    answer, _diet_removed = _diet_filter(answer, culture.read(session, user_id)["diet"], "en" if is_global else "zh")
     output_safety = safety_guard.check_output(
         answer,
         {"user_id": user_id, "model": tier},
