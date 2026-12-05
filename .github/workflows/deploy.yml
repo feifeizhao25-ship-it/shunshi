@@ -1,9 +1,12 @@
 name: Deploy
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+    inputs:
+      confirm:
+        description: '请输入 deploy 以确认：将运行测试、推送镜像，并可能部署到生产环境'
+        required: true
+        type: string
 
 env:
   REGISTRY: ghcr.io
@@ -15,6 +18,14 @@ jobs:
     name: Run Tests
     runs-on: ubuntu-latest
     steps:
+      - name: Confirm intentional deploy
+        env:
+          CONFIRM: ${{ github.event.inputs.confirm }}
+        run: |
+          if [ "$CONFIRM" != "deploy" ]; then
+            echo "::error::请将 confirm 输入填为 deploy 后再运行。当前值不是 deploy，已中止，未构建镜像，也未部署。"
+            exit 1
+          fi
       - uses: actions/checkout@v4
 
       - name: Set up Python
