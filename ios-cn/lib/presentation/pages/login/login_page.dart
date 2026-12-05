@@ -475,18 +475,19 @@ class _LoginPageState extends State<LoginPage> {
               const SizedBox(height: 28),
 
               // 第三方登录: Apple + 微信
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              // Wrap：最小屏 + 大字号时三个入口放不下一行就换行（诊断报告 G-G1，原 Row 溢出 76px）
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 32,
+                runSpacing: 16,
                 children: [
                   _buildAppleSignInButton(),
-                  const SizedBox(width: 32),
                   _buildSocialButton(
                     icon: Icons.chat_bubble,
                     label: '微信',
                     color: const Color(0xFF07C160),
                     onTap: _wechatLogin,
                   ),
-                  const SizedBox(width: 32),
                   _buildSocialButton(
                     icon: Icons.explore_outlined,
                     label: '体验模式',
