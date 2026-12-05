@@ -8,26 +8,34 @@ import '../../../design_system/app_colors.dart';
 import '../../../core/config/app_config.dart';import '../../widgets/state_view.dart';
 import 'package:flutter/material.dart';
 import '../../widgets/seasons_visual.dart';
-import 'package:go_router/go_router.dart';
 import '../../../design_system/theme.dart';
 import '../../../core/theme/app_localizations.dart';
 import '../../../data/en_content.dart';
+import '../../../core/router/safe_pop.dart';
+
+/// Shown when the server has no solar-term content / the request failed.
+const String solarEmptyText = 'No solar-term content yet. Please check back later.';
+const String solarLoadFailedText = "Couldn't load solar-term content. Check your connection and try again.";
 
 class SolarTermPageV2 extends StatefulWidget {
   final String? termName;
-  const SolarTermPageV2({super.key, this.termName});
+  /// Injectable HTTP client (tests); defaults to the app's own client.
+  final Dio? dio;
+  const SolarTermPageV2({super.key, this.termName, this.dio});
 
   @override
   State<SolarTermPageV2> createState() => _SolarTermPageV2State();
 }
 
 class _SolarTermPageV2State extends State<SolarTermPageV2> {
-  final _dio = Dio(BaseOptions(baseUrl: AppConfig.apiBaseUrl.replaceAll('/api/v1', ''), connectTimeout: const Duration(seconds: 8), receiveTimeout: const Duration(seconds: 15)));
+  late final Dio _dio = widget.dio ?? Dio(BaseOptions(baseUrl: AppConfig.apiBaseUrl.replaceAll('/api/v1', ''), connectTimeout: const Duration(seconds: 8), receiveTimeout: const Duration(seconds: 15)));
 
   Map<String, dynamic> _term = {};
   Map<String, dynamic> _next = {};
   Map<String, dynamic> _wellness = {};
   bool _loading = true;
+  // The request failed and there is no solar-term data to show.
+  bool _failed = false;
 
   @override
   void initState() {
@@ -55,16 +63,16 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
           _wellness = Map<String, dynamic>.from(d['wellness_plan']);
         }
       }
-    } catch (_) {}
+    } catch (_) {
+      _failed = true;
+    }
 
-    // Fallback to local English data if API data is empty or Chinese
+    // No solar-term data from the server: show an empty / error state instead of
+    // an invented "Seasonal Transition" term (previously only a placeholder was shown).
     if (_term.isEmpty) {
-      _term = {
-        'name': 'Current Solar Term',
-        'name_en': 'Seasonal Transition',
-        'emoji': '🌿',
-        'date': '',
-      };
+      if (!mounted) return;
+      setState(() => _loading = false);
+      return;
     }
 
     // Ensure name_en is set for Chinese name
@@ -77,6 +85,33 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
 
     if (!mounted) return;
     setState(() => _loading = false);
+  }
+
+  void _retry() {
+    setState(() {
+      _loading = true;
+      _failed = false;
+    });
+    _fetchData();
+  }
+
+  Widget _buildEmptyState() {
+    return SafeArea(
+      child: Column(
+        key: const ValueKey('solar-empty-state'),
+        children: [
+          const SizedBox(height: 24),
+          Text('Solar Terms', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.textPrimary(context))),
+          Expanded(
+            child: ErrorView(
+              icon: _failed ? Icons.cloud_off_rounded : Icons.eco_outlined,
+              message: _failed ? solarLoadFailedText : solarEmptyText,
+              onRetry: _retry,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   /// Replace any Chinese content in wellness plan with local English data
@@ -139,12 +174,22 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    // As the bottom-bar "Solar" root page there is no previous page: a back button
+    // would pop the last page (black screen on the emulator), so only show it when
+    // there is somewhere to go back to.
+    final canGoBack = Navigator.of(context).canPop();
     return Scaffold(
 
-      appBar: AppBar(leading: IconButton(icon: const Icon(Icons.arrow_back_ios_new), onPressed: () => Navigator.of(context).pop()), elevation: 0),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leading: canGoBack ? IconButton(icon: const Icon(Icons.arrow_back_ios_new), onPressed: () => safePop(context)) : null,
+        elevation: 0,
+      ),
       backgroundColor: isDark ? ShunShiColors.darkBackground : AppColors.background(context),
       body: _loading
           ? const LoadingSkeleton()
+          : _term.isEmpty
+          ? _buildEmptyState()
           : CustomScrollView(
               physics: const BouncingScrollPhysics(),
               slivers: [
@@ -154,16 +199,19 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                       child: Row(children: [
-                        GestureDetector(
-                          onTap: () => context.pop(),
-                          child: Container(
-                            width: 40, height: 40,
-                            decoration: BoxDecoration(
-                              color: AppColors.surfaceContainerLow(context), borderRadius: BorderRadius.circular(12),
+                        if (canGoBack)
+                          GestureDetector(
+                            onTap: () => safePop(context),
+                            child: Container(
+                              width: 40, height: 40,
+                              decoration: BoxDecoration(
+                                color: AppColors.surfaceContainerLow(context), borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Icon(Icons.arrow_back, size: 20, color: AppColors.textPrimary(context)),
                             ),
-                            child: Icon(Icons.arrow_back, size: 20, color: AppColors.textPrimary(context)),
-                          ),
-                        ),
+                          )
+                        else
+                          const SizedBox(width: 40, height: 40),
                         const Spacer(),
                         Text(AppLocalizations.of(context).t('app_title'), style: TextStyle(
                           fontFamily: ShunShiTypography.serifFamily,
