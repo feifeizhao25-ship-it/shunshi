@@ -17,6 +17,7 @@ import '../../widgets/personal_home_section.dart';
 import '../../account/account_surface.dart';
 import '../../account/auth_session.dart';
 import '../../../core/network/api_client.dart';
+import '../../../core/utils/zh_labels.dart';
 import '../../../core/cache/cache_service.dart';
 import '../../../core/time/domestic_clock.dart';
 import 'elder_home_text.dart';
@@ -322,7 +323,8 @@ class TodayRecommendation {
   });
 
   factory TodayRecommendation.fromApi(Map<String, dynamic> json, bool isDark) {
-    final tag = json['category']?.toString() ?? json['type']?.toString() ?? '推荐';
+    final rawTag = json['category']?.toString() ?? json['type']?.toString() ?? '';
+    final tag = rawTag.isEmpty ? '推荐' : visibleContentTag(rawTag);
     final accentColor = _accentForTag(tag);
     return TodayRecommendation(
       icon: _iconForTag(tag),

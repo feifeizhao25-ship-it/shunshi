@@ -292,7 +292,8 @@ class LibraryCard extends StatelessWidget {
 /// 文库分类 → 中文标签 / 封面
 String libraryCategoryLabel(String? c) {
   switch (c) {
-    case 'sleep': return '睡眠';
+    case 'sleep':
+    case 'sleep_tip': return '睡眠';
     case 'nutrition': return '饮食';
     case 'movement': return '运动';
     case 'mindfulness': return '静心';
