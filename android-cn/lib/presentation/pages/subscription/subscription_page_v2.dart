@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 import '../../widgets/illustrated_widgets.dart';
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
+import 'package:qr_flutter/qr_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../../../core/config/app_config.dart';
 import '../../../design_system/theme.dart';
 import '../../../design_system/app_colors.dart';
 import '../../../data/datasources/subscription_service.dart';
 import '../../../data/models/subscription.dart';
+import '../../../data/services/wechat_pay_client.dart';
 import 'checkout_gate.dart';
 
 class SubscriptionPageV2 extends StatefulWidget {
@@ -14,11 +19,15 @@ class SubscriptionPageV2 extends StatefulWidget {
     this.loadStatus,
     this.choosePaymentMethod,
     this.createOrder,
+    this.checkoutOpen,
   });
   final Future<List<SubscriptionPlan>> Function()? loadPlans;
   final Future<UserSubscriptionStatus> Function()? loadStatus;
   final Future<String?> Function()? choosePaymentMethod;
   final Future<SubscriptionOrder?> Function(String, String)? createOrder;
+
+  /// 测试可覆盖。正式包看 [AppConfig.paidCheckoutOpen]，默认关闭。
+  final bool? checkoutOpen;
 
   @override
   State<SubscriptionPageV2> createState() => _SubscriptionPageV2State();
@@ -75,7 +84,142 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
       _showToast('当前已是${plan.name}');
       return;
     }
-    showCheckoutClosed(context);
+    if (!(widget.checkoutOpen ?? AppConfig.paidCheckoutOpen)) {
+      showCheckoutClosed(context);
+      return;
+    }
+    setState(() {
+      _purchasingPlanId = plan.id;
+      _orderMessage = null;
+    });
+    try {
+      final paymentMethod =
+          await (widget.choosePaymentMethod ?? _choosePaymentMethod)();
+      if (paymentMethod == null || !mounted) return;
+      final order = widget.createOrder != null
+          ? await widget.createOrder!(plan.id, paymentMethod)
+          : await SubscriptionService.createOrder(
+              plan.id,
+              platform: paymentMethod,
+              paymentScene: paymentMethod == 'wechat' && !kIsWeb
+                  ? 'app'
+                  : 'native',
+            );
+      if (order == null) {
+        if (mounted) {
+          setState(() => _purchasingPlanId = null);
+          _showToast('创建订单失败，请稍后重试');
+        }
+        return;
+      }
+
+      if (mounted) {
+        setState(() {
+          _orderMessage =
+              '订单已创建：¥${(order.amountCents / 100).toStringAsFixed(2)}\n请完成支付后刷新页面';
+        });
+        if (paymentMethod == 'wechat' && order.appPayParams != null) {
+          final launched = await WechatPayClient.pay(order.appPayParams!);
+          if (!launched) {
+            _showToast('无法调起微信支付，请检查微信安装及应用签名配置');
+            return;
+          }
+        } else if (paymentMethod == 'wechat' && order.paymentUrl != null) {
+          await _showWechatQr(order.paymentUrl!);
+        } else {
+          final paymentUrl = order.paymentUrl;
+          if (paymentUrl == null || paymentUrl.isEmpty) {
+            _showToast('支付渠道未返回有效链接，请稍后重试');
+            return;
+          }
+          final launched = await launchUrl(
+            Uri.parse(paymentUrl),
+            mode: LaunchMode.externalApplication,
+          );
+          if (!launched) {
+            _showToast('无法打开支付宝，请检查是否已安装');
+            return;
+          }
+        }
+        final status = await SubscriptionService.pollOrderStatus(order.orderId);
+        if (status == 'paid' && mounted) {
+          await _loadData();
+          if (!mounted) return;
+          final active =
+              _loadError == null &&
+              _currentStatus?.isActive == true &&
+              _currentStatus?.planId == (plan.tier ?? plan.id);
+          _showToast(active ? '支付已确认，当前会员权益已生效' : '支付已确认，会员权益仍待核实，请稍后刷新');
+        } else if (mounted) {
+          _showToast('尚未收到支付确认，可稍后在会员中心刷新');
+        }
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _purchasingPlanId = null);
+        _showToast('购买请求失败，请稍后重试');
+      }
+    } finally {
+      if (mounted) setState(() => _purchasingPlanId = null);
+    }
+  }
+
+  Future<String?> _choosePaymentMethod() {
+    return showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                '选择支付方式',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 12),
+              ListTile(
+                leading: const Icon(Icons.chat_bubble, color: Color(0xFF07C160)),
+                title: const Text('微信支付'),
+                subtitle: Text(kIsWeb ? '生成二维码后使用微信扫码' : '安全调起微信完成支付'),
+                onTap: () => Navigator.pop(context, 'wechat'),
+              ),
+              ListTile(
+                leading: const Icon(Icons.account_balance_wallet, color: Color(0xFF1677FF)),
+                title: const Text('支付宝'),
+                subtitle: const Text('安全调起支付宝完成支付'),
+                onTap: () => Navigator.pop(context, 'alipay'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _showWechatQr(String codeUrl) async {
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        title: const Text('微信扫码支付'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            QrImageView(data: codeUrl, size: 220, semanticsLabel: '微信支付二维码'),
+            const SizedBox(height: 12),
+            const Text('请使用微信扫描二维码。支付结果以服务端通知为准。'),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('我已完成支付'),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _refreshMembership() async {

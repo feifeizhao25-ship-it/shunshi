@@ -132,4 +132,43 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+  testWidgets('打开收费开关后才会创建订单', (tester) async {
+      var orders = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SubscriptionPageV2(
+            checkoutOpen: true,
+            loadStatus: () async => UserSubscriptionStatus(
+              planId: 'free',
+              planName: '免费版',
+              isActive: false,
+              features: {},
+            ),
+            loadPlans: () async => [
+              SubscriptionPlan(
+                id: 'yiyang',
+                name: '颐养版',
+                priceCents: 5888,
+                description: '测试',
+                features: {},
+              ),
+            ],
+            choosePaymentMethod: () async => 'alipay',
+            createOrder: (id, payment) async {
+              orders++;
+              expect(id, 'yiyang');
+              expect(payment, 'alipay');
+              return null;
+            },
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('开通').first);
+      await tester.tap(find.text('开通').first);
+      await tester.pumpAndSettle();
+      expect(orders, 1);
+      expect(find.text(checkoutClosedMessage), findsNothing);
+    },
+  );
 }

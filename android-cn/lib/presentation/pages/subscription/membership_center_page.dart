@@ -3,6 +3,8 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/config/app_config.dart';
 import '../../../design_system/theme.dart';
 import '../../widgets/cn_back_button.dart';
 import 'checkout_gate.dart';
@@ -167,7 +169,7 @@ class _MembershipCenterPageState extends State<MembershipCenterPage> {
                           children: [
                             const Icon(Icons.workspace_premium, size: 22),
                             const SizedBox(width: 8),
-                            Text('收费入口关闭', style: TextStyle(
+                            Text(AppConfig.paidCheckoutOpen ? '去开通' : '收费入口关闭', style: TextStyle(
                               fontSize: 18, letterSpacing: 3,
                               fontFamily: ShunShiTypography.serifFamily,
                               fontWeight: FontWeight.w500,
@@ -191,6 +193,10 @@ class _MembershipCenterPageState extends State<MembershipCenterPage> {
   }
 
   void _onSubscribe() {
+    if (AppConfig.paidCheckoutOpen) {
+      context.push('/subscription');
+      return;
+    }
     showCheckoutClosed(context);
   }
 

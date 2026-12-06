@@ -3,6 +3,8 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/config/app_config.dart';
 import '../../../design_system/theme.dart';
 import 'checkout_gate.dart';
 
@@ -151,7 +153,13 @@ class MembershipCenterPage extends StatelessWidget {
                       width: double.infinity,
                       height: 56,
                       child: ElevatedButton(
-                        onPressed: () => showCheckoutClosed(context),
+                        onPressed: () {
+                          if (AppConfig.paidCheckoutOpen) {
+                            context.push('/subscription');
+                          } else {
+                            showCheckoutClosed(context);
+                          }
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: ShunShiColors.primary,
                           foregroundColor: Colors.white,
@@ -164,7 +172,7 @@ class MembershipCenterPage extends StatelessWidget {
                           children: const [
                             Icon(Icons.workspace_premium, size: 22),
                             SizedBox(width: 8),
-                            Text('收费入口关闭', style: TextStyle(
+                            Text(AppConfig.paidCheckoutOpen ? '去开通' : '收费入口关闭', style: TextStyle(
                               fontSize: 18, letterSpacing: 3,
                               fontFamily: ShunShiTypography.serifFamily,
                               fontWeight: FontWeight.w500,

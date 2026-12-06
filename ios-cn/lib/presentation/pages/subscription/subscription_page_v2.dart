@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/config/app_config.dart';
 import '../../../data/network/api_client.dart';
 import '../../../data/models/subscription.dart';
 import '../../../data/services/store_service.dart';
@@ -13,11 +14,15 @@ class SubscriptionPageV2 extends StatefulWidget {
     this.loadPrices,
     this.purchase,
     this.restore,
+    this.checkoutOpen,
   });
   final Future<UserSubscriptionStatus> Function()? loadStatus;
   final Future<Map<String, String>> Function()? loadPrices;
   final Future<bool> Function(String)? purchase;
   final Future<RestoreResult> Function()? restore;
+
+  /// 测试可覆盖。正式包看 [AppConfig.paidCheckoutOpen]，默认关闭。
+  final bool? checkoutOpen;
   @override
   State<SubscriptionPageV2> createState() => _SubscriptionPageV2State();
 }
@@ -103,8 +108,32 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
     }
   }
 
+  bool get _checkoutOpen => widget.checkoutOpen ?? AppConfig.paidCheckoutOpen;
+
   Future<void> _purchase() async {
-    showCheckoutClosed(context);
+    if (!_checkoutOpen) {
+      showCheckoutClosed(context);
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _notice = null;
+    });
+    try {
+      final launched = await (widget.purchase ?? StoreService().purchase)(
+        _selected,
+      );
+      if (!mounted) return;
+      setState(
+        () => _notice = launched
+            ? '购买请求已提交。完成支付后请刷新状态，以服务端核验结果为准。'
+            : '未能发起购买，请稍后重试。',
+      );
+    } catch (_) {
+      if (mounted) setState(() => _notice = '购买请求失败，请稍后重试。');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   Future<void> _restore() async {
@@ -245,8 +274,10 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
           ),
           const SizedBox(height: 16),
           FilledButton(
-            onPressed: _busy || _loading || _error != null ? null : _purchase,
-            child: Text(_busy ? '正在处理…' : '收费入口关闭'),
+            onPressed: _busy || _loading || _error != null || (_checkoutOpen && !_prices.containsKey(_selected))
+                ? null
+                : _purchase,
+            child: Text(_busy ? '正在处理…' : (_checkoutOpen ? (expired ? '续费' : '前往商店确认购买') : '收费入口关闭')),
           ),
           OutlinedButton(
             onPressed: _busy || _loading ? null : _restore,

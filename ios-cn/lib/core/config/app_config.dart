@@ -28,6 +28,13 @@ class AppConfig {
   /// 是否为正式发布（AOT 编译）
   static const bool isProduction = bool.fromEnvironment('dart.vm.product');
 
+  /// 收费入口。默认关闭。书面确认经营许可后，用
+  /// `--dart-define=BUSINESS_LICENSE_GRANTED=true` 打开。不写许可文号。
+  static const bool paidCheckoutOpen = bool.fromEnvironment(
+    'BUSINESS_LICENSE_GRANTED',
+    defaultValue: false,
+  );
+
   /// 是否为调试模式
   static bool get isDebug => !isProduction;
 
