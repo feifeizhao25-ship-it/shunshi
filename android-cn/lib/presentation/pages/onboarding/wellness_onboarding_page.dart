@@ -1,12 +1,17 @@
 import 'dart:math';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../core/config/app_config.dart';
+import '../../../data/network/session.dart';
 import '../../../design_system/theme.dart';
 
 /// 极速引导页 — 3步完成，每步2-5秒
 class WellnessOnboardingPage extends StatefulWidget {
-  const WellnessOnboardingPage({super.key});
+  /// 测试可替换。正式路径先完成访客登录，再进入今日，避免首页 401。
+  final Future<String?> Function()? ensureSession;
+  const WellnessOnboardingPage({super.key, this.ensureSession});
 
   @override
   State<WellnessOnboardingPage> createState() => _WellnessOnboardingPageState();
@@ -113,17 +118,24 @@ class _WellnessOnboardingPageState extends State<WellnessOnboardingPage>
     if (_page > 0) _animateToPage(() => setState(() => _page--));
   }
 
+  Future<String?> _openVisitorSession() {
+    final injected = widget.ensureSession;
+    if (injected != null) return injected();
+    final dio = Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl)));
+    return ensureSessionToken(dio);
+  }
+
   Future<void> _finish() async {
     _confettiAnim.forward();
+    // 先拿到访客令牌再进今日。否则全新安装第一次打开首页，接口不带身份，返回 401。
+    await _openVisitorSession();
     final prefs = await SharedPreferences.getInstance();
     if (_selectedConcern != null) {
       await prefs.setStringList('user_concerns', [_selectedConcern!]);
     }
     await prefs.setBool('onboarding_completed', true);
-    // Let confetti play briefly before navigating
-    Future.delayed(const Duration(milliseconds: 800), () {
-      if (mounted) context.go('/today');
-    });
+    await Future<void>.delayed(const Duration(milliseconds: 800));
+    if (mounted) context.go('/today');
   }
 
   @override
