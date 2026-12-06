@@ -109,8 +109,8 @@ void main() {
       expect(find.byKey(Key('personal-home-card-c$i')), findsOneWidget);
       expect(find.byKey(Key('personal-home-why-c$i')), findsOneWidget);
     }
-    expect(find.textContaining(zh ? '为什么推荐' : 'Why you see this'), findsNWidgets(3));
-    expect(find.text(zh ? '不再推荐' : '不再推荐'), findsNWidgets(3));
+    expect(find.textContaining(zh ? '因为你选了' : 'Why you see this'), findsNWidgets(3));
+    expect(find.text(zh ? '少看这类' : '不再推荐'), findsNWidgets(3));
     expect(find.byKey(const Key('personal-home-streak')), findsOneWidget);
     expect(find.byKey(const Key('personal-home-turn-off')), findsOneWidget);
   });
@@ -160,8 +160,8 @@ void main() {
     expect(find.byKey(const Key('personal-home-off-note')), findsOneWidget);
     expect(find.byKey(const Key('personal-home-card-term')), findsOneWidget);
     expect(find.byKey(const Key('personal-home-card-c0')), findsNothing);
-    expect(find.text('不再推荐'), findsNothing);
-    expect(find.textContaining('为什么推荐'), findsOneWidget);
+    expect(find.text('少看这类'), findsNothing);
+    expect(find.textContaining('因为你选了'), findsOneWidget);
     await tester.tap(find.byKey(const Key('personal-home-turn-on')));
     await tester.pumpAndSettle();
     expect(saved, [false, true]);

@@ -3,7 +3,10 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../core/config/app_config.dart';
 import '../../../design_system/theme.dart';
+import 'checkout_gate.dart';
 
 class MembershipCenterPage extends StatelessWidget {
   const MembershipCenterPage({super.key});
@@ -138,7 +141,7 @@ class MembershipCenterPage extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 12),
-                        Text('已有 1.2 万用户开通年度会员', style: TextStyle(
+                        Text(checkoutClosedMessage, style: TextStyle(
                           fontSize: 11, fontWeight: FontWeight.w500,
                           color: ShunShiColors.secondary,
                         )),
@@ -150,7 +153,13 @@ class MembershipCenterPage extends StatelessWidget {
                       width: double.infinity,
                       height: 56,
                       child: ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          if (AppConfig.paidCheckoutOpen) {
+                            context.push('/subscription');
+                          } else {
+                            showCheckoutClosed(context);
+                          }
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: ShunShiColors.primary,
                           foregroundColor: Colors.white,
@@ -163,7 +172,7 @@ class MembershipCenterPage extends StatelessWidget {
                           children: const [
                             Icon(Icons.workspace_premium, size: 22),
                             SizedBox(width: 8),
-                            Text('立即开通', style: TextStyle(
+                            Text(AppConfig.paidCheckoutOpen ? '去开通' : '收费入口关闭', style: TextStyle(
                               fontSize: 18, letterSpacing: 3,
                               fontFamily: ShunShiTypography.serifFamily,
                               fontWeight: FontWeight.w500,

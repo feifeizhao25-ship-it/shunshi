@@ -1,9 +1,9 @@
-import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shunshi/data/datasources/subscription_service.dart';
 import 'package:shunshi/data/models/subscription.dart';
+import 'package:shunshi/presentation/pages/subscription/checkout_gate.dart';
 import 'package:shunshi/presentation/pages/subscription/subscription_page_v2.dart';
 
 void main() {
@@ -90,12 +90,8 @@ void main() {
       throwsStateError,
     );
   });
-  testWidgets(
-    'one purchase flow across payment selection and order creation; released after failure',
-    (tester) async {
+  testWidgets('收费入口关闭时不创建订单', (tester) async {
       var selections = 0, orders = 0;
-      final method = Completer<String?>();
-      final order = Completer<SubscriptionOrder?>();
       await tester.pumpWidget(
         MaterialApp(
           home: SubscriptionPageV2(
@@ -114,22 +110,14 @@ void main() {
                 features: {},
                 isRecommended: true,
               ),
-              SubscriptionPlan(
-                id: 'jiahe',
-                name: '家和版',
-                priceCents: 9900,
-                description: '测试',
-                features: {},
-              ),
             ],
             choosePaymentMethod: () {
               selections++;
-              return method.future;
+              return Future.value('alipay');
             },
             createOrder: (id, payment) {
               orders++;
-              expect(payment, 'alipay');
-              return order.future;
+              return Future.value(null);
             },
           ),
         ),
@@ -138,26 +126,49 @@ void main() {
       await tester.ensureVisible(find.text('开通').first);
       await tester.tap(find.text('开通').first);
       await tester.pump();
-      await tester.ensureVisible(find.text('开通').last);
-      await tester.tap(find.text('开通').last);
-      await tester.pump();
-      expect(selections, 1);
+      expect(find.text(checkoutClosedMessage), findsOneWidget);
+      expect(selections, 0);
       expect(orders, 0);
-      method.complete('alipay');
-      await tester.pump();
-      await tester.pump();
-      await tester.tap(find.text('开通').last);
-      await tester.pump();
-      expect(orders, 1);
-      expect(selections, 1);
-      order.complete(null);
+      expect(tester.takeException(), isNull);
+    },
+  );
+  testWidgets('打开收费开关后才会创建订单', (tester) async {
+      var orders = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SubscriptionPageV2(
+            checkoutOpen: true,
+            loadStatus: () async => UserSubscriptionStatus(
+              planId: 'free',
+              planName: '免费版',
+              isActive: false,
+              features: {},
+            ),
+            loadPlans: () async => [
+              SubscriptionPlan(
+                id: 'yiyang',
+                name: '颐养版',
+                priceCents: 5888,
+                description: '测试',
+                features: {},
+              ),
+            ],
+            choosePaymentMethod: () async => 'alipay',
+            createOrder: (id, payment) async {
+              orders++;
+              expect(id, 'yiyang');
+              expect(payment, 'alipay');
+              return null;
+            },
+          ),
+        ),
+      );
       await tester.pumpAndSettle();
       await tester.ensureVisible(find.text('开通').first);
       await tester.tap(find.text('开通').first);
       await tester.pumpAndSettle();
-      expect(selections, 2);
-      expect(orders, 2);
-      expect(tester.takeException(), isNull);
+      expect(orders, 1);
+      expect(find.text(checkoutClosedMessage), findsNothing);
     },
   );
 }

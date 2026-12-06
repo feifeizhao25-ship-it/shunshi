@@ -106,6 +106,15 @@ class PersonalHomeApi {
   final Future<void> Function(PersonalHomeCard card)? complete;
 }
 
+/// 卡片原因行。后端没写「因为你选了」时补上这句，已有则不重复。
+String cardReasonLine(String prefix, String reason) {
+  final r = reason.trim();
+  if (r.isEmpty) return '';
+  if (prefix.isNotEmpty && r.contains(prefix)) return r;
+  if (prefix.isEmpty) return r;
+  return '$prefix $r';
+}
+
 class PersonalHomeCard {
   const PersonalHomeCard({required this.id, required this.title, required this.reason, required this.kind, this.body = '', this.minutes, this.href});
 
@@ -219,7 +228,7 @@ class PersonalHomeData {
       headline: energyHeadline,
       streakText: streakText.isNotEmpty ? streakText : _s(hero['subtext']),
       note: [_s(pers['note']).isNotEmpty ? _s(pers['note']) : _s(root['note']), _s(root['disclaimer'])].where((t) => t.isNotEmpty).join(' '),
-      cards: cards,
+      cards: cards.length > 4 ? cards.sublist(0, 4) : cards,
     );
   }
 }
@@ -714,8 +723,7 @@ class _CardTile extends StatelessWidget {
                 Expanded(
                   child: Text.rich(
                     TextSpan(children: [
-                      TextSpan(text: '${strings.why}  ', style: const TextStyle(fontWeight: FontWeight.w600)),
-                      TextSpan(text: card.reason),
+                      TextSpan(text: cardReasonLine(strings.why, card.reason), style: const TextStyle(fontWeight: FontWeight.w600)),
                     ]),
                     key: Key('personal-home-why-${card.id}'),
                     maxLines: 3,

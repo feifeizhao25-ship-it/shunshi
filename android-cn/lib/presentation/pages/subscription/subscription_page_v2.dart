@@ -4,11 +4,13 @@ import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../../core/config/app_config.dart';
 import '../../../design_system/theme.dart';
 import '../../../design_system/app_colors.dart';
 import '../../../data/datasources/subscription_service.dart';
 import '../../../data/models/subscription.dart';
 import '../../../data/services/wechat_pay_client.dart';
+import 'checkout_gate.dart';
 
 class SubscriptionPageV2 extends StatefulWidget {
   const SubscriptionPageV2({
@@ -17,11 +19,15 @@ class SubscriptionPageV2 extends StatefulWidget {
     this.loadStatus,
     this.choosePaymentMethod,
     this.createOrder,
+    this.checkoutOpen,
   });
   final Future<List<SubscriptionPlan>> Function()? loadPlans;
   final Future<UserSubscriptionStatus> Function()? loadStatus;
   final Future<String?> Function()? choosePaymentMethod;
   final Future<SubscriptionOrder?> Function(String, String)? createOrder;
+
+  /// 测试可覆盖。正式包看 [AppConfig.paidCheckoutOpen]，默认关闭。
+  final bool? checkoutOpen;
 
   @override
   State<SubscriptionPageV2> createState() => _SubscriptionPageV2State();
@@ -78,6 +84,10 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
       _showToast('当前已是${plan.name}');
       return;
     }
+    if (!(widget.checkoutOpen ?? AppConfig.paidCheckoutOpen)) {
+      showCheckoutClosed(context);
+      return;
+    }
     setState(() {
       _purchasingPlanId = plan.id;
       _orderMessage = null;
@@ -103,7 +113,6 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
         return;
       }
 
-      // 扫码支付场景：展示支付信息
       if (mounted) {
         setState(() {
           _orderMessage =
@@ -171,19 +180,13 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
               ),
               const SizedBox(height: 12),
               ListTile(
-                leading: const Icon(
-                  Icons.chat_bubble,
-                  color: Color(0xFF07C160),
-                ),
+                leading: const Icon(Icons.chat_bubble, color: Color(0xFF07C160)),
                 title: const Text('微信支付'),
                 subtitle: Text(kIsWeb ? '生成二维码后使用微信扫码' : '安全调起微信完成支付'),
                 onTap: () => Navigator.pop(context, 'wechat'),
               ),
               ListTile(
-                leading: const Icon(
-                  Icons.account_balance_wallet,
-                  color: Color(0xFF1677FF),
-                ),
+                leading: const Icon(Icons.account_balance_wallet, color: Color(0xFF1677FF)),
                 title: const Text('支付宝'),
                 subtitle: const Text('安全调起支付宝完成支付'),
                 onTap: () => Navigator.pop(context, 'alipay'),

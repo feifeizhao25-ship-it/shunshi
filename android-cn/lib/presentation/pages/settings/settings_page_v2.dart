@@ -33,6 +33,7 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
   bool _shichenReminder = true;
   bool _checkinReminder = false;
   bool _elderMode = false;
+  bool _reduceMotion = false;
   bool _personalization = true;
   bool _savingPersonalization = false;
   AccountSurface _account = const AccountSurface(name: '未登录', membership: '未登录', seasonText: '');
@@ -52,6 +53,8 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
         _shichenReminder = prefs.getBool('shichen_reminder') ?? true;
         _checkinReminder = prefs.getBool('checkin_reminder') ?? false;
         _elderMode = prefs.getBool('elder_mode') ?? false;
+        _reduceMotion = prefs.getBool('reduce_motion') ?? false;
+        ReduceMotionState.set(_reduceMotion);
         _loggedIn = (prefs.getString('auth_token') ?? '').isNotEmpty;
       });
     }
@@ -281,6 +284,12 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
                     ),
                   ),
                 ),
+              _buildSwitchTile(context, '减少动态', '关掉页面里的过渡动画',
+                  Icons.motion_photos_off_outlined, _reduceMotion, (v) {
+                setState(() => _reduceMotion = v);
+                ReduceMotionState.set(v);
+                _savePref('reduce_motion', v);
+              }),
             ]),
           ),
           const SizedBox(height: 24),

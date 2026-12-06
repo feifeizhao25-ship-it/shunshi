@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import '../../../core/config/app_config.dart';
 import '../../../data/network/api_client.dart';
 import '../../../data/models/subscription.dart';
 import '../../../data/services/store_service.dart';
 import '../../../design_system/app_colors.dart';
 import '../../widgets/illustrated_widgets.dart';
+import 'checkout_gate.dart';
 
 class SubscriptionPageV2 extends StatefulWidget {
   const SubscriptionPageV2({
@@ -12,11 +14,15 @@ class SubscriptionPageV2 extends StatefulWidget {
     this.loadPrices,
     this.purchase,
     this.restore,
+    this.checkoutOpen,
   });
   final Future<UserSubscriptionStatus> Function()? loadStatus;
   final Future<Map<String, String>> Function()? loadPrices;
   final Future<bool> Function(String)? purchase;
   final Future<RestoreResult> Function()? restore;
+
+  /// 测试可覆盖。正式包看 [AppConfig.paidCheckoutOpen]，默认关闭。
+  final bool? checkoutOpen;
   @override
   State<SubscriptionPageV2> createState() => _SubscriptionPageV2State();
 }
@@ -102,7 +108,13 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
     }
   }
 
+  bool get _checkoutOpen => widget.checkoutOpen ?? AppConfig.paidCheckoutOpen;
+
   Future<void> _purchase() async {
+    if (!_checkoutOpen) {
+      showCheckoutClosed(context);
+      return;
+    }
     setState(() {
       _busy = true;
       _notice = null;
@@ -262,14 +274,10 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
           ),
           const SizedBox(height: 16),
           FilledButton(
-            onPressed:
-                _busy ||
-                    _loading ||
-                    _error != null ||
-                    !_prices.containsKey(_selected)
+            onPressed: _busy || _loading || _error != null || (_checkoutOpen && !_prices.containsKey(_selected))
                 ? null
                 : _purchase,
-            child: Text(_busy ? '正在处理…' : (expired ? '续费' : '前往商店确认购买')),
+            child: Text(_busy ? '正在处理…' : (_checkoutOpen ? (expired ? '续费' : '前往商店确认购买') : '收费入口关闭')),
           ),
           OutlinedButton(
             onPressed: _busy || _loading ? null : _restore,

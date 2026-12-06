@@ -8,6 +8,7 @@ import 'data/services/notification_service.dart';
 import 'data/services/wechat_pay_client.dart';
 import 'design_system/theme.dart';
 import 'presentation/widgets/error_boundary.dart';
+import 'presentation/pages/home/elder_home_text.dart';
 import 'presentation/widgets/responsive_frame.dart';
 import 'web/readable_web_text.dart';
 
@@ -58,7 +59,9 @@ class _ShunshiAppState extends State<ShunshiApp> {
           theme: ShunShiTheme.lightTheme,
           darkTheme: ShunShiTheme.darkTheme,
           themeMode: _themeNotifier.mode,
-          builder: (context, child) => ResponsiveFrame(child: child ?? const SizedBox.shrink()),
+          builder: (context, child) => ReduceMotionScope(
+            child: ResponsiveFrame(child: child ?? const SizedBox.shrink()),
+          ),
         );
       },
     );

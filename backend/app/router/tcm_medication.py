@@ -114,52 +114,12 @@ def _generate_reminder_id() -> str:
     return f"reminder_{uuid.uuid4().hex[:8]}"
 
 
-def _check_drug_interaction(med1_id: str, med2_id: str) -> dict:
-    """检查两种药物是否有相互作用"""
+def _check_drug_interaction(med1_id: str, med2_id: str) -> dict | None:
+    """不给配伍结论。两种药是否能一起用，只提示去问医师或药师。"""
     med1 = MEDICINES.get(med1_id)
     med2 = MEDICINES.get(med2_id)
-
     if not med1 or not med2:
         return None
-
-    # 检查 med1 中是否提到了 med2
-    for interaction in med1.get("drug_interactions_warning", []):
-        if med2["name"] in interaction["drug"] or "相反" in interaction["warning"]:
-            return {
-                "has_interaction": True,
-                "medicine_1": med1["name"],
-                "medicine_2": med2["name"],
-                "warning": "是否可同时使用请咨询医师或药师，本服务不提供配伍结论。",
-            }
-
-    # 检查 med2 中是否提到了 med1
-    for interaction in med2.get("drug_interactions_warning", []):
-        if med1["name"] in interaction["drug"] or "相反" in interaction["warning"]:
-            return {
-                "has_interaction": True,
-                "medicine_1": med1["name"],
-                "medicine_2": med2["name"],
-                "warning": "是否可同时使用请咨询医师或药师，本服务不提供配伍结论。",
-            }
-
-    # 检查配伍禁忌的常见组合
-    incompatible_pairs = [
-        ("六味地黄丸", "麻黄"),
-        ("金匮肾气丸", "凉茶"),
-        ("龙胆泻肝丸", "温阳药"),
-        ("板蓝根颗粒", "温阳药"),
-    ]
-
-    for med1_name, med2_name in incompatible_pairs:
-        if (med1["name"] == med1_name and med2_name in med2["name"]) or \
-           (med2["name"] == med1_name and med2_name in med1["name"]):
-            return {
-                "has_interaction": True,
-                "medicine_1": med1["name"],
-                "medicine_2": med2["name"],
-                "warning": "是否可同时使用请咨询医师或药师，本服务不提供配伍结论。",
-            }
-
     return {
         "has_interaction": False,
         "medicine_1": med1["name"],
@@ -183,16 +143,15 @@ async def list_medicines(
     if category:
         medicines = [m for m in medicines if m["category"] == category]
 
-    if constitution:
-        medicines = [m for m in medicines if constitution in m["constitution_suitable"]]
-
+    # 不按体质或证型挑选药品。查询参数保留是为了旧客户端不报错，结果里不使用它。
     return {
         "success": True,
         "data": {
             "medicines": medicines,
             "total": len(medicines),
             "category_filter": category,
-            "constitution_filter": constitution,
+            "constitution_filter": None,
+            "constitution_note": "不按体质或证型推荐药品",
         },
     }
 
