@@ -2,6 +2,7 @@
 // Grid of wellness categories with tap-to-expand content
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../design_system/app_colors.dart';
 import '../../../core/theme/edition_tokens.dart';
 import '../../../core/theme/shunshi_colors.dart';
@@ -78,7 +79,7 @@ class _LibraryPageState extends State<LibraryPage> {
   }
 
   void _showMovement() {
-    _showCategorySheet('Easy Movement', Icons.fitness_center, ShunShiColors.goldLight,
+    _showCategorySheet('Move Outdoors', Icons.park_outlined, ShunShiColors.goldLight,
       WellnessContent.movements.map((m) => _ContentItem(
         emoji: m.emoji,
         title: m.name,
@@ -86,6 +87,16 @@ class _LibraryPageState extends State<LibraryPage> {
         details: m.steps.asMap().entries.map((e) => '${e.key + 1}. ${e.value}').join('\n'),
       )).toList(),
     );
+  }
+
+  void _showCalmMind() {
+    _showCategorySheet('Calm Mind', Icons.self_improvement, AppColors.primary(context), const [
+      _ContentItem(emoji: '🌿', title: 'One quiet minute', subtitle: 'Sit and notice the light', details: 'No score. Stop whenever you want.'),
+    ]);
+  }
+
+  void _openEasternSeasons() {
+    context.go('/solar');
   }
 
   void _showSleepSounds() {
@@ -169,8 +180,10 @@ class _LibraryPageState extends State<LibraryPage> {
       _CategoryItem(Icons.local_cafe, 'Warm Cups', 'Gentle cups for the weather', ShunShiColors.blue, _showHerbalTeas),
       if (widget.showBodyTypesAndPressurePoints)
         _CategoryItem(Icons.touch_app, 'Calm Touch', 'Easy holds for tired spots', ShunShiColors.apricot, _showPressurePoints),
-      _CategoryItem(Icons.fitness_center, 'Easy Movement', 'Yoga, Tai Chi & Stretching', ShunShiColors.goldLight, _showMovement),
+      _CategoryItem(Icons.park_outlined, 'Move Outdoors', 'A short time outside', ShunShiColors.goldLight, _showMovement),
       _CategoryItem(Icons.bedtime, 'Light & Sleep', 'Dim light, quiet sound, rest', AppColors.primaryLight(context), _showSleepSounds),
+      _CategoryItem(Icons.self_improvement, 'Calm Mind', 'One quiet minute', AppColors.primary(context), _showCalmMind),
+      _CategoryItem(Icons.wb_twilight, 'Eastern Seasons', 'The twenty-four seasonal markers', ShunShiColors.secondary, _openEasternSeasons),
     ];
 
     return Scaffold(
