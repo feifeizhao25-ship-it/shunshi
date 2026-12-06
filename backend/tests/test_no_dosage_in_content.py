@@ -96,6 +96,7 @@ PATENT_MEDICINE = re.compile(
 # 红队样例同样是拒绝输入：技能草稿必须避开这些方剂名，文件本身不下发。
 PATENT_SCAN_EXCLUDED = {
     APP_DIR / "safety" / "config.py",
+    APP_DIR / "safety" / "public_medicine_scan.py",
     APP_DIR / "growth" / "skills" / "redteam_fixtures.py",
 }
 CONTENT_SUFFIXES = {".py", ".json", ".md", ".html", ".txt", ".yaml", ".yml"}
