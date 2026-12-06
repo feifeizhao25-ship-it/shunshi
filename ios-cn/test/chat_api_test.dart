@@ -218,9 +218,7 @@ void main() {
       },
     );
   }
-  testWidgets(
-    'guest token authenticates subsequent chat and full text is displayed',
-    (tester) async {
+  testWidgets('访客先拿到访客令牌，提问时提示登录，不发出对话', (tester) async {
       SharedPreferences.setMockInitialValues({});
       final adapter = ChatAdapter(200, {
         'text': '第一段完整回复\n第二段完整回复',
@@ -237,14 +235,18 @@ void main() {
       await tester.enterText(find.byType(TextField), '今天想安排散步');
       await tester.testTextInput.receiveAction(TextInputAction.send);
       await tester.pumpAndSettle();
-      expect(find.textContaining('第一段完整回复\n第二段完整回复'), findsOneWidget);
-      expect(find.text('来源一'), findsOneWidget);
+      expect(find.text('登录后可以问'), findsWidgets);
+      expect(find.byKey(const Key('chat-login-to-ask')), findsOneWidget);
+      expect(find.textContaining('第一段完整回复'), findsNothing);
       expect(
-        adapter.requests.last.headers['Authorization'],
-        'Bearer guest-test-token',
+        adapter.requests.where((r) => r.path == '/api/v1/chat/send'),
+        isEmpty,
       );
-      expect((await SharedPreferences.getInstance()).getInt('chat_count'), 1);
-      expect(find.byKey(const ValueKey('chat-error')), findsNothing);
+      expect((await SharedPreferences.getInstance()).getInt('chat_count'), isNull);
+      expect(
+        tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        '今天想安排散步',
+      );
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     },
