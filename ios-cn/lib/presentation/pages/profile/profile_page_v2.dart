@@ -62,18 +62,20 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
     if (mounted) {
       setState(() {
         _loggedIn = loggedIn;
-        _userName = (info?['nickname'] ?? info?['name']) as String?;
         _subscriptionTier = sub?['tier_name'] as String? ?? sub?['tier'] as String?;
       });
     }
 
-    // 本地存的昵称只在接口没给时兜底，且**只兜昵称**。
-    if (loggedIn && (_userName == null || _userName!.isEmpty)) {
+    if (loggedIn) {
       try {
         final prefs = await SharedPreferences.getInstance();
-        final name = prefs.getString('user_name');
-        if (name != null && name.isNotEmpty && mounted) {
-          setState(() => _userName = name);
+        final shown = profileDisplayName(
+          remoteName: (info?['nickname'] ?? info?['name'])?.toString(),
+          userName: prefs.getString('user_name'),
+          userInfoJson: prefs.getString('user_info'),
+        );
+        if (mounted && shown != null && shown.isNotEmpty) {
+          setState(() => _userName = shown);
         }
       } catch (_) {}
     }

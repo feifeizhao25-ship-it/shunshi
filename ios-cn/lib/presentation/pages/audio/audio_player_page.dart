@@ -1,6 +1,5 @@
 import '../../../data/storage/storage_manager.dart';
 // ignore_for_file: unused_field
-import '../../../core/router/safe_pop.dart';
 import 'package:just_audio/just_audio.dart';
 import '../../../data/network/api_client.dart';
 import 'dart:async';
@@ -66,6 +65,8 @@ class _AudioPlayerPageState extends State<AudioPlayerPage>
   ));
 
   final _clock = ListenClock();
+  bool _usingBundled = false;
+  bool _bundledStarted = false;
   StreamSubscription? _stateSub;
   Timer? _listenTimer;
   bool _limitShown = false;
@@ -115,7 +116,8 @@ class _AudioPlayerPageState extends State<AudioPlayerPage>
     } else if (widget.audioId != null && widget.audioId!.isNotEmpty) {
       _loadAudioFromId();
     } else {
-      // 无数据，回退到静态 UI
+      // 没有地址时用内置呼吸音频。只准备资源，第一次点开始再 play。
+      _usingBundled = true;
       setState(() => _isLoading = false);
     }
   }
@@ -212,9 +214,18 @@ class _AudioPlayerPageState extends State<AudioPlayerPage>
     if (_isPlaying) {
       await _player.pause();
       _reportProgress();
+      if (mounted) setState(() => _isPlaying = false);
+      return;
+    }
+    // 内置音频第一次必须 setAsset 再 play，否则停在 00:00。
+    if (breathNeedsPlay(bundled: _usingBundled, started: _bundledStarted)) {
+      _bundledStarted = true;
+      await _player.setAsset('assets/audio/audio_breathe_1.mp3');
+      await _player.play();
     } else {
       await _player.play();
     }
+    if (mounted) setState(() => _isPlaying = true);
   }
 
   void _seekRelative(int seconds) {
@@ -261,6 +272,15 @@ class _AudioPlayerPageState extends State<AudioPlayerPage>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF1A1A18),
+        elevation: 0,
+        leading: IconButton(
+          tooltip: '返回',
+          icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white),
+          onPressed: () => Navigator.of(context).maybePop(),
+        ),
+      ),
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
@@ -300,17 +320,6 @@ class _AudioPlayerPageState extends State<AudioPlayerPage>
     if (_hasError) {
       return Column(
         children: [
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: const EdgeInsets.all(ShunshiSpacing.md),
-              child: IconButton(
-                icon: const Icon(Icons.close, size: 22),
-                onPressed: () => safePop(context),
-                color: ShunshiDarkColors.textSecondary,
-              ),
-            ),
-          ),
           const Spacer(),
           Column(
             mainAxisSize: MainAxisSize.min,
@@ -341,19 +350,6 @@ class _AudioPlayerPageState extends State<AudioPlayerPage>
 
     return Column(
       children: [
-        // 关闭按钮
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Padding(
-            padding: const EdgeInsets.all(ShunshiSpacing.md),
-            child: IconButton(
-              icon: const Icon(Icons.close, size: 22),
-              onPressed: () => safePop(context),
-              color: ShunshiDarkColors.textSecondary,
-            ),
-          ),
-        ),
-
         const Spacer(flex: 1),
 
         // 中心呼吸动画
@@ -509,3 +505,6 @@ class _AudioPlayerPageState extends State<AudioPlayerPage>
     );
   }
 }
+
+/// 内置呼吸音频还没 play 过时，下一次开始必须先装上资源再播放。
+bool breathNeedsPlay({required bool bundled, required bool started}) => bundled && !started;
