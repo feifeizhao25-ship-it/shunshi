@@ -5,6 +5,7 @@ library;
 import 'package:flutter/material.dart';
 import '../../../design_system/theme.dart';
 import '../../widgets/cn_back_button.dart';
+import 'checkout_gate.dart';
 
 class MembershipCenterPage extends StatefulWidget {
   const MembershipCenterPage({super.key});
@@ -15,11 +16,6 @@ class MembershipCenterPage extends StatefulWidget {
 
 class _MembershipCenterPageState extends State<MembershipCenterPage> {
   int _selectedTier = 0; // 0=annual, 1=family
-
-  static const _tiers = [
-    _Tier('年度会员', '¥888', null, '年付', '年度'),
-    _Tier('家庭年付', '¥888', null, '3人（含你自己）', '家庭'),
-  ];
 
   @override
   Widget build(BuildContext context) {
@@ -147,7 +143,7 @@ class _MembershipCenterPageState extends State<MembershipCenterPage> {
                           ),
                         ),
                         const SizedBox(width: 12),
-                        Text('已有 1.2 万用户开通年度会员', style: TextStyle(
+                        Text(checkoutClosedMessage, style: TextStyle(
                           fontSize: 11, fontWeight: FontWeight.w500,
                           color: ShunShiColors.secondary,
                         )),
@@ -171,7 +167,7 @@ class _MembershipCenterPageState extends State<MembershipCenterPage> {
                           children: [
                             const Icon(Icons.workspace_premium, size: 22),
                             const SizedBox(width: 8),
-                            Text('立即开通 · ${_tiers[_selectedTier].label}', style: TextStyle(
+                            Text('收费入口关闭', style: TextStyle(
                               fontSize: 18, letterSpacing: 3,
                               fontFamily: ShunShiTypography.serifFamily,
                               fontWeight: FontWeight.w500,
@@ -195,45 +191,7 @@ class _MembershipCenterPageState extends State<MembershipCenterPage> {
   }
 
   void _onSubscribe() {
-    final tier = _tiers[_selectedTier];
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('正在发起${tier.label}订阅支付（${tier.price}）…'),
-        action: SnackBarAction(
-          label: '了解详情',
-          onPressed: () => _showPaymentStub(context, tier),
-        ),
-        duration: const Duration(seconds: 3),
-      ),
-    );
-    // TODO: integrate real payment SDK
-    _showPaymentStub(context, tier);
-  }
-
-  void _showPaymentStub(BuildContext context, _Tier tier) {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: ShunShiColors.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (_) => Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Container(width: 40, height: 4, decoration: BoxDecoration(color: ShunShiColors.border, borderRadius: BorderRadius.circular(2))),
-          const SizedBox(height: 20),
-          Icon(Icons.payment, size: 48, color: ShunShiColors.primary),
-          const SizedBox(height: 16),
-          Text('${tier.label} · ${tier.price}', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color: ShunShiColors.textPrimary)),
-          const SizedBox(height: 8),
-          Text('支付功能即将上线，敬请期待', style: TextStyle(fontSize: 14, color: ShunShiColors.textSecondary)),
-          const SizedBox(height: 20),
-          SizedBox(width: double.infinity, child: ElevatedButton(
-            onPressed: () => Navigator.pop(context),
-            style: ElevatedButton.styleFrom(backgroundColor: ShunShiColors.primary, foregroundColor: Colors.white, padding: const EdgeInsets.symmetric(vertical: 14), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
-            child: const Text('我知道了', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
-          )),
-        ]),
-      ),
-    );
+    showCheckoutClosed(context);
   }
 
   void _showHelpSheet(BuildContext context) {
@@ -601,15 +559,6 @@ class _MembershipCenterPageState extends State<MembershipCenterPage> {
       ],
     );
   }
-}
-
-class _Tier {
-  final String name;
-  final String price;
-  final String? originalPrice;
-  final String desc;
-  final String label;
-  const _Tier(this.name, this.price, this.originalPrice, this.desc, this.label);
 }
 
 class _Privilege {

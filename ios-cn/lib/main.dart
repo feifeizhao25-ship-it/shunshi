@@ -7,6 +7,7 @@ import 'data/storage/storage_manager.dart';
 import 'data/services/notification_service.dart';
 import 'data/services/store_service.dart';
 import 'design_system/theme.dart';
+import 'presentation/pages/home/elder_home_text.dart';
 import 'presentation/widgets/error_boundary.dart';
 import 'presentation/widgets/responsive_frame.dart';
 import 'presentation/widgets/startup_gate.dart';
@@ -57,10 +58,12 @@ class _ShunshiAppState extends State<ShunshiApp> {
           theme: ShunShiTheme.lightTheme,
           darkTheme: ShunShiTheme.darkTheme,
           themeMode: _themeNotifier.mode,
-          builder: (context, child) => ResponsiveFrame(
-            routeListenable: AppRouter.router.routerDelegate,
-            currentPath: () => AppRouter.router.routerDelegate.currentConfiguration.uri.path,
-            child: child ?? const SizedBox.shrink(),
+          builder: (context, child) => ReduceMotionScope(
+            child: ResponsiveFrame(
+              routeListenable: AppRouter.router.routerDelegate,
+              currentPath: () => AppRouter.router.routerDelegate.currentConfiguration.uri.path,
+              child: child ?? const SizedBox.shrink(),
+            ),
           ),
         );
       },

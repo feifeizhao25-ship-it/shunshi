@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../design_system/theme.dart';
+import '../pages/subscription/checkout_gate.dart';
 import '../../design_system/app_colors.dart';
 
 /// 首页会员权益卡片 — 仅 free tier 展示
@@ -109,7 +109,7 @@ class _MembershipCardState extends State<MembershipCard> {
             width: double.infinity,
             height: 46,
             child: ElevatedButton(
-              onPressed: () => context.push('/subscription'),
+              onPressed: () => showCheckoutClosed(context),
               style: ElevatedButton.styleFrom(
                 backgroundColor: ShunShiColors.gold,
                 foregroundColor: Colors.white,
@@ -119,7 +119,7 @@ class _MembershipCardState extends State<MembershipCard> {
                 elevation: 0,
               ),
               child: const Text(
-                '立即开通',
+                '收费入口关闭',
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,

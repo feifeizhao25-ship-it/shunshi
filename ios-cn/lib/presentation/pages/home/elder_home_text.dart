@@ -10,8 +10,8 @@ class ElderHomeScope extends StatelessWidget {
 
   static TextScaler scaler(TextScaler base, {required bool enabled}) {
     if (!enabled) return base;
-    final next = base.scale(1) * 1.25;
-    return TextScaler.linear(next < 1.25 ? 1.25 : next);
+    final next = base.scale(1) * 2;
+    return TextScaler.linear(next < 2 ? 2 : next);
   }
 
   @override
@@ -57,5 +57,53 @@ class ElderModeState {
     } catch (_) {
       // 读不到设置就按普通模式显示。
     }
+  }
+}
+
+/// 减少动态：打开后全应用不再播放过渡动画。默认关闭。
+class ReduceMotionState {
+  ReduceMotionState._();
+
+  static final ValueNotifier<bool> enabled = ValueNotifier<bool>(false);
+  static bool _loaded = false;
+
+  static ValueNotifier<bool> get listenable {
+    if (!_loaded) {
+      _loaded = true;
+      _load();
+    }
+    return enabled;
+  }
+
+  static void set(bool value) {
+    _loaded = true;
+    enabled.value = value;
+  }
+
+  static Future<void> _load() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      enabled.value = prefs.getBool('reduce_motion') ?? false;
+    } catch (_) {}
+  }
+}
+
+class ReduceMotionScope extends StatelessWidget {
+  const ReduceMotionScope({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: ReduceMotionState.listenable,
+      builder: (context, reduce, child) {
+        final media = MediaQuery.of(context);
+        return MediaQuery(
+          data: media.copyWith(disableAnimations: reduce || media.disableAnimations),
+          child: child!,
+        );
+      },
+      child: child,
+    );
   }
 }

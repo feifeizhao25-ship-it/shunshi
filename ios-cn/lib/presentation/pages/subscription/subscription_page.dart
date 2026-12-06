@@ -6,6 +6,7 @@ import '../../../design_system/theme.dart';
 import '../../../design_system/theme_helper.dart';
 import '../../../core/config/app_config.dart';
 import '../../../data/network/session.dart';
+import 'checkout_gate.dart';
 
 final _baseUrl = normalizeApiBaseUrl(AppConfig.apiBaseUrl);
 
@@ -65,57 +66,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> with SingleTickerPr
   void dispose() { _animController.dispose(); super.dispose(); }
 
   Future<void> _handleSubscribe() async {
-    setState(() => _isLoading = true);
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final userId = prefs.getString('auth_token') ?? 'guest_\${DateTime.now().millisecondsSinceEpoch}';
-      final res = await _dio.post('/api/v1/payment/create', data: {
-        'plan_id': 'yearly',
-        'user_id': userId,
-        'payment_method': 'alipay',
-      });
-      if (res.statusCode == 200 && mounted) {
-        await prefs.setBool('is_subscribed', true);
-        await prefs.setString('subscription_plan', 'yearly');
-        setState(() { _isLoading = false; _isSubscribed = true; });
-        _showSuccessDialog();
-      }
-    } catch (e) {
-      if (mounted) setState(() { _isLoading = false; _hasError = true; });
-    }
-  }
-
-  void _showSuccessDialog() {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: ShunShiColors.surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        content: Column(mainAxisSize: MainAxisSize.min, children: [
-          Container(
-            width: 64, height: 64,
-            decoration: BoxDecoration(color: ShunShiColors.primary.withValues(alpha: 0.1), shape: BoxShape.circle),
-            child: const Icon(Icons.check_circle, size: 36, color: ShunShiColors.primary),
-          ),
-          const SizedBox(height: 16),
-          const Text('订阅成功！', style: TextStyle(
-            fontFamily: ShunShiTypography.serifFamily, fontSize: 22, fontWeight: FontWeight.w700, color: ShunShiColors.textPrimary)),
-          const SizedBox(height: 8),
-          const Text('畅享全部养生智慧', textAlign: TextAlign.center, style: TextStyle(
-            fontSize: 14, color: ShunShiColors.textSecondary, height: 1.5)),
-        ]),
-        actions: [
-          SizedBox(width: double.infinity, child: ElevatedButton(
-            onPressed: () { Navigator.pop(ctx); if (mounted) safePop(context); },
-            style: ElevatedButton.styleFrom(
-              backgroundColor: ShunShiColors.primary, foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
-            child: const Text('开始体验'),
-          )),
-        ],
-      ),
-    );
+    showCheckoutClosed(context);
   }
 
   @override
@@ -273,7 +224,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> with SingleTickerPr
                     elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                   child: _isLoading
                       ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                      : Text(_isSubscribed ? '已订阅 · 畅享全部权益' : '立即订阅 · 7天免费体验',
+                      : Text(_isSubscribed ? '已订阅 · 畅享全部权益' : '收费入口关闭',
                           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
                 ),
               ),

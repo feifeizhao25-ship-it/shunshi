@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData, rootBundle;
 
+import 'content_times.dart';
 import 'library_live.dart';
 
 const bool kShowPendingLibrary = bool.fromEnvironment('SHOW_PENDING_LIBRARY');
@@ -139,6 +140,8 @@ class LibraryEntry {
     required this.effectiveDate,
     required this.retrievedAt,
     required this.reviewStatus,
+    this.reviewedAt = '',
+    this.expiresAt = '',
     this.display,
     this.visitBadge,
   });
@@ -159,6 +162,8 @@ class LibraryEntry {
         effectiveDate: (j['effective_date'] ?? '') as String,
         retrievedAt: (j['retrieved_at'] ?? '') as String,
         reviewStatus: (j['review_status'] ?? '') as String,
+        reviewedAt: (j['reviewed_at'] ?? '') as String,
+        expiresAt: (j['valid_until'] ?? j['expires_at'] ?? '') as String,
         display: j['display'] is Map ? LiveDisplay.fromJson(Map<String, dynamic>.from(j['display'] as Map)) : null,
         visitBadge: j['badge'] as String?,
       );
@@ -178,6 +183,8 @@ class LibraryEntry {
   final String effectiveDate;
   final String retrievedAt;
   final String reviewStatus;
+  final String reviewedAt;
+  final String expiresAt;
 
   /// 后端给的展示结论（连不上后端、读的是离线资料时为空）。
   final LiveDisplay? display;
@@ -727,6 +734,8 @@ class LibraryEntryPage extends StatelessWidget {
                 _row(context, s.publishedLabel, s.formatDate(e.publishDate)),
                 _row(context, s.effectiveLabel, e.effectiveDate.isEmpty ? '' : s.formatDate(e.effectiveDate)),
                 _row(context, s.retrievedLabel, s.formatDate(e.retrievedAt)),
+                _row(context, '复核', contentReviewLine(e.reviewedAt, s.formatDate)),
+                _row(context, '失效', contentExpiryLine(e.expiresAt, s.formatDate)),
                 _row(context, s.readScopeLabel, e.source.readScope),
                 if (e.source.urlNote.isNotEmpty) _row(context, '', e.source.urlNote),
                 const SizedBox(height: 4),

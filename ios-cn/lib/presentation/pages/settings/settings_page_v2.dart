@@ -33,6 +33,7 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
   bool _shichenReminder = true;
   bool _checkinReminder = false;
   bool _elderMode = false;
+  bool _reduceMotion = false;
   bool _personalization = true;
   bool _savingPersonalization = false;
   AccountSurface? _account;
@@ -51,6 +52,8 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
       _shichenReminder = prefs.getBool('shichen_reminder') ?? true;
       _checkinReminder = prefs.getBool('checkin_reminder') ?? false;
       _elderMode = prefs.getBool('elder_mode') ?? false;
+      _reduceMotion = prefs.getBool('reduce_motion') ?? false;
+      ReduceMotionState.set(_reduceMotion);
     });
     }
     if (widget.loadPersonalization != null) {
@@ -200,6 +203,21 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
                   decoration: BoxDecoration(color: AppColors.primary(context).withOpacity(0.06), borderRadius: BorderRadius.circular(10)),
                   child: Text('预览效果：字号会像这样放大，页面也会更简洁\n今日节气提示', style: TextStyle(fontSize: 18, color: AppColors.primary(context), fontWeight: FontWeight.w500)),
                 ),
+              ),
+              SwitchListTile(
+                value: _reduceMotion,
+                onChanged: (v) {
+                  setState(() => _reduceMotion = v);
+                  ReduceMotionState.set(v);
+                  _savePref('reduce_motion', v);
+                },
+                title: Row(children: [
+                  Icon(Icons.motion_photos_off_outlined, color: AppColors.primary(context), size: 20),
+                  const SizedBox(width: 8),
+                  Text('减少动态', style: TextStyle(fontSize: 15, color: AppColors.textPrimary(context))),
+                ]),
+                subtitle: Text('关掉页面里的过渡动画', style: TextStyle(fontSize: 12, color: AppColors.textTertiary(context))),
+                activeThumbColor: AppColors.primary(context),
               ),
             ]),
             ),

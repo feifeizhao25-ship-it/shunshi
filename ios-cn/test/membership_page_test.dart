@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shunshi/data/services/store_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shunshi/data/models/subscription.dart';
+import 'package:shunshi/presentation/pages/subscription/checkout_gate.dart';
 import 'package:shunshi/presentation/pages/subscription/subscription_page_v2.dart';
 
 UserSubscriptionStatus status({bool paid = false}) => UserSubscriptionStatus(
@@ -63,9 +64,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('家和版'), findsOneWidget);
   });
-  testWidgets(
-    'selected SKU is sent; submitted purchase does not grant membership',
-    (tester) async {
+  testWidgets('收费入口关闭，不把商品交给商店', (tester) async {
       String? selected;
       await show(
         tester,
@@ -78,15 +77,11 @@ void main() {
           },
         ),
       );
-      await tester.tap(find.text('内容订阅·年付'));
+      await tester.scrollUntilVisible(find.text('收费入口关闭'), 300);
+      await tester.tap(find.text('收费入口关闭'));
       await tester.pump();
-      await tester.scrollUntilVisible(find.text('前往商店确认购买'), 300);
-      await tester.tap(find.text('前往商店确认购买'));
-      await tester.pumpAndSettle();
-      expect(selected, 'content_yearly');
-      await tester.scrollUntilVisible(find.text('免费版'), -300);
-      expect(find.text('免费版'), findsOneWidget);
-      expect(find.text('家和版'), findsNothing);
+      expect(selected, isNull);
+      expect(find.text(checkoutClosedMessage), findsOneWidget);
     },
   );
   testWidgets(
@@ -100,11 +95,10 @@ void main() {
         ),
       );
       expect(find.text('商店价格暂不可用'), findsNWidgets(2));  // 0S3 在售 2 个年付 SKU
-      await tester.scrollUntilVisible(find.widgetWithText(FilledButton, '前往商店确认购买'), 300);
-      expect(
-        tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
-        isNull,
-      );
+      await tester.scrollUntilVisible(find.widgetWithText(FilledButton, '收费入口关闭'), 300);
+      await tester.tap(find.text('收费入口关闭'));
+      await tester.pump();
+      expect(find.text(checkoutClosedMessage), findsOneWidget);
     },
   );
   testWidgets('restore refreshes authority instead of granting locally', (

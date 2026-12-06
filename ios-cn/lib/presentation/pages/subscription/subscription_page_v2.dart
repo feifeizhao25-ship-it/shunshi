@@ -4,6 +4,7 @@ import '../../../data/models/subscription.dart';
 import '../../../data/services/store_service.dart';
 import '../../../design_system/app_colors.dart';
 import '../../widgets/illustrated_widgets.dart';
+import 'checkout_gate.dart';
 
 class SubscriptionPageV2 extends StatefulWidget {
   const SubscriptionPageV2({
@@ -103,25 +104,7 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
   }
 
   Future<void> _purchase() async {
-    setState(() {
-      _busy = true;
-      _notice = null;
-    });
-    try {
-      final launched = await (widget.purchase ?? StoreService().purchase)(
-        _selected,
-      );
-      if (!mounted) return;
-      setState(
-        () => _notice = launched
-            ? '购买请求已提交。完成支付后请刷新状态，以服务端核验结果为准。'
-            : '未能发起购买，请稍后重试。',
-      );
-    } catch (_) {
-      if (mounted) setState(() => _notice = '购买请求失败，请稍后重试。');
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
+    showCheckoutClosed(context);
   }
 
   Future<void> _restore() async {
@@ -262,14 +245,8 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
           ),
           const SizedBox(height: 16),
           FilledButton(
-            onPressed:
-                _busy ||
-                    _loading ||
-                    _error != null ||
-                    !_prices.containsKey(_selected)
-                ? null
-                : _purchase,
-            child: Text(_busy ? '正在处理…' : (expired ? '续费' : '前往商店确认购买')),
+            onPressed: _busy || _loading || _error != null ? null : _purchase,
+            child: Text(_busy ? '正在处理…' : '收费入口关闭'),
           ),
           OutlinedButton(
             onPressed: _busy || _loading ? null : _restore,
