@@ -5,6 +5,7 @@
 library;
 
 import '../../../core/solar_term/solar_cover.dart';
+import '../../../core/solar_term/solar_term_table.dart';
 import 'dart:math' as math;
 import '../../widgets/state_view.dart';
 import 'package:flutter/material.dart';
@@ -103,6 +104,9 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
   bool _showLoading = false;
   // 请求失败且手上没有任何节气数据：显示错误提示而不是空白页
   bool _failed = false;
+  // 本次请求已经拿到服务端节气。未确认时，插图跟本地节气表，不用过期缓存或立春占位。
+  bool _confirmed = false;
+  bool _offlineArt = false;
 
   // Tab & animation state
   int _wellnessTab = 0;
@@ -178,6 +182,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
         _cache.get<Map<String, dynamic>>(cacheKey, config: cacheConfig);
     if (cached != null) {
       _applyData(cached.data);
+      _alignUnconfirmedTerm();
       if (mounted) setState(() => _loading = false);
       _staggerController.forward();
       if (!cached.isStale) return;
@@ -214,6 +219,8 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
         }
         await _cache.set(cacheKey, cacheData, config: cacheConfig);
       }
+      _confirmed = true;
+      _offlineArt = false;
       _loadingDelay.stopLoading();
       if (mounted) {
         setState(() {
@@ -226,12 +233,37 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
     } catch (_) {
       _loadingDelay.stopLoading();
       if (!mounted) return;
+      _failed = true;
+      _alignUnconfirmedTerm(becauseFailed: true);
       setState(() {
         _loading = false;
-        _failed = true;
+        _failed = _term.isEmpty;
         _showLoading = _loadingDelay.showLoading;
       });
     }
+  }
+
+  /// 接口还没确认时，插图和标题跟本地节气表。空缓存且没有失败仍走空状态。
+  void _alignUnconfirmedTerm({bool becauseFailed = false}) {
+    if (_confirmed) return;
+    if (widget.termName != null && widget.termName!.trim().isNotEmpty) return;
+    final local = currentSolarTermName();
+    if (local == null || local.isEmpty) return;
+    final api = _term['name']?.toString().trim() ?? '';
+    // 完全没有节气名时留在空状态/错误态，避免又画出默认 50% 进度环。
+    if (api.isEmpty) return;
+    final next = solarIllustrationTerm(
+      apiName: api,
+      confirmed: false,
+      localName: local,
+      failed: becauseFailed,
+    );
+    if (next.isEmpty || next == api) return;
+    _term = {'name': next};
+    _wellness = {};
+    _next = {};
+    _audienceNotes = const [];
+    _offlineArt = true;
   }
 
   void _retry() {
@@ -250,6 +282,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
         children: [
           const SizedBox(height: 24),
           Text('节气', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: ShunShiColors.textPrimary)),
+          if (_failed) _offlineCover(),
           Expanded(
             child: ErrorView(
               icon: _failed ? Icons.cloud_off_rounded : Icons.eco_outlined,
@@ -336,6 +369,17 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
                   ),
                 ),
 
+                if (_offlineArt)
+                  const SliverToBoxAdapter(
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(24, 16, 24, 0),
+                      child: Text(
+                        '未联网，插图按节气表显示当前节气。详细建议联网后更新。',
+                        key: Key('solar-offline-art'),
+                      ),
+                    ),
+                  ),
+
                 if (_audienceNotes.isNotEmpty)
                   SliverToBoxAdapter(child: _buildAudienceNotes(isDark)),
 
@@ -354,6 +398,42 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
     );
   }
 
+  Widget _offlineCover() {
+    final local = currentSolarTermName();
+    final asset = solarCoverAssetIfKnown(local);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+      child: Column(
+        children: [
+          if (local != null && local.isNotEmpty)
+            Text(local, key: const Key('solar-offline-term')),
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: AspectRatio(
+              aspectRatio: 16 / 9,
+              child: asset == null
+                  ? const ColoredBox(color: Color(0xFF2D5A3D))
+                  : Image.asset(asset, key: const Key('solar-offline-cover'), fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => const ColoredBox(color: Color(0xFF2D5A3D))),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _solarCoverImage() {
+    final asset = solarCoverAssetIfKnown(_term['name']?.toString()) ??
+        solarCoverAssetIfKnown(currentSolarTermName());
+    if (asset == null) return const ColoredBox(color: Color(0xFF2D5A3D));
+    return Image.asset(
+      asset,
+      fit: BoxFit.cover,
+      errorBuilder: (_, __, ___) => const ColoredBox(color: Color(0xFF2D5A3D)),
+    );
+  }
+
   // ═══════════════════════════════════════════════════════════════
   // 1. 沉浸式节气大卡片 — 渐变背景随季节变化
   // ═══════════════════════════════════════════════════════════════
@@ -368,13 +448,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
       child: Stack(
         children: [
           // ── Background image ──
-          Positioned.fill(
-            child: Image.asset(
-              solarCoverAsset(_term['name']?.toString(), fallback: 'assets/images/solar_term_hero.jpg'),
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => Image.asset('assets/images/solar_term_hero.jpg', fit: BoxFit.cover),
-            ),
-          ),
+          Positioned.fill(child: _solarCoverImage()),
           // ── Gradient overlay ──
           Positioned.fill(
             child: Container(

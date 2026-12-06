@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shunshi/core/cache/cache_service.dart';
+import 'package:shunshi/core/solar_term/solar_term_table.dart';
 import 'package:shunshi/presentation/pages/solar/solar_term_page_v2.dart';
 
 Widget _app(String initial) {
@@ -101,5 +102,11 @@ void main() {
     expect(find.text('50%'), findsNothing);
     expect(find.text('节气内容加载失败，请检查网络后重试。'), findsOneWidget);
     expect(find.text('重试'), findsOneWidget);
+    final local = currentSolarTermName();
+    expect(local, isNotNull);
+    expect(find.byKey(const Key('solar-offline-term')), findsOneWidget);
+    expect(find.text(local!), findsOneWidget);
+    expect(find.byKey(const Key('solar-offline-cover')), findsOneWidget);
+    if (local != '立春') expect(find.text('立春'), findsNothing);
   });
 }
