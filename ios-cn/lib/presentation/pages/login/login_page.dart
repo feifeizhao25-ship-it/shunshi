@@ -14,6 +14,7 @@ import '../../../design_system/app_colors.dart';
 import '../../../core/theme/shunshi_spacing.dart';
 import '../../../core/theme/shunshi_text_styles.dart';
 import '../../../data/network/api_client.dart';
+import '../../../data/network/session.dart';
 import '../../../data/network/sms_send_error.dart';
 import '../../../data/storage/storage_manager.dart';
 
@@ -151,7 +152,7 @@ class _LoginPageState extends State<LoginPage> {
         data: {'device_id': 'mobile_${DateTime.now().millisecondsSinceEpoch}'},
       );
       final data = response.data as Map<String, dynamic>;
-      _handleLoginSuccess(data);
+      _handleLoginSuccess(data, guest: true);
     } catch (_) {
       setState(() {
         _errorMessage = '游客登录失败，请稍后重试';
@@ -230,7 +231,12 @@ class _LoginPageState extends State<LoginPage> {
     }
   }
 
-  void _handleLoginSuccess(Map<String, dynamic> data, {String? phone}) async {
+  void _handleLoginSuccess(Map<String, dynamic> data, {String? phone, bool guest = false}) async {
+    if (guest) {
+      await markGuestAccount();
+    } else {
+      await markMemberAccount();
+    }
     final token =
         data['access_token'] as String? ??
         data['token'] as String? ??
