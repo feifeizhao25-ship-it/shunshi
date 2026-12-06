@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import '../../core/config/app_config.dart';
+import 'rights_snapshot.dart';
 
 enum SubscriptionTier { free, serenity, harmony, family }
 
@@ -237,11 +238,10 @@ class SubscriptionService {
         queryParameters: {'user_id': _userId},
       );
       final data = response.data as Map<String, dynamic>;
-      final tierStr = data['tier'] ?? 'free';
-      final expiresAtStr = data['expires_at'] as String?;
+      final tierStr = (data['tier'] ?? data['plan'] ?? 'free').toString();
 
       SubscriptionTier tier;
-      switch (tierStr.toString()) {
+      switch (paidTierKey(tierStr)) {
         case 'serenity':
           tier = SubscriptionTier.serenity;
           break;
@@ -259,13 +259,14 @@ class SubscriptionService {
         currentTier: tier,
         plans: SubscriptionProducts.plans,
         isLoading: false,
-        expiresAt: expiresAtStr != null ? DateTime.tryParse(expiresAtStr) : null,
+        expiresAt: parseRightsExpiry(data['expires_at']),
       );
     } catch (e) {
       return SubscriptionState(
         currentTier: SubscriptionTier.free,
         plans: SubscriptionProducts.plans,
         isLoading: false,
+        error: '会员状态暂时无法查询，请稍后重试',
       );
     }
   }
