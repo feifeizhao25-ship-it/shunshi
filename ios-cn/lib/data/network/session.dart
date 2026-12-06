@@ -79,6 +79,9 @@ Future<String?> _ensure(Dio dio) async {
     final token = tokenFromAuthBody(res.data);
     if (token == null) return null;
     await prefs.setString('auth_token', token);
+    if (prefs.getString(authAccountKey) != authAccountMember) {
+      await prefs.setString(authAccountKey, authAccountGuest);
+    }
     final body = res.data;
     final inner = body is Map && body['data'] is Map ? body['data'] as Map : body;
     if (inner is Map) {
@@ -127,6 +130,29 @@ Dio withSessionAuth(Dio dio) {
     handler.next(options);
   }));
   return dio;
+}
+
+const authAccountKey = 'auth_account';
+const authAccountGuest = 'guest';
+const authAccountMember = 'member';
+const guestAskHint = '登录后可以问';
+
+/// 正式账号可以提问。访客只能看对话。没有标记的旧令牌仍可提问，避免把已经登录的人锁在外面。
+bool canAskAsMember(String? accountKind, {required bool hasToken}) {
+  if (accountKind == authAccountMember) return true;
+  if (accountKind == authAccountGuest) return false;
+  return hasToken;
+}
+
+Future<void> markGuestAccount() async {
+  final prefs = await SharedPreferences.getInstance();
+  if (prefs.getString(authAccountKey) == authAccountMember) return;
+  await prefs.setString(authAccountKey, authAccountGuest);
+}
+
+Future<void> markMemberAccount() async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setString(authAccountKey, authAccountMember);
 }
 
 /// "?user_id=<当前登录用户>"（取不到登录身份时返回空串，由服务端按令牌补上本人）。给不支持 queryParameters 的 delete 用。

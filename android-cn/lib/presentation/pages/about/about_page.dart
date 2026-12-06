@@ -4,6 +4,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/compliance/operator.dart';
+import '../../../core/config/release_surface.dart';
 import '../../../design_system/theme.dart';
 import '../../widgets/cn_back_button.dart';
 
@@ -35,6 +36,8 @@ class AboutPage extends StatelessWidget {
             Text('顺时', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 24, fontWeight: FontWeight.bold, color: ShunShiColors.textPrimary)),
             const SizedBox(height: 4),
             Text('版本 1.0.0', style: TextStyle(fontSize: 14, color: ShunShiColors.textTertiary)),
+            if (ReleaseSurface.showDevSurfaces)
+              const Text('开发入口', key: Key('dev-surface')),
           ])),
           const SizedBox(height: 32),
 

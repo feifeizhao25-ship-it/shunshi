@@ -12,6 +12,7 @@ import '../../design_system/theme.dart';
 import '../../design_system/theme_helper.dart';
 import '../widgets/feedback_sheet.dart';
 import '../../core/config/app_config.dart';
+import '../../data/network/session.dart';
 import 'chat/chat_models.dart';
 import 'chat/chat_history_store.dart';
 import 'chat/chat_membership.dart';
@@ -125,6 +126,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
 
   String _userName = '';
   String _token = '';
+  bool _canAsk = false;
   // 先用节气表（与后端同一份数据）给出当前节气，接口返回后再以接口为准
   String _currentSolarTerm = currentSolarTermName() ?? chatOpeningTermFallback;
   String? _conversationId;
@@ -212,6 +214,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
     setState(() {
       _token = prefs.getString('auth_token') ?? '';
       _userName = prefs.getString('user_name') ?? '朋友';
+      _canAsk = canAskAsMember(prefs.getString(authAccountKey), hasToken: _token.isNotEmpty);
     });
     if (_token.isEmpty) {
       try {
@@ -225,8 +228,12 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
         final token = parseGuestToken(res.data);
         if (!mounted || (prefs.getString('auth_token') ?? '').isNotEmpty) return;
         await prefs.setString('auth_token', token);
+        await markGuestAccount();
         if (!mounted) return;
-        setState(() => _token = token);
+        setState(() {
+          _token = token;
+          _canAsk = false;
+        });
       } catch (_) {
         if (mounted) setState(() => _chatError = '暂时无法建立访客登录，请检查网络或登录账户后重试。');
       }
@@ -325,6 +332,10 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
   Future<void> _sendMessage() async {
     final text = _controller.text.trim();
     if (text.isEmpty || _isLoading) return;
+    if (!_canAsk) {
+      setState(() => _chatError = guestAskHint);
+      return;
+    }
     if (_token.isEmpty) {
       setState(() => _chatError = '尚未完成登录，请稍后重试或登录账户。');
       return;
@@ -1057,6 +1068,8 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
               child: Text(_chatError!, key: const ValueKey('chat-error'), style: TextStyle(color: Theme.of(context).colorScheme.error)),
             ),
+          if (!_canAsk)
+            TextButton(key: const Key('chat-login-to-ask'), onPressed: () => context.go('/login'), child: const Text('去登录')),
           if (_showQuickChips)
             QuickQuestionChips(onTap: (q) {
               _controller.text = q;
@@ -1070,7 +1083,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
               textInputAction: TextInputAction.send,
               onSubmitted: (_) => _sendMessage(),
               decoration: InputDecoration(
-                hintText: '写下这个节气里想安排的事，或用语音说',
+                hintText: _canAsk ? '写下这个节气里想安排的事，或用语音说' : guestAskHint,
                 hintStyle: TextStyle(fontFamily: ShunShiTypography.sansFamily, fontSize: 15, color: hintC),
                 filled: true,
                 fillColor: inputBg,
@@ -1118,6 +1131,8 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
               child: Text(_chatError!, key: const ValueKey('chat-error'),
                   style: TextStyle(color: Theme.of(context).colorScheme.error)),
             ),
+          if (!_canAsk)
+            TextButton(key: const Key('chat-login-to-ask'), onPressed: () => context.go('/login'), child: const Text('去登录')),
           if (_isRecording)
             const Padding(
               padding: EdgeInsets.fromLTRB(16, 0, 16, 6),
@@ -1185,7 +1200,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
                           textInputAction: TextInputAction.send,
                           onSubmitted: (_) => _sendMessage(),
                           decoration: InputDecoration(
-                            hintText: '输入想和顺时聊的...',
+                            hintText: _canAsk ? '输入想和顺时聊的...' : guestAskHint,
                             hintStyle: TextStyle(
                               fontFamily: ShunShiTypography.sansFamily,
                               fontSize: 15,
