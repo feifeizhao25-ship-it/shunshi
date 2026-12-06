@@ -105,6 +105,7 @@ flutter:
     - assets/images/foods/
     - assets/library/
     - assets/images/solar/
+    - assets/audio/audio_breathe_1.mp3
 
   fonts:
     - family: NotoSerifSC
