@@ -5,9 +5,12 @@ library;
 
 import 'dart:math';
 import 'dart:ui';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../core/config/app_config.dart';
+import '../../../data/network/session.dart';
 import '../../../design_system/theme.dart';
 import 'package:go_router/go_router.dart';
 import 'widgets/home_skeleton.dart';
@@ -540,6 +543,10 @@ class _UltimateHomePageState extends State<UltimateHomePage>
   }
 
   Future<void> _fetchDashboard() async {
+    try {
+      final dio = Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl)));
+      await ensureSessionToken(dio);
+    } catch (_) {}
     try {
       final cached = _cache.get<Map<String, dynamic>>(
         CacheKeys.today(),
