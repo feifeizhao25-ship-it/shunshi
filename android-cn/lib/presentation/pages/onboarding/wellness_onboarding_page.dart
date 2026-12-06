@@ -11,7 +11,9 @@ import '../../../design_system/theme.dart';
 class WellnessOnboardingPage extends StatefulWidget {
   /// 测试可替换。正式路径先完成访客登录，再进入今日，避免首页 401。
   final Future<String?> Function()? ensureSession;
-  const WellnessOnboardingPage({super.key, this.ensureSession});
+  /// 正式页面有呼吸循环动画。测试关掉它，并用固定时长推进，避免 pumpAndSettle 永不结束。
+  final bool animate;
+  const WellnessOnboardingPage({super.key, this.ensureSession, this.animate = true});
 
   @override
   State<WellnessOnboardingPage> createState() => _WellnessOnboardingPageState();
@@ -63,7 +65,7 @@ class _WellnessOnboardingPageState extends State<WellnessOnboardingPage>
     _breath = Tween<double>(begin: 1.0, end: 1.06).animate(
       CurvedAnimation(parent: _breathAnim, curve: Curves.easeInOutSine),
     );
-    _breathAnim.repeat(reverse: true);
+    if (widget.animate) _breathAnim.repeat(reverse: true);
 
     // Confetti controller
     _confettiAnim = AnimationController(
@@ -89,7 +91,13 @@ class _WellnessOnboardingPageState extends State<WellnessOnboardingPage>
     });
   }
 
-  void _nextPage() => _animateToPage(() => setState(() => _page++));
+  void _nextPage() {
+    if (!widget.animate) {
+      setState(() => _page++);
+      return;
+    }
+    _animateToPage(() => setState(() => _page++));
+  }
 
   void _selectConcern(String concern) {
     setState(() => _selectedConcern = concern);
@@ -126,7 +134,7 @@ class _WellnessOnboardingPageState extends State<WellnessOnboardingPage>
   }
 
   Future<void> _finish() async {
-    _confettiAnim.forward();
+    if (widget.animate) _confettiAnim.forward();
     // 先拿到访客令牌再进今日。否则全新安装第一次打开首页，接口不带身份，返回 401。
     await _openVisitorSession();
     final prefs = await SharedPreferences.getInstance();
@@ -134,7 +142,9 @@ class _WellnessOnboardingPageState extends State<WellnessOnboardingPage>
       await prefs.setStringList('user_concerns', [_selectedConcern!]);
     }
     await prefs.setBool('onboarding_completed', true);
-    await Future<void>.delayed(const Duration(milliseconds: 800));
+    if (widget.animate) {
+      await Future<void>.delayed(const Duration(milliseconds: 800));
+    }
     if (mounted) context.go('/today');
   }
 
