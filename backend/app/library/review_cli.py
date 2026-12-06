@@ -37,7 +37,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("action", choices=["approve", "update", "confirm", "repeal", "promote", "gate", "releases", "rollback"])
     ap.add_argument("entry_id", nargs="?", default="-")
-    ap.add_argument("--reviewer", required=True)
+    ap.add_argument("--reviewer", default="", help="忽略。审核人只读环境变量 LIBRARY_REVIEWER，默认为空。")
     ap.add_argument("--note", default="")
     ap.add_argument("--superseded-by")
     a = ap.parse_args(argv)
@@ -66,8 +66,6 @@ def main(argv=None) -> int:
             print(json.dumps(r, ensure_ascii=False, indent=1))
             return 0 if r["decision"] == "keep" else 4
         if a.action == "rollback":
-            if not (a.reviewer or "").strip():
-                raise review.ReviewError("reviewer required")
             try:
                 ver = int(a.entry_id.lstrip("vV"))
                 doc = releases.rollback(d, ver, a.reviewer, a.note)
@@ -89,24 +87,23 @@ def main(argv=None) -> int:
                     gate_result = PG.evaluate(cand, [e for e in doc["entries"] if e["id"] != a.entry_id], today=today, domain_ok=_domain_ok())
                     if gate_result["decision"] != "keep":
                         raise review.ReviewError("gate rejected: " + "; ".join(gate_result["reasons"]))
+        who = releases.configured_reviewer()
         if a.action == "promote":
             cand = next((e for e in store.load_staged() if e["id"] == a.entry_id), None)
             if cand is None:
                 raise review.ReviewError("not in staged area")
             if any(e["id"] == a.entry_id for e in doc["entries"]):
                 raise review.ReviewError("already in document")
-            if not (a.reviewer or "").strip():
-                raise review.ReviewError("reviewer required")
-            doc["entries"].append({**cand, "review_status": "待审核"})
-            review._log(log, {"at": date.today().isoformat(), "action": "promote", "id": a.entry_id, "reviewer": a.reviewer})
+            doc["entries"].append({**cand, "review_status": "待审核", "reviewer": releases.configured_reviewer()})
+            review._log(log, {"at": date.today().isoformat(), "action": "promote", "id": a.entry_id, "reviewer": releases.configured_reviewer()})
         elif a.action == "approve":
-            review.approve(doc, st, a.entry_id, a.reviewer, today, snapshots_dir=snaps, log_path=log)
+            review.approve(doc, st, a.entry_id, who, today, snapshots_dir=snaps, log_path=log)
         elif a.action == "update":
-            review.update(doc, st, a.entry_id, a.reviewer, today, a.note, snapshots_dir=snaps, log_path=log)
+            review.update(doc, st, a.entry_id, who, today, a.note, snapshots_dir=snaps, log_path=log)
         elif a.action == "confirm":
-            review.confirm_unchanged(doc, st, a.entry_id, a.reviewer, today, snapshots_dir=snaps, log_path=log)
+            review.confirm_unchanged(doc, st, a.entry_id, who, today, snapshots_dir=snaps, log_path=log)
         else:
-            review.repeal(doc, a.entry_id, a.reviewer, today, note=a.note, superseded_by=a.superseded_by, log_path=log)
+            review.repeal(doc, a.entry_id, who, today, note=a.note, superseded_by=a.superseded_by, log_path=log)
     except review.ReviewError as e:
         print(f"error: {e}", file=sys.stderr)
         return 2

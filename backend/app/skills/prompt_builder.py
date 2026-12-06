@@ -231,6 +231,10 @@ class PromptBuilder:
         构建通用对话消息（未匹配到特定 Skill 时使用）
         """
         system_prompt = self.build_core_prompt() + "\n\n" + self.build_policy_prompt()
+        # 开发提示词（目录、模型、安全开关说明）默认不拼进给模型的话。DEV_PROMPTS=1 才打开。
+        import os
+        if os.environ.get("DEV_PROMPTS", "").strip() == "1":
+            system_prompt += "\n\n[dev] 开发提示已打开。正式环境不要设置 DEV_PROMPTS。\n"
         system_prompt += """
 ## 当前任务: 通用对话
 
