@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import '../network/api_client.dart';
 import '../storage/storage_manager.dart';
+import 'rights_snapshot.dart';
 
 /// API 服务 (增强版 - 带重试和离线支持)
 class ApiService {
@@ -775,16 +776,22 @@ class SubscriptionService {
     try {
       final res = await _dio.get('/api/v1/subscription/status',
           queryParameters: {'user_id': userId});
-      if (res.data is Map && res.data['success'] == true) {
-        return res.data['data'] as Map<String, dynamic>;
+      if (res.data is Map && res.data['success'] == true && res.data['data'] is Map) {
+        final data = Map<String, dynamic>.from(res.data['data'] as Map);
+        final view = rightsFromBody(res.data);
+        if (view?.dailyChatLimit != null) {
+          data['daily_chat_limit'] = view!.dailyChatLimit;
+        }
+        return data;
       }
       return res.data as Map<String, dynamic>;
     } catch (e) {
-      // 降级到免费版
+      // 查不到就不要编一个剩余次数。调用方看到 null，不能当成还有 5 次。
       return {
-        'type': 'free',
-        'ai_remaining': 5,
-        'ai_used_today': 0,
+        'success': false,
+        'plan': null,
+        'ai_remaining': null,
+        'daily_chat_limit': null,
         'expires_at': null,
       };
     }

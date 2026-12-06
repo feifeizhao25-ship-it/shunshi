@@ -178,6 +178,7 @@ class UserSubscriptionStatus {
   final Map<String, bool> features;
   final String membershipState;
   final String? previousPlanName;
+  final int? dailyChatLimit;
 
   UserSubscriptionStatus({
     required this.planId,
@@ -188,6 +189,7 @@ class UserSubscriptionStatus {
     required this.features,
     this.membershipState = 'free',
     this.previousPlanName,
+    this.dailyChatLimit,
   });
 
   bool get expired => membershipState == 'expired';
@@ -209,6 +211,9 @@ class UserSubscriptionStatus {
       dayRemaining: json['day_remaining'] ?? 0,
       membershipState: json['membership_state'] as String? ?? (active ? 'active' : 'free'),
       previousPlanName: json['previous_plan_name'] as String?,
+      dailyChatLimit: json['features'] is Map && (json['features'] as Map)['daily_chat_limit'] is num
+          ? ((json['features'] as Map)['daily_chat_limit'] as num).toInt()
+          : null,
       // features 里混有 daily_chat_limit 等数字项，强转 bool 会抛错并让整页显示“查询失败”
       features: json['features'] is Map
           ? Map<String, bool>.fromEntries(
