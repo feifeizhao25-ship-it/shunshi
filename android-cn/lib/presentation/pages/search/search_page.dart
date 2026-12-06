@@ -4,6 +4,7 @@ library;
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import '../../../core/config/app_config.dart';
+import '../../../core/utils/zh_labels.dart';
 import '../../../design_system/theme.dart';
 import '../../widgets/cn_back_button.dart';
 
@@ -312,7 +313,7 @@ class _SearchPageState extends State<SearchPage> {
                 color: ShunShiColors.primary.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(4),
               ),
-              child: Text(type, style: TextStyle(fontSize: 10, color: ShunShiColors.primary)),
+              child: Text(visibleContentTag(type), style: TextStyle(fontSize: 10, color: ShunShiColors.primary)),
             ),
           ],
         ),

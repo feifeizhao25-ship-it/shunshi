@@ -18,7 +18,7 @@ const _typesByFilter = <String, Set<String>>{
   'nutrition': {'food_therapy', 'tea', 'recipe', 'diet'},
   'movement': {'exercise'},
   'mindfulness': {'meditation', 'mindfulness'},
-  'sleep': {'sleep'},
+  'sleep': {'sleep', 'sleep_tip'},
 };
 
 const _cnFilterKey = <String, String>{
