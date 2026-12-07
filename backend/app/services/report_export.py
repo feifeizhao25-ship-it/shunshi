@@ -11,8 +11,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-def _report_lines(user_id: str, memories: list) -> list:
-    lines = ["顺时 · 我的养生记忆报告", f"用户: {user_id}", f"导出时间: {datetime.now(timezone.utc).isoformat()}", f"共 {len(memories)} 条记录", ""]
+def _report_lines(user_id: str, memories: list, title: str | None = None) -> list:
+    lines = [title or "顺时 · 我的养生记忆报告", f"用户: {user_id}", f"导出时间: {datetime.now(timezone.utc).isoformat()}", f"共 {len(memories)} 条记录", ""]
     for m in memories:
         lines.append(f"[{m.get('type') or m.get('memory_type') or '记录'}] {m.get('content','')}")
         if m.get("created_at"):
@@ -20,13 +20,13 @@ def _report_lines(user_id: str, memories: list) -> list:
     lines += ["", "说明: 本报告仅汇总您在顺时中保存的生活记录, 不构成医疗诊断或用药建议。"]
     return lines
 
-def build_markdown(user_id: str, memories: list) -> bytes:
-    lines = _report_lines(user_id, memories)
+def build_markdown(user_id: str, memories: list, title: str | None = None) -> bytes:
+    lines = _report_lines(user_id, memories, title)
     md = ["# " + lines[0], ""] + [f"- {l}" if l.startswith("[") else l for l in lines[1:]]
     return "\n".join(md).encode("utf-8")
 
-def build_docx(user_id: str, memories: list) -> bytes:
-    lines = _report_lines(user_id, memories)
+def build_docx(user_id: str, memories: list, title: str | None = None) -> bytes:
+    lines = _report_lines(user_id, memories, title)
     paras = "".join(f'<w:p><w:r><w:t xml:space="preserve">{escape(l)}</w:t></w:r></w:p>' for l in lines)
     document = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
       '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + paras + '</w:body></w:document>')
@@ -63,7 +63,27 @@ def _cjk_font_path():
             return cand
     return None
 
-def build_pdf(user_id: str, memories: list) -> bytes:
+def build_csv(user_id: str, memories: list, title: str | None = None, empty_text: str = "没有记录") -> bytes:
+    import csv
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(["标题", "用户", "类型", "内容", "时间"])
+    heading = title or "顺时 · 我的养生记忆报告"
+    if not memories:
+        writer.writerow([heading, user_id, "", empty_text, ""])
+    for item in memories:
+        writer.writerow([
+            heading,
+            user_id,
+            item.get("type") or item.get("memory_type") or "记录",
+            item.get("content") or "",
+            item.get("created_at") or "",
+        ])
+    writer.writerow([heading, user_id, "说明", "这是你自己的生活记录，不是诊断或处方。", ""])
+    return buf.getvalue().encode("utf-8-sig")
+
+
+def build_pdf(user_id: str, memories: list, title: str | None = None) -> bytes:
     from reportlab.lib.pagesizes import A4
     from reportlab.pdfgen import canvas
     from reportlab.pdfbase import pdfmetrics
@@ -76,7 +96,7 @@ def build_pdf(user_id: str, memories: list) -> bytes:
     c = canvas.Canvas(buf, pagesize=A4)
     c.setFont("ShunShiCJK", 13)
     y = A4[1] - 56
-    for line in _report_lines(user_id, memories):
+    for line in _report_lines(user_id, memories, title):
         # 简单按宽折行
         text = line
         while text:
