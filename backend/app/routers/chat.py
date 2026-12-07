@@ -199,6 +199,8 @@ async def chat(
     if not isinstance(locale, RequestLocale):  # called directly (voice/legacy routers) without the header dependency
         locale = RequestLocale()
     message = body.text()
+    from app.collection_points import record_from_page
+    record_from_page("chat", user_id)
     is_global = locale.is_global
     # 先算再写：提醒依据的是「本轮之前」的使用记录。
     reminder = usage_reminder(session, user_id)

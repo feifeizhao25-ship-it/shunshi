@@ -4,7 +4,7 @@
 (PostgreSQL backed)
 """
 
-from fastapi import APIRouter, Query, HTTPException, Depends
+from fastapi import APIRouter, Query, HTTPException, Depends, Request
 from pydantic import BaseModel, Field, field_validator
 from typing import Optional, List
 from datetime import datetime, date, timedelta
@@ -30,7 +30,7 @@ def _today() -> date:
 # ─────────────────────────────────────────────────────────────────────────────
 
 class JournalEntryRequest(BaseModel):
-    user_id: str = Field(..., description="用户ID")
+    user_id: Optional[str] = Field(None, description="用户ID；不传时用登录令牌")
     date: Optional[str] = Field(None, description="日期 (YYYY-MM-DD)，默认今天")
     mood: int = Field(..., ge=1, le=5, description="心情评分 1-5（1最低，5最高）")
     energy: int = Field(..., ge=1, le=5, description="精力评分 1-5（1最低，5最高）")
@@ -215,10 +215,21 @@ def _get_insight_en(mood: int, energy: int, sleep_quality: int, constitution_typ
 # ─────────────────────────────────────────────────────────────────────────────
 
 @router.post("/entry", summary="创建日记条目")
-async def create_journal_entry(request: JournalEntryRequest, db: Session = Depends(get_db), loc: RequestLocale = Depends(request_locale)):
+async def create_journal_entry(
+    request: JournalEntryRequest,
+    http_request: Request,
+    db: Session = Depends(get_db),
+    loc: RequestLocale = Depends(request_locale),
+):
     """创建新的日记条目，计算健康指数并生成中医建议。"""
     if not (1 <= request.mood <= 5) or not (1 <= request.energy <= 5) or not (1 <= request.sleep_quality <= 5):
         raise HTTPException(status_code=422, detail="mood, energy, sleep_quality must be between 1 and 5")
+
+    from app.collection_points import record_from_page, subject_from_request
+
+    owner = (request.user_id or "").strip() or subject_from_request(http_request)
+    if not owner:
+        raise HTTPException(status_code=401, detail="Please sign in" if loc.is_global else "请先登录")
 
     entry_date = request.date or _today().isoformat()
     entry_id = str(uuid4())
@@ -228,7 +239,7 @@ async def create_journal_entry(request: JournalEntryRequest, db: Session = Depen
     # 存入数据库
     row = JournalEntryModel(
         id=entry_id,
-        user_id=request.user_id,
+        user_id=owner,
         date=entry_date,
         mood=str(request.mood),
         mood_score=request.mood,
@@ -247,16 +258,18 @@ async def create_journal_entry(request: JournalEntryRequest, db: Session = Depen
     try:
         from app.router.gamification import award_checkin
 
-        checkin = award_checkin(db, request.user_id)
+        checkin = award_checkin(db, owner)
     except Exception:
         db.rollback()
+
+    record_from_page("checkin", owner)
 
     return {
         "success": True,
         "data": {
             "checkin": checkin,
             "entry_id": entry_id,
-            "user_id": request.user_id,
+            "user_id": owner,
             "date": entry_date,
             "mood": request.mood,
             "energy": request.energy,
