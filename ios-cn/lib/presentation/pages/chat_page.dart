@@ -17,6 +17,7 @@ import 'chat/chat_membership.dart';
 import 'chat/chat_api.dart';
 import '../widgets/chat_sources.dart';
 import '../widgets/companion_session_notice.dart';
+import 'end_companion.dart';
 import 'chat/chat_widgets.dart';
 import 'chat/voice_chrome.dart';
 import '../../core/solar_term/solar_term_table.dart';
@@ -908,7 +909,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
                         ..clear()
                         ..add(ChatMessage(
                           role: 'ai',
-                          text: '这次陪伴先到这里。你在和人工智能对话，不是真人。需要的时候可以再开始。',
+                          text: endCompanionText,
                           time: _fmt(DateTime.now()),
                         ));
                       _conversationId = null;
