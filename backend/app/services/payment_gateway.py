@@ -6,6 +6,7 @@ from abc import ABC, abstractmethod
 from typing import Optional
 from dataclasses import dataclass, field
 import logging
+import os
 
 logger = logging.getLogger(__name__)
 
@@ -61,8 +62,12 @@ class PaymentGateway(ABC):
         pass
 
 
-def get_payment_gateway(provider: str = "stripe") -> Optional[PaymentGateway]:
-    """获取支付网关实例（工厂方法）"""
+def get_payment_gateway(provider: str | None = None) -> Optional[PaymentGateway]:
+    """支付渠道。未设置 PAYMENT_PROVIDER 时关闭，不默认走向 Stripe。"""
+    if provider is None:
+        provider = os.environ.get("PAYMENT_PROVIDER", "").strip()
+    if not provider:
+        return None
     if provider == "stripe":
         try:
             from .stripe_service import StripeGateway
