@@ -292,10 +292,12 @@ class AICache:
         prompt: str, 
         skill: Optional[str] = None,
         user_stage: Optional[str] = None,
-        model: Optional[str] = None
+        model: Optional[str] = None,
+        market: str = "",
     ) -> str:
-        """生成缓存 Key"""
-        components = [prompt]
+        """生成缓存 Key。市场永远进键，国内和国际不共用一条缓存。"""
+        from app.cache.market_policy import market_key_part
+        components = [prompt, market_key_part(market)]
         if skill:
             components.append(skill)
         if user_stage:
@@ -311,10 +313,11 @@ class AICache:
         prompt: str, 
         skill: Optional[str] = None,
         user_stage: Optional[str] = None,
-        model: Optional[str] = None
+        model: Optional[str] = None,
+        market: str = "",
     ) -> Optional[str]:
         """获取缓存"""
-        key = self._generate_key(prompt, skill, user_stage, model)
+        key = self._generate_key(prompt, skill, user_stage, model, market)
         
         value = self._cache.get(key)
         if value is not None:
@@ -331,10 +334,11 @@ class AICache:
         response: str,
         skill: Optional[str] = None,
         user_stage: Optional[str] = None,
-        model: Optional[str] = None
+        model: Optional[str] = None,
+        market: str = "",
     ) -> None:
         """设置缓存"""
-        key = self._generate_key(prompt, skill, user_stage, model)
+        key = self._generate_key(prompt, skill, user_stage, model, market)
         
         self._cache.set(key, response, ttl=self.ttl_seconds)
         self._stats["saves"] += 1
