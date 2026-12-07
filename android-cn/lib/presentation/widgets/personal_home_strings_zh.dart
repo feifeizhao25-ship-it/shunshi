@@ -39,6 +39,7 @@ const PersonalHomeStrings kPersonalHomeStringsZh = PersonalHomeStrings(
   whatLabel: '做什么',
   howLabel: '怎么做',
   speakLabel: '朗读',
+  speakJoiner: '。',
   recallDismiss: '知道了',
   recallLabel: '欢迎回来',
   markDone: '做完了',

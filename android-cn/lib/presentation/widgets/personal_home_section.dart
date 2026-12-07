@@ -53,6 +53,7 @@ class PersonalHomeStrings {
     this.whatLabel = '',
     this.howLabel = '',
     this.speakLabel = '',
+    this.speakJoiner = '.',
   });
 
   final String heading;
@@ -97,6 +98,7 @@ class PersonalHomeStrings {
   final String whatLabel;
   final String howLabel;
   final String speakLabel;
+  final String speakJoiner;
 }
 
 /// 卡片标题「做什么」最多 15 个字。多出来的不显示，不另编一句。
@@ -375,7 +377,7 @@ class _PersonalHomeSectionState extends State<PersonalHomeSection> {
   Future<void> _speakCard(PersonalHomeCard card) async {
     final parts = [cardWhatLine(card.title), if (card.body.isNotEmpty) card.body, if (card.reason.isNotEmpty) card.reason];
     _speech ??= TtsPlayerService();
-    await SpeechToggle(_speech!).toggle(card.id, parts.join('。'));
+    await SpeechToggle(_speech!).toggle(card.id, parts.join(_t.speakJoiner));
   }
 
   Future<void> _completeCard(PersonalHomeCard card) async {
