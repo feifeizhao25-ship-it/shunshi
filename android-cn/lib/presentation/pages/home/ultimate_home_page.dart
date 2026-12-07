@@ -552,7 +552,7 @@ class _UltimateHomePageState extends State<UltimateHomePage>
     } catch (_) {}
 
     try {
-      final dashRes = await _api.get('/seasons/home/dashboard', queryParameters: {'locale': 'zh-CN'}, level: SpeedLevel.s1);
+      final dashRes = await _api.get('/shunshi/home/dashboard', queryParameters: {'locale': 'zh-CN'}, level: SpeedLevel.s1);
 
       if (!mounted) return;
 

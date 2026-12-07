@@ -109,7 +109,7 @@ class _HomePageState extends State<HomePage> {
     } catch (_) {}
 
     try {
-      final res = await _dio.get('/api/v1/seasons/home/dashboard');
+      final res = await _dio.get('/api/v1/shunshi/home/dashboard');
       final d = res.data;
       if (d != null) {
         final suggestions = List<Map<String, dynamic>>.from(d['gentle_suggestions'] ?? []);

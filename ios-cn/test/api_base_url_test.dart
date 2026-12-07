@@ -11,7 +11,7 @@ void main() {
   ];
   const paths = <String>[
     '/solar-wellness/daily-advice',
-    '/seasons/home/dashboard',
+    '/shunshi/home/dashboard',
     '/contents/recommend',
     'contents/recommend',
     '/api/v1/auth/sms/verify',
@@ -32,8 +32,8 @@ void main() {
       'http://10.0.2.2:4000/api/v1/solar-wellness/daily-advice',
     );
     expect(
-      resolveVersionedApiUrl('http://10.0.2.2:4000/', '/seasons/home/dashboard'),
-      'http://10.0.2.2:4000/api/v1/seasons/home/dashboard',
+      resolveVersionedApiUrl('http://10.0.2.2:4000/', '/shunshi/home/dashboard'),
+      'http://10.0.2.2:4000/api/v1/shunshi/home/dashboard',
     );
     expect(
       resolveVersionedApiUrl('http://10.0.2.2:4000/api/v1/', '/contents/recommend'),
