@@ -829,16 +829,20 @@ class CoreSkillExecutor:
         goal = params.get("goal", "")
         constraints = params.get("constraints", [])
         
+        from app.skills.nursing_filter import hide_nursing_herbs, is_nursing
+
+        nursing = is_nursing([str(item) for item in constraints])
         result = await self._call_orchestrator(
             f"请推荐{req_type}，目标: {goal}，禁忌: {', '.join(constraints)}",
             inp.user_context,
         )
+        spoken = hide_nursing_herbs(result.final_response or "", nursing=nursing)
         
         card_type = "tea" if req_type == "tea" else "diet"
         
         return CoreSkillOutput(
             skill="FoodTeaRecommender",
-            text=result.final_response or f"为你推荐适合的{req_type}方案。",
+            text=spoken or f"为你推荐适合的{req_type}方案。",
             cards=[ContentCard(
                 type=card_type,
                 title=f"推荐{req_type}",
