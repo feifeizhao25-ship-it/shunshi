@@ -1,4 +1,3 @@
-import time
 from unittest.mock import AsyncMock
 from uuid import UUID
 
@@ -21,7 +20,7 @@ def other_account(client):
 def verified(monkeypatch, account):
     result = dict(valid=True, product_id='com.shunshi.yiyang.yearly',
                   transaction_id='transaction', original_transaction_id='chain',
-                  expires_at_ms=int((time.time()+86400)*1000))
+                  expires_at_ms=1893456000000)
     if account is not None:
         result['app_account_token'] = account
     monkeypatch.setattr('app.services.apple_receipt.verify_apple_receipt', AsyncMock(return_value=result))
