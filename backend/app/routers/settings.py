@@ -73,6 +73,25 @@ def set_notification_settings(
     return _write(session, user_id, NOTIFICATIONS_KEY, body.model_dump())
 
 
+@router.get("/notifications/inbox")
+def notification_inbox(
+    user_id: str = Depends(current_user),
+    session: Session = Depends(get_session),
+    locale: RequestLocale = Depends(request_locale),
+):
+    """应用内提醒。不读取推送密钥，也不外发。"""
+    from app.reminders import in_app_reminders
+
+    notes = _read(session, user_id, NOTIFICATIONS_KEY, DEFAULT_NOTIFICATIONS)
+    quiet = _read(session, user_id, QUIET_HOURS_KEY, DEFAULT_QUIET_HOURS)
+    preferences = {}
+    for key in ("preferences", "time_slots"):
+        raw = notes.get(key)
+        if isinstance(raw, dict):
+            preferences.update(raw)
+    return in_app_reminders(lang="en" if locale.is_global else "zh", quiet=quiet, preferences=preferences)
+
+
 @router.get("/settings/quiet-hours")
 def get_quiet_hours(
     user_id: str = Depends(current_user), session: Session = Depends(get_session)
