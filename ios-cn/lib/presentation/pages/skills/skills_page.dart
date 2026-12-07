@@ -6,6 +6,13 @@ import '../../../data/storage/storage_manager.dart';
 import '../../widgets/empty_state.dart';
 
 /// Displays the real Skills API contract without inventing confidence or actions.
+/// 模型输出上的标识。空白不能把「AI 生成」藏掉。
+String visibleAiLabel(String? raw) {
+  final value = raw?.trim() ?? '';
+  if (value.isEmpty) return 'AI 生成';
+  return value;
+}
+
 class SkillsPage extends StatefulWidget {
   const SkillsPage({super.key, this.client, this.accessToken});
   final Dio? client;
@@ -163,7 +170,7 @@ class _SkillsPageState extends State<SkillsPage> {
               const SizedBox(height: 8),
               // 显式标识：不论本次状态如何，只要展示了模型输出就带「AI 生成」。
               Text(
-                (_result!['ai_label'] as String?) ?? 'AI 生成',
+                visibleAiLabel(_result!['ai_label'] as String?),
                 key: const Key('skill-ai-label'),
                 style: const TextStyle(fontSize: 12, color: Colors.grey),
               ),
