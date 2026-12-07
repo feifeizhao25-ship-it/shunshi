@@ -114,10 +114,25 @@ def freshness(valid_until: str, today: date | None = None) -> tuple[str, int]:
     return ("review_due" if days <= REVIEW_DUE_DAYS else "current"), days
 
 
+def citation_review_status(meta: dict) -> str:
+    """没有审核人时，不把条目显示成已审核。"""
+    review = str(meta.get("review_status") or "")
+    if str(meta.get("reviewer") or "").strip():
+        return review
+    if review in ("已审核", "已核验"):
+        return "待审核"
+    if review.lower() in ("reviewed", "verified"):
+        return "Pending review"
+    return review
+
+
 def _details(picked, default_title: str, today: date | None = None, citation_depth: str = "basic") -> list[dict]:
     out = []
     for chunk, score in picked:
         meta = chunk.metadata
+        url = _first_link(chunk.content)
+        if not str(url or "").startswith(("http://", "https://")):
+            continue
         state, days_left = freshness(meta["valid_until"], today)
         item = {
             "chunk_id": chunk.chunk_id,
@@ -131,9 +146,9 @@ def _details(picked, default_title: str, today: date | None = None, citation_dep
             "freshness": state,
             "days_until_expiry": days_left,
             "relevance": round(score, 4),
-            "url": _first_link(chunk.content),
+            "url": url,
             "principle_only": bool(meta.get("principle_only")),
-            "review_status": meta.get("review_status") or "",
+            "review_status": citation_review_status(meta),
             "citation_depth": citation_depth,
             "edition": edition_of(chunk.content, meta),
         }
