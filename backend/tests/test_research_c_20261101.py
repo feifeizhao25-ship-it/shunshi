@@ -209,22 +209,23 @@ def test_release_chain_rollback_and_tamper(tmp_path):
     d = tmp_path
     doc1 = {"entries": [{"id": "a"}]}
     doc2 = {"entries": [{"id": "a"}, {"id": "b"}]}
-    releases.record(d, doc1, action="baseline", entry_id="-", reviewer="张三")
-    releases.record(d, doc2, action="promote", entry_id="b", reviewer="张三")
+    releases.record(d, doc1, action="baseline", entry_id="-", reviewer="")
+    promoted = releases.record(d, doc2, action="promote", entry_id="b", reviewer="不会写入姓名")
+    assert promoted["reviewer"] == "" and promoted["review_status"] == "待审核"
     assert releases.verify(d)["ok"]
+    blank = releases.record(d, doc2, action="x", entry_id="b", reviewer=" ")
+    assert blank["reviewer"] == "" and blank["review_status"] == "待审核"
     with pytest.raises(releases.ReleaseError):
-        releases.record(d, doc2, action="x", entry_id="b", reviewer=" ")
-    with pytest.raises(releases.ReleaseError):
-        releases.rollback(d, 1, "张三", " ")
-    assert releases.rollback(d, 1, "张三", "回到基线") == doc1
-    assert [r["action"] for r in releases.list_releases(d)] == ["baseline", "promote", "rollback"] and releases.verify(d)["ok"]
+        releases.rollback(d, 1, "", " ")
+    assert releases.rollback(d, 1, "", "回到基线") == doc1
+    assert [r["action"] for r in releases.list_releases(d)] == ["baseline", "promote", "x", "rollback"] and releases.verify(d)["ok"]
     snap = d / "releases" / "0001.json"
     t = json.loads(snap.read_text("utf-8"))
     t["document"]["entries"].append({"id": "evil"})
     snap.write_text(json.dumps(t, ensure_ascii=False), "utf-8")
     assert not releases.verify(d)["ok"]
     with pytest.raises(releases.ReleaseError):
-        releases.rollback(d, 2, "张三", "不应成功")
+        releases.rollback(d, 2, "", "不应成功")
 
 
 def test_cli_promote_approve_rollback_roundtrip(monkeypatch, tmp_path):

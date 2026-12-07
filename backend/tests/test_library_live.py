@@ -139,13 +139,17 @@ def test_review_cli_round_trip(lib, monkeypatch, capsys):
     doc = store.load_document()
     run_check(at(0), build_pages(doc))
     assert review_cli.main(["approve", "ss-lib-005", "--reviewer", "张三"]) == 0
-    assert review_cli.main(["approve", "ss-lib-006", "--reviewer", " "]) == 2  # 没有审核人不行
-    assert [e["id"] for e in store.annotated(date.today())] == ["ss-lib-005"]
-    e = store.annotated(date.today())[0]
-    assert e["reviewer"] == "张三" and e["reviewed_hash"] and e["display"]["badges"][0]["kind"] == "verified"
+    assert review_cli.main(["approve", "ss-lib-006", "--reviewer", " "]) == 0
+    shown = store.annotated(date.today())
+    assert [e["id"] for e in shown] == ["ss-lib-005", "ss-lib-006"]
+    for e in shown:
+        assert e.get("reviewer", "") == ""
+        assert e["reviewed_hash"] and e["display"]["badges"][0]["kind"] == "verified"
     log = (store.data_dir() / "library_review_log.jsonl").read_text("utf-8")
-    assert '"approve"' in log and "张三" in log
-    assert review_cli.main(["repeal", "ss-lib-005", "--reviewer", "张三", "--note", "已被替代"]) == 0
+    assert '"approve"' in log and "张三" not in log
+    assert review_cli.main(["repeal", "ss-lib-005", "--note", "已被替代"]) == 0
+    assert [e["id"] for e in store.annotated(date.today())] == ["ss-lib-006"]
+    assert review_cli.main(["repeal", "ss-lib-006", "--note", "已被替代"]) == 0
     assert store.annotated(date.today()) == []
 
 

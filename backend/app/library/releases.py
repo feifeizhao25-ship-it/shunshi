@@ -38,12 +38,19 @@ def list_releases(base: Path) -> list[dict]:
     return _index(base)
 
 
-def record(base: Path, doc: dict, *, action: str, entry_id: str, reviewer: str, note: str = "", gate: Optional[dict] = None) -> dict:
-    if not (reviewer or "").strip():
-        raise ReleaseError("reviewer name is required")
+def configured_reviewer() -> str:
+    """审核人只从环境变量 LIBRARY_REVIEWER 读。默认空，不在代码里写姓名。"""
+    import os
+    return os.environ.get("LIBRARY_REVIEWER", "").strip()
+
+
+def record(base: Path, doc: dict, *, action: str, entry_id: str, reviewer: str = "", note: str = "", gate: Optional[dict] = None) -> dict:
+    # 调用方传入的姓名一律不用。只有主人配置了 LIBRARY_REVIEWER 才写入；否则留空，状态保持待审核。
+    name = configured_reviewer()
     idx = _index(base)
     version = (idx[-1]["version"] + 1) if idx else 1
-    rec = {"version": version, "at": datetime.now().astimezone().isoformat(timespec="seconds"), "action": action, "entry_id": entry_id, "reviewer": reviewer.strip(),
+    rec = {"version": version, "at": datetime.now().astimezone().isoformat(timespec="seconds"), "action": action, "entry_id": entry_id, "reviewer": name,
+           "review_status": "待审核",
            "note": note, "doc_sha256": _sha(doc), "prev_sha256": idx[-1]["sha256"] if idx else "0" * 64}
     if gate:
         rec["gate"] = {k: gate[k] for k in ("decision", "evidence", "safety") if k in gate}

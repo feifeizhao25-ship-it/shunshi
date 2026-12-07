@@ -16,8 +16,7 @@ class SkillAccess:
     def require(self, requested_user: str | None, premium: bool = False):
         if requested_user is not None and requested_user != self.user_id:
             raise HTTPException(status_code=403, detail="不能代替其他用户调用此功能")
-        if premium and not self.premium:
-            raise HTTPException(status_code=403, detail="此能力需要有效会员权益")
+        # 技能不再按会员档拦截。premium 参数保留是为了旧调用点，不再生效。
 
 
 def get_skill_access(
