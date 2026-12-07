@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 from app.library.content_expiry import (
     beijing_today,
@@ -31,3 +31,29 @@ def test_expired_items_drop_out_and_thirty_days_are_listed():
     report = weekly_expiry_report(items, today)
     assert [item["id"] for item in report["expired"]] == ["old"]
     assert [item["id"] for item in report["due_within_30_days"]] == ["soon"]
+
+
+def test_library_list_drops_entries_past_valid_until():
+    from app.library import store
+
+    document = {"entries": [
+        {
+            "id": "old",
+            "review_status": "已审核",
+            "status": "现行",
+            "last_verified_at": "2026-12-01",
+            "valid_until": "2026-12-01",
+            "category": "food",
+        },
+        {
+            "id": "keep",
+            "review_status": "已审核",
+            "status": "现行",
+            "last_verified_at": "2026-12-01",
+            "valid_until": "2027-06-01",
+            "category": "food",
+        },
+    ]}
+    shown = store.annotated(date(2026, 12, 7), document=document, state={"entries": {}}, preview=False)
+    assert [item["id"] for item in shown] == ["keep"]
+    assert shown[0]["expiry_state"] == "有效"
