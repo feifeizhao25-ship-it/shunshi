@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../data/network/api_client.dart';
 import '../../widgets/acupoint_diagram.dart';
 import '../../widgets/skeleton_loading.dart';
+import '../../widgets/empty_state.dart';
 
 /// 穴位保健页面
 class AcupressurePage extends StatefulWidget {
@@ -148,8 +149,7 @@ class _AcupressurePageState extends State<AcupressurePage> {
     }
     final filtered = _filteredAcupoints;
     if (filtered.isEmpty) {
-      return const Center(
-          child: Text('暂无内容', style: TextStyle(color: Colors.grey)));
+      return const EmptyNextStep();
     }
     return RefreshIndicator(
       onRefresh: _loadData,
