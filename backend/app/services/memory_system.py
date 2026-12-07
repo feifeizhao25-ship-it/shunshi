@@ -491,6 +491,20 @@ class MemorySystem:
         ).fetchall()
         return [dict(r) for r in rows]
 
+    def get_own_memory(self, memory_id: str, user_id: str) -> Optional[Dict[str, Any]]:
+        """单条详情。别人的记忆和找不到的记忆都返回空。"""
+        item = self._get_memory_by_id(memory_id)
+        if item is None or item.user_id != user_id:
+            return None
+        return {
+            "id": item.id,
+            "user_id": item.user_id,
+            "type": item.memory_type,
+            "content": item.content,
+            "created_at": item.created_at,
+            "updated_at": item.updated_at,
+        }
+
     def _ensure_retention_table(self):
         conn = get_db()
         conn.execute("CREATE TABLE IF NOT EXISTS memory_retention_settings (user_id TEXT PRIMARY KEY, retention_days INTEGER NOT NULL, updated_at TEXT)")

@@ -237,6 +237,14 @@ async def export_report(format: str = Query("pdf", description="pdf|docx|md"), u
         return Response(content=data, media_type="application/pdf", headers={"Content-Disposition": "attachment; filename=shunshi-report.pdf"})
     raise HTTPException(status_code=422, detail="format 仅支持 pdf|docx|md")
 
+@router.get("/{memory_id}")
+async def get_memory_detail(memory_id: str, user_id: str = Depends(current_user)):
+    """单条记忆详情。不是本人的返回 404。"""
+    row = memory_system.get_own_memory(memory_id, user_id)
+    if row is None:
+        raise HTTPException(status_code=404, detail="记忆不存在或无权查看")
+    return row
+
 @router.delete("/{memory_id}")
 async def delete_memory(
     memory_id: str,
