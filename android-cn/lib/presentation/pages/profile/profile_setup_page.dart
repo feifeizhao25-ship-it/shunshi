@@ -171,7 +171,7 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
     final client = ApiClient();
     if (chosen.isNotEmpty) {
       try {
-        await client.post('/api/v1/seasons/onboarding/complete', data: {
+        await client.post('/api/v1/shunshi/onboarding/complete', data: {
           'help_goal': chosen.join(' '),
         });
       } catch (_) {}
@@ -180,7 +180,7 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
     final label = _constitution.replaceAll('质', '');
     if (!known.contains(label)) return;
     try {
-      await client.post('/api/v1/seasons/profile/preferences', data: {'constitution': label});
+      await client.post('/api/v1/shunshi/profile/preferences', data: {'constitution': label});
     } catch (_) {}
   }
 

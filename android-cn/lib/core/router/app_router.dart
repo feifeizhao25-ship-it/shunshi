@@ -184,7 +184,7 @@ class AppRouter {
       GoRoute(path: '/meditation/focus', builder: (context, state) => const MeditationFocusPage()),
       GoRoute(path: '/growth', builder: (context, state) => const GrowthMilestonesPage()),
       GoRoute(path: '/library', builder: (context, state) => const WellnessLibraryPage()),
-      GoRoute(path: '/seasons', builder: (context, state) => const SeasonsPage()),
+      GoRoute(path: '/jieqi', builder: (context, state) => const SeasonsPage()),
       GoRoute(path: '/mood', builder: (context, state) => const MoodPage()),
       GoRoute(path: '/skills', builder: (context, state) => const SkillsPage()),
       GoRoute(path: '/body-type-essence', builder: (context, state) => const BodyTypeEssencePage()),

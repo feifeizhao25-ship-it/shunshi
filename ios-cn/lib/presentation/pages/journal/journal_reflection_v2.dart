@@ -22,7 +22,7 @@ class JournalReflectionV2 extends StatelessWidget {
               Row(children: [
                 const Icon(Icons.menu, color: Color(0xFF533afd)),
                 const Spacer(),
-                Text('SEASONS', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 18, fontWeight: FontWeight.w600, color: Color(0xFF533afd))),
+                Text('顺时', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 18, fontWeight: FontWeight.w600, color: Color(0xFF533afd))),
                 const Spacer(),
                 const SizedBox(width: 24),
               ]),
