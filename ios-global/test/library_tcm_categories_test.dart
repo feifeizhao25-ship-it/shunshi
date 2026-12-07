@@ -19,7 +19,8 @@ void main() {
     expect(find.text('Calm Touch'), findsNothing);
     expect(find.text('Seasonal Food'), findsOneWidget);
     expect(find.text('Warm Cups'), findsOneWidget);
-    expect(find.text('Easy Movement'), findsOneWidget);
+    expect(find.text('Move Outdoors'), findsOneWidget);
+    expect(find.text('Easy Movement'), findsNothing);
     expect(find.text('Light & Sleep'), findsOneWidget);
   });
 
