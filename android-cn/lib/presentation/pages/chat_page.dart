@@ -27,10 +27,8 @@ final String _baseUrl = normalizeApiBaseUrl(AppConfig.apiBaseUrl);
 /// 没有网络时的唯一提示：不生成、不缓存任何本地「健康建议」，输入原样保留。
 const _offlineChatNotice = '当前处于离线状态。离线状态不生成健康建议，输入已保留，请联网后重试。';
 
-/// 节气表没有这一天时，开场用的节气名。
-const chatOpeningTermFallback = '立夏';
-
 /// 对话开场。节气名随日期变，句子本身不变，也不写功效。
+/// 表里没有这一天时不另写一个节气名。
 class ChatOpening {
   const ChatOpening({required this.text, required this.cardTitle, required this.cardSubtitle});
 
@@ -39,10 +37,18 @@ class ChatOpening {
   final String cardSubtitle;
 }
 
-ChatOpening chatOpeningFor(String solarTerm) {
+ChatOpening chatOpeningFor(String? solarTerm) {
+  final term = solarTerm?.trim() ?? '';
+  if (term.isEmpty) {
+    return const ChatOpening(
+      text: '节气数据暂时没取到',
+      cardTitle: '当前节气未记录',
+      cardSubtitle: '连上之后再看今天的节气。',
+    );
+  }
   return ChatOpening(
-    text: '$solarTerm到了。按这个节气，把作息放慢一点就好。',
-    cardTitle: '当前：$solarTerm',
+    text: '$term到了。按这个节气，把作息放慢一点就好。',
+    cardTitle: '当前：$term',
     cardSubtitle: '按这个节气把作息放慢一点。',
   );
 }
@@ -126,7 +132,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
   String _userName = '';
   String _token = '';
   // 先用节气表（与后端同一份数据）给出当前节气，接口返回后再以接口为准
-  String _currentSolarTerm = currentSolarTermName() ?? chatOpeningTermFallback;
+  String _currentSolarTerm = currentSolarTermName() ?? '';
   String? _conversationId;
 
   @override
@@ -159,7 +165,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
         final data = res.data['data'] as Map<String, dynamic>;
         if (mounted)
           setState(() {
-            _currentSolarTerm = data['name']?.toString() ?? chatOpeningTermFallback;
+            _currentSolarTerm = data['name']?.toString() ?? currentSolarTermName() ?? '';
             // 节气说明里的「温补肾阳」一类句子不进开场白。开场只说季节，不说养生功效。
           });
       }

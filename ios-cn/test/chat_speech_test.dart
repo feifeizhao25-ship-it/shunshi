@@ -69,7 +69,7 @@ void main() {
     await tester.tap(find.byTooltip('朗读回复').first);
     await tester.pump();
     expect(playback.speaks, 1);
-    final opening = chatOpeningFor(currentSolarTermName() ?? chatOpeningTermFallback);
+    final opening = chatOpeningFor(currentSolarTermName() ?? '');
     expect(playback.lastText, speakableReply(opening.text, [opening.cardTitle, opening.cardSubtitle]));
     expect(find.byIcon(Icons.stop_circle), findsWidgets);
     await tester.tap(find.byTooltip('停止朗读').first);
