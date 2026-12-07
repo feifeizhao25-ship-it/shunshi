@@ -379,6 +379,29 @@ def score_card(card: dict, profile: Profile, activity: Activity, user_key: str, 
     return score, parts
 
 
+def without_recent_goal_cards(scored, profile: Profile, activity: Activity, day: date, window: int = 3):
+    """A goal card shown in the last few days stays out while another goal card can fill the board.
+
+    Same-day refreshes are unchanged: a card seen today has age 0 and is not recent.
+    If every matching goal card was shown inside the window, the original list is kept.
+    """
+    if not profile.goals:
+        return scored
+    recent = {cid for cid, seen_day in activity.seen if 0 < (day - seen_day).days <= window}
+    if not recent:
+        return scored
+
+    def matches(card: dict) -> bool:
+        return bool(set(card["goals"]) & set(profile.goals))
+
+    goal_rows = [row for row in scored if matches(row[1])]
+    fresh = [row for row in goal_rows if row[1]["id"] not in recent]
+    if not fresh:
+        return scored
+    drop = {row[1]["id"] for row in goal_rows if row[1]["id"] in recent}
+    return [row for row in scored if row[1]["id"] not in drop]
+
+
 def compose(profile: Profile, activity: Activity, user_key: str, now: datetime, daytype: str = "weekday",
             extra_cards: Iterable[dict] = (), limit: int = 4) -> dict:
     """Pure function: same inputs, same board. ``extra_cards`` are already-built anchor cards (solar term, holiday)."""
@@ -415,6 +438,7 @@ def compose(profile: Profile, activity: Activity, user_key: str, now: datetime, 
         s, parts = score_card(card, profile, activity, user_key, day, bucket, daytype, recent_cats)
         scored.append((s, card, parts))
     scored.sort(key=lambda t: (-t[0], t[1]["id"]))
+    scored = without_recent_goal_cards(scored, profile, activity, day)
 
     picked, cats = [], set()
 
