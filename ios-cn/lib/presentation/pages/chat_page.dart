@@ -11,6 +11,7 @@ import '../../data/services/web_speech.dart';
 import '../../design_system/theme.dart';
 import '../../design_system/theme_helper.dart';
 import '../widgets/feedback_sheet.dart';
+import 'chat/ai_identity_mark.dart';
 import 'chat/chat_models.dart';
 import 'chat/chat_history_store.dart';
 import 'chat/chat_membership.dart';
@@ -832,8 +833,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
                         color: ink,
                       ),
                     ),
-                    Text(
-                      'AI 生成',
+                    AiIdentityMark(
                       style: TextStyle(
                         fontFamily: ShunShiTypography.sansFamily,
                         fontSize: 12,
