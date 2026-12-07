@@ -27,7 +27,7 @@ class _GlobalSearchPageState extends State<GlobalSearchPage> {
     ('Tea', 'tea'),
     ('Exercise', 'exercise'),
     ('Herbal Diet', 'recipe'),
-    ('Meridian', 'meridian'),
+    ('daily rhythm', 'meridian'),
     ('Acupressure', 'acupoint'),
   ];
 
@@ -247,7 +247,7 @@ class _GlobalSearchPageState extends State<GlobalSearchPage> {
     };
     final labels = {
       'diet': 'Diet', 'tea': 'Tea', 'exercise': 'Exercise',
-      'recipe': 'Herbal Diet', 'herb': 'Herbs', 'meridian': 'Meridian',
+      'recipe': 'Herbal Diet', 'herb': 'Herbs', 'meridian': 'daily rhythm',
       'acupoint': 'Acupressure', 'acupressure': 'Acupressure',
     };
     final color = colors[type] ?? Colors.grey;

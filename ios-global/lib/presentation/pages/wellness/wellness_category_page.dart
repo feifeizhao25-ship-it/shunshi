@@ -13,7 +13,7 @@ class WellnessCategoryPage extends StatelessWidget {
     'constitution': _Meta(Icons.favorite_rounded, 'Constitution care', 'Learn the nine constitutions and care for yourself accordingly'),
     'food_therapy': _Meta(Icons.restaurant_menu, 'Seasonal recipes', 'Eat with the seasons'),
     'tea': _Meta(Icons.emoji_food_beverage, 'Wellness teas', 'Nourish the heart with tea and moisten dryness'),
-    'acupressure': _Meta(Icons.accessibility_new, 'Meridians & acupoints', 'Open the meridians, stay strong'),
+    'acupressure': _Meta(Icons.accessibility_new, 'Stretches', 'Short stretches you can do at home'),
     'exercise': _Meta(Icons.self_improvement, 'Traditional practices', 'Balance movement and stillness, inside and out'),
     'sleep': _Meta(Icons.headphones, 'Sleep audio', 'Guided audio to relax before bed'),
   };
@@ -48,7 +48,7 @@ class WellnessCategoryPage extends StatelessWidget {
     ],
     'acupressure': [
       _Item('Hegu (LI4)', 'On the back of the hand, in the web between thumb and index finger. Calms and relieves pain, opens the channels.', 'Press with the thumb for 3–5 minutes with moderate pressure. May ease headaches and toothache.'),
-      _Item('Zusanli (ST36)', 'Four finger-widths below the outer knee eye. Regulates the spleen and stomach and tonifies qi.', 'Press for 5 minutes a day to support immunity and digestion.'),
+      _Item('Zusanli (ST36)', 'Four finger-widths below the outer knee eye. Regulates the spleen and stomach and tonifies qi.', 'Press for 5 minutes a day to support everyday energy and digestion.'),
       _Item('Sanyinjiao (SP6)', 'Four finger-widths above the inner ankle bone. Supports the spleen, nourishes blood, balances liver and kidney.', 'Press with the thumb for 3–5 minutes; especially helpful for women\'s health.'),
       _Item('Yongquan (KI1)', 'In the hollow at the front of the sole. Draws fire downward and nourishes yin and kidneys.', 'Rub Yongquan 100 times before bed to help sleep.'),
       _Item('Taichong (LV3)', 'On the top of the foot between the first and second toes. Soothes the liver and clears liver heat.', 'Press for 3–5 minutes; useful when you feel irritable.'),

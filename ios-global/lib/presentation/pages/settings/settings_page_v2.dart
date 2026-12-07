@@ -119,7 +119,7 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
                 child: Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(color: AppColors.primary(context).withOpacity(0.06), borderRadius: BorderRadius.circular(10)),
-                  child: Text('Preview: it\'s 3–5 a.m. · Lung meridian time\nMorning breathing practice', style: TextStyle(fontSize: 18, color: AppColors.primary(context), fontWeight: FontWeight.w500)),
+                  child: Text('Preview: it\'s 3–5 a.m. · Lung daily rhythm time\nMorning breathing practice', style: TextStyle(fontSize: 18, color: AppColors.primary(context), fontWeight: FontWeight.w500)),
                 ),
               ),
             ]),

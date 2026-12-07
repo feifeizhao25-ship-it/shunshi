@@ -453,7 +453,7 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
               ),
             );
           }),
-          // Center meridian icon
+          // Center daily rhythm icon
           Center(
             child: Icon(
               sc.icon,

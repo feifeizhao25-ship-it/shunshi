@@ -1,7 +1,7 @@
 /// Time-of-day wellness content for the international apps.
 ///
 /// Replaces the traditional Chinese two-hour (shichen) clock that used to head the home screen
-/// ("Shen · Bladder Meridian Active"): international users get plain parts of the day with
+/// ("Shen · Bladder daily rhythm Active"): international users get plain parts of the day with
 /// everyday wellness suggestions. Purely local, no network, no medical claims.
 library;
 

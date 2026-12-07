@@ -198,7 +198,7 @@ class AppLocalizations {
       'wellness_report': 'Wellness Report',
       'wellness_myth': 'Myth Buster',
       'acupoint_title': 'Acupressure Points',
-      'meridian_title': 'Meridians',
+      'meridian_title': 'daily rhythm',
 
       // Onboarding
       'onboarding_welcome': 'Welcome to SEASONS',
@@ -249,7 +249,7 @@ class AppLocalizations {
       'home_ai_assistant': 'SEASONS AI Assistant',
       'home_reminder': 'SEASONS Reminder',
       'home_view_wellness_chart': 'View Full ShiChen Wellness Chart',
-      'home_meridian_active': 'Meridian Active',
+      'home_meridian_active': 'Time of day',
 
       // Profile (additional)
       'profile_brand': 'SEASONS',
@@ -534,7 +534,7 @@ class AppLocalizations {
       'home_log_water_intake': 'Log Water Intake →',
       'home_make_a_warm_drink_tonight': 'Make a warm drink tonight',
       'home_meditationqigong': 'MeditationQigong →',
-      'home_meridian_clearing': 'Meridian Clearing',
+      'home_meridian_clearing': 'Easy movement',
       'home_mood': 'Mood',
       'home_mountain_streams_bamboo': 'Mountain Streams & Bamboo',
       'home_movement_practice': 'Movement Practice',
@@ -591,7 +591,7 @@ class AppLocalizations {
       'journal_write_your_reflection': 'Write your reflection...',
       'library_no_content_found_for_this_filter': 'No content found for this filter',
       'meridian_massage_steps': 'Massage Steps',
-      'meridian_meridian_overview': 'Meridian Overview',
+      'meridian_meridian_overview': 'Overview',
       'meridian_where_there_is_flow_there_is_no_pain': '"Where there is flow, there is no pain."',
       'movement_gentle_flow_ritual': 'Gentle Flow Ritual',
       'movement_late_summer_transition': 'Late Summer Transition',
@@ -865,7 +865,7 @@ class AppLocalizations {
       'solar_term_detail_share_link_copied': 'Share link copied',
       'boundaries_the_following_are_outside_our': 'The following are outside our scope and may pose health risks',
       'wellness_home_spring_wellness_start_with_liver': 'Spring Wellness: Start with Liver Qi',
-      'wellness_home_baduanjin_awaken_your_meridian_energy': 'Baduanjin: Awaken Your Meridian Energy',
+      'wellness_home_baduanjin_awaken_your_meridian_energy': 'Baduanjin: a short morning sequence',
       'wellness_home_five_flavors_five_organs_balance': 'Five Flavors, Five Organs: Balance Your Diet',
       'wellness_home_search_wellness_plans_seasonal_recipes': 'Search wellness plans, seasonal recipes...',
     },

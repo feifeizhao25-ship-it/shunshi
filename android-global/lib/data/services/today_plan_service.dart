@@ -284,7 +284,7 @@ class TodayPlanService {
         const FollowUpTask(
           id: '1',
           title: 'Drink Warm Water',
-          description: 'Helps detoxify the body',
+          description: 'Helps feel lighter the body',
           status: TaskStatus.pending,
           priority: TaskPriority.normal,
           category: 'health',

@@ -68,7 +68,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
   }
 
   String _typeLabel(String? type) {
-    const labels = {'diet': 'Food Therapy', 'tea': 'Herbal Tea', 'recipe': 'Recipes', 'herb': 'Formula', 'meridian': 'Meridian', 'exercise': 'Qigong', 'acupoint': 'Acupressure', 'sleep': 'Calm Mind', 'emotion': 'Emotional'};
+    const labels = {'diet': 'Food Therapy', 'tea': 'Herbal Tea', 'recipe': 'Recipes', 'herb': 'Formula', 'meridian': 'daily rhythm', 'exercise': 'Qigong', 'acupoint': 'Acupressure', 'sleep': 'Calm Mind', 'emotion': 'Emotional'};
     return labels[type] ?? 'Wellness';
   }
 

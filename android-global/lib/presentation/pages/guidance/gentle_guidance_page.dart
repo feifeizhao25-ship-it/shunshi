@@ -72,7 +72,7 @@ class GentleGuidancePage extends StatelessWidget {
               iconBg: const Color(0xFF22C55E).withValues(alpha: 0.1),
               title: AppLocalizations.of(context).t('guidance_seasonal_tip'),
               time: '2h ago',
-              description: 'Time for bitter greens. Dandelion and arugula will support your liver\'s natural detoxification this afternoon.',
+              description: 'Time for bitter greens. Dandelion and arugula will support your liver\'s natural a lighter afternoon this afternoon.',
               cta: null,
             ),
             const SizedBox(height: 16),

@@ -320,7 +320,7 @@ class _ExerciseDetailPageState extends State<ExerciseDetailPage>
                   _infoCard(
                     'TCM Theory',
                     'The Spleen-Stomach is the foundation of postnatal life, the source of Qi and Blood production. When one arm raises, one side of the abdominal cavity stretches while the other compresses, '
-                    'creating a massage effect on the Spleen-Stomach. This movement directly stimulates the Taiyin Spleen and Yangming Stomach meridian pathways.',
+                    'creating a massage effect on the Spleen-Stomach. This movement directly stimulates the Taiyin Spleen and Yangming Stomach daily rhythm pathways.',
                     AppColors.primary(context),
                   ),
                   const SizedBox(height: 12),
