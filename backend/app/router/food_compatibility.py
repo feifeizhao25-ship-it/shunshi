@@ -77,7 +77,7 @@ async def check_compatibility(request: CompatibilityCheckRequest):
             "compatible": None,
             "is_compatible": None,
             "requires_caution": None,
-            "message": f"未发现{request.food_a}与{request.food_b}的已审核条件性风险；这不等于证明组合绝对安全。",
+            "message": f"未发现{request.food_a}与{request.food_b}的已记录条件性风险；这不等于证明组合绝对安全。",
             "disclaimer": "请结合过敏、疾病、用药、食物新鲜度和摄入量判断；出现不适请及时就医。"
         }
     }
