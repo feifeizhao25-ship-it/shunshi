@@ -71,7 +71,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
         livingTitle: 'Regular Routine',
         livingDesc: 'Follow sunrise and sunset to adjust your schedule.',
         exerciseTitle: 'Traditional Practice',
-        exerciseDesc: 'Moderate exercise to unblock meridians.',
+        exerciseDesc: 'Moderate exercise to unblock daily rhythm.',
         meditationTitle: '$termName · Calm Mind Guidance',
         meditationDesc: 'Listen to nature\'s sounds, feel the rhythm of the solar term.',
         meditationDuration: '10:00 MIN',

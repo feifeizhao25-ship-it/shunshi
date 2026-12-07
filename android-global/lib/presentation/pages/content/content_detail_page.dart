@@ -279,7 +279,7 @@ class _ContentDetailPageState extends State<ContentDetailPage> {
       case 'tea': return 'Herbal Tea';
       case 'recipe': return 'Recipe';
       case 'herb': return 'Formula';
-      case 'meridian': return 'Meridian';
+      case 'meridian': return 'daily rhythm';
       case 'exercise': return 'Qigong';
       case 'acupoint': return 'Acupoint';
       case 'emotion': return 'Emotion';

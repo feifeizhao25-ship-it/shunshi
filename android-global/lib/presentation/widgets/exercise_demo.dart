@@ -50,7 +50,7 @@ const List<_BaDuanJinStep> _kSteps = [
   ),
   _BaDuanJinStep(
     name: 'Touch Toes to Strengthen Kidneys',
-    description: 'Bend forward to strengthen Kidneys and Bladder meridian',
+    description: 'Bend forward to strengthen Kidneys and Bladder daily rhythm',
     icon: Icons.accessibility_new,
     duration: '30s',
   ),

@@ -97,7 +97,7 @@ class _MoodPageState extends State<MoodPage> {
       'title': 'Take a Good Rest',
       'description': 'Fatigue is your body signaling for help. TCM attributes tiredness to Qi-blood deficiency or Spleen weakness with dampness. Proper rest and nourishment restore vitality.',
       'tips': [
-        {'title': 'Brief Nap', 'desc': 'Rest 15-20 minutes during Wu hour (11am-1pm). TCM considers this the Heart meridian peak — rest now best nourishes Heart Spirit'},
+        {'title': 'Brief Nap', 'desc': 'Rest 15-20 minutes during Wu hour (11am-1pm). TCM considers this the Heart daily rhythm peak — rest now best nourishes Heart Spirit'},
         {'title': 'Acupressure: Zusanli', 'desc': 'Press below the kneecap, four finger-widths down on the outer side for 5-10 minutes. Zusanli is the "longevity point" that tonifies Qi and blood'},
         {'title': 'Goji & Astragalus Tea', 'desc': 'Brew Astragalus 10g and Goji berries 10g as tea. It tonifies Qi and nourishes blood — ideal for fatigue and low energy'},
         {'title': 'Gentle Stretching', 'desc': 'Do 5-10 minutes of simple stretches for neck, shoulders, and back. It promotes Qi-blood circulation and relieves muscle tension'},

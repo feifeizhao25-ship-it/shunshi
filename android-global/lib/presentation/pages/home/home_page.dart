@@ -181,7 +181,7 @@ class _HomePageState extends State<HomePage> {
                     const SizedBox(width: 8),
                     Text(sc['time']!, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context))),
                     const SizedBox(width: 12),
-                    Text('${sc['organ']} Meridian · ${sc['element']}', style: TextStyle(fontSize: 14, color: AppColors.textSecondary(context))),
+                    Text('${sc['organ']} daily rhythm · ${sc['element']}', style: TextStyle(fontSize: 14, color: AppColors.textSecondary(context))),
                   ],
                 ),
               ),
@@ -288,7 +288,7 @@ class _HomePageState extends State<HomePage> {
               else
                 Row(
                   children: [
-                    Expanded(child: GestureDetector(onTap: () => context.push('/wellness-category/tea'), child: _actionCard('Stay Hydrated', 'Warm water supports kidney meridian', Icons.water_drop_rounded))),
+                    Expanded(child: GestureDetector(onTap: () => context.push('/wellness-category/tea'), child: _actionCard('Stay Hydrated', 'Warm water supports kidney daily rhythm', Icons.water_drop_rounded))),
                     const SizedBox(width: 12),
                     Expanded(child: GestureDetector(onTap: () => context.push('/exercise-detail'), child: _actionCard('Foot Reflexology', 'Tap Yongquan point to ground energy', Icons.pan_tool_rounded))),
                   ],
