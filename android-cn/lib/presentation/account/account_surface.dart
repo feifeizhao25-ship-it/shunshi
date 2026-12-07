@@ -72,7 +72,7 @@ bool needsGeneratedName(String? name) {
       value == '顺时用户' ||
       value == '游客' ||
       value == '顺时小朋友' ||
-      value == 'ShunShi AI';
+      value == 'ShunShi AI'; // zh-gate:allow 只识别旧的英文默认名，界面改成顺时用户
 }
 
 String accountName({required bool loggedIn, String? nickname, String? defaultSuffix}) {
