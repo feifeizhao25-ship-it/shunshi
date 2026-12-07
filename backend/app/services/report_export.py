@@ -91,8 +91,12 @@ def build_pdf(user_id: str, memories: list) -> bytes:
     if not font_path:
         raise RuntimeError("服务器未找到中文字体 (可设置 SHUNSHI_REPORT_FONT), 无法生成中文 PDF")
     pdfmetrics.registerFont(TTFont("ShunShiCJK", font_path, subfontIndex=0))
+    from app.aigc import implicit_file_properties
+    props = dict(implicit_file_properties())
     buf = io.BytesIO()
     c = canvas.Canvas(buf, pagesize=A4)
+    c.setKeywords(f"AIGC={props['AIGC']}")
+    c.setSubject(props["Label"])
     c.setFont("ShunShiCJK", 13)
     y = A4[1] - 56
     for line in _report_lines(user_id, memories):
