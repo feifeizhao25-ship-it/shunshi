@@ -118,6 +118,10 @@ class SkillDefinition:
         is_premium: 是否会员专属
         cooldown_hours: 冷却时间（小时）
         dependencies: 依赖的其他 skill_id 列表
+        sources: 来源。空列表就不能对外。
+        method: 方法。空字符串就不能对外。
+        valid_until: 有效期，YYYY-MM-DD。过期就不能对外。
+        reviewer: 审核人。留空时对外记录不写这一项。
     """
     skill_id: str
     category: str
@@ -133,6 +137,10 @@ class SkillDefinition:
     is_premium: bool = False
     cooldown_hours: int = 0
     dependencies: List[str] = field(default_factory=list)
+    sources: List[str] = field(default_factory=list)
+    method: str = ""
+    valid_until: str = ""
+    reviewer: str = ""
 
     def to_dict(self) -> Dict[str, Any]:
         """序列化为字典"""
@@ -151,6 +159,21 @@ class SkillDefinition:
             "is_premium": self.is_premium,
             "cooldown_hours": self.cooldown_hours,
             "dependencies": self.dependencies,
+            "sources": self.sources,
+            "method": self.method,
+            "valid_until": self.valid_until,
+            "reviewer": self.reviewer,
+        }
+
+    def release_meta(self) -> Dict[str, Any]:
+        return {
+            "sources": list(self.sources),
+            "method": self.method,
+            "version": self.version,
+            "valid_until": self.valid_until,
+            "reviewer": self.reviewer,
+            "category": self.category,
+            "tags": list(self.tags),
         }
 
 
@@ -1405,6 +1428,12 @@ class SkillRegistry:
     def all_skills(self) -> List[SkillDefinition]:
         """获取所有 Skill 列表"""
         return list(self._skills.values())
+
+    def released(self, market: str = "cn"):
+        """能对外的技能。没有来源、方法或版本的不在这里。国际市场也不放穴位。"""
+        from app.skills.skill_release import visible_for_market
+
+        return [s for s in self._skills.values() if visible_for_market(s.release_meta(), market)]
 
     def to_dict_list(self, skills: Optional[List[SkillDefinition]] = None) -> List[Dict]:
         """将 Skill 列表转换为字典列表"""

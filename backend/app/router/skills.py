@@ -20,6 +20,7 @@ from fastapi import APIRouter, HTTPException, Query, Depends
 from pydantic import BaseModel, Field, field_validator
 
 from ..skills.skill_registry import skill_registry
+from ..skills.skill_release import public_record, visible_for_market
 from ..skills.orchestrator import SkillOrchestrator, SkillExecutionResult
 
 from ..skill_access import SkillAccess, get_skill_access
@@ -250,19 +251,30 @@ async def list_practices(locale: RequestLocale = Depends(request_locale)):
     中文请求得到注册表里的中文名称与说明。
     """
     items = []
+    market = "intl" if locale.lang == "en" else "cn"
     for p in _PRACTICES:
         skill = skill_registry.get(p["skill_id"])
         if skill is None:
             continue
+        meta = skill.release_meta()
+        for key in ("sources", "method", "version", "valid_until", "reviewer"):
+            if p.get(key):
+                meta[key] = p[key]
+        if not visible_for_market(meta, market):
+            continue
         english = locale.lang == "en"
-        items.append({
+        item = {
             "id": p["id"],
             "skill_id": skill.skill_id,
             "name": p["en_name"] if english else skill.name,
             "description": p["en_description"] if english else skill.description,
             "category": skill.category,
             "is_premium": skill.is_premium,
-        })
+        }
+        note = public_record(meta, market).get("culture_note")
+        if note:
+            item["culture_note"] = note
+        items.append(item)
     return {"skills": items, "count": len(items), "locale": "en" if locale.lang != "zh" else "zh"}
 
 

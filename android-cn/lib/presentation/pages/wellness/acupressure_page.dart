@@ -90,7 +90,13 @@ class _AcupressurePageState extends State<AcupressurePage> {
         leading: CnBackButton(
             icon: const Icon(Icons.arrow_back_ios, size: 20),
             onPressed: () => safePop(context)),
-        title: const Text('穴位保健'),
+        title: const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('穴位保健'),
+            Text('文化参考，不是诊疗', key: Key('acupoint-culture-note'), style: TextStyle(fontSize: 12)),
+          ],
+        ),
         backgroundColor: Colors.purple[50],
       ),
       body: Column(
