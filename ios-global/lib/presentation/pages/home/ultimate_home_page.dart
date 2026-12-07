@@ -407,6 +407,8 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
           label: _solarTermInfo,
           color: ShunShiColors.secondary,
         ),
+        const SizedBox(height: 8),
+        const Text('Live with the seasons', key: Key('live-with-the-seasons')),
         const SizedBox(height: 12),
         TodayVoiceBar(
           spokenText: '$timeDisplay. ${sc.name}. ${sc.focus}. $_solarTermInfo. ${sc.wellnessPrinciple}',
