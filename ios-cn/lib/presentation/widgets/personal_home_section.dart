@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../data/services/tts_player_service.dart';
+
 /// Per-user personalised home block.
 ///
 /// One widget for every app of both products. It only draws what the backend sends:
@@ -48,6 +50,9 @@ class PersonalHomeStrings {
     required this.recallLabel,
     this.markDone = '',
     this.markedDone = '',
+    this.whatLabel = '',
+    this.howLabel = '',
+    this.speakLabel = '',
   });
 
   final String heading;
@@ -87,6 +92,18 @@ class PersonalHomeStrings {
   final String Function(String date) weekNone;
   final String recallDismiss;
   final String recallLabel;
+
+  /// 卡片三层：做什么、怎么做、朗读。空串时不额外占一行。
+  final String whatLabel;
+  final String howLabel;
+  final String speakLabel;
+}
+
+/// 卡片标题「做什么」最多 15 个字。多出来的不显示，不另编一句。
+String cardWhatLine(String title) {
+  final value = title.trim();
+  if (value.length <= 15) return value;
+  return value.substring(0, 15);
 }
 
 /// What the screen needs from the network; the page supplies the real calls, tests supply fakes.
@@ -292,6 +309,7 @@ class _PersonalHomeSectionState extends State<PersonalHomeSection> {
   @override
   void dispose() {
     widget.auth?.removeListener(_onAuthChanged);
+    _speech?.dispose();
     super.dispose();
   }
 
@@ -350,6 +368,14 @@ class _PersonalHomeSectionState extends State<PersonalHomeSection> {
       ),
     );
     if (ok == true) await _toggle(false);
+  }
+
+  TtsPlayerService? _speech;
+
+  Future<void> _speakCard(PersonalHomeCard card) async {
+    final parts = [cardWhatLine(card.title), if (card.body.isNotEmpty) card.body, if (card.reason.isNotEmpty) card.reason];
+    _speech ??= TtsPlayerService();
+    await SpeechToggle(_speech!).toggle(card.id, parts.join('。'));
   }
 
   Future<void> _completeCard(PersonalHomeCard card) async {
@@ -500,6 +526,7 @@ class _PersonalHomeSectionState extends State<PersonalHomeSection> {
             onTap: widget.onOpen == null || d.cards[i].href == null ? null : () => widget.onOpen!(d.cards[i]),
             onDismiss: d.enabled ? () => _hideCard(d.cards[i].id) : null,
             onDone: widget.api.complete == null || _t.markDone.isEmpty || _saving ? null : () => _completeCard(d.cards[i]),
+            onSpeak: _t.speakLabel.isEmpty ? null : () => _speakCard(d.cards[i]),
           ),
           const SizedBox(height: 8),
         ],
@@ -667,13 +694,14 @@ IconData _iconFor(String kind) {
 }
 
 class _CardTile extends StatelessWidget {
-  const _CardTile({required this.card, required this.strings, required this.featured, this.onTap, this.onDismiss, this.onDone});
+  const _CardTile({required this.card, required this.strings, required this.featured, this.onTap, this.onDismiss, this.onDone, this.onSpeak});
   final PersonalHomeCard card;
   final PersonalHomeStrings strings;
   final bool featured;
   final VoidCallback? onTap;
   final VoidCallback? onDismiss;
   final VoidCallback? onDone;
+  final VoidCallback? onSpeak;
 
   @override
   Widget build(BuildContext context) {
@@ -697,9 +725,13 @@ class _CardTile extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(card.title, maxLines: 3, overflow: TextOverflow.ellipsis, style: text.bodyLarge?.copyWith(fontFamily: 'NotoSansSC', fontWeight: FontWeight.w600, height: 1.3, color: scheme.onSurface)),
+            if (strings.whatLabel.isNotEmpty)
+              Text(strings.whatLabel, style: text.labelSmall?.copyWith(fontFamily: 'NotoSansSC', color: scheme.onSurfaceVariant)),
+            Text(cardWhatLine(card.title), maxLines: 2, overflow: TextOverflow.ellipsis, style: text.bodyLarge?.copyWith(fontFamily: 'NotoSansSC', fontWeight: FontWeight.w600, height: 1.3, color: scheme.onSurface)),
             if (card.body.isNotEmpty) ...[
               const SizedBox(height: 3),
+              if (strings.howLabel.isNotEmpty)
+                Text(strings.howLabel, style: text.labelSmall?.copyWith(fontFamily: 'NotoSansSC', color: scheme.onSurfaceVariant)),
               Text(card.body, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
             ],
             if (card.minutes != null) ...[
@@ -756,6 +788,13 @@ class _CardTile extends StatelessWidget {
               onPressed: onDismiss,
               style: TextButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 8)),
               child: Text(strings.notRecommend),
+            ),
+          if (onSpeak != null && strings.speakLabel.isNotEmpty)
+            TextButton(
+              key: Key('personal-home-speak-${card.id}'),
+              onPressed: onSpeak,
+              style: TextButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 8)),
+              child: Text(strings.speakLabel),
             ),
         ]),
       ],
