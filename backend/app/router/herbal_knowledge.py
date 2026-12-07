@@ -111,13 +111,21 @@ HERBS = {
 @router.get("/list", summary="中药材列表")
 async def list_herbs(
     category: Optional[str] = Query(None, description="药材分类"),
-    nature: Optional[str] = Query(None, description="药性筛选")
+    nature: Optional[str] = Query(None, description="药性筛选"),
+    audience: Optional[str] = Query(None, description="哺乳时不展示麦冬、地黄"),
 ):
-    items = list(HERBS.values())
-    if category:
-        items = [h for h in items if h["category"] == category]
-    if nature:
-        items = [h for h in items if nature in h["nature"]]
+    from app.food_homology import herb_for_audience
+
+    breastfeeding = bool(audience and "哺乳" in audience)
+    items = []
+    for herb in HERBS.values():
+        if category and herb["category"] != category:
+            continue
+        if nature and nature not in herb["nature"]:
+            continue
+        shown = herb_for_audience(herb, breastfeeding=breastfeeding)
+        if shown is not None:
+            items.append(shown)
     return {"success": True, "data": {"herbs": items, "total": len(items)}}
 
 
