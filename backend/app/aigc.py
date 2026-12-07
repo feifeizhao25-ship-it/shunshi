@@ -23,6 +23,11 @@ def ai_disclosure() -> dict[str, Any]:
     }
 
 
+def implicit_file_properties() -> list[tuple[str, str]]:
+    """写进导出文件的隐式标识。界面上的「AI 生成」仍由 ai_disclosure 给出。"""
+    return [("AIGC", "1"), ("Label", AI_LABEL)]
+
+
 # 音频没有可见的面，用响应头做隐式标识（可见的「AI 生成」由客户端在播放界面展示）。
 AI_HEADERS = {"X-AI-Generated": "true"}
 
