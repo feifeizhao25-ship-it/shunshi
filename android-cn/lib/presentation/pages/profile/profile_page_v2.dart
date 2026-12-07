@@ -10,6 +10,7 @@ import '../../../data/network/api_client.dart';
 import '../../../data/storage/local_session.dart';
 import '../../../data/network/progress_api.dart';
 import '../../account/account_surface.dart';
+import '../../account/settings_account.dart';
 import '../../widgets/status_bar_area.dart';
 
 class ProfilePageV2 extends StatefulWidget {
@@ -20,9 +21,9 @@ class ProfilePageV2 extends StatefulWidget {
 }
 
 class _ProfilePageV2State extends State<ProfilePageV2> {
-  int _favoriteCount = 0;
-  int _wellnessDays = 0;
-  int _points = 0;
+  int? _favoriteCount;
+  int? _points;
+  bool? _membershipActive;
   bool _loggedIn = false;
   String _userName = '';
   int _checkinDays = 0;
@@ -52,14 +53,13 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
       // Favorites count
       final favResp = results[0];
       if (favResp.data?['success'] == true) {
-        final total = favResp.data['data']?['total'] ?? 0;
-        if (mounted) setState(() => _favoriteCount = total);
+        final total = favResp.data['data']?['total'];
+        if (total is int && mounted) setState(() => _favoriteCount = total);
       }
       // 打卡 / 积分（服务端 gamification，不是本地拼的）
       final p = UserProgress.fromBody(results[1].data);
       if (p != null && mounted) {
         setState(() {
-          _wellnessDays = p.totalCheckinDays;
           _points = p.points;
           // 「已记下 N 天」取服务端的连续天数 streakDays（日记、首页「做完了」都算），不再读本机的 checkin_days。
           _checkinDays = p.streakDays;
@@ -67,6 +67,12 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
         });
       }
     } catch (_) {}
+    if (loggedIn) {
+      try {
+        final active = await readMembershipStatus();
+        if (mounted) setState(() => _membershipActive = active);
+      } catch (_) {}
+    }
     await _loadLocalProfile(prefs);
   }
 
@@ -314,11 +320,16 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
                 child: _loggedIn
                     ? Row(
                         children: [
-                          _buildStat(context, '养生天数', '$_wellnessDays', isDark),
+                          _buildStat(context, '积分', profileStatLine(_points), isDark),
                           _buildStatDivider(isDark),
-                          _buildStat(context, '积分', '$_points', isDark),
+                          _buildStat(context, '收藏', profileStatLine(_favoriteCount), isDark),
                           _buildStatDivider(isDark),
-                          _buildStat(context, '收藏数', '$_favoriteCount', isDark),
+                          _buildStat(
+                            context,
+                            '订阅',
+                            membershipLabel(loggedIn: true, active: _membershipActive),
+                            isDark,
+                          ),
                         ],
                       )
                     : Padding(
