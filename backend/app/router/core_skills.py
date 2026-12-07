@@ -27,6 +27,7 @@ from ..skills.core_skills import (
 from ..skill_access import SkillAccess, get_skill_access
 
 from ..aigc import AI_IDENTITY_NOTICE, AI_LABEL
+from app.scene_matrix import INTENT_SKILL_MAP, classify_intent as _classify_intent
 
 router = APIRouter(prefix="/api/v1/core-skills", tags=["核心 Skills"])
 
@@ -77,45 +78,7 @@ class CoreSkillListResponse(BaseModel):
     skills: List[CoreSkillListItem]
 
 
-# ==================== 意图 → Skill 路由规则 ====================
-
-INTENT_SKILL_MAP = [
-    # (关键词列表, Skill 名称, 置信度阈值)
-    (["今天怎么样", "今日计划", "今天怎么安排", "今日节律"], "DailyRhythmPlan", 0.7),
-    (["睡不着", "失眠", "睡前", "睡觉", "入睡"], "SleepWindDown", 0.8),
-    (["肩膀酸", "眼睛累", "上班累", "办公室", "久坐", "脖子僵"], "OfficeMicroBreak", 0.7),
-    (["心情不好", "烦", "压力大", "焦虑", "难过", "郁闷", "累"], "MoodFirstAid", 0.7),
-    (["节气", "立春", "惊蛰", "春分", "清明", "谷雨", "立夏", "小满", "芒种", "夏至", "小暑", "大暑", "立秋", "处暑", "白露", "秋分", "寒露", "霜降", "立冬", "小雪", "大雪", "冬至", "小寒", "大寒"], "SolarTermGuide", 0.9),
-    (["体质", "我是什么体质", "气虚", "阳虚", "阴虚", "痰湿", "湿热", "血瘀", "气郁", "特禀"], "BodyConstitutionLite", 0.8),
-    (["吃什么", "食疗", "茶饮", "喝什么", "养生茶", "药膳"], "FoodTeaRecommender", 0.7),
-    (["穴位", "按揉", "按摩", "按哪里", "酸痛", "不舒服"], "AcupressureRoutineLite", 0.7),
-    (["最近怎么样", "上次", "跟进", "后来", "怎么样了"], "FollowUpGenerator", 0.6),
-    (["家人", "父母", "爸妈", "老公", "老婆", "孩子", "家庭"], "FamilyCareDigest", 0.7),
-]
-
-
-def _classify_intent(message: str) -> tuple[str, float]:
-    """
-    简单意图分类（基于关键词匹配）
-    
-    Returns:
-        (skill_name, confidence)
-    """
-    message_lower = message.lower()
-    
-    best_skill = "DailyRhythmPlan"
-    best_confidence = 0.0
-    
-    for keywords, skill, threshold in INTENT_SKILL_MAP:
-        match_count = sum(1 for kw in keywords if kw in message_lower)
-        if match_count > 0:
-            confidence = min(threshold + (match_count - 1) * 0.05, 1.0)
-            if confidence >= threshold and confidence > best_confidence:
-                best_skill = skill
-                best_confidence = confidence
-    
-    return best_skill, best_confidence
-
+# 意图路由在 app.scene_matrix。INTENT_SKILL_MAP 与 _classify_intent 仍从这里导出。
 
 PREMIUM_CORE_SKILLS = {"BodyConstitutionLite", "FoodTeaRecommender", "FamilyCareDigest"}
 VALID_CORE_SKILLS = {
