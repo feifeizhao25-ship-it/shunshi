@@ -214,6 +214,13 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
               trailing: const Icon(Icons.chevron_right, size: 18),
               onTap: () => context.push('/plan-usage'),
             ),
+            ListTile(
+              key: const Key('settings-portrait'),
+              leading: Icon(Icons.badge_outlined, color: Theme.of(context).colorScheme.primary, size: 20),
+              title: const Text('我的画像', style: TextStyle(fontSize: 15)),
+              trailing: const Icon(Icons.chevron_right, size: 18),
+              onTap: () => context.push('/portrait'),
+            ),
           ]),
           const SizedBox(height: 16),
 

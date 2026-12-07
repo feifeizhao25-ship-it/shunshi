@@ -18,6 +18,7 @@ import '../../presentation/pages/solar/solar_detail_page.dart';
 import '../../presentation/widgets/weather_source_card.dart';
 import '../../presentation/pages/profile/profile_page_v2.dart';
 import '../../presentation/pages/profile/profile_setup_page.dart';
+import '../../presentation/pages/profile/portrait_page.dart';
 import '../../presentation/pages/profile/privacy_page.dart';
 import '../../presentation/pages/profile/family_invite_page.dart';
 import '../../presentation/pages/home/widgets/personal_home_binding.dart';
@@ -102,6 +103,7 @@ class AppRouter {
         return ContentDetailPage(contentId: state.pathParameters['id']!);
       }),
       GoRoute(path: '/records', builder: (context, state) => const RecordsPageV2()),
+      GoRoute(path: '/portrait', builder: (context, state) => const PortraitPage()),
       GoRoute(path: '/settings', builder: (context, state) => SettingsPageV2(
         loadPersonalization: PersonalHomeBinding.loadEnabled,
         savePersonalization: PersonalHomeBinding.saveEnabled,
