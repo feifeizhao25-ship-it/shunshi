@@ -349,6 +349,10 @@ async def chat(
             answer = output_safety.override_response or output_safety.prefix or catalog_text("compliance_blocked", "zh")
     elif output_safety.prefix and not is_global:
         answer = answer + output_safety.prefix
+    else:
+        from ..services.model_language import fit_model_text
+
+        answer = fit_model_text(answer, chinese=not is_global)
     if safety_result.level == SafetyLevel.EMOTIONAL_DISTRESS:
         if is_global:
             from ..safety.crisis_resources import distress_suffix_en
