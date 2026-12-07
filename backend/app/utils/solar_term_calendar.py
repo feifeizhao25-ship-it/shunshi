@@ -103,6 +103,15 @@ def next_term(day: Optional[date] = None) -> tuple[str, date]:
     raise LookupError("节气表没有更晚的日期")
 
 
+HOLIDAY_PATH = DATA_PATH.parent / "cn_holidays.json"
+
+
+def recorded_holiday_years() -> tuple[str, ...]:
+    """已录入的法定节假日年份。未发布的年份不补，也不标已核验。"""
+    document = json.loads(HOLIDAY_PATH.read_text(encoding="utf-8"))
+    return tuple(str(year) for year in document.get("years", {}))
+
+
 def term_start(day: Optional[date] = None) -> date:
     """day 所处节气的交节日期。"""
     day = day or beijing_today()
