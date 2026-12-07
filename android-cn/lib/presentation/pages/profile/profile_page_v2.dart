@@ -87,14 +87,24 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
         userName: prefs.getString('user_name'),
         remoteName: remote,
       );
+      final suffix = _storedSuffix(prefs);
+      final shown = needsGeneratedName(name) ? withDefaultNameSuffix(suffix) : name!;
       if (mounted) {
         setState(() {
-          if (name != null) _userName = name;
+          _userName = shown;
           if (!_serverProgress) _checkinDays = days;
           _constitution = constitution;
         });
       }
     } catch (_) {}
+  }
+
+  String _storedSuffix(SharedPreferences prefs) {
+    final stored = prefs.getString('default_name_suffix');
+    if (stored != null && fourDigitSuffix.hasMatch(stored)) return stored;
+    final next = (DateTime.now().microsecondsSinceEpoch % 10000).toString().padLeft(4, '0');
+    prefs.setString('default_name_suffix', next);
+    return next;
   }
 
   @override

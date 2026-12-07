@@ -54,6 +54,14 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
     _loadData();
   }
 
+  String _storedSuffix(SharedPreferences prefs) {
+    final stored = prefs.getString('default_name_suffix');
+    if (stored != null && fourDigitSuffix.hasMatch(stored)) return stored;
+    final next = (DateTime.now().microsecondsSinceEpoch % 10000).toString().padLeft(4, '0');
+    prefs.setString('default_name_suffix', next);
+    return next;
+  }
+
   Future<void> _loadData() async {
     final loggedIn = StorageManager.user.isLoggedIn() || (StorageManager.user.getToken() ?? '').isNotEmpty;
     final info = StorageManager.user.getUserInfo();
@@ -68,12 +76,14 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
     }
 
     // 本地存的昵称只在接口没给时兜底，且**只兜昵称**。
-    if (loggedIn && (_userName == null || _userName!.isEmpty)) {
+    if (loggedIn && needsGeneratedName(_userName)) {
       try {
         final prefs = await SharedPreferences.getInstance();
-        final name = prefs.getString('user_name');
-        if (name != null && name.isNotEmpty && mounted) {
-          setState(() => _userName = name);
+        final local = prefs.getString('user_name');
+        final chosen = !needsGeneratedName(local) ? local : null;
+        final suffix = _storedSuffix(prefs);
+        if (mounted) {
+          setState(() => _userName = chosen ?? withDefaultNameSuffix(suffix));
         }
       } catch (_) {}
     }

@@ -56,10 +56,33 @@ String solarTermSeasonLine([DateTime? beijingDay]) {
   return _approxSolarTermLine(day);
 }
 
-String accountName({required bool loggedIn, String? nickname}) {
+final RegExp fourDigitSuffix = RegExp(r'^\d{4}$');
+
+/// 没有真名时用「顺时用户」加 4 位数字。不使用「顺时小朋友」或「ShunShi AI」。
+String withDefaultNameSuffix(String suffix) {
+  if (!fourDigitSuffix.hasMatch(suffix)) {
+    throw ArgumentError('需要 4 位数字');
+  }
+  return '顺时用户$suffix';
+}
+
+bool needsGeneratedName(String? name) {
+  final value = name?.trim() ?? '';
+  return value.isEmpty ||
+      value == '顺时用户' ||
+      value == '游客' ||
+      value == '顺时小朋友' ||
+      value == 'ShunShi AI';
+}
+
+String accountName({required bool loggedIn, String? nickname, String? defaultSuffix}) {
   if (!loggedIn) return '未登录';
   final name = nickname?.trim() ?? '';
-  return name.isEmpty ? '顺时用户' : name;
+  if (!needsGeneratedName(name)) return name;
+  if (defaultSuffix != null && fourDigitSuffix.hasMatch(defaultSuffix)) {
+    return withDefaultNameSuffix(defaultSuffix);
+  }
+  return '顺时用户';
 }
 
 String membershipLabel({required bool loggedIn, bool? active}) {
