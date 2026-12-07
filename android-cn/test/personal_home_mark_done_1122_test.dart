@@ -56,7 +56,7 @@ void main() {
     )));
     await t.pumpAndSettle();
     expect(find.text('做完了'), findsNothing);
-    expect(find.text('不再推荐'), findsNWidgets(2));
+    expect(find.text('少看这类'), findsNWidgets(2));
   });
 
   testWidgets('记失败时提示没保存，不假装完成', (t) async {

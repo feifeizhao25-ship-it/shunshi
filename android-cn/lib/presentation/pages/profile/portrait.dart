@@ -42,8 +42,9 @@ class Portrait {
   }
 }
 
-/// 卡片上用的那句。一项都没填就返回空串，不造「因为你选了」。
-String becauseYouChose(Portrait portrait) {
+/// 卡片上用的那句。一项都没填，或关掉个性化，就返回空串。
+String becauseYouChose(Portrait portrait, {bool personalizationOpen = true}) {
+  if (!personalizationOpen) return '';
   final bits = <String>[
     if (portrait.city.trim().isNotEmpty) portrait.city.trim(),
     if (portrait.schedule.isNotEmpty) portrait.schedule,

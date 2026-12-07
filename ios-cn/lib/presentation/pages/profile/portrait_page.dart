@@ -9,6 +9,17 @@ const portraitConcernsKey = 'portrait_concerns';
 const portraitDietKey = 'portrait_diet';
 const portraitRoleKey = 'portrait_role';
 const portraitSlotKey = 'portrait_slot';
+const personalizationOpenKey = 'personalization_open';
+
+Future<bool> loadPersonalizationOpen() async {
+  final prefs = await SharedPreferences.getInstance();
+  return prefs.getBool(personalizationOpenKey) ?? true;
+}
+
+Future<void> savePersonalizationOpen(bool open) async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setBool(personalizationOpenKey, open);
+}
 
 Future<Portrait> loadPortrait() async {
   final prefs = await SharedPreferences.getInstance();
@@ -46,6 +57,7 @@ class _PortraitPageState extends State<PortraitPage> {
   final _city = TextEditingController();
   Portrait _portrait = const Portrait();
   bool _ready = false;
+  bool _personalizationOpen = true;
 
   @override
   void initState() {
@@ -61,10 +73,12 @@ class _PortraitPageState extends State<PortraitPage> {
 
   Future<void> _read() async {
     final loaded = await (widget.load ?? loadPortrait)();
+    final open = await loadPersonalizationOpen();
     if (!mounted) return;
     _city.text = loaded.city;
     setState(() {
       _portrait = loaded;
+      _personalizationOpen = open;
       _ready = true;
     });
   }
@@ -81,7 +95,7 @@ class _PortraitPageState extends State<PortraitPage> {
 
   @override
   Widget build(BuildContext context) {
-    final sentence = becauseYouChose(_current);
+    final sentence = becauseYouChose(_current, personalizationOpen: _personalizationOpen);
     return Scaffold(
       appBar: AppBar(
         title: const Text('我的画像'),
@@ -99,6 +113,17 @@ class _PortraitPageState extends State<PortraitPage> {
                 const Text('这六项只在你自己选择后才用于说明推荐原因。没填的项不会被编出来。'),
                 const SizedBox(height: 8),
                 Text(sentence.isEmpty ? '还没有可说明的选择' : sentence, key: const Key('portrait-because')),
+                SwitchListTile(
+                  key: const Key('portrait-personalization'),
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('使用个性化说明'),
+                  value: _personalizationOpen,
+                  onChanged: (value) async {
+                    await savePersonalizationOpen(value);
+                    if (!mounted) return;
+                    setState(() => _personalizationOpen = value);
+                  },
+                ),
                 const SizedBox(height: 16),
                 TextField(
                   key: const Key('portrait-city'),

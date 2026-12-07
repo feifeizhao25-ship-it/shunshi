@@ -9,6 +9,10 @@ void main() {
     expect(becauseYouChose(const Portrait()), '');
   });
 
+  test('关掉个性化就不写因为你选了', () {
+    expect(becauseYouChose(const Portrait(city: '北京'), personalizationOpen: false), '');
+  });
+
   test('六项里填了的才会写进那一句', () {
     final line = becauseYouChose(const Portrait(
       city: '北京',
