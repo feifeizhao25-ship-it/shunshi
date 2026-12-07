@@ -255,17 +255,7 @@ class _ConstitutionTestFlowPageState extends State<ConstitutionTestFlowPage> {
       '特禀': '对环境比较敏感。这是生活习惯参考，不是诊断。',
     };
 
-    final dietAdvice = {
-      '平和': '饮食均衡，五谷杂粮、蔬果搭配，不宜偏食。',
-      '气虚': '宜食山药、黄芪、红枣、小米粥。忌生冷寒凉。',
-      '阳虚': '宜食羊肉、生姜、桂圆、核桃。忌寒凉冰冷。',
-      '阴虚': '宜食百合、银耳、枸杞、梨。忌辛辣燥热。',
-      '痰湿': '宜食薏米、冬瓜、荷叶、陈皮。忌甜腻厚味。',
-      '湿热': '宜食绿豆、苦瓜、薏米、莲子。忌辛辣油腻。',
-      '血瘀': '宜食山楂、黑木耳、玫瑰花茶。忌寒凉凝滞。',
-      '气郁': '宜食玫瑰花、佛手、萝卜、柑橘。忌收敛酸涩。',
-      '特禀': '宜食清淡均衡，多食益气固表食物。忌致敏食物。',
-    };
+    const dietLine = '这是生活习惯倾向的文化参考，待审核，不是诊疗。';
 
     final exerciseAdvice = {
       '平和': '各类运动皆宜，保持规律锻炼。',
@@ -365,7 +355,7 @@ class _ConstitutionTestFlowPageState extends State<ConstitutionTestFlowPage> {
 
             _sectionTitle('调养建议'),
             const SizedBox(height: 12),
-            _adviceCard('饮食调养', dietAdvice[primary] ?? '', Icons.restaurant, ShunShiColors.primary),
+            _adviceCard('文化参考', dietLine, Icons.restaurant, ShunShiColors.primary),
             const SizedBox(height: 12),
             _adviceCard('运动调养', exerciseAdvice[primary] ?? '', Icons.self_improvement, ShunShiColors.secondary),
             const SizedBox(height: 32),

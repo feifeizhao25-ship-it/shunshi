@@ -10,10 +10,11 @@ import '../../../data/network/session.dart';
 import 'constitution_questions.dart';
 
 class ConstitutionTestV2 extends StatefulWidget {
-  const ConstitutionTestV2({super.key, this.loadQuestions});
+  const ConstitutionTestV2({super.key, this.loadQuestions, this.initialResult});
 
   /// Test hook. Production loads [kConstitutionQuestionsPath].
   final Future<List<Map<String, dynamic>>> Function()? loadQuestions;
+  final Map<String, dynamic>? initialResult;
 
   @override
   State<ConstitutionTestV2> createState() => _ConstitutionTestV2State();
@@ -33,6 +34,11 @@ class _ConstitutionTestV2State extends State<ConstitutionTestV2> {
   @override
   void initState() {
     super.initState();
+    if (widget.initialResult != null) {
+      _result = widget.initialResult;
+      _loading = false;
+      return;
+    }
     _loadQuestions();
   }
 
@@ -283,45 +289,13 @@ class _ConstitutionTestV2State extends State<ConstitutionTestV2> {
   }
 
   List<Map<String, dynamic>> _getAdvice(String typeName) {
-    const adviceMap = <String, List<Map<String, dynamic>>>{
-      '平和质': [
-        {'title': '饮食调养', 'desc': '饮食有节，不偏食，五谷杂粮均衡。顺应四时，春养肝夏养心秋养肺冬养肾。', 'icon': Icons.restaurant, 'color': Color(0xFF4CAF50)},
-        {'title': '运动调养', 'desc': '适度运动，太极、散步即可。保持规律作息，不熬夜。', 'icon': Icons.self_improvement, 'color': Color(0xFF2196F3)},
-      ],
-      '气虚质': [
-        {'title': '饮食调养', 'desc': '补气为主：黄芪、山药、大枣、小米粥。忌生冷寒凉、过度劳累。', 'icon': Icons.restaurant, 'color': Color(0xFFFF9800)},
-        {'title': '运动调养', 'desc': '柔和运动：太极、八段锦，避免大汗。气虚不宜剧烈运动。', 'icon': Icons.self_improvement, 'color': Color(0xFF2196F3)},
-        {'title': '起居调养', 'desc': '保证充足睡眠，避免过度劳累。午间小憩有益补气。', 'icon': Icons.bedtime, 'color': Color(0xFF9C27B0)},
-      ],
-      '阳虚质': [
-        {'title': '饮食调养', 'desc': '温补阳气：生姜、羊肉、韭菜、桂圆。忌生冷寒凉。', 'icon': Icons.restaurant, 'color': Color(0xFFF44336)},
-        {'title': '运动调养', 'desc': '上午运动为佳，晒太阳，避免受寒。三伏天可冬病夏治。', 'icon': Icons.wb_sunny, 'color': Color(0xFFFF9800)},
-      ],
-      '阴虚质': [
-        {'title': '饮食调养', 'desc': '滋阴润燥：银耳、百合、枸杞、鸭肉。忌辛辣烧烤。', 'icon': Icons.restaurant, 'color': Color(0xFF009688)},
-        {'title': '运动调养', 'desc': '不宜大汗，游泳、瑜伽为宜。秋季重点养阴。', 'icon': Icons.pool, 'color': Color(0xFF2196F3)},
-      ],
-      '痰湿质': [
-        {'title': '饮食调养', 'desc': '健脾化痰：薏米、冬瓜、陈皮茶，少甜腻。忌肥甘厚味。', 'icon': Icons.restaurant, 'color': Color(0xFF795548)},
-        {'title': '运动调养', 'desc': '有氧运动为主，跑步、快走。梅雨季节注意清淡。', 'icon': Icons.directions_run, 'color': Color(0xFF4CAF50)},
-      ],
-      '湿热质': [
-        {'title': '饮食调养', 'desc': '饮食清淡：绿豆、薏米、苦瓜、菊花茶。忌辛辣油腻。', 'icon': Icons.restaurant, 'color': Color(0xFFFF5722)},
-        {'title': '运动调养', 'desc': '游泳、中强度运动排汗。夏季重点清热，避免潮湿环境。', 'icon': Icons.pool, 'color': Color(0xFF2196F3)},
-      ],
-      '血瘀质': [
-        {'title': '饮食调养', 'desc': '活血化瘀：山楂、黑木耳、玫瑰花茶。忌寒凉凝滞。', 'icon': Icons.restaurant, 'color': Color(0xFFE91E63)},
-        {'title': '运动调养', 'desc': '规律运动促进血液循环，春季疏肝活血，避免久坐。', 'icon': Icons.directions_walk, 'color': Color(0xFF4CAF50)},
-      ],
-      '气郁质': [
-        {'title': '饮食调养', 'desc': '疏肝解郁：玫瑰花、佛手、柑橘类。忌郁闷生气。', 'icon': Icons.local_florist, 'color': Color(0xFFE91E63)},
-        {'title': '运动调养', 'desc': '户外运动、团体活动、唱歌。春季重点疏肝，保持心情舒畅。', 'icon': Icons.hiking, 'color': Color(0xFF4CAF50)},
-      ],
-      '特禀质': [
-        {'title': '饮食调养', 'desc': '清淡饮食，避免已知过敏原。增强脾胃功能。', 'icon': Icons.restaurant, 'color': Color(0xFF607D8B)},
-        {'title': '运动调养', 'desc': '保持适度运动，换季时注意增减衣物。', 'icon': Icons.self_improvement, 'color': Color(0xFF2196F3)},
-      ],
-    };
-    return adviceMap[typeName] ?? adviceMap['平和质']!;
+    return [
+      {
+        'title': '文化参考',
+        'desc': '$typeName只作文化参考，待审核，不是诊疗。',
+        'icon': Icons.menu_book_outlined,
+        'color': const Color(0xFF4CAF50),
+      },
+    ];
   }
 }

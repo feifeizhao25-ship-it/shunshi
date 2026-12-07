@@ -14,8 +14,10 @@ from app.locale_context import RequestLocale, request_locale
 from sqlalchemy import text
 
 def _english_constitution_line(name_en: str) -> str:
+    from app.constitution_culture import cultural_constitution_note
+
     name = name_en or "Constitution"
-    return f"{name}. A self-check lifestyle tendency, not a diagnosis."
+    return f"{name}. {cultural_constitution_note(True)}"
 
 router = APIRouter(prefix="/api/v1/constitution", tags=["体质辨识"])
 
@@ -692,39 +694,11 @@ def _profile_flags_for_user(db, user_id: str):
     return flags_from_profile(life_stage=life_stage)
 
 
-def _visible(text: str, flags) -> str:
-    from app.safety.contraindications import filter_text
-
-    return filter_text(text, flags)
-
-
 def _generate_advice(primary: str, secondary: List[str], levels: Dict[str, str], flags=frozenset()) -> str:
-    """生成养生建议。已声明孕期/哺乳的用户去掉知识库里写明不宜的条目。"""
-    if primary == "pinghe":
-        base = CONSTITUTION_TYPES["pinghe"]
-        diet = _visible(base["diet_advice"], flags)
-        advice = f"您属于{base['name']}，体质较好。{diet}。继续保持良好的生活习惯。"
-        if secondary:
-            names = [CONSTITUTION_TYPES[s]["name"] for s in secondary[:2]]
-            advice += f"\n\n有轻微的{'+'.join(names)}倾向，建议适当注意："
-            for s in secondary[:2]:
-                t = CONSTITUTION_TYPES[s]
-                advice += f"\n- {t['name']}：{_visible(t['diet_advice'], flags)}"
-        return advice
+    """对外只给文化参考。不写食疗处方，也不因付费档位改文案。"""
+    from app.constitution_culture import cultural_constitution_note
 
-    primary_info = CONSTITUTION_TYPES[primary]
-    advice = f"您的主导体质为【{primary_info['name']}】。\n\n"
-    advice += f"**体质特点：** {primary_info['description']}\n\n"
-    advice += f"**饮食建议：** {_visible(primary_info['diet_advice'], flags)}\n\n"
-    advice += f"**茶饮推荐：** {_visible(primary_info['tea_advice'], flags)}\n\n"
-    advice += f"**运动建议：** {primary_info['exercise_advice']}\n\n"
-    advice += f"**注意事项：** {'、'.join(primary_info['avoid_list'])}"
-
-    if secondary:
-        names = [CONSTITUTION_TYPES[s]["name"] for s in secondary[:2]]
-        advice += f"\n\n同时有{'+'.join(names)}倾向，建议兼顾调理。"
-
-    return advice
+    return cultural_constitution_note(False)
 
 
 # ==================== API 端点 ====================
@@ -817,19 +791,24 @@ async def analyze_constitution(request: AnalyzeRequest):
     total = sum(scores.values())
     confidence = "高" if sorted_scores[0][1] >= 3 else ("中" if sorted_scores[0][1] >= 1 else "低")
     
+    from app.constitution_culture import cultural_constitution_note, public_constitution
+
+    note = cultural_constitution_note(False)
+    framing = public_constitution(False)
     return {
         "success": True,
         "data": {
             "primary_type": primary,
             "primary_name": info["name"],
             "confidence": confidence,
-            "description": info["description"],
-            "characteristics": info["characteristics"],
-            "diet_advice": _visible(info["diet_advice"], flags),
-            "tea_advice": _visible(info["tea_advice"], flags),
-            "exercise_advice": info["exercise_advice"],
-            "avoid_list": info["avoid_list"],
-            "disclaimer": "此结果为AI轻推断，仅供参考，不能替代专业中医诊断。如有明显不适，请到正规医院中医科就诊。",
+            "description": note,
+            "characteristics": [],
+            "diet_advice": note,
+            "tea_advice": note,
+            "exercise_advice": note,
+            "avoid_list": [],
+            "disclaimer": note,
+            **framing,
         }
     }
 
@@ -1009,6 +988,8 @@ async def get_result(user_id: str):
 @router.get("", response_model=dict, summary="体质列表", description="返回9种中医体质类型的名称和描述")
 async def list_constitutions(locale: RequestLocale = Depends(request_locale)):
     """获取体质列表（兼容测试格式）。国际版只返回英文名。"""
+    from app.constitution_culture import cultural_constitution_note
+
     result = []
     for key, info in CONSTITUTION_TYPES.items():
         if locale.is_global:
@@ -1021,28 +1002,35 @@ async def list_constitutions(locale: RequestLocale = Depends(request_locale)):
             result.append({
                 "id": key,
                 "name": info["name"],
-                "description": info["description"],
+                "description": cultural_constitution_note(False),
+                "review_status": "待审核",
+                "framing": "文化参考",
             })
     return {"success": True, "data": result}
 
 
 def _types_for_locale(items: List[ConstitutionTypeSummary], locale: RequestLocale) -> List[ConstitutionTypeSummary]:
-    if not locale.is_global:
-        return items
+    from app.constitution_culture import cultural_constitution_note
+
     localized = []
     for item in items:
-        localized.append(ConstitutionTypeSummary(
-            type=item.type,
-            name=item.name_en or "Constitution",
-            name_en=item.name_en or "Constitution",
-            description=_english_constitution_line(item.name_en),
-            characteristics=[],
-            diet_recommendations=[],
-            lifestyle_advice=[],
-            diet_avoid=[],
-            source="",
-            review_status="Pending review",
-        ))
+        if locale.is_global:
+            localized.append(ConstitutionTypeSummary(
+                type=item.type,
+                name=item.name_en or "Constitution",
+                name_en=item.name_en or "Constitution",
+                description=_english_constitution_line(item.name_en),
+                review_status="Pending review",
+            ))
+        else:
+            localized.append(ConstitutionTypeSummary(
+                type=item.type,
+                name=item.name,
+                name_en=item.name_en,
+                description=cultural_constitution_note(False),
+                source="文化参考",
+                review_status="待审核",
+            ))
     return localized
 
 
