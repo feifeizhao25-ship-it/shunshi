@@ -31,6 +31,7 @@ import '../../../data/network/progress_api.dart';
 import '../../../data/storage/storage_manager.dart';
 import '../../../design_system/app_colors.dart';
 import '../../account/account_surface.dart';
+import '../../account/settings_account.dart';
 import '../../widgets/status_bar_area.dart';
 
 class ProfilePageV2 extends StatefulWidget {
@@ -57,13 +58,12 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
   Future<void> _loadData() async {
     final loggedIn = StorageManager.user.isLoggedIn() || (StorageManager.user.getToken() ?? '').isNotEmpty;
     final info = StorageManager.user.getUserInfo();
-    final sub = StorageManager.user.getSubscription();
 
     if (mounted) {
       setState(() {
         _loggedIn = loggedIn;
         _userName = (info?['nickname'] ?? info?['name']) as String?;
-        _subscriptionTier = sub?['tier_name'] as String? ?? sub?['tier'] as String?;
+        _subscriptionTier = null;
       });
     }
 
@@ -100,7 +100,18 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
         if (total is int && mounted) setState(() => _favoriteCount = total);
       }
     } catch (_) {
-      // 取不到就保持 null —— 显示「—」，不回退成 0，更不回退成一个好看的数。
+      // 取不到就保持 null，显示未记录，不回退成 0。
+    }
+
+    try {
+      final active = await readMembershipStatus();
+      if (mounted) {
+        setState(() => _subscriptionTier = membershipLabel(loggedIn: true, active: active));
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() => _subscriptionTier = membershipLabel(loggedIn: true, active: null));
+      }
     }
   }
 
@@ -259,15 +270,14 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
                 // 原来这一行是：积分 2560 ｜ 优惠券 3 张 ｜ 收藏 $_favoriteCount。
                 // 前两个是**写死的字符串**，未登录也照显示。
                 //
-                // 现在服务端有积分体系（打卡 / 徽章加分，GET /api/v1/gamification/me），积分按接口显示；
-                // 优惠券仍没有面向用户的领取入口，所以不放。拿不到就显示「—」，不摆好看的数字。
+                // 积分和收藏取得到就显示数字，取不到写未记录。订阅走会员状态：免费版或会员。
                 child: Row(
                   children: [
-                    _buildStat('积分', _loggedIn ? (_points?.toString() ?? '—') : '—'),
+                    _buildStat('积分', _loggedIn ? profileStatLine(_points) : '未登录'),
                     Container(width: 1, height: 32, color: AppColors.borderGhost(context)),
-                    _buildStat('收藏', _loggedIn ? (_favoriteCount?.toString() ?? '—') : '—'),
+                    _buildStat('收藏', _loggedIn ? profileStatLine(_favoriteCount) : '未登录'),
                     Container(width: 1, height: 32, color: AppColors.borderGhost(context)),
-                    _buildStat('订阅', _loggedIn ? (_subscriptionTier ?? '—') : '—'),
+                    _buildStat('订阅', _loggedIn ? (_subscriptionTier ?? membershipLabel(loggedIn: true, active: null)) : '未登录'),
                   ],
                 ),
               ),

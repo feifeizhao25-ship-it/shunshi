@@ -68,6 +68,9 @@ String membershipLabel({required bool loggedIn, bool? active}) {
   return active ? '会员' : '免费版';
 }
 
+/// 没取到就写未记录。0 是真的没有，不能和没取到混成同一个破折号。
+String profileStatLine(int? value) => value == null ? '未记录' : '$value';
+
 /// Account record first, then the name saved during profile setup.
 String? accountNickname({String? userInfoJson, String? userName}) {
   final fromInfo = _nameFromUserInfo(userInfoJson);
