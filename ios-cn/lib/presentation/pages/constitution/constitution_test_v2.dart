@@ -223,10 +223,10 @@ class _ConstitutionTestV2State extends State<ConstitutionTestV2> {
               Row(children: [
                 Icon(Icons.auto_awesome, color: Color(0xFFE4C285), size: 18),
                 const SizedBox(width: 8),
-                Text('养生建议', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.white)),
+                Text('文化参考', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.white)),
               ]),
               const SizedBox(height: 10),
-              Text('根据您的$typeName特征，建议关注饮食安排和起居养生。具体方案请咨询AI养生助手获取个性化指导。',
+              Text('$typeName只作文化参考，待审核，不是诊疗。',
                 style: TextStyle(fontSize: 13, color: Colors.white70, height: 1.6)),
             ]),
           ),
