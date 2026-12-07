@@ -155,7 +155,7 @@ void main() {
       expect(reply.text, '第一段\n\n第二段|末尾');
       expect(reply.sources, ['来源一', '来源二']);
       expect(adapter.requests.single.path, '/api/v1/chat/send');
-      expect(adapter.requests.single.data, {'message': '今天想放松一下'});
+      expect(adapter.requests.single.data, {'message': '今天想放松一下', 'market': 'cn'});
       expect(adapter.requests.single.headers['Authorization'], 'Bearer token');
     },
   );
