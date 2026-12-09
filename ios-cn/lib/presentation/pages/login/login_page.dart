@@ -17,6 +17,12 @@ import '../../../data/network/api_client.dart';
 import '../../../data/network/sms_send_error.dart';
 import '../../../data/storage/storage_manager.dart';
 
+/// 第三方微信登录。编译参数 WECHAT_LOGIN_ENABLED，默认关闭。
+const bool kWechatLoginEnabled = bool.fromEnvironment(
+  'WECHAT_LOGIN_ENABLED',
+  defaultValue: false,
+);
+
 /// 登录方式
 enum _LoginMode { sms, password }
 
@@ -479,13 +485,15 @@ class _LoginPageState extends State<LoginPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   _buildAppleSignInButton(),
-                  const SizedBox(width: 32),
-                  _buildSocialButton(
-                    icon: Icons.chat_bubble,
-                    label: '微信',
-                    color: const Color(0xFF07C160),
-                    onTap: _wechatLogin,
-                  ),
+                  if (kWechatLoginEnabled) ...[
+                    const SizedBox(width: 32),
+                    _buildSocialButton(
+                      icon: Icons.chat_bubble,
+                      label: '微信',
+                      color: const Color(0xFF07C160),
+                      onTap: _wechatLogin,
+                    ),
+                  ],
                   const SizedBox(width: 32),
                   _buildSocialButton(
                     icon: Icons.explore_outlined,
