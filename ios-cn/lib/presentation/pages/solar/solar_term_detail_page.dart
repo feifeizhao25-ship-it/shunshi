@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import '../../../core/router/safe_pop.dart';
 import '../../../core/solar_term/solar_cover.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../design_system/theme.dart';
 import '../../../core/config/app_config.dart';
@@ -222,11 +223,7 @@ class _SolarTermDetailPageState extends State<SolarTermDetailPage> {
 
             // AI推荐卡片
             GestureDetector(
-              onTap: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('向AI顺时助手了解更多$termName养生方案'), duration: const Duration(seconds: 2)),
-                );
-              },
+              onTap: () => context.push('/chat'),
               child: Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(16),
