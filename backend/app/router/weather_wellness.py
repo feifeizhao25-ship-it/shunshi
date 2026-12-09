@@ -52,14 +52,14 @@ WEATHER_WELLNESS = {
     "rainy": {
         "risk_factors": ["湿气重", "关节不适", "情绪低落"],
         "constitution_advice": {
-            "phlegm_dampness": "痰湿体质在雨天湿气加重，需特别注意祛湿",
+            "phlegm_dampness": "雨天湿气重，少吃生冷，衣物常晾晒",
             "blood_stasis": "雨天寒湿会加重血瘀，血瘀体质需保暖"
         },
         "general": {
             "diet": ["薏米粥", "茯苓茶", "姜汤", "红豆", "避免生冷"],
             "exercise": ["室内运动为主", "避免淋雨"],
             "clothing": ["防水外层", "注意保暖防寒"],
-            "tcm_tip": "雨天湿气重，脾胃最易受损，宜健脾祛湿"
+            "tcm_tip": "雨天湿气重，少吃生冷油腻",
         }
     },
     "snowy": {
@@ -140,7 +140,7 @@ async def get_weather_advice(weather: WeatherInput):
 
     humidity_tip = ""
     if weather.humidity > 80:
-        humidity_tip = "湿度偏高，注意祛湿，避免生冷食物"
+        humidity_tip = "湿度偏高，少吃生冷，衣物常晾晒",
     elif weather.humidity < 30:
         humidity_tip = "湿度偏低，注意补充水分，润燥养肺"
 
