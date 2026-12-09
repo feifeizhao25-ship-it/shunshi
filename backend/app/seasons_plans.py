@@ -47,7 +47,7 @@ PLANS: dict[str, dict] = {
         "currency": CURRENCY,
         "period": "year",
         "yearly_price": 79.99,
-        "trial_days": 7,
+        "trial_days": 0,
         "features": [
             "200 AI messages a day",
             "Full content library",
@@ -63,7 +63,7 @@ PLANS: dict[str, dict] = {
         "currency": CURRENCY,
         "period": "year",
         "yearly_price": 159.99,
-        "trial_days": 14,
+        "trial_days": 0,
         "family_members": FAMILY_MEMBERS,
         "features": [
             "Everything in Premium",
