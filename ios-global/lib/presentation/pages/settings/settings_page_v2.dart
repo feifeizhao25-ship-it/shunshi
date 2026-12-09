@@ -149,14 +149,19 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
             ListTile(
               leading: Icon(Icons.cleaning_services, color: AppColors.primary(context), size: 20),
               title: Text('Clear cache', style: TextStyle(fontSize: 15, color: AppColors.textPrimary(context))),
-              trailing: Text('124.5 MB', style: TextStyle(fontSize: 13, color: AppColors.textTertiary(context))),
-              onTap: () {},
+              onTap: () {
+                PaintingBinding.instance.imageCache.clear();
+                PaintingBinding.instance.imageCache.clearLiveImages();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Image cache cleared')),
+                );
+              },
             ),
             ListTile(
               leading: Icon(Icons.info_outline, color: AppColors.primary(context), size: 20),
               title: Text('About SEASONS', style: TextStyle(fontSize: 15, color: AppColors.textPrimary(context))),
               trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                Text('Version 2.4.0', style: TextStyle(fontSize: 13, color: AppColors.textTertiary(context))),
+                Text('Version 1.0.0', style: TextStyle(fontSize: 13, color: AppColors.textTertiary(context))),
                 Icon(Icons.chevron_right, color: AppColors.textTertiary(context), size: 18),
               ]),
               onTap: () => context.push('/about'),
