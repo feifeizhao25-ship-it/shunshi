@@ -105,8 +105,12 @@ async def like_content(content_id: str):
     """点赞内容"""
     from app.database.db import get_db
     db = get_db()
-    db.execute("UPDATE contents SET like_count = like_count + 1 WHERE id = ?", (content_id,))
+    changed = db.execute(
+        "UPDATE contents SET like_count = like_count + 1 WHERE id = ?", (content_id,)
+    ).rowcount
     db.commit()
+    if changed == 0:
+        return {"success": False, "error": "内容不存在"}
     return {"success": True}
 
 
@@ -115,6 +119,10 @@ async def view_content(content_id: str):
     """记录浏览"""
     from app.database.db import get_db
     db = get_db()
-    db.execute("UPDATE contents SET view_count = view_count + 1 WHERE id = ?", (content_id,))
+    changed = db.execute(
+        "UPDATE contents SET view_count = view_count + 1 WHERE id = ?", (content_id,)
+    ).rowcount
     db.commit()
+    if changed == 0:
+        return {"success": False, "error": "内容不存在"}
     return {"success": True}
