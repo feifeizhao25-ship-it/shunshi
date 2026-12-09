@@ -585,10 +585,10 @@ async def unregister_device(
         removed = before - len(device_tokens[user_id])
         
         if removed > 0:
-            logger.info(f"[Device] 注销设备: user={user_id}, removed={removed}")
+            logger.info("[Device] 已注销设备")
             return {"success": True, "message": f"已注销 {removed} 个设备"}
     
-    return {"success": True, "message": "设备未找到"}
+    return {"success": False, "message": "设备未找到"}
 
 @router.get("/devices", response_model=dict)
 async def list_devices(user_id: str = Query(..., description="用户ID；不传由服务端按令牌补上本人")):
