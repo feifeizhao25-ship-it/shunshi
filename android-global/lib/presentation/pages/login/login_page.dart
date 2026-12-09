@@ -17,6 +17,18 @@ import '../../../core/theme/app_localizations.dart';
 /// Login mode
 enum _LoginMode { password, register }
 
+/// Third-party Google sign-in. Compile flag GOOGLE_LOGIN_ENABLED, off by default.
+const bool kGoogleLoginEnabled = bool.fromEnvironment(
+  'GOOGLE_LOGIN_ENABLED',
+  defaultValue: false,
+);
+
+/// Third-party Apple sign-in. Compile flag APPLE_LOGIN_ENABLED, off by default.
+const bool kAppleLoginEnabled = bool.fromEnvironment(
+  'APPLE_LOGIN_ENABLED',
+  defaultValue: false,
+);
+
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
@@ -416,20 +428,24 @@ class _LoginPageState extends State<LoginPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  _buildSocialButton(
-                    icon: Icons.g_mobiledata,
-                    label: AppLocalizations.of(context).t('login_google_1'),
-                    color: const Color(0xFF4285F4),
-                    onTap: _googleLogin,
-                  ),
-                  const SizedBox(width: 32),
-                  _buildSocialButton(
-                    icon: Icons.apple,
-                    label: AppLocalizations.of(context).t('login_apple_1'),
-                    color: const Color(0xFF000000),
-                    onTap: _appleLogin,
-                  ),
-                  const SizedBox(width: 32),
+                  if (kGoogleLoginEnabled) ...[
+                    _buildSocialButton(
+                      icon: Icons.g_mobiledata,
+                      label: AppLocalizations.of(context).t('login_google_1'),
+                      color: const Color(0xFF4285F4),
+                      onTap: _googleLogin,
+                    ),
+                    const SizedBox(width: 32),
+                  ],
+                  if (kAppleLoginEnabled) ...[
+                    _buildSocialButton(
+                      icon: Icons.apple,
+                      label: AppLocalizations.of(context).t('login_apple_1'),
+                      color: const Color(0xFF000000),
+                      onTap: _appleLogin,
+                    ),
+                    const SizedBox(width: 32),
+                  ],
                   _buildSocialButton(
                     icon: Icons.person_outline,
                     label: AppLocalizations.of(context).t('login_guest_1'),
