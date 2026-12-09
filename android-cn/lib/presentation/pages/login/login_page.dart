@@ -250,18 +250,6 @@ class _LoginPageState extends State<LoginPage>
     }
   }
 
-  /// 微信登录（预留）
-  Future<void> _wechatLogin() async {
-    setState(() => _isLoading = true);
-    // TODO: 接入微信SDK
-    setState(() => _isLoading = false);
-    if (mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('微信登录即将开放')));
-    }
-  }
-
   void _handleLoginSuccess(Map<String, dynamic> data, {String? phone}) async {
     final token =
         data['access_token'] as String? ??
@@ -498,9 +486,9 @@ class _LoginPageState extends State<LoginPage>
                 ),
               ),
 
+              // 微信登录还没接入，不露出不能用的入口。Apple 只在 iOS 上显示。
+              if (defaultTargetPlatform == TargetPlatform.iOS) ...[
               const SizedBox(height: 36),
-
-              // ── Divider ──
               Row(
                 children: [
                   const Expanded(child: Divider(color: ShunshiColors.divider)),
@@ -516,31 +504,19 @@ class _LoginPageState extends State<LoginPage>
                   const Expanded(child: Divider(color: ShunshiColors.divider)),
                 ],
               ),
-
               const SizedBox(height: 24),
-
-              // ── Social login: circle icon buttons ──
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  _SocialCircleButton(
-                    icon: Icons.chat_bubble,
-                    label: '微信',
-                    color: const Color(0xFF07C160),
-                    onTap: _wechatLogin,
-                  ),
-                  // 安卓没有 Apple 登录。只在 iOS 上露出这个入口。
-                  if (defaultTargetPlatform == TargetPlatform.iOS) ...[
-                    const SizedBox(width: 32),
                     _SocialCircleButton(
                       icon: Icons.apple,
                       label: 'Apple',
                       color: Colors.black,
                       onTap: _appleLogin,
                     ),
-                  ],
                 ],
               ),
+              ],
 
               const SizedBox(height: 36),
 

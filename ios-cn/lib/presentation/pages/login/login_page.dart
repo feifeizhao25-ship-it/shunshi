@@ -218,17 +218,6 @@ class _LoginPageState extends State<LoginPage> {
     }
   }
 
-  /// 微信登录（预留）
-  Future<void> _wechatLogin() async {
-    setState(() => _isLoading = true);
-    // TODO: 接入微信SDK
-    setState(() => _isLoading = false);
-    if (mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('微信登录即将开放')));
-    }
-  }
 
   void _handleLoginSuccess(Map<String, dynamic> data, {String? phone}) async {
     final token =
@@ -479,13 +468,6 @@ class _LoginPageState extends State<LoginPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   _buildAppleSignInButton(),
-                  const SizedBox(width: 32),
-                  _buildSocialButton(
-                    icon: Icons.chat_bubble,
-                    label: '微信',
-                    color: const Color(0xFF07C160),
-                    onTap: _wechatLogin,
-                  ),
                   const SizedBox(width: 32),
                   _buildSocialButton(
                     icon: Icons.explore_outlined,
