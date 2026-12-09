@@ -1,0 +1,57 @@
+# Manual only. This does not run every night, and it does not sign in as a named identity.
+# A route that never shows readable text fails the job. No picture is committed.
+name: Route screenshots
+
+on:
+  workflow_dispatch:
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.5'
+      - name: Build domestic web
+        working-directory: android-cn
+        run: flutter build web --dart-define=API_BASE_URL=http://127.0.0.1:4000 --dart-define=APP_VARIANT=android-cn
+      - name: Build international web
+        working-directory: android-global
+        run: flutter build web --dart-define=API_BASE_URL=http://127.0.0.1:4000 --dart-define=APP_VARIANT=android-global
+      - name: Serve both builds
+        run: |
+          python3 -m http.server 8091 --directory android-cn/build/web >/tmp/web-cn.log 2>&1 &
+          python3 -m http.server 8092 --directory android-global/build/web >/tmp/web-global.log 2>&1 &
+          for _ in $(seq 1 30); do
+            curl -sf -o /dev/null http://127.0.0.1:8091/ && curl -sf -o /dev/null http://127.0.0.1:8092/ && exit 0
+            sleep 1
+          done
+          echo "web server did not start"
+          exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: ui-tests/playwright/package-lock.json
+      - name: Install Playwright
+        working-directory: ui-tests/playwright
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Screenshot routes that actually render
+        working-directory: ui-tests/playwright
+        env:
+          SCREENSHOT_CN: http://127.0.0.1:8091
+          SCREENSHOT_GLOBAL: http://127.0.0.1:8092
+          SCREENSHOT_OUT: ${{ github.workspace }}/route-screenshots
+        run: npx playwright test --project=screenshots
+      - name: Require saved pictures
+        run: |
+          count=$(find route-screenshots -name '*.png' -size +1000c | wc -l)
+          echo "pngs=$count"
+          test "$count" -gt 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: route-screenshots
+          path: route-screenshots
+          if-no-files-found: error
