@@ -86,20 +86,9 @@ class _FamilyPageState extends State<FamilyPage> {
             SnackBar(content: Text('家庭已创建,邀请码:$_inviteCode'), duration: const Duration(seconds: 3)));
       }
     } catch (_) {
-      // Local fallback
-      final code = List.generate(6, (_) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[DateTime.now().millisecondsSinceEpoch % 32]).join();
-      final prefs = await _getPrefs();
-      setState(() {
-        _inviteCode = code;
-        _isOwner = true;
-        _members = [{'name': '我', 'avatar': '😊', 'constitution': '未测试', 'status': '良好', 'id': 'local_me'}];
-      });
-      await prefs.setString('family_data', jsonEncode({
-        'family_id': 'local', 'invite_code': code, 'is_owner': true, 'members': _members,
-      }));
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('已创建(离线模式),邀请码:$code'), duration: const Duration(seconds: 3)));
+            const SnackBar(content: Text('暂时没能创建家庭'), duration: Duration(seconds: 3)));
       }
     }
   }
