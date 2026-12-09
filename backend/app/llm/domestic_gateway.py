@@ -73,7 +73,7 @@ PROVIDERS: tuple[Provider, ...] = (
     ),
     Provider(
         "siliconflow",
-        ("SHUNSHI_SILICONFLOW_API_KEY", "SILICONFLOW_API_KEY"),
+        ("SHUNSHI_SILICONFLOW_API_KEY",),
         "https://api.siliconflow.cn/v1/chat/completions",
         "deepseek-ai/DeepSeek-V3",
     ),
