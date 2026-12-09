@@ -94,7 +94,7 @@ def test_boundary_question_uses_qwen35_plus():
         domestic_route.answer(
             [{"role": "user", "content": "孕期作息怎么安排"}],
             client=_mock(handler),
-            env={"SHUNSHI_DASHSCOPE_API_KEY": "qk", "SHUNSHI_DEEPSEEK_API_KEY": "dk"},
+            env={"SHUNSHI_DASHSCOPE_API_KEY": "qk", "SHUNSHI_DEEPSEEK_API_KEY": "dk", "SHUNSHI_USER_DAILY_CAP_CNY": "50"},
         )
     )
     assert "午饭" in text
@@ -117,7 +117,7 @@ def test_bad_output_is_rewritten_once_then_kept_if_clean():
         domestic_route.answer(
             [{"role": "user", "content": "晚上吃完饭怎么安排"}],
             client=_mock(handler),
-            env={"SHUNSHI_DEEPSEEK_API_KEY": "dk", "SHUNSHI_DASHSCOPE_API_KEY": "qk"},
+            env={"SHUNSHI_DEEPSEEK_API_KEY": "dk", "SHUNSHI_DASHSCOPE_API_KEY": "qk", "SHUNSHI_USER_DAILY_CAP_CNY": "50"},
         )
     )
     assert "9 克" not in text
@@ -134,7 +134,7 @@ def test_second_violation_becomes_the_fixed_reply():
         domestic_route.answer(
             [{"role": "user", "content": "晚上吃完饭怎么安排"}],
             client=_mock(handler),
-            env={"SHUNSHI_DEEPSEEK_API_KEY": "dk", "SHUNSHI_DASHSCOPE_API_KEY": "qk"},
+            env={"SHUNSHI_DEEPSEEK_API_KEY": "dk", "SHUNSHI_DASHSCOPE_API_KEY": "qk", "SHUNSHI_USER_DAILY_CAP_CNY": "50"},
         )
     )
     assert text == HEALTH_BOUNDARY_REPLY
@@ -183,6 +183,7 @@ def test_guardrail_hit_discards_the_draft():
         "SHUNSHI_DASHSCOPE_API_KEY": "qk",
         "SHUNSHI_GUARDRAIL_AK_ID": "akid",
         "SHUNSHI_GUARDRAIL_AK_SECRET": "secret",
+        "SHUNSHI_USER_DAILY_CAP_CNY": "50",
     }
     text = asyncio.run(
         domestic_route.answer(

@@ -117,6 +117,9 @@ class TestDomesticVisionRecognition:
         "SHUNSHI_MINIMAX_API_KEY": "test-key-not-real",
         "SHUNSHI_GUARDRAIL_AK_ID": "akid",
         "SHUNSHI_GUARDRAIL_AK_SECRET": "test-secret-not-real",
+        "SHUNSHI_USER_DAILY_CAP_CNY": "50",
+        "SHUNSHI_VISION_USER_DAILY_CAP_CNY": "50",
+        "SHUNSHI_VISION_DAILY_BUDGET_CNY": "50",
     }
     MODERATION_PASS = {"Code": 200, "Data": {"RiskLevel": "none", "Result": [{"Label": "nonLabel"}]}}
     TEXT_PASS = {"Code": 200, "Data": {"Labels": ""}}
