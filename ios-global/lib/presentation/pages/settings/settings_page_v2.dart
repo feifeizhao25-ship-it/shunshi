@@ -167,7 +167,18 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
           // 退出登录
           Center(
             child: GestureDetector(
-              onTap: () => context.go('/login'),
+              onTap: () async {
+                final prefs = await SharedPreferences.getInstance();
+                await prefs.remove('auth_token');
+                await prefs.remove('user_info');
+                await prefs.remove('is_logged_in');
+                await prefs.remove('subscription');
+                await prefs.remove('refresh_token');
+                await prefs.remove('is_subscribed');
+                await prefs.remove('subscription_plan');
+                if (!mounted) return;
+                context.go('/login');
+              },
               child: Text('Log out', style: TextStyle(fontSize: 15, color: Colors.red[400])),
             ),
           ),
