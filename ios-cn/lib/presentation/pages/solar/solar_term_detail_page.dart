@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import '../../../core/router/safe_pop.dart';
 import '../../../core/solar_term/solar_cover.dart';
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:shimmer/shimmer.dart';
 import '../../../design_system/theme.dart';
 import '../../../core/config/app_config.dart';
@@ -81,6 +82,10 @@ class _SolarTermDetailPageState extends State<SolarTermDetailPage> {
     }
   }
 
+  void _shareTerm() {
+    SharePlus.instance.share(ShareParams(text: '${widget.termName}\n—— 来自顺时'));
+  }
+
   List<String> _getList(dynamic field, List<String> fallback) {
     if (field is List) return field.cast<String>();
     return fallback;
@@ -147,7 +152,7 @@ class _SolarTermDetailPageState extends State<SolarTermDetailPage> {
               children: [
                 IconButton(onPressed: () => safePop(context), icon: Icon(Icons.arrow_back_ios_new_rounded, color: isDark ? ShunShiColors.darkTextPrimary : AppColors.textPrimary(context), size: 22)),
                 Text('顺时 AI', style: TextStyle(fontFamily: ShunShiTypography.sansFamily, fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textSecondary(context))),
-                IconButton(onPressed: () { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('已复制分享链接'), duration: Duration(seconds: 1))); }, icon: Icon(Icons.share_rounded, color: isDark ? ShunShiColors.darkTextSecondary : AppColors.textSecondary(context), size: 22)),
+                IconButton(tooltip: '分享', onPressed: _shareTerm, icon: Icon(Icons.share_rounded, color: isDark ? ShunShiColors.darkTextSecondary : AppColors.textSecondary(context), size: 22)),
               ],
             ),
             const SizedBox(height: 24),
@@ -254,11 +259,7 @@ class _SolarTermDetailPageState extends State<SolarTermDetailPage> {
             SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('已复制分享链接'), duration: Duration(seconds: 1)),
-                  );
-                },
+                onPressed: _shareTerm,
                 icon: const Icon(Icons.share, size: 18),
                 label: const Text('分享这份顺时灵感', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
                 style: ElevatedButton.styleFrom(
