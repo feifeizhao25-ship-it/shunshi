@@ -30,7 +30,7 @@ class AboutPage extends StatelessWidget {
             const SizedBox(height: 16),
             Text('SEASONS', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.textPrimary(context))),
             const SizedBox(height: 4),
-            Text('Version 2.4.0', style: TextStyle(fontSize: 14, color: AppColors.textTertiary(context))),
+            Text('Version 1.0.0', style: TextStyle(fontSize: 14, color: AppColors.textTertiary(context))),
           ])),
           const SizedBox(height: 32),
 

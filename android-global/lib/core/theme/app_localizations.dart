@@ -337,7 +337,7 @@ class AppLocalizations {
 
       // About
       'about_app_name': 'SEASONS',
-      'about_version': 'Version 2.4.0',
+      'about_version': 'Version 1.0.0',
       'about_description': 'SEASONS helps you live with the 24 solar terms. It is a seasonal rhythm companion, not a medical service.',
 
       // Meditation (additional)
