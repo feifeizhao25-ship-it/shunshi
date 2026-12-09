@@ -30,7 +30,7 @@ DAILY_TIPS = [
 
 SOLAR_TERMS_MINI = {
     "lichun": {"name": "立春", "date_typical": "2月4日", "key_tip": "养肝护阳，顺应升发"},
-    "yushui": {"name": "雨水", "date_typical": "2月19日", "key_tip": "健脾祛湿，防湿邪"},
+    "yushui": {"name": "雨水", "date_typical": "2月19日", "key_tip": "少吃生冷油腻，衣物常晾晒"},
     "jingzhe": {"name": "惊蛰", "date_typical": "3月6日", "key_tip": "顺肝气，避免情绪激动"},
     "chunfen": {"name": "春分", "date_typical": "3月21日", "key_tip": "阴阳平衡，注意保暖"},
 }

@@ -58,11 +58,11 @@ class TodayPlan(BaseModel):
 
 SOLAR_TERMS = [
     {"name": "立春", "emoji": "🌱", "description": "万物复苏，宜养肝护肝"},
-    {"name": "雨水", "emoji": "💧", "description": "春雨润物，宜祛湿健脾"},
+    {"name": "雨水", "emoji": "💧", "description": "春雨润物，少吃生冷油腻"},
     {"name": "惊蛰", "emoji": "⚡", "description": "春雷惊醒，宜养心安神"},
     {"name": "春分", "emoji": "🌸", "description": "阴阳平衡，宜调理气血"},
     {"name": "清明", "emoji": "🌿", "description": "气清景明，宜养肺润燥"},
-    {"name": "谷雨", "emoji": "🌧️", "description": "雨生百谷，宜健脾祛湿"},
+    {"name": "谷雨", "emoji": "🌧️", "description": "雨生百谷，饮食清淡"},
     {"name": "立夏", "emoji": "☀️", "description": "夏日至始，宜养心安神"},
     {"name": "小满", "emoji": "🌾", "description": "物至于此，宜清热利湿"},
     {"name": "芒种", "emoji": "🌾", "description": "忙种时节，宜补气养血"},
