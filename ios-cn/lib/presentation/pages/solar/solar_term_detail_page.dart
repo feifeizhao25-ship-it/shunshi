@@ -81,10 +81,14 @@ class _SolarTermDetailPageState extends State<SolarTermDetailPage> {
     }
   }
 
-  List<String> _getList(dynamic field, List<String> fallback) {
-    if (field is List) return field.cast<String>();
-    return fallback;
+  List<String> _getList(dynamic field) {
+    if (field is List) {
+      return [for (final item in field) if (item != null && '$item'.trim().isNotEmpty) '$item'.trim()];
+    }
+    return const [];
   }
+
+  String _listed(List<String> items) => items.isEmpty ? '资料还在审核' : items.join('、');
 
   Widget _buildSkeleton() {
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -128,11 +132,11 @@ class _SolarTermDetailPageState extends State<SolarTermDetailPage> {
     final info = _termData[termName] ?? _TermInfo(en: termName, quote: '', season: widget.season ?? '');
 
     // 从API读取真实数据
-    final exercises = _getList(_termDetail['exercises'], ['踏青', '太极拳', '八段锦', '散步']);
-    final healthTips = _getList(_termDetail['health_tips'], ['顺应时节', '调节饮食', '适当运动', '调畅情志']);
-    final acupoints = _getList(_termDetail['acupoints'], ['太冲穴', '足三里', '合谷穴']);
-    final emotionalCare = _getList(_termDetail['emotional_care'], ['调畅情志', '保持平和', '多晒太阳']);
-    final recommendedFoods = _getList(_termDetail['recommended_foods'], ['当季蔬果', '温润食物']);
+    final exercises = _getList(_termDetail['exercises']);
+    final healthTips = _getList(_termDetail['health_tips']);
+    final acupoints = _getList(_termDetail['acupoints']);
+    final emotionalCare = _getList(_termDetail['emotional_care']);
+    final recommendedFoods = _getList(_termDetail['recommended_foods']);
 
     return Scaffold(
       backgroundColor: bg,
@@ -201,23 +205,23 @@ class _SolarTermDetailPageState extends State<SolarTermDetailPage> {
             const SizedBox(height: 14),
 
             // 饮食（推荐食物）
-            _sectionCard('饮食', recommendedFoods.join('、'), Icons.restaurant_rounded, isDark),
+            _sectionCard('饮食', _listed(recommendedFoods), Icons.restaurant_rounded, isDark),
             const SizedBox(height: 10),
 
-            // 运动（真实数据）
-            _sectionCard('运动', exercises.join('、'), Icons.self_improvement_rounded, isDark),
+            // 运动
+            _sectionCard('运动', _listed(exercises), Icons.self_improvement_rounded, isDark),
             const SizedBox(height: 10),
 
-            // 穴位按压（真实数据，点击展开穴位列表）
+            // 穴位按压
             _buildExpandableCard('穴位按压', acupoints, Icons.psychology_rounded, isDark),
             const SizedBox(height: 10),
 
-            // 情志调养（真实数据）
-            _sectionCard('情志调养', emotionalCare.join('、'), Icons.spa_rounded, isDark),
+            // 情志调养
+            _sectionCard('情志调养', _listed(emotionalCare), Icons.spa_rounded, isDark),
             const SizedBox(height: 10),
 
             // 养生提示
-            _sectionCard('养生提示', healthTips.join('、'), Icons.favorite_rounded, isDark),
+            _sectionCard('养生提示', _listed(healthTips), Icons.favorite_rounded, isDark),
             const SizedBox(height: 20),
 
             // AI推荐卡片
@@ -316,6 +320,8 @@ class _SolarTermDetailPageState extends State<SolarTermDetailPage> {
           Expanded(child: Text(title, style: TextStyle(fontFamily: ShunShiTypography.sansFamily, fontSize: 15, fontWeight: FontWeight.w600, color: textPrimary))),
         ]),
         const SizedBox(height: 10),
+        if (items.isEmpty)
+          Text('资料还在审核', style: TextStyle(fontFamily: ShunShiTypography.sansFamily, fontSize: 13, color: isDark ? ShunShiColors.darkTextTertiary : AppColors.textTertiary(context))),
         Wrap(spacing: 8, runSpacing: 6, children: items.map((item) => Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
           decoration: BoxDecoration(color: primaryColor.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(8)),
