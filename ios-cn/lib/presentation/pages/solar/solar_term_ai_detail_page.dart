@@ -3,6 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../../design_system/theme.dart';
 
 class SolarTermAIDetailPage extends StatelessWidget {
@@ -110,7 +111,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
             left: 0, right: 0,
             child: Center(
               child: GestureDetector(
-                onTap: () {},
+                onTap: () => SharePlus.instance.share(ShareParams(text: '$termName\n—— 来自顺时')),
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
                   decoration: BoxDecoration(
@@ -173,7 +174,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
                   color: ShunShiColors.primary,
                 )),
                 GestureDetector(
-                  onTap: () {},
+                  onTap: () => SharePlus.instance.share(ShareParams(text: '$termName\n—— 来自顺时')),
                   child: Container(
                     width: 40, height: 40,
                     decoration: BoxDecoration(
