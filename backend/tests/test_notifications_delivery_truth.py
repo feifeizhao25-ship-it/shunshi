@@ -6,6 +6,14 @@ from importlib import import_module
 notifications = import_module("app.router.notifications")
 
 
+def test_push_to_user_without_devices_is_not_success():
+    notifications.device_tokens.pop("no-device-user", None)
+    result = notifications.send_push_to_user("no-device-user", "标题", "正文")
+    assert result["success"] is False
+    assert result["sent_count"] == 0
+    assert result["total_devices"] == 0
+
+
 def test_push_fails_closed_when_firebase_is_unavailable(monkeypatch):
     monkeypatch.setattr(notifications, "_FCM_AVAILABLE", False)
     result = notifications.send_push_notification("device-token", "标题", "正文")

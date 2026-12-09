@@ -151,8 +151,8 @@ def send_push_to_user(user_id: str, title: str, body: str, data: Optional[dict] 
     tokens = device_tokens.get(user_id, [])
     
     if not tokens:
-        logger.info(f"[Push] 用户 {user_id} 没有注册设备 token")
-        return {"success": True, "sent_count": 0, "message": "无已注册设备"}
+        logger.info("[Push] 用户没有注册设备，未发送")
+        return {"success": False, "sent_count": 0, "total_devices": 0, "message": "无已注册设备"}
     
     results = []
     for token_info in tokens:
