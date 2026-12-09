@@ -337,7 +337,7 @@ class FollowUpReminderService {
   }
   
   Future<void> _sendReminder(String taskId, String userId, String title) async {
-    // TODO: 调用推送服务发送通知
-    print('Sending reminder for task: $taskId - $title');
+    // Push stays empty. Do not send, and do not log the title.
+    if (taskId.isEmpty && userId.isEmpty && title.isEmpty) return;
   }
 }
