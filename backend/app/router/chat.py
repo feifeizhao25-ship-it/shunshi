@@ -378,18 +378,18 @@ async def delete_conversation(
     session: Session = Depends(get_session),
 ):
     """删除会话"""
-    if conversation_id in conversations_db:
-        conv = conversations_db[conversation_id]
-        if conv.get("user_id") != user_id:
-            raise HTTPException(status_code=403, detail="无权删除此会话")
-        from app.simple_models import Message as StoredMessage
-        for message_id in conv.get("stored_message_ids", []):
-            stored = session.get(StoredMessage, message_id)
-            if stored is not None and stored.user_id == user_id:
-                session.delete(stored)
-        session.flush()
-        del conversations_db[conversation_id]
-    
+    conv = conversations_db.get(conversation_id)
+    if conv is None:
+        raise HTTPException(status_code=404, detail="会话不存在")
+    if conv.get("user_id") != user_id:
+        raise HTTPException(status_code=403, detail="无权删除此会话")
+    from app.simple_models import Message as StoredMessage
+    for message_id in conv.get("stored_message_ids", []):
+        stored = session.get(StoredMessage, message_id)
+        if stored is not None and stored.user_id == user_id:
+            session.delete(stored)
+    session.flush()
+    del conversations_db[conversation_id]
     return {"success": True, "message": "会话已删除"}
 
 @router.get("/history/{conversation_id}", response_model=dict, summary="获取历史消息", description="返回指定会话的最近N条消息记录")
