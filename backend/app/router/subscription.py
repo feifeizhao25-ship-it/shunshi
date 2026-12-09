@@ -1840,6 +1840,8 @@ def _global_plans(current_plan: str) -> list:
     }
     out = []
     for pid, plan in PLANS.items():
+        if pid not in {"free", "premium", "family"}:
+            continue
         yearly = plan.get("yearly_price") or None
         out.append({
             "id": pid,
