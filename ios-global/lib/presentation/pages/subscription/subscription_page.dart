@@ -109,7 +109,7 @@ class SubscriptionPage extends ConsumerWidget {
               const SizedBox(height: SeasonsSpacing.sm),
               Center(
                 child: Text(
-                  'Auto-renews unless cancelled. 7-day free trial for new subscribers.',
+                  'Auto-renews unless cancelled.',
                   textAlign: TextAlign.center,
                   style: SeasonsTextStyles.overline.copyWith(
                     color: textHint,

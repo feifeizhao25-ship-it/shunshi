@@ -509,7 +509,7 @@ class AppLocalizations {
       'guidance_vatapitta_balance': 'Vata-Pitta Balance',
       'home_12_days_until_qingming': '12 days until Qingming',
       'home_3_habits_completed_today': '3 habits completed today',
-      'home_7dayfree': '7dayFree',
+      'home_7dayfree': 'Learn more',
       'home_8_min_read': '8 min read',
       'home_a_glass_of_warm_water_the_first_step_to_nouri': 'A glass of warm water — the first step to nourishing Yang',
       'home_afternoon_wu_1113_wellness_continues': 'Afternoon Wu (11-13) — wellness continues',
