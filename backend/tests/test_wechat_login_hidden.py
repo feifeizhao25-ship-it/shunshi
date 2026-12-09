@@ -1,12 +1,14 @@
-"""REQ-D3-16: WeChat login is not wired, so the domestic login pages do not offer it."""
+"""REQ-D3-16: WeChat login stays in the app, behind a switch that defaults off."""
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_domestic_login_does_not_offer_unwired_wechat():
+def test_wechat_login_switch_defaults_off_and_keeps_the_entry():
     for app in ("android-cn", "ios-cn"):
         text = (ROOT / app / "lib/presentation/pages/login/login_page.dart").read_text(encoding="utf-8")
-        assert "_wechatLogin" not in text
-        assert "微信登录即将开放" not in text
-        assert "label: '微信'" not in text
+        assert "bool.fromEnvironment(\n  'WECHAT_LOGIN_ENABLED',\n  defaultValue: false,\n)" in text
+        assert "_wechatLogin" in text
+        assert "微信登录即将开放" in text
+        assert "if (kWechatLoginEnabled)" in text
+        assert "label: '微信'" in text

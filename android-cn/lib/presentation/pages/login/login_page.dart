@@ -18,6 +18,12 @@ import '../../../data/network/api_client.dart';
 import '../../../data/network/sms_send_error.dart';
 import '../../../data/storage/storage_manager.dart';
 
+/// 第三方微信登录。编译参数 WECHAT_LOGIN_ENABLED，默认关闭。
+const bool kWechatLoginEnabled = bool.fromEnvironment(
+  'WECHAT_LOGIN_ENABLED',
+  defaultValue: false,
+);
+
 /// 登录方式
 enum _LoginMode { sms, email }
 
@@ -247,6 +253,18 @@ class _LoginPageState extends State<LoginPage>
         _errorMessage = 'Apple 登录失败，请稍后重试';
         _isLoading = false;
       });
+    }
+  }
+
+  /// 微信登录（预留）
+  Future<void> _wechatLogin() async {
+    setState(() => _isLoading = true);
+    // TODO: 接入微信SDK
+    setState(() => _isLoading = false);
+    if (mounted) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('微信登录即将开放')));
     }
   }
 
@@ -486,8 +504,7 @@ class _LoginPageState extends State<LoginPage>
                 ),
               ),
 
-              // 微信登录还没接入，不露出不能用的入口。Apple 只在 iOS 上显示。
-              if (defaultTargetPlatform == TargetPlatform.iOS) ...[
+              if (kWechatLoginEnabled || defaultTargetPlatform == TargetPlatform.iOS) ...[
               const SizedBox(height: 36),
               Row(
                 children: [
@@ -508,6 +525,16 @@ class _LoginPageState extends State<LoginPage>
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  if (kWechatLoginEnabled)
+                    _SocialCircleButton(
+                      icon: Icons.chat_bubble,
+                      label: '微信',
+                      color: const Color(0xFF07C160),
+                      onTap: _wechatLogin,
+                    ),
+                  if (kWechatLoginEnabled && defaultTargetPlatform == TargetPlatform.iOS)
+                    const SizedBox(width: 32),
+                  if (defaultTargetPlatform == TargetPlatform.iOS)
                     _SocialCircleButton(
                       icon: Icons.apple,
                       label: 'Apple',
