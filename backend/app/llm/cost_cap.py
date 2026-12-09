@@ -68,8 +68,8 @@ def guardrail_cost_cny(calls: int, env: dict | None = None) -> float:
 
 
 def user_daily_cap_cny(env: dict | None = None) -> float:
-    # 待核实：文档给的是产品月预算，没有逐用户日帽。缺省 1 元/人/日，可改。
-    return _float_env(_env(env), "SHUNSHI_USER_DAILY_CAP_CNY", 1.0)
+    # 没有逐用户日帽的产品决定。未配置就是 0，花费被拒绝。
+    return _float_env(_env(env), "SHUNSHI_USER_DAILY_CAP_CNY", 0.0)
 
 
 def product_daily_cap_cny(env: dict | None = None) -> float:
@@ -79,13 +79,13 @@ def product_daily_cap_cny(env: dict | None = None) -> float:
 
 
 def vision_user_daily_cap_cny(env: dict | None = None) -> float:
-    # 拍照识别单人日帽，缺省 0.2 元（低清图约几分钱一次，约 50 次）。
-    return _float_env(_env(env), "SHUNSHI_VISION_USER_DAILY_CAP_CNY", 0.2)
+    # 拍照识别单人日帽未单独拍板。未配置就是 0，花费被拒绝。
+    return _float_env(_env(env), "SHUNSHI_VISION_USER_DAILY_CAP_CNY", 0.0)
 
 
 def vision_product_daily_cap_cny(env: dict | None = None) -> float:
-    # 拍照识别全产品日帽，缺省 20 元。
-    return _float_env(_env(env), "SHUNSHI_VISION_DAILY_BUDGET_CNY", 20.0)
+    # 拍照识别全产品日帽未单独拍板。未配置就是 0，花费被拒绝。
+    return _float_env(_env(env), "SHUNSHI_VISION_DAILY_BUDGET_CNY", 0.0)
 
 
 def _today() -> str:
