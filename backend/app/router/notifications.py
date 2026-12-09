@@ -125,7 +125,7 @@ def send_push_notification(
             )
             
             response = messaging.send(fcm_message)
-            logger.info(f"[FCM] 推送成功: token={device_token[:20]}..., response={response}")
+            logger.info("[FCM] 推送已提交")
             return {
                 "success": True,
                 "message_id": response,
@@ -139,7 +139,7 @@ def send_push_notification(
                 "provider": "fcm",
             }
     else:
-        logger.error("[FCM] 推送服务未配置，消息未送达: token=%s...", device_token[:20])
+        logger.error("[FCM] 推送服务未配置，消息未送达")
         return {
             "success": False,
             "error": "推送服务未配置",
@@ -566,7 +566,7 @@ async def register_device(
         "registered_at": datetime.now().isoformat(),
     })
     
-    logger.info(f"[Device] 注册设备: user={user_id}, platform={request.platform}, token={request.token[:20]}...")
+    logger.info("[Device] 已注册设备")
     
     return {"success": True, "message": "设备注册成功", "device_count": len(device_tokens[user_id])}
 
