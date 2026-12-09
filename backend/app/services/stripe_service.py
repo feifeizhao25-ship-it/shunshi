@@ -26,7 +26,12 @@ STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY", "")
 STRIPE_WEBHOOK_SECRET = os.getenv("STRIPE_WEBHOOK_SECRET", "")
 STRIPE_PUBLISHABLE_KEY = os.getenv("STRIPE_PUBLISHABLE_KEY", "").strip()
 
-from app.seasons_plans import PLANS as _SEASONS_PLANS, canonical_plan_id, stripe_price_ids
+from app.seasons_plans import (
+    PLANS as _SEASONS_PLANS,
+    canonical_plan_id,
+    stripe_price_ids,
+    stripe_subscription_data,
+)
 
 # 年付 Price：STRIPE_PRICE_PREMIUM_YEARLY / STRIPE_PRICE_FAMILY_YEARLY（旧月付 Price 不能复用）
 STRIPE_PRICE_IDS: dict[str, str] = stripe_price_ids()
@@ -111,10 +116,9 @@ class StripeService:
                 success_url=success_url or "https://app.seasons.care/payment/success",
                 cancel_url=cancel_url or "https://app.seasons.care/payment/cancel",
                 metadata={"user_id": user_id, "plan_id": plan_id, "locale": locale},
-                subscription_data={
-                    "metadata": {"user_id": user_id, "plan_id": plan_id},
-                    "trial_period_days": 7,
-                },
+                subscription_data=stripe_subscription_data(
+                    {"user_id": user_id, "plan_id": plan_id}
+                ),
                 locale=locale.split("-")[0],
             )
             return CheckoutResult(
