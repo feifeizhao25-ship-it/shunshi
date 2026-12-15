@@ -7,10 +7,8 @@ class ApiConfig {
 
   /// Base URLs in priority order.
   /// 1. Primary (from AppConfig)
-  /// 2. Android emulator localhost
   static final List<String> baseUrls = [
     AppConfig.baseUrl,  // Primary (from AppConfig)
-    'http://10.0.2.2:4010',       // Android emulator
   ];
 
   /// Current active base URL (cached after first successful connection)

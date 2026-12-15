@@ -24,7 +24,7 @@ class VoiceService implements VoiceInput {
     baseUrl: _baseUrl,
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 30),
-    headers: {'ngrok-skip-browser-warning': 'true', ...LocaleHeaders.values},
+    headers: {...LocaleHeaders.values},
   ));
 
   bool _isListening = false;
@@ -112,7 +112,7 @@ class VoiceService implements VoiceInput {
         baseUrl: _baseUrl,
         connectTimeout: const Duration(seconds: 10),
         receiveTimeout: const Duration(seconds: 30),
-        headers: {'ngrok-skip-browser-warning': 'true', ...LocaleHeaders.values},
+        headers: {...LocaleHeaders.values},
       ))).post(
         '/api/v1/speech/asr',
         data: formData,

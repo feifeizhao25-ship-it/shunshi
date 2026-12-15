@@ -8,7 +8,7 @@ class ApiService {
     baseUrl: ApiClient.baseUrl,
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 30),
-    headers: {'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true'},
+    headers: {'Content-Type': 'application/json'},
   ));
   
   // 重试次数
@@ -205,7 +205,7 @@ class UserService {
     baseUrl: ApiClient.baseUrl,
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 15),
-    headers: {'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true'},
+    headers: {'Content-Type': 'application/json'},
   ));
 
   Map<String, dynamic>? _currentUser;
@@ -390,7 +390,7 @@ class ContentService {
     baseUrl: ApiClient.baseUrl,
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 15),
-    headers: {'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true'},
+    headers: {'Content-Type': 'application/json'},
   ));
 
   ContentService() {
@@ -610,7 +610,7 @@ class FamilyService {
     baseUrl: ApiClient.baseUrl,
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 15),
-    headers: {'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true'},
+    headers: {'Content-Type': 'application/json'},
   ));
 
   FamilyService() {
@@ -755,7 +755,7 @@ class SubscriptionService {
     baseUrl: ApiClient.baseUrl,
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 15),
-    headers: {'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true'},
+    headers: {'Content-Type': 'application/json'},
   ));
 
   SubscriptionService() {

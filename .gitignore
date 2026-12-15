@@ -32,3 +32,6 @@ node_modules/
 .env
 .env.production
 *.log
+
+# scripts/release_build.sh 产物
+release-out/

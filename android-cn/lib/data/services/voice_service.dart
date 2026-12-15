@@ -41,7 +41,7 @@ class VoiceService implements VoiceInput, LateVoiceFailure {
     baseUrl: _baseUrl,
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 30),
-    headers: {'ngrok-skip-browser-warning': 'true'},
+    headers: const <String, String>{},
   ));
 
   bool _isListening = false;
@@ -162,7 +162,7 @@ class VoiceService implements VoiceInput, LateVoiceFailure {
         baseUrl: _baseUrl,
         connectTimeout: const Duration(seconds: 10),
         receiveTimeout: const Duration(seconds: 30),
-        headers: {'ngrok-skip-browser-warning': 'true'},
+        headers: const <String, String>{},
       ))).post(
         '/api/v1/speech/asr',
         data: formData,

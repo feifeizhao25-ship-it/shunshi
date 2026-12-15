@@ -1,6 +1,5 @@
 import '../../core/network/locale_headers.dart';
 import 'package:dio/dio.dart';
-import 'dart:io';
 import '../../core/config/app_config.dart';
 import '../storage/storage_manager.dart';
 
@@ -25,10 +24,8 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
-/// 自动检测 baseUrl：模拟器用 10.0.2.2，真机用局域网 IP
+/// API client; the base URL comes only from --dart-define=API_BASE_URL.
 class ApiClient {
-  // 模拟器地址（Android emulator → host localhost）
-  static const _emulatorUrl = 'http://10.0.2.2:4000';
   // 真机：优先公网直连
   // Comes from the build-time config (--dart-define=API_BASE_URL=...), not a hard-coded host.
   static const _realDeviceUrl = AppConfig.apiBaseUrl;
@@ -40,13 +37,8 @@ class ApiClient {
   static Future<void> detectBaseUrl() async {
     if (_detected) return;
     _detected = true;
-    try {
-      final socket = await Socket.connect('10.0.2.2', 4000, timeout: const Duration(seconds: 1));
-      socket.destroy();
-      baseUrl = _emulatorUrl;
-    } catch (_) {
-      baseUrl = _realDeviceUrl;
-    }
+    // 正式包只用构建时注入的地址，不再探测模拟器本机地址（10.0.2.2）。
+    baseUrl = _realDeviceUrl;
   }
   
   late final Dio _dio;
@@ -60,14 +52,12 @@ class ApiClient {
       baseUrl: baseUrl,
       connectTimeout: const Duration(seconds: 10),
       receiveTimeout: const Duration(seconds: 30),
-      headers: {'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true', ...LocaleHeaders.values},
+      headers: {'Content-Type': 'application/json', ...LocaleHeaders.values},
     ));
     
     // 添加拦截器
     _dio.interceptors.add(InterceptorsWrapper(
       onRequest: (options, handler) {
-        // ngrok 免费版跳过浏览器警告
-        options.headers['ngrok-skip-browser-warning'] = 'true';
         // 自动添加 Token
         final token = StorageManager.user.getToken();
         if (token != null) {

@@ -7,10 +7,8 @@ class ApiConfig {
 
   /// Base URLs in priority order.
   /// 1. The configured API base
-  /// 2. Android emulator localhost
   static const List<String> baseUrls = [
     AppConfig.apiBaseUrl, // configured API base (--dart-define=API_BASE_URL=...)
-    'http://10.0.2.2:4010', // Android emulator
   ];
 
   /// Current active base URL (cached after first successful connection)
