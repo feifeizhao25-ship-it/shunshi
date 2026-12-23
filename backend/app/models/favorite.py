@@ -21,5 +21,6 @@ class Favorite(Base):
     user_id = Column(String(64), nullable=False, index=True)
     content_id = Column(String(128), nullable=False)
     content_type = Column(String(50))
+    title = Column(String(200), nullable=True)
     created_at = Column(TIMESTAMP, default=datetime.now, nullable=False)
     __table_args__ = (UniqueConstraint("user_id", "content_id", name="uq_sa_favorites_user_content"),)

@@ -67,7 +67,7 @@ async def list_diary_entries(
         "entries": [
             {
                 "id": str(e.id),
-                "user_id": e.user_id,
+                "user_id": str(e.user_id),
                 "entry_date": str(e.entry_date),
                 "mood": e.mood,
                 "sleep_quality": e.sleep_quality,
@@ -102,7 +102,7 @@ async def get_diary_entries(
         "entries": [
             {
                 "id": str(e.id),
-                "user_id": e.user_id,
+                "user_id": str(e.user_id),
                 "entry_date": str(e.entry_date),
                 "mood": e.mood,
                 "sleep_quality": e.sleep_quality,
@@ -189,7 +189,7 @@ async def create_diary_entry(
 
     return {
         "id": str(entry.id),
-        "user_id": entry.user_id,
+        "user_id": str(entry.user_id),
         "entry_date": str(entry.entry_date),
         "mood": entry.mood,
         "sleep_quality": entry.sleep_quality,
@@ -228,7 +228,7 @@ async def save_diary_entry(
 
     return {
         "id": str(entry.id),
-        "user_id": entry.user_id,
+        "user_id": str(entry.user_id),
         "entry_date": str(entry.entry_date),
         "message": "日记保存成功",
     }

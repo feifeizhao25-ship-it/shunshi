@@ -20,10 +20,12 @@ class FamilyRelation(IDMixin, Base):
     __tablename__ = "sa_family_relations"
 
     inviter_id: Mapped[str] = mapped_column(
+        String(64),
         ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False, index=True, comment="邀请人 ID"
     )
     invitee_id: Mapped[str] = mapped_column(
+        String(64),
         ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False, index=True, comment="被邀请人 ID"
     )

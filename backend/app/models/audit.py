@@ -21,6 +21,7 @@ class AiAuditLog(IDMixin, Base):
     __tablename__ = "sa_ai_audit_logs"
 
     user_id: Mapped[str] = mapped_column(
+        String(64),
         ForeignKey("users.id", ondelete="SET NULL"),
         nullable=True, index=True, comment="关联用户 ID"
     )

@@ -23,6 +23,7 @@ class FavoriteAddRequest(BaseModel):
     user_id: str = Field(..., description="用户ID")
     content_id: str = Field(..., description="内容ID")
     content_type: Optional[str] = Field(None, description="内容类型（article, recipe, etc.）")
+    title: Optional[str] = Field(None, description="收藏时的中文标题")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -30,21 +31,39 @@ class FavoriteAddRequest(BaseModel):
 # ─────────────────────────────────────────────────────────────────────────────
 
 def _content_lookup(db: Session, content_ids: list) -> dict:
-    """content_id 若是内容库（sa_content_items）里的 UUID，就带上标题等；不是就只返回收藏本身。"""
-    import uuid as _uuid
+    """按字符串内容编号取标题：内容库 UUID、种子编号（如 food-001）都查。"""
+    from types import SimpleNamespace
 
     from app.models.content import ContentItem
 
-    ids = []
-    for cid in content_ids:
-        try:
-            ids.append(_uuid.UUID(str(cid)))
-        except (ValueError, AttributeError):
-            continue
-    if not ids:
-        return {}
-    rows = db.query(ContentItem).filter(ContentItem.id.in_(ids)).all()
-    return {str(r.id): r for r in rows}
+    ids = [str(cid) for cid in content_ids if cid]
+    found: dict = {}
+    if ids:
+        rows = db.query(ContentItem).filter(ContentItem.id.in_(ids)).all()
+        found.update({str(r.id): r for r in rows})
+        missing = [cid for cid in ids if cid not in found]
+        if missing:
+            try:
+                from app.database.db import close_test_connection, get_db as core_get_db
+
+                core = core_get_db()
+                try:
+                    placeholders = ",".join("?" for _ in missing)
+                    for row in core.execute(
+                        f"SELECT id, title, description, type FROM contents WHERE id IN ({placeholders})",
+                        missing,
+                    ):
+                        found[str(row["id"])] = SimpleNamespace(
+                            title=row["title"],
+                            subtitle=row["description"],
+                            description=row["description"],
+                            content_type=row["type"],
+                        )
+                finally:
+                    close_test_connection(core)
+            except Exception:
+                pass
+    return found
 
 
 @router.get("")
@@ -62,13 +81,14 @@ async def list_favorites(
     items = []
     for r in rows:
         c = contents.get(str(r.content_id))
+        stored_title = getattr(r, "title", None)
         items.append({
             "id": str(r.id),
             "user_id": r.user_id,
             "content_id": r.content_id,
             "content_type": r.content_type,
             "created_at": r.created_at.isoformat() if r.created_at else None,
-            "title": getattr(c, "title", None),
+            "title": getattr(c, "title", None) or stored_title,
             "summary": getattr(c, "subtitle", None) or getattr(c, "description", None),
             "category": getattr(c, "content_type", None),
             "image_url": None,
@@ -91,7 +111,12 @@ async def add_favorite(
     )
     if existing:
         return {"success": True, "message": "Already saved" if loc.is_global else "已收藏", "id": str(existing.id)}
-    row = Favorite(user_id=request.user_id, content_id=request.content_id, content_type=request.content_type)
+    row = Favorite(
+        user_id=request.user_id,
+        content_id=request.content_id,
+        content_type=request.content_type,
+        title=(request.title or "").strip() or None,
+    )
     db.add(row)
     db.commit()
     db.refresh(row)

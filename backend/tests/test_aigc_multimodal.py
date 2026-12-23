@@ -1,4 +1,4 @@
-"""AI 生成的图片、视频、语音要带显式的「AI 生成」标识。
+"""AI 生成的图片、视频、语音要带显式的「【本内容由 AI 生成】」标识。
 
 对话文字之外，/api/v1/multimodal/* 会生成图片、视频与语音。生成内容的展示在客户端，
 但客户端要显示标识就得由后端告诉它；音频没有可见面，用响应头做隐式标识。
@@ -42,7 +42,7 @@ def test_generated_image_is_labelled(client, fakes):
     r = client.post("/api/v1/multimodal/images", json={"prompt": "一杯枸杞菊花茶"})
     assert r.status_code == 200
     body = r.json()
-    assert body["ai_generated"] is True and body["ai_label"] == "AI 生成"
+    assert body["ai_generated"] is True and body["ai_label"] == "【本内容由 AI 生成】"
     assert body["urls"]
 
 
@@ -52,9 +52,9 @@ def test_generated_video_and_its_status_are_labelled(client, fakes):
         json={"prompt": "八段锦第一式", "subject_image_url": "https://cdn.example.cn/p.png"},
     )
     assert r.status_code == 200, r.text
-    assert r.json()["ai_generated"] is True and r.json()["ai_label"] == "AI 生成"
+    assert r.json()["ai_generated"] is True and r.json()["ai_label"] == "【本内容由 AI 生成】"
     s = client.get("/api/v1/multimodal/videos/status", params={"task_id": "t1"})
-    assert s.json()["ai_generated"] is True and s.json()["ai_label"] == "AI 生成"
+    assert s.json()["ai_generated"] is True and s.json()["ai_label"] == "【本内容由 AI 生成】"
 
 
 def test_generated_audio_carries_an_implicit_label_header(client, fakes):

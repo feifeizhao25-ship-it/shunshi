@@ -76,7 +76,9 @@ INGREDIENT_DATABASE = {
 
 class ScanResultRequest(BaseModel):
     image_url: Optional[str] = Field(None, description="食材图片URL")
+    image_base64: Optional[str] = Field(None, description="食材图片的 Base64 或 data URL")
     ingredient_name: Optional[str] = Field(None, description="直接输入食材名称")
+    note: Optional[str] = Field(None, description="补充文字说明")
     user_constitution: Optional[str] = Field(None, description="用户体质（用于个性化建议）")
     current_season: Optional[str] = Field(None, description="当前季节")
 
@@ -177,7 +179,7 @@ async def _recognize_ingredient_image(
     顺序：密钥 → 日费用上限（429）→ 图片内容安全审核（不过 422，审核不可用 503，都不调用模型）
     → 视觉模型 → 记费用 → 识别结果文字审核。任何一步不确定都按拒绝处理。
     """
-    if not image_url.startswith("https://"):
+    if not (image_url.startswith("https://") or image_url.startswith("data:image/")):
         raise HTTPException(status_code=400, detail="食材图片必须使用可公开访问的 HTTPS 地址")
     source = os.environ if env is None else env
     api_key = _vision_api_key(source)
@@ -273,14 +275,26 @@ async def _recognize_ingredient_image(
             await client.aclose()
 
 
+def _image_payload(request: ScanResultRequest) -> Optional[str]:
+    if request.image_url:
+        return request.image_url
+    raw = (request.image_base64 or "").strip()
+    if not raw:
+        return None
+    if raw.startswith("data:image/"):
+        return raw
+    return f"data:image/jpeg;base64,{raw}"
+
+
 @router.post("/scan", summary="扫描/识别食材")
 async def scan_ingredient(request: ScanResultRequest, http_request: Request):
-    if not request.ingredient_name and not request.image_url:
+    image_payload = _image_payload(request)
+    if not request.ingredient_name and not image_payload:
         raise HTTPException(status_code=400, detail="请提供食材图片或名称")
 
-    if request.image_url and not request.ingredient_name:
+    if image_payload and not request.ingredient_name:
         recognized_name, confidence, recognition_model = await _recognize_ingredient_image(
-            request.image_url,
+            image_payload,
             user_id=getattr(http_request.state, "user_id", "") or "anonymous",
         )
     else:

@@ -863,7 +863,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
                       ),
                     ),
                     Text(
-                      'AI 生成',
+                      '【本内容由 AI 生成】',
                       style: TextStyle(
                         fontFamily: ShunShiTypography.sansFamily,
                         fontSize: 12,

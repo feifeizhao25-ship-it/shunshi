@@ -61,7 +61,7 @@ def test_normal_voice_reply_is_labelled_and_spoken(env):
     assert response.status_code == 200
     body = response.json()
     assert body["reply_text"] == "今晚泡泡脚，早点休息。"
-    assert body["ai_generated"] is True and body["ai_label"] == "AI 生成"
+    assert body["ai_generated"] is True and body["ai_label"] == "【本内容由 AI 生成】"
     assert "不是真人" in body["ai_notice"]
     assert state["speech"].spoken == [body["reply_text"]]
 

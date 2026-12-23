@@ -161,9 +161,9 @@ class _SkillsPageState extends State<SkillsPage> {
                     : '请结合自身情况参考',
               ),
               const SizedBox(height: 8),
-              // 显式标识：不论本次状态如何，只要展示了模型输出就带「AI 生成」。
+              // 显式标识：不论本次状态如何，只要展示了模型输出就带「【本内容由 AI 生成】」。
               Text(
-                (_result!['ai_label'] as String?) ?? 'AI 生成',
+                (_result!['ai_label'] as String?) ?? '【本内容由 AI 生成】',
                 key: const Key('skill-ai-label'),
                 style: const TextStyle(fontSize: 12, color: Colors.grey),
               ),

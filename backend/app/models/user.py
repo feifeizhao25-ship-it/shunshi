@@ -2,15 +2,20 @@ from __future__ import annotations
 
 """User models."""
 from sqlalchemy import Column, String, Integer, SmallInteger, Boolean, Date, Time, TIMESTAMP, Text, JSON
-from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
 import uuid
 from app.db.database import Base
 
 
+def _new_user_id() -> str:
+    return str(uuid.uuid4())
+
+
 class User(Base):
     __tablename__ = "users"
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    # 注册接口返回的是 ``user_`` + 12 位十六进制字符串，不是 UUID 对象。
+    # 用 VARCHAR 才能在 SQLite 与 PostgreSQL 上同时接受这种主键。
+    id = Column(String(64), primary_key=True, default=_new_user_id)
     phone = Column(String(20), unique=True)
     email = Column(String(255), unique=True)
     nickname = Column(String(50))
@@ -41,8 +46,8 @@ class User(Base):
 
 class UserAuth(Base):
     __tablename__ = "user_auth"
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    user_id = Column(UUID(as_uuid=True))
+    id = Column(String(64), primary_key=True, default=_new_user_id)
+    user_id = Column(String(64))
     auth_type = Column(String(20), nullable=False)
     auth_identifier = Column(String(255), nullable=False)
     auth_credential = Column(Text)
@@ -51,9 +56,9 @@ class UserAuth(Base):
 
 class FamilyMember(Base):
     __tablename__ = "family_members"
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    owner_id = Column(UUID(as_uuid=True))
-    member_id = Column(UUID(as_uuid=True))
+    id = Column(String(64), primary_key=True, default=_new_user_id)
+    owner_id = Column(String(64))
+    member_id = Column(String(64))
     relationship = Column(String(20))
     nickname = Column(String(50))
     created_at = Column(TIMESTAMP, default=lambda: datetime.datetime.now())
@@ -61,8 +66,8 @@ class FamilyMember(Base):
 
 class UserDevice(Base):
     __tablename__ = "user_devices"
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    user_id = Column(UUID(as_uuid=True))
+    id = Column(String(64), primary_key=True, default=_new_user_id)
+    user_id = Column(String(64))
     device_id = Column(String(255), nullable=False)
     device_type = Column(String(20))
     device_model = Column(String(100))

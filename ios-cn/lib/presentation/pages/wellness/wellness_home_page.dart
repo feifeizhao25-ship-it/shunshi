@@ -97,6 +97,7 @@ class WellnessHomePage extends StatelessWidget {
                     children: [
                       _gridIcon(context, Icons.health_and_safety, '体质调养', () => context.push('/constitution')),
                       _gridIcon(context, Icons.restaurant_menu, '节气食谱', () => context.push('/wellness-category/food_therapy')),
+                      _gridIcon(context, Icons.photo_camera_outlined, '拍照识食材', () => context.push('/ingredient-scan')),
                       _gridIcon(context, Icons.emoji_food_beverage, '养生茶饮', () => context.push('/wellness-category/tea')),
                       _gridIcon(context, Icons.architecture, '经络穴位', () => context.push('/wellness-category/acupressure')),
                       _gridIcon(context, Icons.self_improvement, '传统功法', () => context.push('/wellness-category/exercise')),

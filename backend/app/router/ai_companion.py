@@ -332,6 +332,13 @@ async def wellness_checkin(request: CompanionCheckInRequest):
                 "crisis": True,
                 "timestamp": datetime.now().isoformat(),
             }, request.user_id, _tracker)}
+        if screened is not None and screened.should_block:
+            return {"success": True, "data": decorate({
+                "companion_name": COMPANION_NAME,
+                "response": screened.override_response or "这类内容涉及违法违规信息，顺时不能提供任何相关帮助。",
+                "blocked": True,
+                "timestamp": datetime.now().isoformat(),
+            }, request.user_id, _tracker)}
 
     key = (request.mood, request.energy)
     response_text = CHECKIN_RESPONSES.get(key, "你的状态很独特，照顾好自己最重要。")

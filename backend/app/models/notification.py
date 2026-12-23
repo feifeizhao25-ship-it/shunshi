@@ -20,6 +20,7 @@ class Notification(IDMixin, Base):
     __tablename__ = "sa_notifications"
 
     user_id: Mapped[str] = mapped_column(
+        String(64),
         ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False, index=True, comment="关联用户 ID"
     )

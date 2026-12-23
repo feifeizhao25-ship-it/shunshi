@@ -7,10 +7,13 @@ import '../../../core/solar_term/solar_cover.dart';
 import 'package:dio/dio.dart';
 import '../../widgets/state_view.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import '../../../design_system/theme.dart';
 import '../../../core/config/app_config.dart';
 import '../../../design_system/app_colors.dart';
+
+/// 节气页没有数据 / 加载失败时的中文提示。
+const String solarEmptyText = '暂时没有节气内容，请稍后再来看看。';
+const String solarLoadFailedText = '节气内容加载失败，请检查网络后重试。';
 
 class SolarTermPageV2 extends StatefulWidget {
   final String? termName;
@@ -32,6 +35,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
   Map<String, dynamic> _next = {};
   Map<String, dynamic> _wellness = {};
   bool _loading = true;
+  bool _failed = false;
 
   @override
   void initState() {
@@ -47,6 +51,9 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
       final res = await _dio.get(url);
       if (!mounted) return;
       final data = res.data;
+      _term = {};
+      _next = {};
+      _wellness = {};
       if (data is Map && data['data'] is Map) {
         final d = data['data'] as Map;
         if (d['current'] is Map) {
@@ -59,11 +66,60 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
           _wellness = Map<String, dynamic>.from(d['wellness_plan']);
         }
       }
-      setState(() => _loading = false);
+      setState(() {
+        _loading = false;
+        _failed = false;
+      });
     } catch (_) {
       if (!mounted) return;
-      setState(() => _loading = false);
+      setState(() {
+        _loading = false;
+        _failed = true;
+      });
     }
+  }
+
+  void _retry() {
+    setState(() {
+      _loading = true;
+      _failed = false;
+    });
+    _fetchData();
+  }
+
+  Widget _buildEmptyState() {
+    final canPop = Navigator.of(context).canPop();
+    return SafeArea(
+      child: Column(
+        key: const ValueKey('solar-empty-state'),
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+            child: Row(
+              children: [
+                if (canPop)
+                  IconButton(
+                    icon: const Icon(Icons.arrow_back),
+                    onPressed: () => Navigator.of(context).maybePop(),
+                  )
+                else
+                  const SizedBox(width: 48),
+                const Expanded(child: SizedBox()),
+              ],
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text('节气', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.textPrimary(context))),
+          Expanded(
+            child: ErrorView(
+              icon: _failed ? Icons.cloud_off_rounded : Icons.eco_outlined,
+              message: _failed ? solarLoadFailedText : solarEmptyText,
+              onRetry: _retry,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
@@ -73,10 +129,15 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
     final surfaceLow = isDark ? ShunShiColors.darkSurfaceContainerLow : AppColors.surfaceContainerLow(context);
     final textPrimary = isDark ? ShunShiColors.darkTextPrimary : AppColors.textPrimary(context);
 
+    // 作为底栏「节气」根页面时没有上一页：不显示返回键（以前点了会弹掉最后一页，整屏黑屏）。
+    final canPop = Navigator.of(context).canPop();
+
     return Scaffold(
       backgroundColor: bg,
       body: _loading
           ? const LoadingSkeleton()
+          : (!_failed && _term.isEmpty) || (_failed && _term.isEmpty)
+          ? _buildEmptyState()
           : CustomScrollView(
               physics: const BouncingScrollPhysics(),
               slivers: [
@@ -86,16 +147,19 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                       child: Row(children: [
-                        GestureDetector(
-                          onTap: () => context.pop(),
-                          child: Container(
-                            width: 40, height: 40,
-                            decoration: BoxDecoration(
-                              color: surfaceLow, borderRadius: BorderRadius.circular(12),
+                        if (canPop)
+                          GestureDetector(
+                            onTap: () => Navigator.of(context).maybePop(),
+                            child: Container(
+                              width: 40, height: 40,
+                              decoration: BoxDecoration(
+                                color: surfaceLow, borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Icon(Icons.arrow_back, size: 20, color: textPrimary),
                             ),
-                            child: Icon(Icons.arrow_back, size: 20, color: textPrimary),
-                          ),
-                        ),
+                          )
+                        else
+                          const SizedBox(width: 40),
                         const Spacer(),
                         Text('顺时', style: TextStyle(
                           fontFamily: ShunShiTypography.serifFamily,

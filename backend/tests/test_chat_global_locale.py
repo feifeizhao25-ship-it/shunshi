@@ -85,7 +85,7 @@ def test_domestic_user_unchanged(gateway):
     system = captured["payloads"][-1]["messages"][0]["content"]
     assert system.startswith("你是顺时健康陪伴助手")
     assert captured["payloads"][-1]["market"] == "cn"
-    assert body["ai_label"] == "AI 生成"
+    assert body["ai_label"] == "【本内容由 AI 生成】"
 
 
 # ── crisis resources by region ────────────────────────────────────

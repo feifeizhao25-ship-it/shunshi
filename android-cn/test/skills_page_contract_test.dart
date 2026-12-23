@@ -64,10 +64,10 @@ void main() {
     expect(calls.last.data['message'], '请提供睡前放松的日常建议');
     expect(find.textContaining('今晚先减少睡前屏幕使用。'), findsOneWidget);
     expect(find.text('中'), findsNothing);
-    expect(find.text('AI 生成'), findsOneWidget);
+    expect(find.text('【本内容由 AI 生成】'), findsOneWidget);
   });
 
-  testWidgets('部分完成时展示的模型输出也带「AI 生成」标识', (tester) async {
+  testWidgets('部分完成时展示的模型输出也带「【本内容由 AI 生成】」标识', (tester) async {
     final calls = <RequestOptions>[];
     await tester.pumpWidget(
       MaterialApp(
@@ -81,7 +81,7 @@ void main() {
     await tester.tap(find.text('睡前放松'));
     await tester.pumpAndSettle();
     expect(find.text('部分内容未能完成'), findsOneWidget);
-    expect(find.text('AI 生成'), findsOneWidget);
+    expect(find.text('【本内容由 AI 生成】'), findsOneWidget);
   });
 
   testWidgets('未登录不会发送生成请求', (tester) async {

@@ -833,7 +833,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
                       ),
                     ),
                     Text(
-                      'AI 生成',
+                      '【本内容由 AI 生成】',
                       style: TextStyle(
                         fontFamily: ShunShiTypography.sansFamily,
                         fontSize: 12,
@@ -1112,6 +1112,25 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
               ),
               child: Icon(
                 Icons.add_circle_outline,
+                size: 20,
+                color: muted,
+              ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          GestureDetector(
+            key: const Key('chat-ingredient-scan'),
+            onTap: () => context.push('/ingredient-scan'),
+            child: Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: field,
+                border: Border.all(color: AppColors.border(context)),
+              ),
+              child: Icon(
+                Icons.photo_camera_outlined,
                 size: 20,
                 color: muted,
               ),

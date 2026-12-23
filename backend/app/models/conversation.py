@@ -75,6 +75,7 @@ class ConversationSession(IDMixin, Base):
     __tablename__ = "sa_conversation_sessions"
 
     user_id: Mapped[str] = mapped_column(
+        String(64),
         ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False, index=True, comment="关联用户 ID"
     )
@@ -159,6 +160,7 @@ class CareStatus(IDMixin, Base):
     __tablename__ = "sa_care_status"
 
     user_id: Mapped[str] = mapped_column(
+        String(64),
         ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False, unique=True, index=True, comment="关联用户 ID（唯一，一个用户一条记录）"
     )

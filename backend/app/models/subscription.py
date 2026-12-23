@@ -120,6 +120,7 @@ class SubscriptionOrder(IDMixin, Base):
         String(100), unique=True, nullable=False, comment="订单号（唯一）"
     )
     user_id: Mapped[str] = mapped_column(
+        String(64),
         ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False, index=True, comment="关联用户 ID"
     )
@@ -167,6 +168,7 @@ class UserSubscription(IDMixin, Base):
     __tablename__ = "sa_user_subscriptions"
 
     user_id: Mapped[str] = mapped_column(
+        String(64),
         ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False, unique=True, index=True, comment="关联用户 ID（同一用户同时仅一个活跃订阅）"
     )
