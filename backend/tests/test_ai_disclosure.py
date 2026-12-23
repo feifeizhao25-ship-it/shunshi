@@ -1,7 +1,7 @@
 """对话必须让用户随时知道「这是 AI、不是真人」。
 
 依据《人工智能拟人化互动服务管理暂行办法》（2026-07-15 施行）与顺时红线：
-AI 生成内容必须有显式标识（「AI 生成」）且不得删除、隐藏；对话界面要有
+AI 生成内容必须有显式标识（「【本内容由 AI 生成】」）且不得删除、隐藏；对话界面要有
 「你在和人工智能对话，不是真人」的常驻提示。
 
 客户端拿不到就没法显示，所以每个对话出口的响应都要带这两项，正常回答与危机回答一样。
@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 from app.main import create_app
 from app.routers import chat as chat_module
 
-LABEL = "AI 生成"
+LABEL = "【本内容由 AI 生成】"
 NOTICE = "你在和人工智能对话，不是真人"
 
 

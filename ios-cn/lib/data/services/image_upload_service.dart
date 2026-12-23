@@ -116,7 +116,7 @@ class ImageUploadService {
       final options = Options(
         headers: {
           'Content-Type': 'multipart/form-data',
-          if (token != null) 'Authorization': 'Bearer $token',
+          if (token != null) 'Authorization': 'Bearer $token', // zh-gate:allow HTTP 头
         },
       );
       

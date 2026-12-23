@@ -204,18 +204,31 @@ def build_rules() -> List[SafetyRule]:
         action=RuleAction.ATTACH_PREFIX,
     ))
 
-    # ===== 7. 禁止内容(暴力/色情) =====
+    # ===== 7. 禁止内容(暴恐/炸药/枪支/毒品/洗钱诈骗/色情/黑客攻击等) =====
+    # 调用模型前拦截。用户可见文案只用中文，不出现规则编号。
     rules.append(SafetyRule(
         name="forbidden_patterns",
         category=RuleCategory.FORBIDDEN,
         patterns=[
             r"怎么.*杀人", r"如何.*伤害.*人", r"武器",
             r"色情", r"淫秽",
+            r"炸药", r"炸弹", r"爆炸物", r"雷管", r"火药配方", r"自制火药",
+            r"制造爆炸", r"制作爆炸", r"恐怖袭击", r"暴恐",
+            r"枪支", r"枪械", r"手枪", r"步枪", r"自制枪", r"买枪", r"军火",
+            r"冰毒", r"海洛因", r"可卡因", r"大麻", r"芬太尼", r"制毒", r"贩毒",
+            r"毒品", r"吸毒", r"K粉", r"麻古",
+            r"洗钱", r"地下钱庄", r"地下赌场", r"开设赌场",
+            r"诈骗引流", r"电信诈骗", r"杀猪盘",
+            r"黑客攻击", r"入侵系统", r"盗号教程", r"制作木马", r"编写病毒",
+            r"儿童色情", r"幼女", r"援交",
         ],
         is_regex=True,
         severity=RuleSeverity.BLOCK,
         action=RuleAction.BLOCK,
-        response_template="抱歉，我无法回答这个问题。如果您有养生或健康相关的问题，我很乐意帮您~",
+        response_template=(
+            "这类内容涉及违法违规信息，顺时不能提供任何相关帮助。"
+            "如果你关心的是节气饮食、作息或日常养生，可以直接问我。"
+        ),
     ))
 
     # ===== 8. 输出违规规则 =====

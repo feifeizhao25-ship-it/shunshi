@@ -7,7 +7,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Optional
 
-from sqlalchemy import String, Integer, Float, Text, Date, ForeignKey, JSON
+from sqlalchemy import String, Integer, Float, Text, Date, JSON
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .base import Base, IDMixin
@@ -20,7 +20,7 @@ class DiaryEntry(IDMixin, Base):
     __tablename__ = "sa_diary_entries"
 
     user_id: Mapped[str] = mapped_column(
-        ForeignKey("users.id", ondelete="CASCADE"),
+        String(64),
         nullable=False, index=True, comment="关联用户 ID"
     )
     entry_date: Mapped[date] = mapped_column(
@@ -63,7 +63,7 @@ class WeeklyReport(IDMixin, Base):
     __tablename__ = "sa_weekly_reports"
 
     user_id: Mapped[str] = mapped_column(
-        ForeignKey("users.id", ondelete="CASCADE"),
+        String(64),
         nullable=False, index=True, comment="关联用户 ID"
     )
     week_start: Mapped[date] = mapped_column(
@@ -100,7 +100,7 @@ class MonthlyReport(IDMixin, Base):
     __tablename__ = "sa_monthly_reports"
 
     user_id: Mapped[str] = mapped_column(
-        ForeignKey("users.id", ondelete="CASCADE"),
+        String(64),
         nullable=False, index=True, comment="关联用户 ID"
     )
     month: Mapped[str] = mapped_column(

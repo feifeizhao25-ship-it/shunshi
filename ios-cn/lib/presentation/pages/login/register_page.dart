@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../data/network/api_client.dart';
+import '../../../data/storage/storage_manager.dart';
+import '../../account/auth_session.dart';
+import '../profile/profile_resume.dart';
 
 /// 备案号由主人提供。空着时页脚不展示任何号码。
 const String icpFilingNumber = '';
@@ -9,7 +14,7 @@ const String icpFilingNumber = '';
 /// 生成式人工智能备案号同样等主人给，默认空。
 const String generativeAiFilingNumber = '';
 
-typedef RegisterSubmit = Future<void> Function({
+typedef RegisterSubmit = Future<Map<String, dynamic>?> Function({
   required String email,
   required String password,
   String? name,
@@ -56,6 +61,7 @@ class _RegisterPageState extends State<RegisterPage> {
   final _password = TextEditingController();
   final _name = TextEditingController();
   bool _agreed = false;
+  bool _ageConfirmed = false;
   bool _busy = false;
   String? _error;
 
@@ -70,6 +76,14 @@ class _RegisterPageState extends State<RegisterPage> {
   Future<void> _submit() async {
     final email = _email.text.trim();
     final password = _password.text;
+    if (!_ageConfirmed) {
+      setState(() => _error = '请确认你已年满 16 周岁');
+      return;
+    }
+    if (!_agreed) {
+      setState(() => _error = '请先阅读并同意《用户协议》和《隐私政策》');
+      return;
+    }
     if (email.isEmpty || !email.contains('@') || password.length < 8) {
       setState(() => _error = '请填写邮箱，密码至少 8 位');
       return;
@@ -80,9 +94,9 @@ class _RegisterPageState extends State<RegisterPage> {
     });
     try {
       final send = widget.submit ?? _postRegister;
-      await send(email: email, password: password, name: _name.text.trim());
+      final payload = await send(email: email, password: password, name: _name.text.trim());
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('注册成功')));
+      await _persistAndEnter(payload);
     } catch (error) {
       if (!mounted) return;
       setState(() => _error = '注册没有完成，请稍后重试');
@@ -91,16 +105,56 @@ class _RegisterPageState extends State<RegisterPage> {
     }
   }
 
-  Future<void> _postRegister({required String email, required String password, String? name}) async {
-    await ApiClient().post('/auth/register', data: {
+  Future<void> _persistAndEnter(Map<String, dynamic>? payload) async {
+    final data = payload ?? const <String, dynamic>{};
+    final nested = data['data'] is Map ? Map<String, dynamic>.from(data['data'] as Map) : data;
+    final token = (data['access_token'] ?? nested['access_token'] ?? nested['token'] ?? data['token']) as String?;
+    final refresh = (nested['refresh_token'] ?? data['refresh_token']) as String?;
+    final user = nested['user'] is Map ? Map<String, dynamic>.from(nested['user'] as Map) : null;
+    if (token != null && token.isNotEmpty) {
+      await StorageManager.user.saveToken(token);
+      await StorageManager.user.setLoggedIn(true);
+    }
+    if (refresh != null && refresh.isNotEmpty) {
+      await StorageManager.user.saveRefreshToken(refresh);
+    }
+    if (user != null) {
+      await StorageManager.user.saveUserInfo(user);
+    }
+    if (!mounted) return;
+    try {
+      ProviderScope.containerOf(context).read(authSessionProvider).markLoggedIn();
+    } catch (_) {}
+    if (!mounted) return;
+    if (token == null || token.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('注册成功')));
+      return;
+    }
+    final prefs = await SharedPreferences.getInstance();
+    final resume = await resumeProfileAfterLogin(ApiClient());
+    if (!mounted) return;
+    final openSetup = shouldOpenProfileSetup(
+      resume,
+      localComplete: prefs.getBool('profile_completed') ?? false,
+    );
+    context.go(openSetup ? '/profile-setup' : '/home');
+  }
+
+  Future<Map<String, dynamic>?> _postRegister({required String email, required String password, String? name}) async {
+    final response = await ApiClient().post('/auth/register', data: {
       'email': email,
       'password': password,
       if (name != null && name.isNotEmpty) 'name': name,
     });
+    final body = response.data;
+    if (body is Map<String, dynamic>) return body;
+    if (body is Map) return Map<String, dynamic>.from(body);
+    return null;
   }
 
   @override
   Widget build(BuildContext context) {
+    final canSubmit = _agreed && _ageConfirmed && !_busy;
     return Scaffold(
       appBar: AppBar(title: const Text('注册')),
       body: ListView(
@@ -127,6 +181,14 @@ class _RegisterPageState extends State<RegisterPage> {
           ),
           const SizedBox(height: 16),
           CheckboxListTile(
+            key: const Key('register-age'),
+            value: _ageConfirmed,
+            contentPadding: EdgeInsets.zero,
+            controlAffinity: ListTileControlAffinity.leading,
+            onChanged: _busy ? null : (value) => setState(() => _ageConfirmed = value ?? false),
+            title: const Text('我已年满 16 周岁。本应用不面向未满 16 周岁的未成年人；16 至 17 周岁使用时应有监护人知情和指导。'),
+          ),
+          CheckboxListTile(
             key: const Key('register-consent'),
             value: _agreed,
             contentPadding: EdgeInsets.zero,
@@ -147,7 +209,7 @@ class _RegisterPageState extends State<RegisterPage> {
             ),
           FilledButton(
             key: const Key('register-submit'),
-            onPressed: _agreed && !_busy ? _submit : null,
+            onPressed: canSubmit ? _submit : null,
             child: Text(_busy ? '正在注册' : '注册'),
           ),
           const FilingSlot(),

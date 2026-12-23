@@ -37,7 +37,7 @@ def test_skills_execute_response_is_labelled(client, authed, monkeypatch):
     monkeypatch.setattr(skills_router, "get_orchestrator", lambda: Fake())
     r = client.post("/api/v1/skills/execute", headers=authed, json={"message": "睡不好怎么办"})
     assert r.status_code == 200, r.text
-    assert r.json()["ai_generated"] is True and r.json()["ai_label"] == "AI 生成"
+    assert r.json()["ai_generated"] is True and r.json()["ai_label"] == "【本内容由 AI 生成】"
     assert "不是真人" in r.json()["ai_notice"]
 
 
@@ -52,7 +52,7 @@ def test_core_skills_responses_are_labelled(client, authed, monkeypatch):
     monkeypatch.setattr(core_router.core_skill_executor, "execute", fake_execute)
     r = client.post("/api/v1/core-skills/chat", headers=authed, json={"message": "睡不好"})
     assert r.status_code == 200, r.text
-    assert r.json()["ai_generated"] is True and r.json()["ai_label"] == "AI 生成"
+    assert r.json()["ai_generated"] is True and r.json()["ai_label"] == "【本内容由 AI 生成】"
     r = client.post("/api/v1/core-skills/run", headers=authed, json={"skill": "SleepWindDown"})
     assert r.status_code == 200, r.text
     assert r.json()["ai_generated"] is True

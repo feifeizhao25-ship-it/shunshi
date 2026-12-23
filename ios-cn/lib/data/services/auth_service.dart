@@ -2,7 +2,6 @@
 /// 真实实现: 调用后端 /api/v1/auth/* 接口
 library;
 
-import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import '../services/api_service.dart';
 import '../storage/storage_manager.dart';
@@ -16,45 +15,6 @@ class AuthService {
   bool _isAnonymous = true;
 
   final UserService _userService = UserService();
-
-  /// Google Sign In (真实实现)
-  Future<Map<String, dynamic>> signInWithGoogle() async {
-    try {
-      final googleSignIn = GoogleSignIn(
-        scopes: ['email', 'profile'],
-      );
-
-      final googleUser = await googleSignIn.signIn();
-      if (googleUser == null) {
-        return {'error': '用户取消了 Google 登录'};
-      }
-
-      final googleAuth = await googleUser.authentication;
-      final idToken = googleAuth.idToken;
-      if (idToken == null) {
-        return {'error': 'Google 登录失败: 未获取到 ID Token'};
-      }
-
-      // 调用后端 Google 登录接口
-      final response = await _userService.googleLogin(
-        idToken: idToken,
-        deviceId: _getDeviceId(),
-        platform: _getPlatform(),
-      );
-
-      if (response['success'] == true) {
-        final data = response['data'] ?? response;
-        _saveAuthData(data);
-        _currentUser = data['user'];
-        _isAnonymous = false;
-        return {'success': true, 'user': _currentUser};
-      } else {
-        return {'error': response['detail'] ?? 'Google 登录失败'};
-      }
-    } catch (e) {
-      return {'error': 'Google 登录失败，请稍后重试'};
-    }
-  }
 
   /// Apple Sign In (真实实现)
   Future<Map<String, dynamic>> signInWithApple() async {

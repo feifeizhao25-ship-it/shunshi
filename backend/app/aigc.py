@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Any
 
-AI_LABEL = "AI 生成"
+AI_LABEL = "【本内容由 AI 生成】"
 AI_IDENTITY_NOTICE = "你在和人工智能对话，不是真人"
 
 
@@ -23,7 +23,7 @@ def ai_disclosure() -> dict[str, Any]:
     }
 
 
-# 音频没有可见的面，用响应头做隐式标识（可见的「AI 生成」由客户端在播放界面展示）。
+# 音频没有可见的面，用响应头做隐式标识（可见的「【本内容由 AI 生成】」由客户端在播放界面展示）。
 AI_HEADERS = {"X-AI-Generated": "true"}
 
 PROMPT_REFUSED = "这个内容无法生成，请换一个描述"
@@ -36,5 +36,5 @@ def ensure_prompt_allowed(text: str, user_id: str = "anonymous") -> None:
     from .safety.guard import safety_guard
 
     result = safety_guard.check_input(text, {"user_id": user_id})
-    if result.should_block and result.flag == "blocked":
+    if result.should_block:
         raise HTTPException(status_code=400, detail=PROMPT_REFUSED)
