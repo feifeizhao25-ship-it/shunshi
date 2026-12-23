@@ -334,6 +334,12 @@ class _ConstitutionPageState extends State<ConstitutionPage> {
           style: ElevatedButton.styleFrom(backgroundColor: ShunshiColors.primary, foregroundColor: Colors.white, elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16))),
           child: const Text('开始测试', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
         )),
+        TextButton(
+          key: const Key('constitution-home-timeline'),
+          onPressed: () => context.push('/constitution-timeline'),
+          child: const Text('查看体质变化时间线'),
+        ),
+        const Text('仅供参考，不构成医疗诊断', style: TextStyle(fontSize: 12)),
         const SizedBox(height: 32),
         Text('几种生活习惯', style: ShunshiTextStyles.heading),
         const SizedBox(height: 16),
@@ -589,6 +595,13 @@ class _ConstitutionPageState extends State<ConstitutionPage> {
               style: ElevatedButton.styleFrom(backgroundColor: ShunshiColors.primary, foregroundColor: Colors.white, elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)), padding: const EdgeInsets.symmetric(vertical: 13)),
             )),
           ]),
+          const SizedBox(height: 10),
+          const Text('仅供参考，不构成医疗诊断', style: TextStyle(fontSize: 12)),
+          TextButton(
+            key: const Key('constitution-result-timeline'),
+            onPressed: () => context.push('/constitution-timeline'),
+            child: const Text('查看体质变化时间线'),
+          ),
           const SizedBox(height: 10),
           SizedBox(width: double.infinity, height: 46, child: OutlinedButton.icon(
             onPressed: () => _downloadReport(r),

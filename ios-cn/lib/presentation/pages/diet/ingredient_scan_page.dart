@@ -9,6 +9,7 @@ import '../../../core/config/app_config.dart';
 import '../../../data/network/api_client.dart';
 import '../../../data/services/image_upload_service.dart';
 import '../../../design_system/app_colors.dart';
+import 'package:go_router/go_router.dart';
 
 const String aiGeneratedLabel = '【本内容由 AI 生成】';
 const String ingredientScanDisclaimer = '识别结果和营养、食性说明只作日常参考，不能替代医生或营养师的建议。';
@@ -201,7 +202,65 @@ class _IngredientScanPageState extends State<IngredientScanPage> {
             if (data['message'] != null) Text('${data['message']}'),
             const SizedBox(height: 8),
             Text(data['disclaimer'] as String? ?? ingredientScanDisclaimer, style: TextStyle(fontSize: 12, color: AppColors.textSecondary(context), height: 1.5)),
+            if (data['seasonal_pairing'] is Map) ...[
+              const SizedBox(height: 16),
+              _SeasonalPairingCard(pairing: Map<String, dynamic>.from(data['seasonal_pairing'] as Map)),
+            ],
           ],
+        ],
+      ),
+    );
+  }
+}
+
+class _SeasonalPairingCard extends StatelessWidget {
+  const _SeasonalPairingCard({required this.pairing});
+
+  final Map<String, dynamic> pairing;
+
+  @override
+  Widget build(BuildContext context) {
+    final recipe = pairing['recipe'] is Map ? Map<String, dynamic>.from(pairing['recipe'] as Map) : null;
+    final alternatives = (pairing['alternatives'] as List?)?.map((e) => e.toString()).toList() ?? const <String>[];
+    final notes = (pairing['audience_notes'] as List?)?.map((e) => e.toString()).toList() ?? const <String>[];
+    return Container(
+      key: const Key('seasonal-pairing-card'),
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.surface(context),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(pairing['title']?.toString() ?? '当季节气搭配', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 6),
+          Text('当前节气：${pairing['term'] ?? ''}', style: TextStyle(fontSize: 13, color: AppColors.textSecondary(context))),
+          const SizedBox(height: 8),
+          Text(pairing['advice']?.toString() ?? '', style: const TextStyle(height: 1.5)),
+          if (alternatives.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text('可替换食材：${alternatives.join('、')}'),
+          ],
+          ...notes.map((note) => Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(note, style: TextStyle(fontSize: 12, color: AppColors.textSecondary(context))),
+              )),
+          if (pairing['source'] != null) ...[
+            const SizedBox(height: 8),
+            Text('${pairing['source']}（${pairing['review_status'] ?? '待审核'}）', style: TextStyle(fontSize: 12, color: AppColors.textTertiary(context))),
+          ],
+          if (recipe != null) ...[
+            const SizedBox(height: 12),
+            FilledButton(
+              key: const Key('open-seasonal-recipe'),
+              onPressed: () => context.push(recipe['path']?.toString() ?? '/recipe-detail/${recipe['id']}'),
+              child: Text('查看节气食谱：${recipe['name'] ?? ''}'),
+            ),
+          ],
+          const SizedBox(height: 8),
+          Text(pairing['disclaimer']?.toString() ?? '搭配建议只作日常饮食参考，不构成医疗诊断。', style: const TextStyle(fontSize: 12)),
         ],
       ),
     );

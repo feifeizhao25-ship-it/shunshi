@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import '../../../design_system/theme.dart';
 import '../../../core/config/app_config.dart';
 import '../../../design_system/app_colors.dart';
+import 'solar_companion_section.dart';
 
 /// 节气页没有数据 / 加载失败时的中文提示。
 const String solarEmptyText = '暂时没有节气内容，请稍后再来看看。';
@@ -239,6 +240,8 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
                       ),
                     ),
                   ),
+
+                const SliverToBoxAdapter(child: SolarCompanionSection()),
 
                 // 饮食建议
                 if (_wellness['diet'] is List) ...[

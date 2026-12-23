@@ -81,6 +81,8 @@ class ScanResultRequest(BaseModel):
     note: Optional[str] = Field(None, description="补充文字说明")
     user_constitution: Optional[str] = Field(None, description="用户体质（用于个性化建议）")
     current_season: Optional[str] = Field(None, description="当前季节")
+    life_stage: Optional[str] = Field(None, description="人生阶段，如孕期、慢性病")
+    health_concerns: Optional[List[str]] = Field(None, description="档案里已填写的健康关注")
 
 
 class MultiIngredientAnalysisRequest(BaseModel):
@@ -275,6 +277,30 @@ async def _recognize_ingredient_image(
             await client.aclose()
 
 
+def _scan_day(http_request: Request):
+    from .solar_terms import _test_clock_day
+    from app.utils import solar_term_calendar
+
+    return _test_clock_day(http_request) or solar_term_calendar.beijing_today()
+
+
+def _attach_seasonal_pairing(data: dict, request: ScanResultRequest, http_request: Request) -> dict:
+    from app.services.multimodal.image import pairing_after_recognition
+
+    name = str(data.get("recognized") or request.ingredient_name or "").strip()
+    if not name or name == "未知":
+        data["seasonal_pairing"] = None
+        return data
+    data["seasonal_pairing"] = pairing_after_recognition(
+        name,
+        day=_scan_day(http_request),
+        constitution=request.user_constitution,
+        life_stage=request.life_stage,
+        health_concerns=request.health_concerns,
+    )
+    return data
+
+
 def _image_payload(request: ScanResultRequest) -> Optional[str]:
     if request.image_url:
         return request.image_url
@@ -304,15 +330,16 @@ async def scan_ingredient(request: ScanResultRequest, http_request: Request):
 
     ingredient = _find_ingredient(recognized_name)
     if not ingredient:
+        data = {
+            "recognized": recognized_name,
+            "confidence": confidence,
+            "found_in_database": False,
+            "recognition_model": recognition_model,
+            "message": "未能可靠匹配食材资料，请核对识别结果或直接输入名称",
+        }
         return {
             "success": True,
-            "data": {
-                "recognized": recognized_name,
-                "confidence": confidence,
-                "found_in_database": False,
-                "recognition_model": recognition_model,
-                "message": "未能可靠匹配食材资料，请核对识别结果或直接输入名称"
-            },
+            "data": _attach_seasonal_pairing(data, request, http_request),
             # 图片识别结果来自模型：显式标识
             **(ai_disclosure() if recognition_model else {}),
         }
@@ -335,18 +362,19 @@ async def scan_ingredient(request: ScanResultRequest, http_request: Request):
         else:
             season_advice = "非最佳食用季节，可适量食用"
 
+    data = {
+        "recognized": recognized_name,
+        "confidence": confidence,
+        "recognition_model": recognition_model,
+        "found_in_database": True,
+        "ingredient": ingredient,
+        "personalized_advice": personalized_advice,
+        "season_advice": season_advice,
+        "disclaimer": "营养及中医属性仅作一般信息参考，不能替代医生或营养师建议",
+    }
     return {
         "success": True,
-        "data": {
-            "recognized": recognized_name,
-            "confidence": confidence,
-            "recognition_model": recognition_model,
-            "found_in_database": True,
-            "ingredient": ingredient,
-            "personalized_advice": personalized_advice,
-            "season_advice": season_advice,
-            "disclaimer": "营养及中医属性仅作一般信息参考，不能替代医生或营养师建议"
-        },
+        "data": _attach_seasonal_pairing(data, request, http_request),
         **(ai_disclosure() if recognition_model else {}),
     }
 

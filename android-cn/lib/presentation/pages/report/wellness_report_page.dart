@@ -1,13 +1,73 @@
 /// 养生报告。没有个人记录时不展示编造的分数或英文评估。
+/// 同时展示节气回看卡：只统计真实打卡，没有记录时给出空态。
 library;
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/config/app_config.dart';
+import '../../../data/network/session.dart';
+import '../../../data/services/tts_player_service.dart';
 import '../../../design_system/theme.dart';
 import '../../widgets/cn_back_button.dart';
 
-class WellnessReportPage extends StatelessWidget {
-  const WellnessReportPage({super.key});
+class WellnessReportPage extends StatefulWidget {
+  const WellnessReportPage({super.key, this.client, this.speech});
+
+  final Dio? client;
+  final SpeechPlayback? speech;
+
+  @override
+  State<WellnessReportPage> createState() => _WellnessReportPageState();
+}
+
+class _WellnessReportPageState extends State<WellnessReportPage> {
+  Map<String, dynamic>? _review;
+
+  Dio get _dio =>
+      widget.client ??
+      Dio(BaseOptions(
+        baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl),
+        connectTimeout: const Duration(seconds: 8),
+      ));
+
+  @override
+  void initState() {
+    super.initState();
+    _loadReview();
+  }
+
+  Future<void> _loadReview() async {
+    try {
+      String? token;
+      try {
+        token = await ensureSessionToken(_dio);
+      } catch (_) {}
+      final res = await _dio.get(
+        '/api/v1/solar-companion/review',
+        options: Options(headers: {if (token != null) 'Authorization': 'Bearer $token'}),
+      );
+      if (!mounted) return;
+      if (res.data is Map && res.data['data'] is Map) {
+        setState(() => _review = Map<String, dynamic>.from(res.data['data'] as Map));
+      }
+    } catch (_) {}
+  }
+
+  Future<void> _speak() async {
+    final text = _review?['speak_text']?.toString() ?? '';
+    final speech = widget.speech ?? TtsPlayerService();
+    await speech.speak(text, key: 'report-review');
+  }
+
+  Future<void> _share() async {
+    final text = _review?['share_text']?.toString() ?? '';
+    await Clipboard.setData(ClipboardData(text: text));
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('分享内容已复制，可以发给家人')));
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -16,6 +76,7 @@ class WellnessReportPage extends StatelessWidget {
     final card = isDark ? ShunShiColors.darkSurface : ShunShiColors.surfaceContainerLowest;
     final title = isDark ? ShunShiColors.darkTextPrimary : ShunShiColors.textPrimary;
     final body = isDark ? ShunShiColors.darkTextSecondary : ShunShiColors.textSecondary;
+    final review = _review;
 
     return Scaffold(
       backgroundColor: bg,
@@ -37,6 +98,27 @@ class WellnessReportPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
+          if (review != null) ...[
+            Container(
+              key: const Key('term-review-card'),
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(color: card, borderRadius: BorderRadius.circular(16)),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(review['title']?.toString() ?? '这一节气我做到了什么', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: title, fontFamily: ShunShiTypography.serifFamily)),
+                const SizedBox(height: 8),
+                Text(review['summary']?.toString() ?? '', style: TextStyle(fontSize: 14, height: 1.6, color: body)),
+                const SizedBox(height: 12),
+                Wrap(spacing: 8, children: [
+                  OutlinedButton(key: const Key('report-speak'), onPressed: _speak, child: const Text('语音播报')),
+                  OutlinedButton(key: const Key('report-share'), onPressed: _share, child: const Text('分享给家人')),
+                ]),
+                const SizedBox(height: 8),
+                Text(review['disclaimer']?.toString() ?? '以上内容仅供日常生活参考，不构成医疗诊断。', style: TextStyle(fontSize: 12, color: body)),
+              ]),
+            ),
+            const SizedBox(height: 16),
+          ],
           Container(
             width: double.infinity,
             padding: const EdgeInsets.all(20),

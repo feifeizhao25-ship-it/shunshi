@@ -15,6 +15,7 @@ import '../../../core/network/api_client.dart';
 import '../../../core/cache/cache_service.dart';
 import '../../../core/loading/loading_state_manager.dart';
 import '../../widgets/cn_back_button.dart';
+import 'solar_companion_section.dart';
 
 // ── 季节渐变色配置 ──
 
@@ -338,6 +339,8 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
 
                 if (_audienceNotes.isNotEmpty)
                   SliverToBoxAdapter(child: _buildAudienceNotes(isDark)),
+
+                const SliverToBoxAdapter(child: SolarCompanionSection()),
 
                 // ── 3. 养生建议 Tab 分组 ──
                 SliverToBoxAdapter(

@@ -22,7 +22,7 @@ void main() {
       ..httpClientAdapter = _Adapter((options) async {
         expect(options.path, contains('/ingredient-scan/scan'));
         return ResponseBody.fromString(
-          '{"success":true,"data":{"recognized":"枸杞","found_in_database":true,"ingredient":{"name_cn":"枸杞","cooking_tips":"泡茶、煮粥均可","tcm":{"nature":"平","flavor":"甘"}},"disclaimer":"营养及中医属性仅作一般信息参考，不能替代医生或营养师建议"},"ai_generated":true,"ai_label":"【本内容由 AI 生成】"}',
+          '{"success":true,"data":{"recognized":"枸杞","found_in_database":true,"ingredient":{"name_cn":"枸杞","cooking_tips":"泡茶、煮粥均可","tcm":{"nature":"平","flavor":"甘"}},"disclaimer":"营养及中医属性仅作一般信息参考，不能替代医生或营养师建议","seasonal_pairing":{"title":"当季节气搭配","term":"冬至","advice":"现在是冬至。可以把枸杞和当季食材放在同一餐里。","alternatives":["山药"],"recipe":{"id":"yam_coix_porridge","name":"山药粥","path":"/recipe-detail/yam_coix_porridge"},"disclaimer":"搭配建议只作日常饮食参考，不构成医疗诊断。","source":"搭配来自顺时节气生活资料","review_status":"待审核"}},"ai_generated":true,"ai_label":"【本内容由 AI 生成】"}',
           200,
           headers: {Headers.contentTypeHeader: ['application/json']},
         );
@@ -36,6 +36,7 @@ void main() {
     expect(find.text('识别结果：枸杞'), findsOneWidget);
     expect(find.text('【本内容由 AI 生成】'), findsOneWidget);
     expect(find.textContaining('不能替代医生'), findsOneWidget);
+    expect(find.text('当季节气搭配'), findsOneWidget);
   });
 
   testWidgets('审核拦截时展示清晰中文提示', (tester) async {
