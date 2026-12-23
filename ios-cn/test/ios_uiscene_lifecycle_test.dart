@@ -44,7 +44,7 @@ void main() {
     }
   });
 
-  test('AppDelegate registers plugins for UIScene and legacy launch', () {
+  test('AppDelegate registers plugins once via implicit Flutter engine', () {
     final source = File('ios/Runner/AppDelegate.swift').readAsStringSync();
     expect(source.contains('FlutterImplicitEngineDelegate'), isTrue);
     expect(source.contains('didInitializeImplicitFlutterEngine'), isTrue);
@@ -56,7 +56,7 @@ void main() {
     );
     expect(
       source.contains('GeneratedPluginRegistrant.register(with: self)'),
-      isTrue,
+      isFalse,
     );
   });
 
