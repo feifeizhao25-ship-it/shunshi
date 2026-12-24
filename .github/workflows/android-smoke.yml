@@ -17,10 +17,15 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      # Pin Flutter 3.38.5 (stable), as in .github/workflows/android-apk.yml:
+      # the latest stable Flutter requires Gradle >= 9.3.1, but
+      # android-global uses Gradle 8.11.1, so an unpinned stable build fails
+      # with "The project requires a Gradle version of 9.3.1 or higher".
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+          flutter-version: '3.38.5'
 
       - name: Build debug APK
         run: |
