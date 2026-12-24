@@ -220,7 +220,7 @@ String shiChenTimeDisplay(ShiChenData sc) => '${sc.timeRange.replaceAll('-', ':0
 String shiChenHeadline(ShiChenData sc) => '${sc.name} · ${sc.principleShort}';
 
 String shiChenSpoken(ShiChenData sc, {required String timeDisplay, required String solarTerm}) =>
-    '$timeDisplay。${sc.name}，${sc.principleShort}。$solarTerm。${sc.wellnessPrinciple}';
+    '$timeDisplay。${sc.name}，${sc.principleShort}。今日节气要点：$solarTerm。${sc.wellnessPrinciple}。仅供参考，不构成医疗诊断。';
 
 /// 首页时辰卡片上会念出来、写出来的句子。测试用它确认没有药效说法。
 List<String> visibleHomeTimeOfDayCopy() {
@@ -1426,7 +1426,7 @@ class _UltimateHomePageState extends State<UltimateHomePage>
                   style: ShunShiTypography.bodySmall.copyWith(
                     color: isDark ? ShunShiColors.darkTextSecondary : ShunShiColors.textSecondary,
                   ),
-                  maxLines: 2, overflow: TextOverflow.ellipsis,
+                  maxLines: 4,
                 ),
               ],
             ),
@@ -1588,8 +1588,7 @@ class _TodayRecommendationCard extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 color: isDark ? ShunShiColors.darkTextPrimary : ShunShiColors.textPrimary,
               ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              maxLines: 3,
             ),
             const SizedBox(height: 4),
             Text(
@@ -1599,8 +1598,7 @@ class _TodayRecommendationCard extends StatelessWidget {
                 color: isDark ? ShunShiColors.darkTextTertiary : ShunShiColors.textTertiary,
                 height: 1.4,
               ),
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
+              maxLines: 4,
             ),
             const Spacer(),
             Container(

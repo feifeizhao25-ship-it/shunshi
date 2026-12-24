@@ -1,0 +1,694 @@
+{
+  "schema_version": "1.0",
+  "review_status": "待审核",
+  "reviewer": "",
+  "note": "二十四节气生活出处目录。每条均来自可核对的官方页面。新增条目一律待审核，人工复核前不作为已审核结论向普通用户展示。",
+  "shared_sources": [
+    {
+      "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+      "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+      "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+      "published_at": "2016"
+    },
+    {
+      "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+      "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+      "url": "https://www.ihchina.cn/directory_details/12084.html",
+      "published_at": "2016"
+    }
+  ],
+  "terms": [
+    {
+      "name": "立春",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2026年2月10日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202602/3eae5600f81548c1a8894ee8aaccb568.shtml",
+          "published_at": "2026-02-10",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：立春标志着春季开始。冬春交替之际气温起伏较大，要注意防寒保暖；同时合理膳食，适度增加户外运动。"
+    },
+    {
+      "name": "雨水",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2025年2月17日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202502/72a3324f4094460cbef7d105cd09f772.shtml",
+          "published_at": "2025-02-17",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：雨水时节乍暖还寒，降水逐渐增多，要根据气温变化适当增减衣物。"
+    },
+    {
+      "name": "惊蛰",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2026年3月18日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202603/c59335ec83d4498db23acd303a1a14f0.shtml",
+          "published_at": "2026-03-18",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：惊蛰过后接近春分，大部分地区日照延长、气温回升，外出踏青时注意个人防护。规律作息、劳逸结合、适量运动有助于保持良好睡眠。"
+    },
+    {
+      "name": "春分",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2025年3月19日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "http://www.nhc.gov.cn/xcs/c100122/202503/27b26d397f4941ff8ff3846ef40026ee.shtml",
+          "published_at": "2025-03-19",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：春分昼夜平分，生活作息要顺应这一特点，注重规律起居，保持充足睡眠；饮食注意寒热均衡；适时添减衣物，注意防寒保暖。"
+    },
+    {
+      "name": "清明",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2026年4月9日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202604/e51230abcee348bea75d5ef456f26014.shtml",
+          "published_at": "2026-04-09",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：清明、谷雨时节大部分地区气温回暖、降水增多。春捂不松懈，早晚温差大，应注意及时增添衣物。"
+    },
+    {
+      "name": "谷雨",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2026年4月9日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202604/e51230abcee348bea75d5ef456f26014.shtml",
+          "published_at": "2026-04-09",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：谷雨前后气温回暖、湿度渐升，早晚温差仍大，应注意及时增添衣物，做好日常防护。"
+    },
+    {
+      "name": "立夏",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2025年4月30日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202504/80f50b1ccb894533a2326c7c89978433.shtml",
+          "published_at": "2025-04-30",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：立夏后日照增加、气温逐渐升高。假期外出要做好健康防护，注意手卫生和饮食饮水卫生，长时间户外活动要注意防晒。"
+    },
+    {
+      "name": "小满",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2025年5月20日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202505/5163974755e044cfa3883afa80a1f4d0.shtml",
+          "published_at": "2025-05-20",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：小满时节气温升高。全民营养周倡导吃动平衡，规律进食，避免暴饮暴食，适量增加运动。"
+    },
+    {
+      "name": "芒种",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2025年6月5日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202506/a731e5672ddc45cea7c85ecf90821889.shtml",
+          "published_at": "2025-06-05",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：芒种到来标志着仲夏开始，气温升高、雨量充沛。要顺应昼长夜短的规律，户外活动时注意防范中暑。"
+    },
+    {
+      "name": "夏至",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2025年6月20日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202506/c37dc2993bb74653994d0199787d1daa.shtml",
+          "published_at": "2025-06-20",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：夏至标志着盛夏来临，要注意防暑降温，日常清淡饮食，避免过度贪凉。"
+    },
+    {
+      "name": "小暑",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2025年7月4日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202507/d0e7cd40f66c41bbbbd3a3fb7ada929d.shtml",
+          "published_at": "2025-07-04",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：进入小暑后大部分地区气温持续升高、湿度增加，要更加重视食品卫生，了解夏季常见防护知识。"
+    },
+    {
+      "name": "大暑",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2025年7月23日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202507/7dfe2bbc60604ed2bd15bec34f7ada64.shtml",
+          "published_at": "2025-07-23",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：大暑是一年中天气最热、湿气最重的节气，要注意防暑降温、充足睡眠、清淡饮食。户外工作者尽量避免长时间暴露。"
+    },
+    {
+      "name": "立秋",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2026年8月21日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202608/6f7df95f6ef6445899a82a1cabc67605.shtml",
+          "published_at": "2026-08-21",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：立秋、处暑时节暑热渐消、天气逐渐凉爽。日常饮食起居从防暑湿逐步过渡，并适当增加户外活动，把握适合自己的运动强度。"
+    },
+    {
+      "name": "处暑",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2026年8月21日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202608/6f7df95f6ef6445899a82a1cabc67605.shtml",
+          "published_at": "2026-08-21",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：处暑后天气继续转凉，季节交替时可根据自身情况调整饮食起居，适当增加户外活动。"
+    },
+    {
+      "name": "白露",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2025年9月8日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202509/ab3d39b7c7af4681bc9fa774b3f19bb1.shtml",
+          "published_at": "2025-09-08",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：白露后昼夜温差逐步增大，要注意早晚及时添衣保暖，切忌贪凉，同时注意补充水分。"
+    },
+    {
+      "name": "秋分",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2024年9月22日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202409/091e0e2947bb410d95fe2d45933afa7b.shtml",
+          "published_at": "2024-09-22",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：秋分后气温适中，宜调整生活作息，适时增减衣物，保持室内空气流通。"
+    },
+    {
+      "name": "寒露",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2024年10月8日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202410/59cadafd68184636993274cede18ce73.shtml",
+          "published_at": "2024-10-08",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：寒露标志着天气由凉爽向寒冷过渡，昼夜温差更大，应适时添加衣物，注意保暖，保持室内空气流通，适当运动。"
+    },
+    {
+      "name": "霜降",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2025年10月27日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202510/13e1060bbb0a44ed9c1bc31bc326aadd.shtml",
+          "published_at": "2025-10-27",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：霜降期间气温骤降、昼夜温差显著增大，要做好防寒保暖、适时增添衣物。"
+    },
+    {
+      "name": "立冬",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2025年11月6日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202511/913504c02cb24d67bb94cba79c2281a3.shtml",
+          "published_at": "2025-11-06",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：立冬后日照渐短、寒意渐浓，要注意日常防寒保暖。"
+    },
+    {
+      "name": "小雪",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2025年11月21日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202511/b622555670fa4f2388eb35f1c339195f.shtml",
+          "published_at": "2025-11-21",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：小雪节气寒潮和强冷空气活动较为频繁，提示注意防寒保暖，保持室内通风。"
+    },
+    {
+      "name": "大雪",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2025年12月5日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202512/f180eb7d09c3431c83d4c864ca25ab0e.shtml",
+          "published_at": "2025-12-05",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：大雪时节大部分地区气温持续下降，要做好防寒保暖。驾车骑行应关注天气与路况。"
+    },
+    {
+      "name": "冬至",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2025年12月19日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202512/36f4eefdf88444d2bd571b1a4b6b6ef1.shtml",
+          "published_at": "2025-12-19",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：冬至到来标志着各地气候进入最寒冷的阶段，要注意防寒保暖，根据天气及时增添衣物，饮食上合理搭配、营养均衡。"
+    },
+    {
+      "name": "小寒",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2026年1月13日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202601/b805b5cc607941f1a4445a8b297bf4e9.shtml",
+          "published_at": "2026-01-13",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：小寒和大寒是冬季最后两个节气，强冷空气活动较为频繁，要注意防寒保暖，重点保护腰腹、足部和头颈部。"
+    },
+    {
+      "name": "大寒",
+      "review_status": "待审核",
+      "sources": [
+        {
+          "title": "国家卫生健康委员会2026年1月13日新闻发布会文字实录",
+          "publisher": "国家卫生健康委员会",
+          "url": "https://www.nhc.gov.cn/xcs/c100122/202601/b805b5cc607941f1a4445a8b297bf4e9.shtml",
+          "published_at": "2026-01-13",
+          "review_status": "待审核"
+        },
+        {
+          "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+          "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+          "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+          "published_at": "2016",
+          "review_status": "待审核"
+        },
+        {
+          "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+          "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+          "url": "https://www.ihchina.cn/directory_details/12084.html",
+          "published_at": "2016",
+          "review_status": "待审核"
+        }
+      ],
+      "excerpt": "发布会提示：大寒时节仍要注意防寒保暖，重点保护腰腹、足部和头颈部。"
+    }
+  ]
+}

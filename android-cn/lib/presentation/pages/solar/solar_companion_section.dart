@@ -87,13 +87,29 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
     }
   }
 
-  Future<void> _speak() async {
-    final text = _review?['speak_text']?.toString() ?? '';
+  Future<void> _speak({String? text, String key = 'solar-review'}) async {
+    final spoken = (text ?? _review?['speak_text']?.toString() ?? '').trim();
+    if (spoken.isEmpty) return;
     final speech = widget.speech ?? TtsPlayerService();
-    final ok = await speech.speak(text, key: 'solar-review');
+    final ok = await speech.speak(spoken, key: key);
     if (!ok && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(speech.errorMsg.isEmpty ? '语音播报暂不可用，请稍后再试' : speech.errorMsg)));
     }
+  }
+
+  String _planSpeakText() {
+    final plan = _plan;
+    if (plan == null) return '';
+    final days = (plan['days'] as List?)?.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList() ?? [];
+    final today = days.isEmpty ? <String, dynamic>{} : days.first;
+    return [
+      '${plan['term'] ?? ''}七日小计划。',
+      today['rest'],
+      today['diet'],
+      today['movement'],
+      today['mood'],
+      plan['disclaimer'] ?? '以上内容仅供日常生活参考，不构成医疗诊断。',
+    ].where((item) => item != null && item.toString().trim().isNotEmpty).join();
   }
 
   Future<void> _share() async {
@@ -141,7 +157,15 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
             const SizedBox(height: 6),
             Text(plan['positioning']?.toString() ?? '跟着节气过日子的自我管理陪伴', style: TextStyle(fontSize: 13, color: AppColors.textSecondary(context))),
             const SizedBox(height: 12),
-            Text('${plan['term'] ?? ''}七日小计划', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context))),
+            Row(children: [
+              Expanded(child: Text('${plan['term'] ?? ''}七日小计划', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context)))),
+              IconButton(
+                key: const Key('companion-speak-plan'),
+                tooltip: '朗读七日小计划',
+                onPressed: () => _speak(text: _planSpeakText(), key: 'solar-plan'),
+                icon: const Icon(Icons.volume_up_outlined),
+              ),
+            ]),
             const SizedBox(height: 8),
             if (today.isNotEmpty) ...[
               Text(today['rest']?.toString() ?? '', style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary(context))),
@@ -170,7 +194,7 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
               Text(_review!['summary']?.toString() ?? '', style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary(context))),
               const SizedBox(height: 8),
               Wrap(spacing: 8, children: [
-                OutlinedButton(key: const Key('companion-speak'), onPressed: _speak, child: const Text('语音播报')),
+                OutlinedButton(key: const Key('companion-speak'), onPressed: () => _speak(), child: const Text('语音播报')),
                 OutlinedButton(key: const Key('companion-share'), onPressed: _share, child: const Text('分享给家人')),
                 TextButton(onPressed: () => context.push('/wellness-report'), child: const Text('查看回看卡')),
               ]),

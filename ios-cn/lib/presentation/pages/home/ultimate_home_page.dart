@@ -222,7 +222,7 @@ String shiChenTimeDisplay(ShiChenData sc) => '${sc.timeRange.replaceAll('-', ':0
 String shiChenHeadline(ShiChenData sc) => '${sc.name} · ${sc.principleShort}';
 
 String shiChenSpoken(ShiChenData sc, {required String timeDisplay, required String solarTerm}) =>
-    '$timeDisplay。${sc.name}，${sc.principleShort}。$solarTerm。${sc.wellnessPrinciple}';
+    '$timeDisplay。${sc.name}，${sc.principleShort}。今日节气要点：$solarTerm。${sc.wellnessPrinciple}。仅供参考，不构成医疗诊断。';
 
 /// 首页时辰卡片上会念出来、写出来的句子。测试用它确认没有药效说法。
 List<String> visibleHomeTimeOfDayCopy() {
@@ -970,7 +970,7 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
                 Text(
                   _followUp['title']?.toString() ?? _followUp['description']?.toString() ?? '',
                   style: ShunShiTypography.bodySmall.themed(context),
-                  maxLines: 2, overflow: TextOverflow.ellipsis,
+                  maxLines: 4,
                 ),
               ],
             ),

@@ -1,206 +1,213 @@
 import '../../../core/router/safe_pop.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import '../../../data/services/family_api.dart';
+import '../../../data/services/tts_player_service.dart';
 import '../../../design_system/theme.dart';
-import '../../../core/config/app_config.dart';
-import '../../../design_system/app_colors.dart';
+import '../home/elder_home_text.dart';
 
-/// 家庭成员详情页 — 仅显示状态级别信息（隐私优先）
+/// 家庭成员档案与当季节气关怀。没有数据时给出中文空态，不展示示例家人。
 class FamilyMemberDetailPage extends StatefulWidget {
   final String memberId;
-  const FamilyMemberDetailPage({super.key, required this.memberId});
+  const FamilyMemberDetailPage({super.key, required this.memberId, this.api, this.speech});
+
+  final FamilyApi? api;
+  final SpeechPlayback? speech;
 
   @override
   State<FamilyMemberDetailPage> createState() => _FamilyMemberDetailPageState();
 }
 
 class _FamilyMemberDetailPageState extends State<FamilyMemberDetailPage> {
+  late final FamilyApi _api = widget.api ?? FamilyApi();
   Map<String, dynamic>? _member;
+  Map<String, dynamic>? _care;
+  String? _error;
   bool _loading = true;
+  bool _saving = false;
+  final _diet = TextEditingController();
+  final _rest = TextEditingController();
+  final _taboo = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-    _loadMember();
+    _load();
   }
 
-  Future<void> _loadMember() async {
-    try {
-      final dio = Dio();
-      final res = await dio.get(resolveVersionedApiUrl(AppConfig.apiBaseUrl, '/family/members/${widget.memberId}'));
-      if (res.data != null) {
-        setState(() {
-          _member = Map<String, dynamic>.from(res.data);
-          _loading = false;
-        });
-        return;
-      }
-    } catch (_) {}
-    // Demo
+  @override
+  void dispose() {
+    _diet.dispose();
+    _rest.dispose();
+    _taboo.dispose();
+    if (widget.api == null) _api.dispose();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
     setState(() {
-      _member = {
-        'id': widget.memberId,
-        'name': '妈妈',
-        'avatar': '👩',
-        'relation': '母亲',
-        'status': 'stable',
-        'lastActive': '今天 08:30',
-        'lastCheckin': '3小时前',
-      };
-      _loading = false;
+      _loading = true;
+      _error = null;
     });
-  }
-
-  String _statusEmoji(String status) {
-    switch (status) {
-      case 'stable': return '🟢';
-      case 'tired': return '🟡';
-      case 'attention': return '🔴';
-      default: return '🟢';
+    try {
+      final member = await _api.member(widget.memberId);
+      Map<String, dynamic>? care;
+      try {
+        care = await _api.seasonalCare(widget.memberId);
+      } catch (_) {}
+      if (!mounted) return;
+      final profile = member['profile'] is Map ? Map<String, dynamic>.from(member['profile'] as Map) : <String, dynamic>{};
+      _diet.text = profile['diet_notes']?.toString() ?? '';
+      _rest.text = profile['rest_notes']?.toString() ?? '';
+      _taboo.text = profile['taboo_notes']?.toString() ?? '';
+      setState(() {
+        _member = member;
+        _care = care;
+        _loading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _member = null;
+        _care = null;
+        _loading = false;
+        _error = '这位家人的档案暂时读不出来。请确认已登录，并且查看的是自己家庭里的成员。';
+      });
     }
   }
 
-  String _statusText(String status) {
-    switch (status) {
-      case 'stable': return '平稳';
-      case 'tired': return '有点累';
-      case 'attention': return '建议联系';
-      default: return '平稳';
+  Future<void> _save() async {
+    setState(() => _saving = true);
+    try {
+      await _api.saveProfile(widget.memberId, {
+        'diet_notes': _diet.text.trim(),
+        'rest_notes': _rest.text.trim(),
+        'taboo_notes': _taboo.text.trim(),
+      });
+      await _load();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('这位家人的饮食、作息和禁忌已保存')));
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('档案没有保存成功，请稍后重试')));
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
     }
   }
 
-  Color _statusColor(String status) {
-    switch (status) {
-      case 'stable': return ShunShiColors.success;
-      case 'tired': return ShunShiColors.warning;
-      case 'attention': return AppColors.error(context);
-      default: return ShunShiColors.success;
+  Future<void> _speak() async {
+    final text = _care?['speak_text']?.toString() ?? '';
+    if (text.isEmpty) return;
+    final speech = widget.speech ?? TtsPlayerService();
+    final ok = await speech.speak(text, key: 'family-care');
+    if (!ok && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(speech.errorMsg.isEmpty ? '语音播报暂不可用，请稍后再试' : speech.errorMsg)),
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background(context),
-      appBar: AppBar(
-        backgroundColor: AppColors.background(context),
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, size: 20),
-          onPressed: () => safePop(context),
-        ),
-        title: Text(_member?['name'] ?? '家人详情',
-            style: const TextStyle(fontFamily: ShunShiTypography.serifFamily)),
-      ),
-      body: _loading
-          ? Center(child: CircularProgressIndicator(color: AppColors.primary(context)))
-          : SingleChildScrollView(
-              padding: const EdgeInsets.all(20),
-              child: Column(children: [
-                // Avatar & name
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 24),
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceContainerLowest(context),
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: AppColors.borderGhost(context)),
-                  ),
-                  child: Column(children: [
-                    Text(_member?['avatar'] ?? '👤', style: const TextStyle(fontSize: 48)),
-                    const SizedBox(height: 12),
-                    Text(_member?['name'] ?? '', style: const TextStyle(
-                        fontSize: 22, fontWeight: FontWeight.w600, fontFamily: ShunShiTypography.serifFamily)),
-                    const SizedBox(height: 4),
-                    Text(_member?['relation'] ?? '', style: TextStyle(fontSize: 14, color: AppColors.textTertiary(context))),
-                  ]),
-                ),
-                const SizedBox(height: 20),
-
-                // Status card — only status-level info
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(18),
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceContainerLowest(context),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.borderGhost(context)),
-                  ),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const Text('状态信息', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600,
-                        fontFamily: ShunShiTypography.serifFamily)),
-                    const SizedBox(height: 16),
-                    _infoRow('当前状态',
-                        '${_statusEmoji(_member?['status'] ?? 'stable')} ${_statusText(_member?['status'] ?? 'stable')}',
-                        _statusColor(_member?['status'] ?? 'stable')),
-                    const SizedBox(height: 12),
-                    _infoRow('最近活跃', _member?['lastActive'] ?? '未知', AppColors.textSecondary(context)),
-                    const SizedBox(height: 12),
-                    _infoRow('上次打卡', _member?['lastCheckin'] ?? '未知', AppColors.textSecondary(context)),
-                  ]),
-                ),
-                const SizedBox(height: 20),
-
-                // Privacy notice
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceContainerLow(context),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Row(children: [
-                    Icon(Icons.lock_outline, size: 16, color: AppColors.textTertiary(context)),
-                    SizedBox(width: 8),
-                    Expanded(child: Text('隐私保护：你只能看到状态级别信息',
-                        style: TextStyle(fontSize: 12, color: AppColors.textTertiary(context)))),
-                  ]),
-                ),
-                const SizedBox(height: 24),
-
-                // Send care reminder
-                SizedBox(
-                  width: double.infinity, height: 50,
-                  child: ElevatedButton.icon(
-                    onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('已发送关怀提醒'), duration: Duration(seconds: 1)));
-                    },
-                    icon: const Icon(Icons.favorite_border, size: 18),
-                    label: const Text('发送关怀提醒'),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary(context),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-
-                // View what they see about you
-                SizedBox(
-                  width: double.infinity, height: 50,
-                  child: OutlinedButton.icon(
-                    onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('对方看到的是同样的状态卡片'), duration: Duration(seconds: 2)));
-                    },
-                    icon: const Icon(Icons.visibility_outlined, size: 18),
-                    label: const Text('查看我的状态（对方视角）'),
-                    style: OutlinedButton.styleFrom(
-                      side: BorderSide(color: AppColors.border(context)),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 32),
-              ]),
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final bg = isDark ? ShunShiColors.darkBackground : ShunShiColors.background;
+    return ElderModeHost(
+      child: Scaffold(
+        backgroundColor: bg,
+        appBar: AppBar(
+          backgroundColor: bg,
+          elevation: 0,
+          leading: IconButton(
+            tooltip: '返回',
+            icon: const Icon(Icons.arrow_back_ios_new, size: 20),
+            onPressed: () => safePop(context),
+          ),
+          title: Text(_member?['name']?.toString() ?? '家人档案',
+              style: const TextStyle(fontFamily: ShunShiTypography.serifFamily)),
+          actions: [
+            IconButton(
+              tooltip: '朗读节气关怀',
+              onPressed: _care == null ? null : _speak,
+              icon: const Icon(Icons.volume_up_outlined),
             ),
+          ],
+        ),
+        body: _loading
+            ? const Center(child: CircularProgressIndicator(color: ShunShiColors.primary))
+            : _error != null
+                ? Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Column(mainAxisSize: MainAxisSize.min, children: [
+                        Text(_error!, textAlign: TextAlign.center),
+                        const SizedBox(height: 16),
+                        FilledButton(onPressed: _load, child: const Text('重新读取')),
+                      ]),
+                    ),
+                  )
+                : ListView(
+                    padding: const EdgeInsets.all(20),
+                    children: [
+                      Text(_member?['name']?.toString() ?? '',
+                          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600)),
+                      const SizedBox(height: 8),
+                      Text('关系：${_member?['relation'] ?? '家人'}'),
+                      const SizedBox(height: 20),
+                      const Text('这位家人的饮食、作息和禁忌单独保存，不会套用其他人的备注。',
+                          style: TextStyle(height: 1.5)),
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: _diet,
+                        maxLines: 3,
+                        decoration: const InputDecoration(labelText: '饮食备注', border: OutlineInputBorder()),
+                      ),
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: _rest,
+                        maxLines: 3,
+                        decoration: const InputDecoration(labelText: '作息备注', border: OutlineInputBorder()),
+                      ),
+                      const SizedBox(height: 12),
+                      TextField(
+                        controller: _taboo,
+                        maxLines: 3,
+                        decoration: const InputDecoration(labelText: '禁忌备注', border: OutlineInputBorder()),
+                      ),
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 48,
+                        child: FilledButton(
+                          onPressed: _saving ? null : _save,
+                          child: Text(_saving ? '正在保存…' : '保存这位家人的档案'),
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                      if (_care != null) ...[
+                        Text('${_care!['term'] ?? ''}节气关怀',
+                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
+                        const SizedBox(height: 8),
+                        Text(_care!['diet']?.toString() ?? '', style: const TextStyle(height: 1.5)),
+                        Text(_care!['rest']?.toString() ?? '', style: const TextStyle(height: 1.5)),
+                        Text(_care!['taboo']?.toString() ?? '', style: const TextStyle(height: 1.5)),
+                        const SizedBox(height: 12),
+                        SizedBox(
+                          width: double.infinity,
+                          height: 48,
+                          child: OutlinedButton.icon(
+                            onPressed: _speak,
+                            icon: const Icon(Icons.volume_up_outlined),
+                            label: const Text('播报这位家人的节气关怀'),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(_care!['disclaimer']?.toString() ?? '以上内容仅供日常生活参考，不构成医疗诊断。'),
+                      ] else
+                        const Text('当季节气关怀暂时加载不出来，请稍后重试。'),
+                    ],
+                  ),
+      ),
     );
-  }
-
-  Widget _infoRow(String label, String value, Color valueColor) {
-    return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-      Text(label, style: TextStyle(fontSize: 14, color: AppColors.textTertiary(context))),
-      Text(value, style: TextStyle(fontSize: 14, color: valueColor, fontWeight: FontWeight.w500)),
-    ]);
   }
 }

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../../design_system/theme.dart';
 import '../../../core/router/safe_pop.dart';
 import '../../../core/config/app_config.dart';
+import '../home/elder_home_text.dart';
 
 class FamilyInvitePage extends StatefulWidget {
   const FamilyInvitePage({super.key});
@@ -36,11 +37,9 @@ class _FamilyInvitePageState extends State<FamilyInvitePage> {
         return;
       }
     } catch (_) {}
-    // Fallback: generate random code
-    final chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    final rng = DateTime.now().millisecondsSinceEpoch;
+    if (!mounted) return;
     setState(() {
-      _code = List.generate(6, (i) => chars[(rng + i * 7) % chars.length]).join();
+      _code = null;
       _loading = false;
     });
   }
@@ -58,13 +57,8 @@ class _FamilyInvitePageState extends State<FamilyInvitePage> {
         return;
       }
     } catch (_) {}
-    // Demo data
     if (mounted) {
-      setState(() {
-        _familyMembers = [
-          {'name': '我', 'relation': '本人', 'avatar': '👤'},
-        ];
-      });
+      setState(() => _familyMembers = []);
     }
   }
 
@@ -92,7 +86,8 @@ class _FamilyInvitePageState extends State<FamilyInvitePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ElderModeHost(
+      child: Scaffold(
       backgroundColor: ShunShiColors.background,
       appBar: AppBar(
         backgroundColor: ShunShiColors.background,
@@ -127,7 +122,7 @@ class _FamilyInvitePageState extends State<FamilyInvitePage> {
                         const Text('邀请码', style: TextStyle(fontSize: 14, color: ShunShiColors.textTertiary)),
                         const SizedBox(height: 16),
                         Text(
-                          _code ?? '',
+                          (_code == null || _code!.isEmpty) ? '还没有邀请码' : _code!,
                           style: const TextStyle(
                             fontSize: 36,
                             fontWeight: FontWeight.w700,
@@ -194,6 +189,15 @@ class _FamilyInvitePageState extends State<FamilyInvitePage> {
                     ),
                   ),
                   const SizedBox(height: 12),
+                  if (_familyMembers.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 24),
+                      child: Text(
+                        '还没有家庭成员。可先到家庭关怀建立家人档案，再分享邀请码。未开启家庭档时，人数上限仍按权益注册表执行，含购买者共 3 人。',
+                        textAlign: TextAlign.center,
+                      ),
+                    )
+                  else
                   ..._familyMembers.map((member) => Container(
                         margin: const EdgeInsets.only(bottom: 10),
                         padding: const EdgeInsets.all(14),
@@ -266,6 +270,7 @@ class _FamilyInvitePageState extends State<FamilyInvitePage> {
                 ],
               ),
             ),
+    ),
     );
   }
 }

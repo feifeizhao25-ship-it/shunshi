@@ -257,7 +257,7 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
               boxShadow: isDark ? [] : ShunShiShadows.sm,
             ),
             child: Column(children: [
-              _buildSwitchTile(context, '老年人模式', '提供更大字体与简洁界面',
+              _buildSwitchTile(context, '老年人模式', '字体放大到两倍，核心页面保持完整显示',
                   Icons.family_restroom, _elderMode, (v) {
                 setState(() => _elderMode = v); ElderModeState.set(v);
                 _savePref('elder_mode', v);

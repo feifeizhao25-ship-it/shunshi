@@ -11,6 +11,7 @@ import '../../../data/network/session.dart';
 import '../../../data/services/tts_player_service.dart';
 import '../../../design_system/theme.dart';
 import '../../../design_system/app_colors.dart';
+import '../home/elder_home_text.dart';
 
 class WellnessReportPage extends StatefulWidget {
   const WellnessReportPage({super.key, this.client, this.speech});
@@ -78,7 +79,8 @@ class _WellnessReportPageState extends State<WellnessReportPage> {
     final body = isDark ? ShunShiColors.darkTextSecondary : AppColors.textSecondary(context);
     final review = _review;
 
-    return Scaffold(
+    return ElderModeHost(
+      child: Scaffold(
       backgroundColor: bg,
       appBar: AppBar(
         backgroundColor: bg,
@@ -171,6 +173,7 @@ class _WellnessReportPageState extends State<WellnessReportPage> {
           ),
         ],
       ),
+    ),
     );
   }
 }

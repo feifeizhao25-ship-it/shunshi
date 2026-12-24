@@ -5,6 +5,7 @@ import '../../../data/network/api_client.dart';
 import '../../../data/services/family_api.dart';
 import '../../../design_system/theme.dart';
 import '../../../design_system/app_colors.dart';
+import '../home/elder_home_text.dart';
 
 /// 家庭主页 — 隐私优先，仅显示状态级别信息
 class FamilyHomePage extends StatefulWidget {
@@ -76,7 +77,8 @@ class _FamilyHomePageState extends State<FamilyHomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ElderModeHost(
+      child: Scaffold(
       backgroundColor: AppColors.background(context),
       appBar: AppBar(
         backgroundColor: AppColors.background(context),
@@ -143,13 +145,14 @@ class _FamilyHomePageState extends State<FamilyHomePage> {
                   if (_members.isEmpty)
                     Center(child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 48),
-                      child: Text('还没有家人加入', style: TextStyle(color: AppColors.textTertiary(context), fontSize: 15)),
+                      child: Text('还没有家庭成员。可以先添加一位家人，再按成员查看当季节气的饮食、作息和禁忌提醒。未开启家庭档时，人数上限仍按权益注册表执行，含购买者共 3 人。', textAlign: TextAlign.center, style: TextStyle(color: AppColors.textTertiary(context), fontSize: 15, height: 1.5)),
                     ))
                   else
                     ..._members.map((m) => _buildMemberCard(m)),
                 ],
               ),
             ),
+      ),
     );
   }
 
@@ -190,4 +193,5 @@ class _FamilyHomePageState extends State<FamilyHomePage> {
       ),
     );
   }
+}
 }
