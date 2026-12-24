@@ -32,10 +32,19 @@ jobs:
           cd android-global
           flutter build apk --debug
 
-      # Runs #2/#3 failed with "Timeout waiting for emulator to boot" even
-      # with a 900s boot timeout, so: google_apis target, headless options
-      # without snapshot/audio/boot animation/camera, and an 1800s boot
-      # timeout. The script also waits for sys.boot_completed itself.
+      # Run #4 root cause: /dev/kvm exists but is root:kvm (0660), so the
+      # runner user cannot use it and the emulator action auto-disabled
+      # Linux hardware acceleration; API 34 then ran in pure software
+      # emulation on 2 cores and never booted within 1800s. Make KVM
+      # world-accessible and force hardware acceleration on, with 4 cores
+      # and 4096M RAM for the AVD.
+      - name: Enable KVM for emulator
+        run: |
+          ls -l /dev/kvm || true
+          sudo chmod 666 /dev/kvm || true
+          ls -l /dev/kvm
+          id
+
       - name: Run emulator smoke test
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -45,6 +54,10 @@ jobs:
           profile: pixel_6
           channel: stable
           disable-animations: true
+          disable-linux-hw-accel: false
+          cores: 4
+          ram-size: 4096M
+          heap-size: 512M
           emulator-boot-timeout: 1800
           emulator-options: -no-snapshot -no-window -no-audio -no-boot-anim -camera-back none
           pre-emulator-launch-script: |
