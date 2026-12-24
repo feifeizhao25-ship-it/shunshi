@@ -6,7 +6,7 @@ on:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -32,28 +32,61 @@ jobs:
           cd android-global
           flutter build apk --debug
 
-      # Run #2 failed with "Timeout waiting for emulator to boot" at the
-      # action's default 600s boot timeout, so allow 900s and run the
-      # emulator headless without boot animation / animations.
+      # Runs #2/#3 failed with "Timeout waiting for emulator to boot" even
+      # with a 900s boot timeout, so: google_apis target, headless options
+      # without snapshot/audio/boot animation/camera, and an 1800s boot
+      # timeout. The script also waits for sys.boot_completed itself.
       - name: Run emulator smoke test
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
+          target: google_apis
           arch: x86_64
           profile: pixel_6
+          channel: stable
           disable-animations: true
-          emulator-boot-timeout: 900
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          emulator-boot-timeout: 1800
+          emulator-options: -no-snapshot -no-window -no-audio -no-boot-anim -camera-back none
+          pre-emulator-launch-script: |
+            ls -l /dev/kvm || true
+            free -h || true
           script: |
             set -e
             mkdir -p smoke-results
             APK="android-global/build/app/outputs/flutter-apk/app-debug.apk"
             ls -lh "$APK"
-            # NOTE: android-global/android/app/build.gradle.kts on main sets
-            # applicationId to com.seasons.seasons (not com.seasons.care),
-            # so launch/install use the package id actually built.
-            APP_ID="com.seasons.seasons"
+            adb wait-for-device || true
+            echo "Waiting for sys.boot_completed..."
+            BOOTED=0
+            for i in $(seq 1 90); do
+              BOOT=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)
+              if [ "$BOOT" = "1" ]; then
+                echo "Emulator booted after $((i * 10))s"
+                BOOTED=1
+                break
+              fi
+              sleep 10
+            done
+            if [ "$BOOTED" != "1" ]; then
+              echo "Emulator did not report sys.boot_completed within 900s"
+              adb shell getprop || true
+              exit 1
+            fi
             adb install -r "$APK"
+            # Launch the SEASONS app: prefer com.seasons.care when installed,
+            # otherwise use the package id the APK actually installed
+            # (android-global/android/app/build.gradle.kts on main sets
+            # applicationId to com.seasons.seasons).
+            APP_ID=""
+            if adb shell pm list packages 2>/dev/null | grep -q "package:com.seasons.care"; then
+              APP_ID="com.seasons.care"
+            else
+              APP_ID=$(adb shell pm list packages com.seasons 2>/dev/null | head -n 1 | sed 's/package://' | tr -d '\r' || true)
+            fi
+            if [ -z "$APP_ID" ]; then
+              APP_ID="com.seasons.care"
+            fi
+            echo "Launching package: $APP_ID"
             adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1
             sleep 12
             adb exec-out screencap -p > smoke-results/screen-1-launch.png
