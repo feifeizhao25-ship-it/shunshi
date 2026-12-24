@@ -80,6 +80,10 @@ jobs:
             APP_ID=$(adb shell pm list packages com.seasons 2>/dev/null | grep -m 1 "package:com.seasons.care" | sed 's/package://' | tr -d '\r' || true); if [ -z "$APP_ID" ]; then APP_ID=$(adb shell pm list packages com.seasons 2>/dev/null | head -n 1 | sed 's/package://' | tr -d '\r' || true); fi; if [ -z "$APP_ID" ]; then APP_ID="com.seasons.care"; fi; echo "Launching package: $APP_ID"; adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1
             sleep 12
             adb exec-out screencap -p > smoke-results/screen-1-launch.png
+            sleep 45
+            adb exec-out screencap -p > smoke-results/screen-1b-settled.png
+            sleep 30
+            adb exec-out screencap -p > smoke-results/screen-1c-late.png
             for i in 1 2 3; do if adb shell uiautomator dump /sdcard/window_dump.xml; then break; fi; sleep 3; done || true
             adb pull /sdcard/window_dump.xml smoke-results/ui-dump-1.xml || true
             adb logcat -d | tail -n 300 > smoke-results/logcat.txt || true
