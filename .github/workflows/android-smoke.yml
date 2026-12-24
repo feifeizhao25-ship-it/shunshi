@@ -1,0 +1,78 @@
+name: Android Emulator Smoke Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Build debug APK
+        run: |
+          cd android-global
+          flutter build apk --debug
+
+      - name: Run emulator smoke test
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          script: |
+            set -e
+            mkdir -p smoke-results
+            APK="android-global/build/app/outputs/flutter-apk/app-debug.apk"
+            ls -lh "$APK"
+            # NOTE: android-global/android/app/build.gradle.kts on main sets
+            # applicationId to com.seasons.seasons (not com.seasons.care),
+            # so launch/install use the package id actually built.
+            APP_ID="com.seasons.seasons"
+            adb install -r "$APK"
+            adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1
+            sleep 12
+            adb exec-out screencap -p > smoke-results/screen-1-launch.png
+            adb shell uiautomator dump /sdcard/window_dump.xml || true
+            adb pull /sdcard/window_dump.xml smoke-results/ui-dump-1.xml || true
+            adb logcat -d | tail -n 300 > smoke-results/logcat.txt || true
+            ls -lh smoke-results || true
+            set +e
+            TAP=$(python3 -c 'import re; xml=open("smoke-results/ui-dump-1.xml", errors="ignore").read(); m=re.search(r"(?:text|content-desc)=\"([^\"]*(?:Log in|Sign in|Sign up|Register)[^\"]*)\"[^>]*bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", xml, re.I); print(f"{(int(m.group(2))+int(m.group(4)))//2} {(int(m.group(3))+int(m.group(5)))//2} {m.group(1)}" if m else "")' 2>/dev/null || true)
+            echo "$TAP" > smoke-results/auth-tap.txt
+            if [ -n "$TAP" ]; then
+              X=$(echo "$TAP" | cut -d' ' -f1)
+              Y=$(echo "$TAP" | cut -d' ' -f2)
+              echo "Tapping auth element at $X,$Y: $TAP"
+              adb shell input tap "$X" "$Y" || true
+              sleep 5
+              adb exec-out screencap -p > smoke-results/screen-2-auth.png || true
+              adb shell uiautomator dump /sdcard/window_dump2.xml || true
+              adb pull /sdcard/window_dump2.xml smoke-results/ui-dump-2.xml || true
+            else
+              echo "No visible Log in / Sign in / Sign up / Register element found; skipping auth tap."
+            fi
+            adb logcat -d | tail -n 300 > smoke-results/logcat.txt || true
+            ls -lh smoke-results
+
+      - name: Upload smoke artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-smoke
+          path: smoke-results/
+          retention-days: 7
+          if-no-files-found: warn
