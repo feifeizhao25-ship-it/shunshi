@@ -45,6 +45,11 @@ jobs:
           ls -l /dev/kvm
           id
 
+      # NOTE: android-emulator-runner executes each script line in its own
+      # `sh -c` invocation, so no variable or shell option survives from one
+      # line to the next (run #5 failed on `ls -lh "$APK"` for this reason).
+      # Every script line below is therefore self-contained; loops and
+      # branches are written as single lines.
       - name: Run emulator smoke test
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -64,66 +69,22 @@ jobs:
             ls -l /dev/kvm || true
             free -h || true
           script: |
-            set -e
             mkdir -p smoke-results
-            APK="android-global/build/app/outputs/flutter-apk/app-debug.apk"
-            ls -lh "$APK"
+            ls -lh android-global/build/app/outputs/flutter-apk/app-debug.apk
             adb wait-for-device || true
-            echo "Waiting for sys.boot_completed..."
-            BOOTED=0
-            for i in $(seq 1 90); do
-              BOOT=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)
-              if [ "$BOOT" = "1" ]; then
-                echo "Emulator booted after $((i * 10))s"
-                BOOTED=1
-                break
-              fi
-              sleep 10
-            done
-            if [ "$BOOTED" != "1" ]; then
-              echo "Emulator did not report sys.boot_completed within 900s"
-              adb shell getprop || true
-              exit 1
-            fi
-            adb install -r "$APK"
-            # Launch the SEASONS app: prefer com.seasons.care when installed,
-            # otherwise use the package id the APK actually installed
-            # (android-global/android/app/build.gradle.kts on main sets
-            # applicationId to com.seasons.seasons).
-            APP_ID=""
-            if adb shell pm list packages 2>/dev/null | grep -q "package:com.seasons.care"; then
-              APP_ID="com.seasons.care"
-            else
-              APP_ID=$(adb shell pm list packages com.seasons 2>/dev/null | head -n 1 | sed 's/package://' | tr -d '\r' || true)
-            fi
-            if [ -z "$APP_ID" ]; then
-              APP_ID="com.seasons.care"
-            fi
-            echo "Launching package: $APP_ID"
-            adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1
+            for i in $(seq 1 90); do BOOT=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r'); if [ "$BOOT" = "1" ]; then echo "Emulator booted after $((i * 10))s"; break; fi; sleep 10; done
+            [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = "1" ] || { echo "Emulator did not report sys.boot_completed within 900s"; adb shell getprop || true; exit 1; }
+            adb install -r android-global/build/app/outputs/flutter-apk/app-debug.apk
+            APP_ID=$(adb shell pm list packages com.seasons 2>/dev/null | grep -m 1 "package:com.seasons.care" | sed 's/package://' | tr -d '\r' || true); if [ -z "$APP_ID" ]; then APP_ID=$(adb shell pm list packages com.seasons 2>/dev/null | head -n 1 | sed 's/package://' | tr -d '\r' || true); fi; if [ -z "$APP_ID" ]; then APP_ID="com.seasons.care"; fi; echo "Launching package: $APP_ID"; adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1
             sleep 12
             adb exec-out screencap -p > smoke-results/screen-1-launch.png
             adb shell uiautomator dump /sdcard/window_dump.xml || true
             adb pull /sdcard/window_dump.xml smoke-results/ui-dump-1.xml || true
             adb logcat -d | tail -n 300 > smoke-results/logcat.txt || true
             ls -lh smoke-results || true
-            set +e
-            TAP=$(python3 -c 'import re; xml=open("smoke-results/ui-dump-1.xml", errors="ignore").read(); m=re.search(r"(?:text|content-desc)=\"([^\"]*(?:Log in|Sign in|Sign up|Register)[^\"]*)\"[^>]*bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", xml, re.I); print(f"{(int(m.group(2))+int(m.group(4)))//2} {(int(m.group(3))+int(m.group(5)))//2} {m.group(1)}" if m else "")' 2>/dev/null || true)
-            echo "$TAP" > smoke-results/auth-tap.txt
-            if [ -n "$TAP" ]; then
-              X=$(echo "$TAP" | cut -d' ' -f1)
-              Y=$(echo "$TAP" | cut -d' ' -f2)
-              echo "Tapping auth element at $X,$Y: $TAP"
-              adb shell input tap "$X" "$Y" || true
-              sleep 5
-              adb exec-out screencap -p > smoke-results/screen-2-auth.png || true
-              adb shell uiautomator dump /sdcard/window_dump2.xml || true
-              adb pull /sdcard/window_dump2.xml smoke-results/ui-dump-2.xml || true
-            else
-              echo "No visible Log in / Sign in / Sign up / Register element found; skipping auth tap."
-            fi
+            TAP=$(python3 -c 'import re; xml=open("smoke-results/ui-dump-1.xml", errors="ignore").read(); m=re.search(r"(?:text|content-desc)=\"([^\"]*(?:Log in|Sign in|Sign up|Register)[^\"]*)\"[^>]*bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", xml, re.I); print(f"{(int(m.group(2))+int(m.group(4)))//2} {(int(m.group(3))+int(m.group(5)))//2} {m.group(1)}" if m else "")' 2>/dev/null || true); echo "$TAP" > smoke-results/auth-tap.txt; if [ -n "$TAP" ]; then X=$(echo "$TAP" | cut -d' ' -f1); Y=$(echo "$TAP" | cut -d' ' -f2); echo "Tapping auth element at $X,$Y: $TAP"; adb shell input tap "$X" "$Y" || true; sleep 5; adb exec-out screencap -p > smoke-results/screen-2-auth.png || true; adb shell uiautomator dump /sdcard/window_dump2.xml || true; adb pull /sdcard/window_dump2.xml smoke-results/ui-dump-2.xml || true; else echo "No visible Log in / Sign in / Sign up / Register element found; skipping auth tap."; fi
             adb logcat -d | tail -n 300 > smoke-results/logcat.txt || true
-            ls -lh smoke-results
+            ls -lh smoke-results || true
 
       - name: Upload smoke artifacts
         if: always()
