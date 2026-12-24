@@ -11,6 +11,7 @@ import '../../../design_system/theme.dart';
 import '../../../core/config/app_config.dart';
 import '../../../design_system/app_colors.dart';
 import 'solar_companion_section.dart';
+import '../home/elder_home_text.dart';
 
 /// 节气页没有数据 / 加载失败时的中文提示。
 const String solarEmptyText = '暂时没有节气内容，请稍后再来看看。';
@@ -133,7 +134,8 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
     // 作为底栏「节气」根页面时没有上一页：不显示返回键（以前点了会弹掉最后一页，整屏黑屏）。
     final canPop = Navigator.of(context).canPop();
 
-    return Scaffold(
+    return ElderModeHost(
+      child: Scaffold(
       backgroundColor: bg,
       body: _loading
           ? const LoadingSkeleton()
@@ -294,6 +296,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
                 const SliverToBoxAdapter(child: SizedBox(height: 40)),
               ],
             ),
+    ),
     );
   }
 
@@ -321,7 +324,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
             Expanded(child: Text(title, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context)))),
           ]),
           const SizedBox(height: 6),
-          Text(desc, style: TextStyle(fontSize: 12, color: AppColors.textTertiary(context), height: 1.5), maxLines: 3, overflow: TextOverflow.ellipsis),
+          Text(desc, style: TextStyle(fontSize: 12, color: AppColors.textTertiary(context), height: 1.5)),
           if (tags.isNotEmpty) ...[
             const SizedBox(height: 8),
             Wrap(spacing: 6, children: tags.map((t) => Container(

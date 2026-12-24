@@ -190,7 +190,7 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
                   const SizedBox(width: 8),
                   Text('老年人模式', style: TextStyle(fontSize: 15, color: AppColors.textPrimary(context))),
                 ]),
-                subtitle: Text('提供更大字体与简洁界面', style: TextStyle(fontSize: 12, color: AppColors.textTertiary(context))),
+                subtitle: Text('字体放大到两倍，核心页面保持完整显示', style: TextStyle(fontSize: 12, color: AppColors.textTertiary(context))),
                 activeThumbColor: AppColors.primary(context),
               ),
               if (_elderMode) Padding(

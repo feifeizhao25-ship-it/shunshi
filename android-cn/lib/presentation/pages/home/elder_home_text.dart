@@ -10,8 +10,8 @@ class ElderHomeScope extends StatelessWidget {
 
   static TextScaler scaler(TextScaler base, {required bool enabled}) {
     if (!enabled) return base;
-    final next = base.scale(1) * 1.25;
-    return TextScaler.linear(next < 1.25 ? 1.25 : next);
+    final next = base.scale(1) * 2.0;
+    return TextScaler.linear(next < 2.0 ? 2.0 : next);
   }
 
   @override
@@ -26,6 +26,21 @@ class ElderHomeScope extends StatelessWidget {
   }
 }
 
+/// 跟随长辈模式开关放大子页面。核心页面用它保证 200% 字号。
+class ElderModeHost extends StatelessWidget {
+  const ElderModeHost({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: ElderModeState.enabled,
+      builder: (context, enabled, _) => ElderHomeScope(enabled: enabled, child: child),
+    );
+  }
+}
+
 /// 长辈模式开关的当前值。首页以外（底部导航）也要跟着放大（问题 10）。
 /// 第一次读取时从本地设置载入；设置页切换开关时直接改这里，不用重启。
 class ElderModeState {
@@ -35,7 +50,7 @@ class ElderModeState {
   static bool _loaded = false;
 
   /// 长辈模式下底部导航文字字号（平时 10）。
-  static const double navLabelSize = 13;
+  static const double navLabelSize = 16;
 
   static ValueNotifier<bool> get enabled {
     if (!_loaded) {

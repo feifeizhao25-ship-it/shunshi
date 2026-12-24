@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../data/services/family_api.dart';
+import '../../../data/services/tts_player_service.dart';
+import '../home/elder_home_text.dart';
 
 const _relations = {
   'parent': '父母',
@@ -113,11 +116,23 @@ class _FamilyPageV2State extends State<FamilyPageV2> {
   Widget build(BuildContext context) {
     final members = (_family?['members'] as List?) ?? [];
     final enabled = !_loading && !_saving && _family != null;
-    return Scaffold(
+    return ElderModeHost(
+      child: Scaffold(
       backgroundColor: const Color(0xFFF5F7F3),
       appBar: AppBar(
         title: const Text('家庭关怀'),
         actions: [
+          IconButton(
+            tooltip: '朗读家庭关怀',
+            onPressed: _family == null
+                ? null
+                : () async {
+                    final hint = (_family?['empty_hint'] as String?) ??
+                        '家庭关怀用来记录家人档案，并按成员查看当季节气建议。仅供参考，不构成医疗诊断。';
+                    await TtsPlayerService().speak(hint, key: 'family-home');
+                  },
+            icon: const Icon(Icons.volume_up_outlined),
+          ),
           IconButton(
             tooltip: '刷新家庭信息',
             onPressed: _loading || _saving ? null : _load,
@@ -171,17 +186,20 @@ class _FamilyPageV2State extends State<FamilyPageV2> {
                     ),
                     const SizedBox(height: 24),
                     if (members.isEmpty)
-                      const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 24),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 24),
                         child: Text(
-                          '还没有家庭成员，可以先添加一位家人。',
+                          (_family?['empty_hint'] as String?) ??
+                              '还没有家庭成员，可以先添加一位家人。添加后可为每位家人单独记下饮食、作息和禁忌。',
                           textAlign: TextAlign.center,
                         ),
                       ),
                     for (final member in members)
                       Card(
                         margin: const EdgeInsets.only(bottom: 12),
-                        child: Padding(
+                        child: InkWell(
+                          onTap: () => context.push('/family-member/${member['id']}'),
+                          child: Padding(
                           padding: const EdgeInsets.all(16),
                           child: Row(
                             children: [
@@ -206,6 +224,8 @@ class _FamilyPageV2State extends State<FamilyPageV2> {
                                     Text(
                                       '${_relations[member['relation']] ?? '家人'} · ${member['age'] == null ? '年龄未填写' : '${member['age']} 岁'}',
                                     ),
+                                    const SizedBox(height: 4),
+                                    const Text('查看这位家人的节气关怀'),
                                   ],
                                 ),
                               ),
@@ -219,6 +239,7 @@ class _FamilyPageV2State extends State<FamilyPageV2> {
                             ],
                           ),
                         ),
+                        ),
                       ),
                     const SizedBox(height: 12),
                     FilledButton.icon(
@@ -227,14 +248,20 @@ class _FamilyPageV2State extends State<FamilyPageV2> {
                       label: Text(_saving ? '正在保存…' : '添加家庭成员'),
                     ),
                     const SizedBox(height: 14),
-                    const Text(
-                      '年龄可以暂不填写。家庭记录不等同于付费会员席位。',
-                      style: TextStyle(color: Color(0xFF617166)),
+                    Text(
+                      '年龄可以暂不填写。家庭人数上限为 ${_family?['people_limit'] ?? 3} 人（含你自己），与现有权益注册表一致。仅供参考，不构成医疗诊断。',
+                      style: const TextStyle(color: Color(0xFF617166)),
+                    ),
+                    const SizedBox(height: 12),
+                    OutlinedButton(
+                      onPressed: () => context.push('/family-invite'),
+                      child: const Text('邀请家人'),
                     ),
                   ],
                 ],
               ),
             ),
+    ),
     );
   }
 }

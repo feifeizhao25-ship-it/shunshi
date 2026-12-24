@@ -612,7 +612,7 @@ void main() {
         home: ElderHomeScope(enabled: true, child: _ScaleProbe()),
       ),
     );
-    expect(find.text('20.0'), findsOneWidget);
+    expect(find.text('32.0'), findsOneWidget);
 
     await tester.pumpWidget(
       const MaterialApp(

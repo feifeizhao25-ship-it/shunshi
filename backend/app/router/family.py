@@ -57,6 +57,21 @@ class FamilyInfo(BaseModel):
     members: List[FamilyMember]
     invite_code: Optional[str] = None
     invite_expires_at: Optional[str] = None
+    family_plan_enabled: bool = False
+    people_limit: int = 3
+    relation_cap: int = 2
+    empty_hint: Optional[str] = None
+
+
+class MemberProfileRequest(BaseModel):
+    diet_notes: Optional[str] = Field(default=None, max_length=200)
+    rest_notes: Optional[str] = Field(default=None, max_length=200)
+    taboo_notes: Optional[str] = Field(default=None, max_length=200)
+
+    @field_validator("diet_notes", "rest_notes", "taboo_notes", mode="before")
+    @classmethod
+    def trim_notes(cls, value):
+        return value.strip() if isinstance(value, str) else value
 
 class AddMemberRequest(BaseModel):
     name: str = Field(min_length=1, max_length=80)
@@ -98,8 +113,13 @@ def get_user_family(db, user_id: str) -> tuple:
 # ============ API Endpoints ============
 
 @router.get("", response_model=FamilyInfo)
-async def get_family(user_id: str = Query(..., description="用户ID；不传由服务端按令牌补上本人")):
+async def get_family(
+    user_id: str = Query(..., description="用户ID；不传由服务端按令牌补上本人"),
+    session: Session = Depends(get_session),
+):
     """获取家庭信息"""
+    from app.services.family_care import empty_hint, family_plan_enabled
+
     db = get_db()
     
     family_id, family_name = get_user_family(db, user_id)
@@ -129,13 +149,19 @@ async def get_family(user_id: str = Query(..., description="用户ID；不传由
         WHERE family_id = ? AND created_by = ? AND used = 0 AND expires_at > ?
         ORDER BY created_at DESC LIMIT 1
     """, (family_id, user_id, datetime.now().isoformat())).fetchone()
-    
+
+    plan_on = family_plan_enabled(session, user_id)
+    people_limit = _family_people_including_buyer()
     return FamilyInfo(
         family_id=family_id,
         family_name=family_name,
         members=member_list,
         invite_code=invite_row["code"] if invite_row else None,
-        invite_expires_at=invite_row["expires_at"] if invite_row else None
+        invite_expires_at=invite_row["expires_at"] if invite_row else None,
+        family_plan_enabled=plan_on,
+        people_limit=people_limit,
+        relation_cap=_family_relation_cap(),
+        empty_hint=empty_hint(plan_enabled=plan_on, member_count=len(member_list)),
     )
 
 
@@ -320,6 +346,87 @@ async def join_family(code: str, user_id: str = Query(..., description="用户ID
         raise
     finally:
         close_test_connection(db)
+
+
+def _owned_member(db, user_id: str, member_id: str):
+    row = db.execute(
+        "SELECT * FROM family_relations WHERE id = ? AND user_id = ?",
+        (member_id, user_id),
+    ).fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail=tr("成员不存在", "Member not found"))
+    return dict(row)
+
+
+@router.get("/members/{member_id}")
+async def get_family_member(
+    member_id: str,
+    user_id: str = Query(..., description="用户ID；不传由服务端按令牌补上本人"),
+):
+    """读取当前账号名下的一位家庭成员档案。"""
+    from app.services.family_care import parse_profile
+
+    db = get_db()
+    member = _owned_member(db, user_id, member_id)
+    profile = parse_profile(member.get("health_data"))
+    return {
+        "success": True,
+        "data": {
+            "id": member["id"],
+            "name": member.get("member_name") or "",
+            "relation": member.get("relation") or "",
+            "age": member.get("age"),
+            "status": member.get("status") or "normal",
+            "profile": profile,
+        },
+    }
+
+
+@router.patch("/members/{member_id}/profile")
+async def update_member_profile(
+    member_id: str,
+    request: MemberProfileRequest,
+    user_id: str = Query(..., description="用户ID；不传由服务端按令牌补上本人"),
+):
+    """单独维护一位成员的饮食、作息和禁忌备注。"""
+    from app.services.family_care import dump_profile, parse_profile
+
+    db = get_db()
+    try:
+        db.execute("BEGIN IMMEDIATE")
+        member = _owned_member(db, user_id, member_id)
+        packed = dump_profile(
+            member.get("health_data"),
+            {
+                "diet_notes": request.diet_notes,
+                "rest_notes": request.rest_notes,
+                "taboo_notes": request.taboo_notes,
+            },
+        )
+        db.execute(
+            "UPDATE family_relations SET health_data = ?, updated_at = ? WHERE id = ? AND user_id = ?",
+            (packed, datetime.now().isoformat(), member_id, user_id),
+        )
+        db.commit()
+        return {"success": True, "data": {"id": member_id, "profile": parse_profile(packed)}}
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        close_test_connection(db)
+
+
+@router.get("/members/{member_id}/seasonal-care")
+async def get_member_seasonal_care(
+    member_id: str,
+    user_id: str = Query(..., description="用户ID；不传由服务端按令牌补上本人"),
+):
+    """按成员查看当季节气关怀。只使用该成员自己的档案。"""
+    from app.services.family_care import build_member_seasonal_care
+
+    db = get_db()
+    member = _owned_member(db, user_id, member_id)
+    return {"success": True, "data": build_member_seasonal_care(member)}
 
 
 @router.get("/members")

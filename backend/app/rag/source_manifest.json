@@ -150,6 +150,238 @@
       "published_at": "",
       "reviewed_at": "2026-11-01",
       "review_status": "待审核"
+    },
+    {
+      "title": "The Twenty-Four Solar Terms, knowledge in China of time and practices developed through observation of the sun’s annual motion",
+      "publisher": "联合国教科文组织非物质文化遗产代表作名录",
+      "url": "https://ich.unesco.org/en/RL/twenty-four-solar-terms-knowledge-in-china-of-time-and-practices-developed-through-observation-of-the-suns-annual-motion-00647",
+      "published_at": "2016",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核"
+    },
+    {
+      "title": "二十四节气——中国人通过观察太阳周年运动而形成的时间知识体系及其实践",
+      "publisher": "中国非物质文化遗产网·中国非物质文化遗产数字博物馆",
+      "url": "https://www.ihchina.cn/directory_details/12084.html",
+      "published_at": "2016",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核"
+    },
+    {
+      "title": "立春：国家卫生健康委员会2026年2月10日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202602/3eae5600f81548c1a8894ee8aaccb568.shtml",
+      "published_at": "2026-02-10",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "立春"
+    },
+    {
+      "title": "雨水：国家卫生健康委员会2025年2月17日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202502/72a3324f4094460cbef7d105cd09f772.shtml",
+      "published_at": "2025-02-17",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "雨水"
+    },
+    {
+      "title": "惊蛰：国家卫生健康委员会2026年3月18日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202603/c59335ec83d4498db23acd303a1a14f0.shtml",
+      "published_at": "2026-03-18",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "惊蛰"
+    },
+    {
+      "title": "春分：国家卫生健康委员会2025年3月19日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "http://www.nhc.gov.cn/xcs/c100122/202503/27b26d397f4941ff8ff3846ef40026ee.shtml",
+      "published_at": "2025-03-19",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "春分"
+    },
+    {
+      "title": "清明：国家卫生健康委员会2026年4月9日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202604/e51230abcee348bea75d5ef456f26014.shtml",
+      "published_at": "2026-04-09",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "清明"
+    },
+    {
+      "title": "谷雨：国家卫生健康委员会2026年4月9日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202604/e51230abcee348bea75d5ef456f26014.shtml",
+      "published_at": "2026-04-09",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "谷雨"
+    },
+    {
+      "title": "立夏：国家卫生健康委员会2025年4月30日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202504/80f50b1ccb894533a2326c7c89978433.shtml",
+      "published_at": "2025-04-30",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "立夏"
+    },
+    {
+      "title": "小满：国家卫生健康委员会2025年5月20日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202505/5163974755e044cfa3883afa80a1f4d0.shtml",
+      "published_at": "2025-05-20",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "小满"
+    },
+    {
+      "title": "芒种：国家卫生健康委员会2025年6月5日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202506/a731e5672ddc45cea7c85ecf90821889.shtml",
+      "published_at": "2025-06-05",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "芒种"
+    },
+    {
+      "title": "夏至：国家卫生健康委员会2025年6月20日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202506/c37dc2993bb74653994d0199787d1daa.shtml",
+      "published_at": "2025-06-20",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "夏至"
+    },
+    {
+      "title": "小暑：国家卫生健康委员会2025年7月4日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202507/d0e7cd40f66c41bbbbd3a3fb7ada929d.shtml",
+      "published_at": "2025-07-04",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "小暑"
+    },
+    {
+      "title": "大暑：国家卫生健康委员会2025年7月23日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202507/7dfe2bbc60604ed2bd15bec34f7ada64.shtml",
+      "published_at": "2025-07-23",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "大暑"
+    },
+    {
+      "title": "立秋：国家卫生健康委员会2026年8月21日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202608/6f7df95f6ef6445899a82a1cabc67605.shtml",
+      "published_at": "2026-08-21",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "立秋"
+    },
+    {
+      "title": "处暑：国家卫生健康委员会2026年8月21日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202608/6f7df95f6ef6445899a82a1cabc67605.shtml",
+      "published_at": "2026-08-21",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "处暑"
+    },
+    {
+      "title": "白露：国家卫生健康委员会2025年9月8日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202509/ab3d39b7c7af4681bc9fa774b3f19bb1.shtml",
+      "published_at": "2025-09-08",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "白露"
+    },
+    {
+      "title": "秋分：国家卫生健康委员会2024年9月22日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202409/091e0e2947bb410d95fe2d45933afa7b.shtml",
+      "published_at": "2024-09-22",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "秋分"
+    },
+    {
+      "title": "寒露：国家卫生健康委员会2024年10月8日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202410/59cadafd68184636993274cede18ce73.shtml",
+      "published_at": "2024-10-08",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "寒露"
+    },
+    {
+      "title": "霜降：国家卫生健康委员会2025年10月27日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202510/13e1060bbb0a44ed9c1bc31bc326aadd.shtml",
+      "published_at": "2025-10-27",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "霜降"
+    },
+    {
+      "title": "立冬：国家卫生健康委员会2025年11月6日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202511/913504c02cb24d67bb94cba79c2281a3.shtml",
+      "published_at": "2025-11-06",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "立冬"
+    },
+    {
+      "title": "小雪：国家卫生健康委员会2025年11月21日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202511/b622555670fa4f2388eb35f1c339195f.shtml",
+      "published_at": "2025-11-21",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "小雪"
+    },
+    {
+      "title": "大雪：国家卫生健康委员会2025年12月5日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202512/f180eb7d09c3431c83d4c864ca25ab0e.shtml",
+      "published_at": "2025-12-05",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "大雪"
+    },
+    {
+      "title": "冬至：国家卫生健康委员会2025年12月19日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202512/36f4eefdf88444d2bd571b1a4b6b6ef1.shtml",
+      "published_at": "2025-12-19",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "冬至"
+    },
+    {
+      "title": "小寒：国家卫生健康委员会2026年1月13日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202601/b805b5cc607941f1a4445a8b297bf4e9.shtml",
+      "published_at": "2026-01-13",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "小寒"
+    },
+    {
+      "title": "大寒：国家卫生健康委员会2026年1月13日新闻发布会文字实录",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/xcs/c100122/202601/b805b5cc607941f1a4445a8b297bf4e9.shtml",
+      "published_at": "2026-01-13",
+      "reviewed_at": "2026-12-24",
+      "review_status": "待审核",
+      "solar_term": "大寒"
     }
   ],
   "section_policies": {
@@ -201,5 +433,11 @@
       "review_status": "待审核",
       "reviewer": ""
     }
-  ]
+  ],
+  "solar_term_sources": {
+    "file": "solar_term_sources.json",
+    "review_status": "待审核",
+    "reviewer": "",
+    "note": "每个节气至少两条可核对出处。新增条目待审核。"
+  }
 }

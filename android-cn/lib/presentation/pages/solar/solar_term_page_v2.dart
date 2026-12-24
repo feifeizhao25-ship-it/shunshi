@@ -16,6 +16,7 @@ import '../../../core/cache/cache_service.dart';
 import '../../../core/loading/loading_state_manager.dart';
 import '../../widgets/cn_back_button.dart';
 import 'solar_companion_section.dart';
+import '../home/elder_home_text.dart';
 
 // ── 季节渐变色配置 ──
 
@@ -298,7 +299,8 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
     // 作为底栏「节气」根页面时没有上一页：不显示返回键（以前点了会弹掉最后一页，整屏黑屏）。
     final canPop = Navigator.of(context).canPop();
 
-    return Scaffold(
+    return ElderModeHost(
+      child: Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
         leading: canPop
@@ -354,6 +356,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
                 const SliverToBoxAdapter(child: SizedBox(height: 48)),
               ],
             ),
+    ),
     );
   }
 
@@ -848,8 +851,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
                     color: textTertiary,
                     height: 1.6,
                   ),
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
+                  maxLines: 8,
                 ),
                 if ((item['tags'] as List?)?.isNotEmpty == true) ...[
                   const SizedBox(height: 10),

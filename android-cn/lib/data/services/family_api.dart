@@ -84,4 +84,41 @@ class FamilyApi {
     );
     if (result is! Map || result['success'] != true) throw StateError('移除未确认');
   }
+
+  Future<Map<String, dynamic>> member(String id) async {
+    final result = await _request(
+      'GET',
+      '/api/v1/family/members/${Uri.encodeComponent(id)}',
+    );
+    if (result is! Map || result['data'] is! Map) {
+      throw const FormatException('成员档案格式不正确');
+    }
+    return Map<String, dynamic>.from(result['data'] as Map);
+  }
+
+  Future<Map<String, dynamic>> saveProfile(
+    String id,
+    Map<String, dynamic> values,
+  ) async {
+    final result = await _request(
+      'PATCH',
+      '/api/v1/family/members/${Uri.encodeComponent(id)}/profile',
+      data: values,
+    );
+    if (result is! Map || result['success'] != true) {
+      throw StateError('档案未保存');
+    }
+    return Map<String, dynamic>.from((result['data'] as Map?) ?? const {});
+  }
+
+  Future<Map<String, dynamic>> seasonalCare(String id) async {
+    final result = await _request(
+      'GET',
+      '/api/v1/family/members/${Uri.encodeComponent(id)}/seasonal-care',
+    );
+    if (result is! Map || result['data'] is! Map) {
+      throw const FormatException('节气关怀格式不正确');
+    }
+    return Map<String, dynamic>.from(result['data'] as Map);
+  }
 }

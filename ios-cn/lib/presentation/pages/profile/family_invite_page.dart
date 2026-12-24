@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import '../../../core/router/safe_pop.dart';
 import '../../../data/services/family_api.dart';
 import '../../../design_system/app_colors.dart';
+import '../home/elder_home_text.dart';
 
 class FamilyInvitePage extends StatefulWidget {
   const FamilyInvitePage({super.key, this.api});
@@ -60,7 +61,8 @@ class _FamilyInvitePageState extends State<FamilyInvitePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ElderModeHost(
+      child: Scaffold(
       backgroundColor: AppColors.background(context),
       appBar: AppBar(
         backgroundColor: AppColors.background(context),
@@ -129,7 +131,7 @@ class _FamilyInvitePageState extends State<FamilyInvitePage> {
                         const SizedBox(height: 12),
                         Text('还没有添加家人', style: TextStyle(color: AppColors.textTertiary(context), fontSize: 15)),
                         const SizedBox(height: 4),
-                        Text('分享邀请码邀请家人加入', style: TextStyle(color: AppColors.textTertiary(context), fontSize: 13)),
+                        Text('还没有家庭成员。可先到家庭关怀建立家人档案，再分享邀请码。未开启家庭档时，人数上限仍按权益注册表执行，含购买者共 3 人。', textAlign: TextAlign.center, style: TextStyle(color: AppColors.textTertiary(context), fontSize: 13, height: 1.5)),
                       ]),
                     )
                   else
@@ -161,6 +163,7 @@ class _FamilyInvitePageState extends State<FamilyInvitePage> {
                 ],
               ),
             ),
+    ),
     );
   }
 
