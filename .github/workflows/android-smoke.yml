@@ -6,7 +6,7 @@ on:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -32,12 +32,18 @@ jobs:
           cd android-global
           flutter build apk --debug
 
+      # Run #2 failed with "Timeout waiting for emulator to boot" at the
+      # action's default 600s boot timeout, so allow 900s and run the
+      # emulator headless without boot animation / animations.
       - name: Run emulator smoke test
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
           arch: x86_64
           profile: pixel_6
+          disable-animations: true
+          emulator-boot-timeout: 900
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           script: |
             set -e
             mkdir -p smoke-results
