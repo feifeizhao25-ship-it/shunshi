@@ -2,15 +2,20 @@
 体质辨识 API 路由
 基于中医九种体质理论，提供问卷评估和个性化养生建议
 """
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 from typing import List, Optional, Dict
 from datetime import datetime
+import ast
 
 from fastapi import Depends
 
 from app.database.db import get_db
+from app.deps import current_user
 from app.locale_context import RequestLocale, request_locale
+from app.rag.constitution_analyzer import DISCLAIMER as CONSTITUTION_DISCLAIMER
+from app.rag.constitution_analyzer import SOURCE_NOTE as CONSTITUTION_SOURCE
+from app.rag.constitution_analyzer import build_timeline
 from sqlalchemy import text
 
 def _english_constitution_line(name_en: str) -> str:
@@ -493,6 +498,8 @@ class SubmitResponse(BaseModel):
     advice: str
     # 诚实说明：自编简化问卷，不是国家标准判定（新增字段，旧客户端忽略即可）
     standard_note: str = "本问卷为顺时自编的简化版（25 题），不是国家标准《中医体质分类与判定》（GB/T 46939-2025）的量表和判定方法，结果仅供生活方式参考，不是诊断。"
+    source: str = "顺时自编简化问卷与你本人提交的作答"
+    disclaimer: str = "仅供参考，不构成医疗诊断"
 
 
 class ResultResponse(BaseModel):
@@ -1186,6 +1193,65 @@ def constitution_key(type_name: str) -> str | None:
         if raw in {name, short, str(info.get("name_en") or "")}:
             return key
     return None
+
+
+def _parse_scores(raw) -> dict:
+    if isinstance(raw, dict):
+        return raw
+    text_value = str(raw or "").strip()
+    if not text_value:
+        return {}
+    try:
+        parsed = ast.literal_eval(text_value)
+    except (ValueError, SyntaxError):
+        return {}
+    return parsed if isinstance(parsed, dict) else {}
+
+
+def _history_rows(user_id: str) -> list[dict]:
+    db = get_db()
+    rows = db.execute(
+        """SELECT id, user_id, primary_type, scores, created_at
+           FROM constitution_results
+           WHERE user_id = ?
+           ORDER BY created_at ASC, id ASC""",
+        (user_id,),
+    ).fetchall()
+    items = []
+    for row in rows:
+        primary = row["primary_type"]
+        info = CONSTITUTION_TYPES.get(primary) or {}
+        items.append({
+            "id": row["id"],
+            "primary_type": primary,
+            "primary_name": info.get("name") or primary,
+            "scores": _parse_scores(row["scores"]),
+            "created_at": row["created_at"],
+        })
+    return items
+
+
+@router.get("/history", response_model=dict, summary="体质自测历史", description="返回当前登录用户保存过的体质自测记录。没有记录时返回空列表。")
+async def constitution_history(user_id: str = Depends(current_user)):
+    items = _history_rows(user_id)
+    return {
+        "success": True,
+        "data": {
+            "items": items,
+            "count": len(items),
+            "empty": len(items) == 0,
+            "empty_title": "还没有自测记录" if not items else "",
+            "empty_message": "完成一次生活习惯自测后，这里会保存你自己的结果。" if not items else "",
+            "source": CONSTITUTION_SOURCE,
+            "disclaimer": CONSTITUTION_DISCLAIMER,
+        },
+    }
+
+
+@router.get("/timeline", response_model=dict, summary="体质变化时间线", description="两次及以上自测可查看时间线与前后对比。没有历史时返回规范空态。")
+async def constitution_timeline(user_id: str = Depends(current_user)):
+    timeline = build_timeline(_history_rows(user_id), lang="cn")
+    return {"success": True, "data": timeline}
 
 
 # ============ 兼容测试端点 ============

@@ -37,6 +37,9 @@ import '../../presentation/pages/subscription/subscription_page_v2.dart';
 import '../../presentation/pages/reflection/reflection_page.dart';
 import '../../presentation/pages/achievement/achievement_page_v2.dart';
 import '../../presentation/pages/diet/diet_recommend_page.dart';
+import '../../presentation/pages/diet/ingredient_scan_page.dart';
+import '../../presentation/pages/diet/recipe_detail_page.dart';
+import '../../presentation/pages/constitution/constitution_timeline_page.dart';
 import '../../presentation/pages/meridian/meridian_detail_page.dart';
 import '../../presentation/pages/content/content_detail_page.dart';
 import '../../presentation/pages/favorites/favorites_page.dart';
@@ -148,6 +151,11 @@ class AppRouter {
           scores: extra?['scores'] as Map<String, double>?,
         );
       }),
+      GoRoute(path: '/ingredient-scan', builder: (context, state) => const IngredientScanPage()),
+      GoRoute(path: '/recipe-detail/:id', builder: (context, state) {
+        return RecipeDetailPage(recipeId: state.pathParameters['id'] ?? '');
+      }),
+      GoRoute(path: '/constitution-timeline', builder: (context, state) => const ConstitutionTimelinePage()),
       GoRoute(path: '/diet-recommend', builder: (context, state) {
         final extra = state.extra as Map<String, dynamic>?;
         return DietRecommendPage(

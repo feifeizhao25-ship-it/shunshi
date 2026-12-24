@@ -30,6 +30,29 @@ class _DailyCheckinPageState extends State<DailyCheckinPage> {
     super.dispose();
   }
 
+  Future<void> _solarCheckin() async {
+    setState(() => _isSubmitting = true);
+    try {
+      final dio = Dio(BaseOptions(baseUrl: _baseUrl));
+      final token = await ensureSessionToken(dio);
+      if (token == null) throw StateError('no session');
+      await dio.post('/api/v1/solar-companion/checkin', data: {}, options: Options(headers: {'Authorization': 'Bearer $token'}));
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('今天的节气小事已记下。'), duration: Duration(seconds: 2), backgroundColor: ShunShiColors.primary),
+        );
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('节气打卡没有完成，请稍后重试'), duration: Duration(seconds: 2)),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
+  }
+
   Future<void> _submit() async {
     setState(() => _isSubmitting = true);
     try {
@@ -129,6 +152,16 @@ class _DailyCheckinPageState extends State<DailyCheckinPage> {
           Text(
             '记录你的身心状态，我们会给出更精准的建议',
             style: TextStyle(fontFamily: ShunShiTypography.sansFamily, fontSize: 14, color: ShunShiColors.textTertiary),
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            height: 48,
+            child: OutlinedButton(
+              key: const Key('solar-one-tap-checkin'),
+              onPressed: _isSubmitting ? null : _solarCheckin,
+              child: const Text('节气小计划一键打卡'),
+            ),
           ),
           const SizedBox(height: 24),
           _buildSlider(label: '心情', emoji: _moodEmojis[_mood.round()], value: _mood, onChanged: (v) => setState(() => _mood = v)),

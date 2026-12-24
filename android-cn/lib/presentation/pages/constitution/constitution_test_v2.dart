@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import '../../../design_system/theme.dart';
 import '../../../data/network/session.dart';
 import 'constitution_questions.dart';
+import 'package:go_router/go_router.dart';
 
 class ConstitutionTestV2 extends StatefulWidget {
   const ConstitutionTestV2({super.key, this.loadQuestions});
@@ -266,6 +267,16 @@ class _ConstitutionTestV2State extends State<ConstitutionTestV2> {
             ),
           )),
 
+          const SizedBox(height: 16),
+          Text(_result?['source']?.toString() ?? '结果来自你本人提交的生活习惯自测记录。', style: TextStyle(fontSize: 12, color: ShunShiColors.textTertiary)),
+          const SizedBox(height: 6),
+          Text(_result?['disclaimer']?.toString() ?? '仅供参考，不构成医疗诊断', key: const Key('constitution-disclaimer'), style: TextStyle(fontSize: 12, color: ShunShiColors.textSecondary)),
+          const SizedBox(height: 12),
+          TextButton(
+            key: const Key('open-constitution-timeline'),
+            onPressed: () => context.push('/constitution-timeline'),
+            child: const Text('查看体质变化时间线'),
+          ),
           // Buttons
           const SizedBox(height: 12),
           Row(children: [

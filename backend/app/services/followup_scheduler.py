@@ -35,6 +35,7 @@ class FollowUpType:
     SLEEP_FOLLOWUP = "sleep_followup"
     CARE_REMINDER = "care_reminder"
     SUBSCRIPTION_EXPIRING = "subscription_expiring"
+    SOLAR_TERM_PLAN = "solar_term_plan"
 
 
 # 所有有效的 follow-up 类型
@@ -44,6 +45,7 @@ VALID_TYPES = [
     FollowUpType.SLEEP_FOLLOWUP,
     FollowUpType.CARE_REMINDER,
     FollowUpType.SUBSCRIPTION_EXPIRING,
+    FollowUpType.SOLAR_TERM_PLAN,
 ]
 
 # 类型描述
@@ -73,6 +75,11 @@ TYPE_DESCRIPTIONS = {
         "description": "用户订阅即将到期时提醒续费",
         "default_content": "您的订阅即将到期，续费可继续享受专属服务。",
     },
+    FollowUpType.SOLAR_TERM_PLAN: {
+        "name": "节气小计划提醒",
+        "description": "提醒用户完成当日节气一键打卡",
+        "default_content": "今天的节气小计划还没记下。做到一件小事就可以打卡。",
+    },
 }
 
 # 优先级配置
@@ -82,6 +89,7 @@ TYPE_PRIORITIES = {
     FollowUpType.SUBSCRIPTION_EXPIRING: "high",
     FollowUpType.DAILY_CHECKIN: "normal",
     FollowUpType.CARE_REMINDER: "low",
+    FollowUpType.SOLAR_TERM_PLAN: "normal",
 }
 
 
@@ -363,6 +371,24 @@ class FollowUpScheduler:
             results.append(result)
 
         return results
+
+    def create_solar_term_plan_reminder(
+        self, user_id: str, time: str = "20:00", term_name: str = ""
+    ) -> Dict[str, Any]:
+        """节气七日小计划的每日打卡提醒。"""
+        title = f"{term_name}小计划打卡" if term_name else "节气小计划打卡"
+        content = (
+            f"今天的{term_name}小计划还没记下。做到作息、饮食、动作或心情里的一件就可以打卡。"
+            if term_name
+            else TYPE_DESCRIPTIONS[FollowUpType.SOLAR_TERM_PLAN]["default_content"]
+        )
+        return self.schedule_followup(
+            user_id=user_id,
+            followup_type=FollowUpType.SOLAR_TERM_PLAN,
+            trigger_time=time,
+            title=title,
+            content=content,
+        )
 
     def create_daily_checkin(
         self, user_id: str, time: str = "20:00"

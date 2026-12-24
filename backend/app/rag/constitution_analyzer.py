@@ -190,3 +190,63 @@ def _get_constitution_description(key: str, lang: str) -> str:
         },
     }
     return descriptions.get(key, {}).get(lang, "")
+
+
+DISCLAIMER = "仅供参考，不构成医疗诊断"
+SOURCE_NOTE = "结果来自你本人提交的生活习惯自测记录，以及顺时自编简化问卷的计分说明。"
+
+
+def build_timeline(records: list[dict], lang: str = "cn") -> dict:
+    """根据真实历史记录生成体质变化时间线。没有记录时返回空态，不编造数据。"""
+    items = []
+    for row in records:
+        primary = str(row.get("primary_type") or "")
+        info = CONSTITUTION_TYPES.get(primary, {})
+        name = info.get("cn" if lang == "cn" else "gl") or row.get("primary_name") or primary
+        items.append({
+            "result_id": row.get("id") or row.get("result_id"),
+            "primary_type": primary,
+            "primary_name": name,
+            "scores": row.get("scores") or {},
+            "created_at": row.get("created_at") or "",
+            "source": SOURCE_NOTE,
+            "disclaimer": DISCLAIMER,
+        })
+    if not items:
+        return {
+            "items": [],
+            "count": 0,
+            "empty": True,
+            "empty_title": "还没有自测记录",
+            "empty_message": "完成至少一次生活习惯自测后，这里会显示你自己的记录。没有历史时不会展示示例结果。",
+            "can_compare": False,
+            "comparison": None,
+            "disclaimer": DISCLAIMER,
+            "source": SOURCE_NOTE,
+        }
+    comparison = None
+    if len(items) >= 2:
+        previous, latest = items[-2], items[-1]
+        changed = previous["primary_name"] != latest["primary_name"]
+        comparison = {
+            "previous": previous,
+            "latest": latest,
+            "changed": changed,
+            "summary": (
+                f"上次主要倾向是{previous['primary_name']}，这次是{latest['primary_name']}。"
+                if changed
+                else f"最近两次自测的主要倾向都是{latest['primary_name']}。"
+            ),
+        }
+    return {
+        "items": items,
+        "count": len(items),
+        "empty": False,
+        "empty_title": "",
+        "empty_message": "",
+        "can_compare": comparison is not None,
+        "comparison": comparison,
+        "disclaimer": DISCLAIMER,
+        "source": SOURCE_NOTE,
+        "need_more_message": "" if comparison else "再完成一次自测后，可以查看前后对比。",
+    }

@@ -31,7 +31,7 @@ class BodyTypeEssencePage extends StatelessWidget {
         ),
         title: const Text('生活习惯倾向', style: TextStyle(fontFamily: ShunShiTypography.serifFamily)),
       ),
-      body: _hasResult ? _result() : _empty(context),
+      body: _hasResult ? _result(context) : _empty(context),
     );
   }
 
@@ -49,12 +49,17 @@ class BodyTypeEssencePage extends StatelessWidget {
             onPressed: () => context.push('/constitution-test'),
             child: const Text('去做问卷'),
           ),
+          TextButton(
+            key: const Key('body-type-timeline'),
+            onPressed: () => context.push('/constitution-timeline'),
+            child: const Text('查看体质变化时间线'),
+          ),
         ],
       ),
     );
   }
 
-  Widget _result() {
+  Widget _result(BuildContext context) {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
@@ -63,7 +68,11 @@ class BodyTypeEssencePage extends StatelessWidget {
           fontFamily: ShunShiTypography.serifFamily,
         )),
         const SizedBox(height: 8),
-        const Text('这是生活习惯参考，不是诊断。', style: TextStyle(fontSize: 13, color: ShunShiColors.textSecondary)),
+        const Text('这是生活习惯参考，不是诊断。仅供参考，不构成医疗诊断。', style: TextStyle(fontSize: 13, color: ShunShiColors.textSecondary)),
+        TextButton(
+          onPressed: () => context.push('/constitution-timeline'),
+          child: const Text('查看体质变化时间线'),
+        ),
         const SizedBox(height: 20),
         ...scores!.entries.map((entry) => Padding(
           padding: const EdgeInsets.only(bottom: 12),

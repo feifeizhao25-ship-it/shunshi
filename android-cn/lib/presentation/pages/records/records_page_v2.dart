@@ -152,6 +152,15 @@ class _RecordsPageV2State extends State<RecordsPageV2> {
               ]),
             ),
             const SizedBox(height: 16),
+            ListTile(
+              key: const Key('records-constitution-timeline'),
+              contentPadding: EdgeInsets.zero,
+              title: const Text('体质变化时间线'),
+              subtitle: const Text('查看你保存过的自测记录。没有历史时不会展示示例结果。'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/constitution-timeline'),
+            ),
+            const SizedBox(height: 16),
 
             if (_sleepStats['avg_hours'] == null && _sleepStats['avg_quality'] == null && _emotionTrends.isEmpty) ...[
               const IllustratedEmptyState(
