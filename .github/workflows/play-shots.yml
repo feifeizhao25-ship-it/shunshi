@@ -1,0 +1,137 @@
+name: Play screenshots (SEASONS)
+
+# Captures the 8 Google Play phone screenshots (1080x1920) on the emulator
+# and commits them to store-assets/play/phone/ on main.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.38.5'
+      - name: Build debug APK
+        run: |
+          cd android-global
+          flutter pub get
+          flutter build apk --debug
+      - name: Enable KVM for emulator
+        run: |
+          ls -l /dev/kvm || true
+          sudo chmod 666 /dev/kvm || true
+          ls -l /dev/kvm
+          id
+      - name: Write capture files
+        run: |
+          cat > shots.sh <<'SHEOF'
+          #!/bin/bash
+          set -e
+          ls -lh android-global/build/app/outputs/flutter-apk/app-debug.apk
+          adb install -r android-global/build/app/outputs/flutter-apk/app-debug.apk
+          adb shell wm size 1080x1920 || true
+          adb shell wm density 400 || true
+          sleep 2
+          adb shell wm size || true
+          mkdir -p probe store-assets/play/phone
+          APP_ID=$(adb shell pm list packages com.seasons 2>/dev/null | grep -m 1 "package:com.seasons.care" | sed 's/package://' | tr -d '\r' || true)
+          if [ -z "$APP_ID" ]; then APP_ID=$(adb shell pm list packages com.seasons 2>/dev/null | head -n 1 | sed 's/package://' | tr -d '\r' || true); fi
+          if [ -z "$APP_ID" ]; then APP_ID="com.seasons.care"; fi
+          echo "Launching package: $APP_ID"
+          adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 || true
+          sleep 8
+          python3 shots.py || true
+          ls -l store-assets/play/phone probe || true
+          SHEOF
+          cat > shots.py <<'PYEOF'
+          import subprocess, time, os
+          OUT = "store-assets/play/phone"
+          EXTRA = "probe"
+          os.makedirs(OUT, exist_ok=True)
+          os.makedirs(EXTRA, exist_ok=True)
+          def run(*a):
+              subprocess.run(list(a), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+          def shot(name, final=True):
+              d = OUT if final else EXTRA
+              with open(f"{d}/{name}", "wb") as f:
+                  subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
+              print("shot", name, flush=True)
+          def tap(x, y):
+              run("adb", "shell", "input", "tap", str(x), str(y)); time.sleep(2)
+          def back():
+              run("adb", "shell", "input", "keyevent", "4"); time.sleep(2)
+          def swipe():
+              run("adb", "shell", "input", "swipe", "540", "1400", "540", "700", "300"); time.sleep(2)
+          shot("01-onboarding.png")
+          for i in range(5):
+              tap(540, 760); tap(540, 1760)
+          time.sleep(3)
+          shot("03-today.png")
+          tap(540, 1213); time.sleep(6); shot("03-today.png")
+          tap(756, 1810); time.sleep(2)
+          tap(206, 758); time.sleep(3); shot("02-constitution.png")
+          tap(540, 760); tap(540, 1760); time.sleep(2); shot("02b-constitution-after.png", final=False)
+          back(); time.sleep(2)
+          tap(756, 1810); time.sleep(2)
+          tap(540, 758); time.sleep(2); shot("routine-list.png", final=False)
+          tap(540, 700); time.sleep(2); shot("04-routine.png")
+          tap(540, 1810); time.sleep(2); shot("05-seasonal.png")
+          tap(540, 1213); time.sleep(5); shot("05-seasonal.png")
+          tap(972, 1810); time.sleep(2); shot("08-profile.png")
+          swipe(); time.sleep(1); tap(538, 730); time.sleep(3); shot("06-pricing.png")
+          back(); time.sleep(2)
+          swipe(); time.sleep(1); tap(538, 1158); time.sleep(2); shot("07-settings.png")
+          PYEOF
+          chmod +x shots.sh
+          ls -l shots.sh shots.py
+      - name: Capture on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          heap-size: 512M
+          force-avd-creation: true
+          disable-linux-hw-accel: false
+          emulator-boot-timeout: 1800
+          emulator-options: -no-snapshot -no-window -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          pre-emulator-launch-script: |
+            ls -l /dev/kvm || true
+            free -h || true
+          script: bash shots.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: play-shots-seasons
+          path: |
+            store-assets/play/phone
+            probe
+          retention-days: 7
+      - name: Commit Play screenshots
+        if: always()
+        run: |
+          if [ ! -d store-assets/play/phone ] || [ -z "$(ls -A store-assets/play/phone 2>/dev/null)" ]; then echo "No screenshots captured; nothing to commit"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add store-assets/play/phone
+          if git diff --cached --quiet; then echo "No changes to commit"; exit 0; fi
+          git commit -m "Add Google Play phone screenshots (SEASONS)"
+          git push
