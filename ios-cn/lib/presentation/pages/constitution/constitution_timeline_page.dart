@@ -105,7 +105,11 @@ class _ConstitutionTimelinePageState extends State<ConstitutionTimelinePage> {
         ] else
           Text(data['need_more_message']?.toString() ?? '再完成一次自测后，可以查看前后对比。'),
         const SizedBox(height: 8),
-        ...items.map((item) => Container(
+        Text(data['status_overlay_message']?.toString() ?? '时间线可以叠上同期睡眠、心情和精力。没有记录时保持空态。', key: const Key('timeline-status-overlay'), style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary(context))),
+        const SizedBox(height: 12),
+        ...items.map((item) {
+          final status = item['status'] is Map ? Map<String, dynamic>.from(item['status'] as Map) : <String, dynamic>{};
+          return Container(
               key: Key('timeline-item-${item['result_id']}'),
               margin: const EdgeInsets.only(bottom: 10),
               padding: const EdgeInsets.all(14),
@@ -116,8 +120,17 @@ class _ConstitutionTimelinePageState extends State<ConstitutionTimelinePage> {
                 const SizedBox(height: 4),
                 Text(item['source']?.toString() ?? '', style: const TextStyle(fontSize: 12)),
                 Text(item['disclaimer']?.toString() ?? '仅供参考，不构成医疗诊断', style: const TextStyle(fontSize: 12)),
+                const SizedBox(height: 6),
+                Text(
+                  status['empty'] == true
+                      ? (status['empty_message']?.toString() ?? '这次自测前后还没有睡眠、心情或精力记录。没有记录时不展示示例状态。')
+                      : (status['summary']?.toString() ?? ''),
+                  key: Key('timeline-status-${item['result_id']}'),
+                  style: TextStyle(fontSize: 12, height: 1.4, color: AppColors.textSecondary(context)),
+                ),
               ]),
-            )),
+            );
+        }),
       ],
     );
   }

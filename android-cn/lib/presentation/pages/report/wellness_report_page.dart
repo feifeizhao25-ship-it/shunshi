@@ -110,10 +110,30 @@ class _WellnessReportPageState extends State<WellnessReportPage> {
                 Text(review['title']?.toString() ?? '这一节气我做到了什么', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: title, fontFamily: ShunShiTypography.serifFamily)),
                 const SizedBox(height: 8),
                 Text(review['summary']?.toString() ?? '', style: TextStyle(fontSize: 14, height: 1.6, color: body)),
+                ...((review['highlights'] as List?) ?? []).map((line) => Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(line.toString(), style: TextStyle(fontSize: 13, height: 1.4, color: body)),
+                    )),
+                if (review['status_empty'] == true)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(review['status_empty_message']?.toString() ?? '这一段时间还没有睡眠、心情或精力记录。没有记录时不会补写示例分数。', key: const Key('report-status-empty'), style: TextStyle(fontSize: 13, height: 1.5, color: body)),
+                  )
+                else if (review['status'] is Map && (review['status'] as Map)['comparison'] is Map)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text(((review['status'] as Map)['comparison'] as Map)['summary']?.toString() ?? '', key: const Key('report-status-compare'), style: TextStyle(fontSize: 13, height: 1.5, color: body)),
+                  )
+                else if (review['status'] is Map)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Text((review['status'] as Map)['need_more_message']?.toString() ?? '', style: TextStyle(fontSize: 13, height: 1.5, color: body)),
+                  ),
                 const SizedBox(height: 12),
                 Wrap(spacing: 8, children: [
                   OutlinedButton(key: const Key('report-speak'), onPressed: _speak, child: const Text('语音播报')),
                   OutlinedButton(key: const Key('report-share'), onPressed: _share, child: const Text('分享给家人')),
+                  TextButton(onPressed: () => context.push('/solar-annual-review'), child: const Text('年度节气回顾')),
                 ]),
                 const SizedBox(height: 8),
                 Text(review['disclaimer']?.toString() ?? '以上内容仅供日常生活参考，不构成医疗诊断。', style: TextStyle(fontSize: 12, color: body)),

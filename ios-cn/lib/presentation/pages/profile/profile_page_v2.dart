@@ -364,6 +364,8 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
                   _buildDivider(),
                   _buildMenuTile(Icons.favorite_border, '我的收藏', () => context.push('/favorites')),
                   _buildDivider(),
+                  _buildMenuTile(Icons.auto_stories_outlined, '年度节气回顾', () => context.push('/solar-annual-review')),
+                  _buildDivider(),
                   _buildMenuTile(Icons.emoji_events_outlined, '养生成就', () => context.push('/achievement')),
                   _buildDivider(),
                   _buildMenuTile(Icons.settings, '设置', () => context.push('/settings')),
