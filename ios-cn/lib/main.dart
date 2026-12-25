@@ -4,8 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/l10n/cn_tooltips.dart';
 import 'core/router/app_router.dart';
 import 'data/storage/storage_manager.dart';
+import 'data/services/home_widget_bridge.dart';
 import 'data/services/notification_service.dart';
 import 'data/services/store_service.dart';
+import 'data/services/today_plan_reminder.dart';
 import 'design_system/theme.dart';
 import 'presentation/widgets/error_boundary.dart';
 import 'presentation/widgets/responsive_frame.dart';
@@ -21,7 +23,11 @@ void main() {
   runApp(
     StartupGate(
       initializeStorage: StorageManager.init,
-      initializeNotifications: () => NotificationService().init(),
+      initializeNotifications: () async {
+        await NotificationService().init();
+        await TodayPlanReminder().restoreIfEnabled();
+        await HomeWidgetBridge().syncFromApp();
+      },
       initializeStore: () => StoreService().initialize(),
       readyBuilder: (_) => const ProviderScope(child: ShunshiApp()),
     ),

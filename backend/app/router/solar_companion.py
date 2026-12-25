@@ -169,6 +169,9 @@ async def review(request: Request, user_id: str = Depends(current_user)):
 async def share_card(request: Request, user_id: str = Depends(current_user)):
     plan = _plan_for(request, None, None)
     card = build_review_card(plan, _checkins(user_id, plan["term"]))
+    from app.services.share_poster import build_review_poster
+
+    poster = build_review_poster(card)
     return {
         "success": True,
         "data": {
@@ -177,5 +180,6 @@ async def share_card(request: Request, user_id: str = Depends(current_user)):
             "term": card["term"],
             "disclaimer": card["disclaimer"],
             "family_share_entry": card["family_share_entry"],
+            "poster": poster,
         },
     }

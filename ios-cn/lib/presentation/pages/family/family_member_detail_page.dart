@@ -1,8 +1,10 @@
 import '../../../core/router/safe_pop.dart';
 import 'package:flutter/material.dart';
+import '../../../data/models/share_poster_payload.dart';
 import '../../../data/services/family_api.dart';
 import '../../../data/services/tts_player_service.dart';
 import '../../../design_system/theme.dart';
+import '../../widgets/share_poster_sheet.dart';
 import '../home/elder_home_text.dart';
 
 /// 家庭成员档案与当季节气关怀。没有数据时给出中文空态，不展示示例家人。
@@ -199,6 +201,17 @@ class _FamilyMemberDetailPageState extends State<FamilyMemberDetailPage> {
                             onPressed: _speak,
                             icon: const Icon(Icons.volume_up_outlined),
                             label: const Text('播报这位家人的节气关怀'),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        SizedBox(
+                          width: double.infinity,
+                          height: 48,
+                          child: OutlinedButton.icon(
+                            key: const Key('family-care-share'),
+                            onPressed: () => SharePosterSheet.show(context, SharePosterPayload.fromFamilyCare(_care!)),
+                            icon: const Icon(Icons.ios_share_outlined),
+                            label: const Text('分享节气关怀海报'),
                           ),
                         ),
                         const SizedBox(height: 8),

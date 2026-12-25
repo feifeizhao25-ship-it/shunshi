@@ -1,12 +1,15 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/config/app_config.dart';
+import '../../../data/models/home_widget_snapshot.dart';
+import '../../../data/models/share_poster_payload.dart';
 import '../../../data/network/session.dart';
+import '../../../data/services/home_widget_bridge.dart';
 import '../../../data/services/tts_player_service.dart';
 import '../../../design_system/app_colors.dart';
+import '../../widgets/share_poster_sheet.dart';
 
 /// 节气页上的七日小计划、一键打卡和回看入口。
 class SolarCompanionSection extends StatefulWidget {
@@ -67,6 +70,13 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
         _review = review;
         _error = _plan == null ? '节气小计划暂时加载不出来，请稍后重试。' : null;
       });
+      final snapshot = HomeWidgetSnapshot.fromPlan(
+        plan: _plan,
+        checkinDates: ((_plan?['checked_dates'] as List?) ?? const []).map((e) => e.toString()).toList(),
+        today: _plan?['today']?.toString() ?? DateTime.now().toIso8601String().substring(0, 10),
+        signedIn: review != null,
+      );
+      HomeWidgetBridge(client: _dio).publish(snapshot);
     } catch (_) {
       if (!mounted) return;
       setState(() => _error = '节气小计划暂时加载不出来，请稍后重试。');
@@ -116,11 +126,9 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
     try {
       final res = await _dio.get('/api/v1/solar-companion/share-card', options: await _auth());
       final data = res.data is Map && res.data['data'] is Map ? Map<String, dynamic>.from(res.data['data'] as Map) : <String, dynamic>{};
-      final text = data['text']?.toString() ?? '';
-      await Clipboard.setData(ClipboardData(text: text));
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('分享内容已复制，可以发给家人')));
-      }
+      final payload = SharePosterPayload.fromReview(review: _review, shareCard: data);
+      if (!mounted) return;
+      await SharePosterSheet.show(context, payload);
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('分享卡片暂时生成不了，请稍后重试')));

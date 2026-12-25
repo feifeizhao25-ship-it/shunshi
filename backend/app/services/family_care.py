@@ -123,4 +123,5 @@ def build_member_seasonal_care(
         "review_status": "沿用现有节气资料",
         "ai_generated": False,
         "voice_entry": "播报这位家人的节气关怀",
+        "share_entry": "分享节气关怀海报",
     }

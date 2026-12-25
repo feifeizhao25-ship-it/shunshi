@@ -84,5 +84,16 @@
 	<string>顺时需要使用麦克风，以便你用语音输入中文。</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>顺时需要使用语音识别，以便把你说的话转成中文文字。</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.shunshi.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>shunshi</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

@@ -1,0 +1,75 @@
+"""分享海报数据：只挑选可公开给家人看的摘要，默认脱敏。
+
+不返回睡眠、心情、精力明细，也不返回家人的饮食/作息/禁忌备注。
+回看卡原有字段保持不变，海报字段由这里单独组装，方便与升级线 A 并行合并。
+"""
+from __future__ import annotations
+
+from typing import Any
+
+from app.services.seasons_plans import DISCLAIMER, POSITIONING
+
+BRAND = "顺时"
+AI_LABEL = "【本内容由 AI 生成】"
+POSTER_NOTE = "海报默认脱敏，只展示节气与记录摘要，不含私密健康明细。"
+
+
+def build_review_poster(card: dict[str, Any]) -> dict[str, Any]:
+    term = str(card.get("term") or "")
+    empty = bool(card.get("empty"))
+    count = int(card.get("checkin_count") or 0)
+    if empty:
+        summary = f"这个{term}还没有节气打卡记录。海报只统计真正记下的日子，不会补写示例。"
+        lines = ["打开顺时，记下今天的一件小事。"]
+    else:
+        summary = f"这个{term}，记下了 {count} 天。"
+        lines = [f"真实打卡 {count} 天"]
+    return {
+        "kind": "solar_review",
+        "brand": BRAND,
+        "title": str(card.get("share_title") or f"{term}回看卡"),
+        "term": term,
+        "summary": summary,
+        "lines": lines,
+        "checkin_count": count,
+        "empty": empty,
+        "desensitized": True,
+        "privacy_note": POSTER_NOTE,
+        "positioning": POSITIONING,
+        "disclaimer": str(card.get("disclaimer") or DISCLAIMER),
+        "ai_generated": bool(card.get("ai_generated")),
+        "ai_label": AI_LABEL if card.get("ai_generated") else "",
+        "share_text": str(card.get("share_text") or summary),
+    }
+
+
+def build_family_care_poster(care: dict[str, Any]) -> dict[str, Any]:
+    term = str(care.get("term") or "")
+    relation = str(care.get("relation") or "家人").strip() or "家人"
+    # 只用关系称呼，不带姓名、年龄和档案备注。
+    subtitle = f"给{relation}的日常关怀"
+    lines = [
+        f"{term}里，把作息和饭桌安排得从容一些。",
+        "具体饮食、作息和禁忌仍以这位家人自己的习惯为准。",
+    ]
+    share = (
+        f"我在顺时记下了一份{term}节气关怀。"
+        f"{subtitle}。这是跟着节气过日子的自我管理陪伴，仅供家人看看近况。"
+        f"{DISCLAIMER}"
+    )
+    return {
+        "kind": "family_care",
+        "brand": BRAND,
+        "title": f"{term}节气关怀",
+        "term": term,
+        "subtitle": subtitle,
+        "summary": subtitle,
+        "lines": lines,
+        "desensitized": True,
+        "privacy_note": POSTER_NOTE,
+        "positioning": POSITIONING,
+        "disclaimer": str(care.get("disclaimer") or DISCLAIMER),
+        "ai_generated": bool(care.get("ai_generated")),
+        "ai_label": AI_LABEL if care.get("ai_generated") else "",
+        "share_text": share,
+    }

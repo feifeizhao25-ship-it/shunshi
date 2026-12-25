@@ -5,17 +5,24 @@ import android.content.Intent
 import android.os.Bundle
 import android.speech.RecognizerIntent
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private val CHANNEL = "com.shunshi.app/voice"
+    private val WIDGET_CHANNEL = "com.shunshi.app/home_widget"
     private val VOICE_REQUEST_CODE = 1001
     private var voiceResult: MethodChannel.Result? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        rememberRouteFrom(intent)
+    }
 
-        MethodChannel(flutterEngine!!.dartExecutor.binaryMessenger, CHANNEL).setMethodCallHandler { call, result ->
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
+        super.configureFlutterEngine(flutterEngine)
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL).setMethodCallHandler { call, result ->
             when (call.method) {
                 "startListening" -> {
                     voiceResult = result
@@ -25,6 +32,34 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, WIDGET_CHANNEL).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "saveSnapshot" -> {
+                    val data = call.arguments as? Map<*, *> ?: emptyMap<String, Any>()
+                    HomeWidgetStore.save(this, data)
+                    result.success(true)
+                }
+                "reloadWidgets" -> {
+                    ShunshiHomeWidgetProvider.reloadAll(this)
+                    result.success(true)
+                }
+                "consumeLaunchRoute" -> result.success(HomeWidgetStore.consumeLaunchRoute(this))
+                else -> result.notImplemented()
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        rememberRouteFrom(intent)
+    }
+
+    private fun rememberRouteFrom(intent: Intent?) {
+        val extra = intent?.getStringExtra(HomeWidgetStore.KEY_LAUNCH_ROUTE)
+        val fromUri = intent?.data?.path
+        HomeWidgetStore.rememberLaunchRoute(this, extra ?: fromUri)
     }
 
     private fun startVoiceInput(locale: String) {

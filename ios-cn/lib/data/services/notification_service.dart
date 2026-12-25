@@ -55,17 +55,29 @@ class NotificationService {
     } catch (_) {}
   }
 
-  /// 请求通知权限
+  /// 请求通知权限。用户拒绝时返回 false，由调用方提示，不抛错。
   Future<bool> requestPermission() async {
-    // iOS 请求权限
-    final ios = _notifications.resolvePlatformSpecificImplementation<
-        IOSFlutterLocalNotificationsPlugin>();
-    final granted = await ios?.requestPermissions(
-      alert: true,
-      badge: true,
-      sound: true,
-    );
-    return granted ?? false;
+    try {
+      final android = _notifications.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+      if (android != null) {
+        final androidGranted = await android.requestNotificationsPermission();
+        if (androidGranted == false) return false;
+      }
+      final ios = _notifications.resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin>();
+      if (ios != null) {
+        final granted = await ios.requestPermissions(
+          alert: true,
+          badge: true,
+          sound: true,
+        );
+        return granted ?? false;
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   /// 显示即时通知

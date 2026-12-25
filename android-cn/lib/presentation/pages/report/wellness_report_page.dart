@@ -4,13 +4,14 @@ library;
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/config/app_config.dart';
+import '../../../data/models/share_poster_payload.dart';
 import '../../../data/network/session.dart';
 import '../../../data/services/tts_player_service.dart';
 import '../../../design_system/theme.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../widgets/share_poster_sheet.dart';
 import '../home/elder_home_text.dart';
 
 class WellnessReportPage extends StatefulWidget {
@@ -63,11 +64,8 @@ class _WellnessReportPageState extends State<WellnessReportPage> {
   }
 
   Future<void> _share() async {
-    final text = _review?['share_text']?.toString() ?? '';
-    await Clipboard.setData(ClipboardData(text: text));
-    if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('分享内容已复制，可以发给家人')));
-    }
+    final payload = SharePosterPayload.fromReview(review: _review);
+    await SharePosterSheet.show(context, payload);
   }
 
   @override
