@@ -2,6 +2,8 @@ name: Play screenshots (SEASONS)
 
 # Captures the 8 Google Play phone screenshots (1080x1920) on the emulator
 # and commits them to store-assets/play/phone/ on main.
+# Tab coordinates below are the probe-verified ones (Chat 135, Today 405,
+# Solar 540, Wellness 675, Profile 945 at y=1810).
 
 on:
   workflow_dispatch:
@@ -70,31 +72,34 @@ jobs:
               with open(f"{d}/{name}", "wb") as f:
                   subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
               print("shot", name, flush=True)
-          def tap(x, y):
-              run("adb", "shell", "input", "tap", str(x), str(y)); time.sleep(2)
-          def back():
-              run("adb", "shell", "input", "keyevent", "4"); time.sleep(2)
+          def tap(x, y, wait=2):
+              run("adb", "shell", "input", "tap", str(x), str(y)); time.sleep(wait)
+          def back(wait=2):
+              run("adb", "shell", "input", "keyevent", "4"); time.sleep(wait)
           def swipe():
               run("adb", "shell", "input", "swipe", "540", "1400", "540", "700", "300"); time.sleep(2)
+          def tab(x):
+              tap(x, 1810, wait=5)
           shot("01-onboarding.png")
           for i in range(5):
               tap(540, 760); tap(540, 1760)
-          time.sleep(3)
+          time.sleep(8)
           shot("03-today.png")
-          tap(540, 1213); time.sleep(6); shot("03-today.png")
-          tap(756, 1810); time.sleep(2)
-          tap(206, 758); time.sleep(3); shot("02-constitution.png")
+          tap(540, 1213); time.sleep(10); shot("03-today.png")
+          tab(135); shot("chat-fallback.png", final=False)
+          tab(405); time.sleep(5)
+          tab(675); shot("wellness.png", final=False)
+          tap(206, 758, wait=4); shot("02-constitution.png")
           tap(540, 760); tap(540, 1760); time.sleep(2); shot("02b-constitution-after.png", final=False)
-          back(); time.sleep(2)
-          tap(756, 1810); time.sleep(2)
-          tap(540, 758); time.sleep(2); shot("routine-list.png", final=False)
-          tap(540, 700); time.sleep(2); shot("04-routine.png")
-          tap(540, 1810); time.sleep(2); shot("05-seasonal.png")
-          tap(540, 1213); time.sleep(5); shot("05-seasonal.png")
-          tap(972, 1810); time.sleep(2); shot("08-profile.png")
-          swipe(); time.sleep(1); tap(538, 730); time.sleep(3); shot("06-pricing.png")
-          back(); time.sleep(2)
-          swipe(); time.sleep(1); tap(538, 1158); time.sleep(2); shot("07-settings.png")
+          back(); back(); tab(675)
+          tap(540, 758, wait=8); shot("routine-list.png", final=False)
+          tap(540, 700, wait=3); shot("04-routine.png")
+          back(); back(); tab(675); swipe(); tap(540, 1100, wait=3); shot("04b-article-detail.png", final=False)
+          back(); back()
+          tab(540); time.sleep(5); tap(540, 1213); time.sleep(10); shot("05-seasonal.png")
+          tab(945); time.sleep(3); shot("08-profile.png")
+          swipe(); time.sleep(1); tap(538, 730, wait=3); shot("06-pricing.png")
+          back(); tab(945); swipe(); time.sleep(1); tap(538, 1158, wait=2); shot("07-settings.png")
           PYEOF
           chmod +x shots.sh
           ls -l shots.sh shots.py
