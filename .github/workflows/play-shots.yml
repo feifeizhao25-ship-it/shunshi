@@ -2,16 +2,17 @@ name: Play screenshots (SEASONS)
 
 # Captures the 8 Google Play phone screenshots (1080x1920) on the emulator
 # and commits them to store-assets/play/phone/ on main.
-# v3 changes (run #2 review: only 07/08 usable):
-# - wait longer after launch so 01 catches the onboarding first question,
-#   not the splash screen; finish ALL 5 onboarding questions before any
-#   numbered shot after 01
-# - constitution: dedicated path Wellness -> Constitution circle -> first
-#   card; fallback Profile -> Body Type Report (02c)
-# - capture substitutes too: Chat for Today (03c), article detail for
-#   routine (04b)
-# - emulator DNS experiment (-dns-server 8.8.8.8): Today/Solar/recipes/
-#   Membership data never loaded in CI so far
+# v4 changes (run #3 was killed at the start by a Pixel Launcher ANR):
+# - disable the Pixel Launcher package right after install (UI automation
+#   does not need a home screen); the ANR recurred on fresh AVDs in the
+#   other apps' probes, so the launcher itself is the problem
+# - shots.py verifies the foreground app before each section, taps Wait
+#   if an ANR dialog appears, and relaunches the app if it left the
+#   foreground
+# - v3 flow kept: finish ALL 5 onboarding questions before any numbered
+#   shot after 01; constitution via Wellness -> Constitution circle ->
+#   first card, fallback Profile -> Body Type Report (02c); substitutes
+#   Chat (03c) and article detail (04b); -dns-server 8.8.8.8 experiment
 # Tab coordinates are the probe-verified ones (Chat 135, Today 405,
 # Solar 540, Wellness 675, Profile 945 at y=1810).
 # Wellness Studio circles: Constitution (206,758), Seasonal Recipes (540,758).
@@ -61,9 +62,12 @@ jobs:
           sleep 2
           adb shell wm size || true
           mkdir -p probe store-assets/play/phone
+          adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher || true
+          adb shell pm disable-user --user 0 com.android.launcher3 || true
           APP_ID=$(adb shell pm list packages com.seasons 2>/dev/null | grep -m 1 "package:com.seasons.care" | sed 's/package://' | tr -d '\r')
           if [ -z "$APP_ID" ]; then APP_ID=$(adb shell pm list packages com.seasons 2>/dev/null | head -n 1 | sed 's/package://' | tr -d '\r'); fi
           if [ -z "$APP_ID" ]; then APP_ID="com.seasons.care"; fi
+          export APP_ID
           echo "Launching package: $APP_ID"
           adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 || true
           sleep 12
@@ -71,9 +75,15 @@ jobs:
           ls -l store-assets/play/phone probe || true
           SHEOF
           cat > shots.py <<'PYEOF'
-          import subprocess, time
+          import subprocess, time, os
+          APP_ID = os.environ.get("APP_ID", "com.seasons.care")
           def run(*a):
               subprocess.run(list(a), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+          def out(*a):
+              try:
+                  return subprocess.check_output(list(a), text=True, stderr=subprocess.DEVNULL)
+              except Exception:
+                  return ""
           def shot(name):
               with open(f"probe/{name}.png", "wb") as f:
                   subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
@@ -88,26 +98,47 @@ jobs:
               run("adb", "shell", "input", "swipe", "540", "700", "540", "1400", "300"); time.sleep(2)
           def tab(x):
               tap(x, 1810); time.sleep(5)
-          shot("00-splash"); time.sleep(5); shot("01-onboarding")
+          def focus():
+              f = out("adb", "shell", "dumpsys", "window", "windows")
+              for line in f.splitlines():
+                  if "mCurrentFocus" in line:
+                      print("focus:", line.strip(), flush=True); return line
+              print("focus: unknown", flush=True); return ""
+          def anr_check():
+              d = out("adb", "shell", "dumpsys", "window", "windows")
+              if "Not Responding" in d or "isn't responding" in d:
+                  print("ANR dialog detected, tapping Wait", flush=True)
+                  tap(540, 1105); time.sleep(5)
+          def ensure_app():
+              anr_check()
+              f = focus()
+              if "com.seasons" not in f:
+                  print("app not in foreground, relaunching", flush=True)
+                  run("adb", "shell", "monkey", "-p", APP_ID, "-c", "android.intent.category.LAUNCHER", "1")
+                  time.sleep(8)
+                  anr_check()
+          shot("00-splash"); time.sleep(5); ensure_app(); shot("01-onboarding")
           for _ in range(5):
               tap(540, 760); tap(540, 1760)
-          tap(540, 1760); time.sleep(5)
+          tap(540, 1760); time.sleep(5); ensure_app()
           tab(405); shot("03-today")
           tap(540, 1213); time.sleep(10); shot("03b-today-retry")
           tab(135); shot("03c-chat")
+          ensure_app()
           tab(675); shot("02a-wellness")
           tap(206, 758); time.sleep(5); shot("02-constitution")
           tap(540, 900); time.sleep(5); shot("02b-constitution-detail")
-          back()
+          back(); ensure_app()
           tab(675); tap(540, 758); time.sleep(5); shot("04-routine")
           back(); tab(675); time.sleep(2)
           tap(540, 1000); time.sleep(5); shot("04b-article-detail")
-          back()
+          back(); ensure_app()
           tab(540); shot("05-seasonal")
           tap(540, 1213); time.sleep(10); shot("05b-seasonal-retry")
+          ensure_app()
           tab(945); shot("08-profile")
           swipe_up(); tap(538, 730); time.sleep(5); shot("06-pricing")
-          back()
+          back(); ensure_app()
           tab(945); swipe_up(); tap(538, 1158); time.sleep(5); shot("07-settings")
           back(); tab(945); time.sleep(2); shot("08b-profile-again")
           swipe_down(); tap(538, 1352); time.sleep(5); shot("02c-body-type-report")
