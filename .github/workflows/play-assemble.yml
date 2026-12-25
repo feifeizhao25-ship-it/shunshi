@@ -10,6 +10,8 @@ name: Assemble Play screenshots (SEASONS)
 #   overlap flaw, noted in the task report)
 # The files are renamed honestly by what they show. The old slot-named
 # files (01-08) in store-assets/play/phone/ are removed first.
+# Files are located by name with find: the two artifacts have different
+# internal layouts (one flat, one nested under probe/).
 # Unreachable in CI (documented in the report, not fabricated):
 # constitution result, Today content, Solar Terms content, recipe list,
 # Membership plans - the app reaches those pages but their API-driven
@@ -35,21 +37,21 @@ jobs:
           mkdir -p shots-v4 shots-v2
           gh run download 51825345996 --name play-shots-seasons --dir shots-v4
           gh run download 51816402542 --name play-shots-seasons --dir shots-v2
-          ls -l shots-v4 shots-v2
+          find shots-v4 shots-v2 -type f | sort
       - name: Assemble final set and commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           rm -f store-assets/play/phone/*.png
           mkdir -p store-assets/play/phone
-          cp shots-v4/01-onboarding.png store-assets/play/phone/01-onboarding-mood.png
-          cp shots-v2/02-constitution.png store-assets/play/phone/02-onboarding-style.png
-          cp shots-v4/03c-chat.png store-assets/play/phone/03-chat.png
-          cp shots-v4/02a-wellness.png store-assets/play/phone/04-wellness-studio.png
-          cp shots-v4/08-profile.png store-assets/play/phone/05-profile.png
-          cp shots-v4/08b-profile-again.png store-assets/play/phone/06-profile-menu.png
-          cp shots-v4/07-settings.png store-assets/play/phone/07-settings.png
-          cp shots-v2/04b-article-detail.png store-assets/play/phone/08-wellness-articles.png
+          cp "$(find shots-v4 -name '01-onboarding.png' | head -n 1)" store-assets/play/phone/01-onboarding-mood.png
+          cp "$(find shots-v2 -name '02-constitution.png' | head -n 1)" store-assets/play/phone/02-onboarding-style.png
+          cp "$(find shots-v4 -name '03c-chat.png' | head -n 1)" store-assets/play/phone/03-chat.png
+          cp "$(find shots-v4 -name '02a-wellness.png' | head -n 1)" store-assets/play/phone/04-wellness-studio.png
+          cp "$(find shots-v4 -name '08-profile.png' | head -n 1)" store-assets/play/phone/05-profile.png
+          cp "$(find shots-v4 -name '08b-profile-again.png' | head -n 1)" store-assets/play/phone/06-profile-menu.png
+          cp "$(find shots-v4 -name '07-settings.png' | head -n 1)" store-assets/play/phone/07-settings.png
+          cp "$(find shots-v2 -name '04b-article-detail.png' | head -n 1)" store-assets/play/phone/08-wellness-articles.png
           ls -l store-assets/play/phone
           git add store-assets/play/phone
           git commit -m "Assemble final Google Play phone screenshots (SEASONS)" || echo "nothing to commit"
