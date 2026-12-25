@@ -20,6 +20,7 @@ class _DailyCheckinPageState extends State<DailyCheckinPage> {
   double _energy = 3;
   final _noteController = TextEditingController();
   bool _isSubmitting = false;
+  final Set<String> _solarActions = {};
 
   static const _moodLabels = ['', '很差', '较差', '一般', '不错', '很好'];
   static const _moodEmojis = ['', '😞', '😔', '😐', '🙂', '😊'];
@@ -36,7 +37,9 @@ class _DailyCheckinPageState extends State<DailyCheckinPage> {
       final dio = Dio(BaseOptions(baseUrl: _baseUrl));
       final token = await ensureSessionToken(dio);
       if (token == null) throw StateError('no session');
-      await dio.post('/api/v1/solar-companion/checkin', data: {}, options: Options(headers: {'Authorization': 'Bearer $token'}));
+      await dio.post('/api/v1/solar-companion/checkin', data: {
+        if (_solarActions.isNotEmpty) 'completed_items': _solarActions.toList(),
+      }, options: Options(headers: {'Authorization': 'Bearer $token'}));
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: const Text('今天的节气小事已记下。'), duration: const Duration(seconds: 2), backgroundColor: AppColors.primary(context)),
@@ -156,9 +159,26 @@ class _DailyCheckinPageState extends State<DailyCheckinPage> {
             child: OutlinedButton(
               key: const Key('solar-one-tap-checkin'),
               onPressed: _isSubmitting ? null : _solarCheckin,
-              child: const Text('节气小计划一键打卡'),
+              child: const Text('记下今天的节气小事'),
             ),
           ),
+          const SizedBox(height: 8),
+          Text('今天具体做到了哪一件', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context))),
+          Wrap(spacing: 8, children: [
+            for (final item in const [('rest', '作息'), ('diet', '饮食'), ('movement', '动作'), ('mood', '心情')])
+              FilterChip(
+                key: Key('solar-action-${item.$1}'),
+                label: Text(item.$2),
+                selected: _solarActions.contains(item.$1),
+                onSelected: (selected) => setState(() {
+                  if (selected) {
+                    _solarActions.add(item.$1);
+                  } else {
+                    _solarActions.remove(item.$1);
+                  }
+                }),
+              ),
+          ]),
           const SizedBox(height: 24),
           _buildSlider(label: '心情', emoji: _moodEmojis[_mood.round()], value: _mood, onChanged: (v) => setState(() => _mood = v)),
           const SizedBox(height: 16),

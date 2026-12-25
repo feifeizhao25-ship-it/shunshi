@@ -47,7 +47,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('solar-companion-card')), findsOneWidget);
     expect(find.text('跟着节气过日子'), findsOneWidget);
-    expect(find.text('一键打卡'), findsOneWidget);
+    expect(find.text('记下今天做到的事'), findsOneWidget);
     expect(find.text('这一节气我做到了什么'), findsOneWidget);
     expect(find.text('语音播报'), findsOneWidget);
     expect(find.text('分享给家人'), findsOneWidget);

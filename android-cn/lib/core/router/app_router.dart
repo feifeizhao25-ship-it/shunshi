@@ -56,6 +56,7 @@ import '../../presentation/pages/about/about_page.dart';
 import '../../presentation/pages/legal/terms_page.dart';
 import '../../presentation/pages/legal/privacy_policy_page.dart';
 import '../../presentation/pages/report/wellness_report_page.dart';
+import '../../presentation/pages/solar/annual_solar_review_page.dart';
 import '../../presentation/pages/wellness/tea_page.dart';
 import '../../presentation/pages/meditation/meditation_focus_page.dart';
 import '../../presentation/pages/meditation/meditation_library_page.dart';
@@ -186,6 +187,7 @@ class AppRouter {
       // Newly registered pages
       GoRoute(path: '/achievements', builder: (context, state) => const AchievementPageV2()),
       GoRoute(path: '/wellness-report', builder: (context, state) => const WellnessReportPage()),
+      GoRoute(path: '/solar-annual-review', builder: (context, state) => const AnnualSolarReviewPage()),
       GoRoute(path: '/reference-library', builder: (context, state) => const ShunshiReferenceLibraryPage()),
       GoRoute(path: '/tea', builder: (context, state) => const TeaPage()),
       GoRoute(path: '/meditation', builder: (context, state) => const MeditationLibraryPage()),
