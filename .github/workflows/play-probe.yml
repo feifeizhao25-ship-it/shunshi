@@ -25,6 +25,18 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: '3.38.5'
+      - name: Build debug APK
+        run: |
+          cd android-global
+          flutter pub get
+          flutter build apk --debug
+      - name: Enable KVM for emulator
+        run: |
+          ls -l /dev/kvm || true
+          sudo chmod 666 /dev/kvm || true
+          ls -l /dev/kvm
+          id
       - name: Probe on emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -32,12 +44,14 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          force-avd-creation: true
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           disable-animations: true
           script: |
             set -e
             cd android-global
-            flutter pub get
-            flutter build apk --debug
             adb install -r build/app/outputs/flutter-apk/app-debug.apk
             adb shell wm size 1080x1920
             adb shell wm density 400
