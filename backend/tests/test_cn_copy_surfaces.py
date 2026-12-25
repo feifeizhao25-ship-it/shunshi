@@ -87,7 +87,9 @@ def test_widget_catalog_uses_noted_days_not_streak_gamification():
     assert '"id": "checkin_streak"' in text
     assert '"/data/checkin-streak"' in text
     assert "DAILY_TIPS" in text
-    assert "立春之后，肝气升发" in text
+    assert "立春之后，宜保持心情舒畅" in text
+    assert "肝气升发" not in text
+    assert "胆经" not in text
 
 
 def test_profile_streak_matches_achievement_wording():
