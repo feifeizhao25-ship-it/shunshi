@@ -4,13 +4,17 @@ library;
 import '../../widgets/illustrated_widgets.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/network/domestic_headers.dart';
+import '../../../core/router/safe_pop.dart';
 import '../../../data/network/session.dart';
 import '../../../design_system/app_colors.dart';
 import '../../../design_system/theme.dart';
 import 'wellness_library_parse.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../widgets/status_bar_area.dart';
 
 class WellnessLibraryPage extends StatefulWidget {
   const WellnessLibraryPage({super.key, this.client});
@@ -144,10 +148,12 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
   Widget build(BuildContext context) {
     final bg = AppColors.background(context);
 
-    return Scaffold(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: StatusBarArea.styleFor(Theme.of(context).brightness),
+      child: Scaffold(
       backgroundColor: bg,
       body: _loading
-          ? Center(child: CircularProgressIndicator(color: AppColors.primary(context)))
+          ? SafeArea(child: Center(child: CircularProgressIndicator(color: AppColors.primary(context))))
           : RefreshIndicator(
               color: AppColors.primary(context),
               onRefresh: _fetchContents,
@@ -163,7 +169,7 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
                             padding: EdgeInsets.zero,
                             constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
                             icon: Icon(Icons.arrow_back_ios_new, color: AppColors.primary(context), size: 18),
-                            onPressed: () => Navigator.of(context).maybePop(),
+                            onPressed: () => safePop(context),
                           ),
                           const Spacer(),
                           Text('顺时', style: TextStyle(
@@ -249,6 +255,7 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
                                   children: _filtered.map((item) => Padding(
                                     padding: const EdgeInsets.only(bottom: 10),
                                     child: _buildContentCard(
+                                      item: item,
                                       icon: _iconForType(item['type']),
                                       category: (item['category'] ?? '').toString(),
                                       title: item['title'] ?? '未命名',
@@ -262,6 +269,7 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
                 ],
               ),
             ),
+    ),
     );
   }
 
@@ -287,15 +295,21 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
   }
 
   Widget _buildContentCard({
+    required Map<String, dynamic> item,
     required IconData icon, required String category,
     required String title, required String desc, required Color color,
   }) {
+    final status = (item['review_status'] ?? '待审核').toString();
+    final pending = status != '已审核' && status != 'reviewed';
+    final id = (item['id'] ?? '').toString();
     return LibraryCard(
       asset: libraryCategoryCover(category),
       categoryLabel: libraryCategoryLabel(category),
       icon: icon,
       title: title,
       desc: desc,
+      pendingReview: pending,
+      onTap: id.isEmpty ? null : () => context.push('/content/$id'),
     );
   }
 }

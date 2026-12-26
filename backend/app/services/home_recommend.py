@@ -284,6 +284,7 @@ def _plain_copy(item: dict, season: str) -> dict | None:
         "benefits": [],
         "effect": None,
         "home_safe": True,
+        "review_status": str(item.get("review_status") or "").strip() or "待审核",
     }
 
 

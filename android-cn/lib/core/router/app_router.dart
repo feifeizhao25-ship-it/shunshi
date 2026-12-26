@@ -206,7 +206,7 @@ class AppRouter {
       // Main Shell — 5 Tab: 聊天/今日/节气/养生/我的
       ShellRoute(
         navigatorKey: _shellNavigatorKey,
-        builder: (context, state, child) => MainShell(child: child),
+        builder: (context, state, child) => MainShell(currentPath: state.uri.path, child: child),
         routes: [
           GoRoute(path: '/chat', pageBuilder: (context, state) => NoTransitionPage(child: ChatPage(initialDraft: state.uri.queryParameters['draft']))),
           GoRoute(path: '/today', pageBuilder: (context, state) => const NoTransitionPage(child: UltimateHomePage())),

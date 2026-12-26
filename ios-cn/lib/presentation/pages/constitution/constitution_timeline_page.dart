@@ -5,6 +5,7 @@ import '../../../core/config/app_config.dart';
 import '../../../data/network/session.dart';
 import '../../../design_system/app_colors.dart';
 import '../../../core/network/domestic_headers.dart';
+import '../../../core/router/safe_pop.dart';
 
 class ConstitutionTimelinePage extends StatefulWidget {
   const ConstitutionTimelinePage({super.key, this.client});
@@ -62,7 +63,14 @@ class _ConstitutionTimelinePageState extends State<ConstitutionTimelinePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('体质变化时间线')),
+      appBar: AppBar(
+        title: const Text('体质变化时间线'),
+        leading: IconButton(
+          tooltip: '返回',
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => safePop(context),
+        ),
+      ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null

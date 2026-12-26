@@ -91,6 +91,22 @@ class _ContentDetailPageState extends State<ContentDetailPage> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             // Header card
             _buildHeader(data),
+            if ((data['review_status'] ?? '待审核').toString() != '已审核') ...[
+              const SizedBox(height: 12),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Container(
+                  key: const Key('content-pending-badge'),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFFFF8E1),
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: const Color(0xFFFFD54F)),
+                  ),
+                  child: const Text('待审核', style: TextStyle(fontSize: 12, color: Color(0xFF8D6E00), fontWeight: FontWeight.w600)),
+                ),
+              ),
+            ],
             const SizedBox(height: 20),
 
             // Description

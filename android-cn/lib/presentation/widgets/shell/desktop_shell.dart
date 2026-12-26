@@ -64,7 +64,7 @@ class DesktopShell extends StatelessWidget {
                           padding: const EdgeInsets.fromLTRB(12, 0, 12, 20),
                           child: Text(title!, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: active)),
                         ),
-                      for (final item in items) _SideTab(item: item, selected: currentPath == item.path || currentPath.startsWith('${item.path}/'), active: active, inactive: inactive, onTap: () => onSelect(item.path)),
+                      for (final item in items) _SideTab(item: item, selected: currentPath == item.path || currentPath.startsWith('${item.path}/') || (item.path == '/today' && (currentPath == '/home' || currentPath.startsWith('/home/'))), active: active, inactive: inactive, onTap: () => onSelect(item.path)),
                     ],
                   ),
                 ),

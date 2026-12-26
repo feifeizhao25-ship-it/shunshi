@@ -109,6 +109,7 @@ class TestContentDetail:
         assert data["success"] is True
         assert data["data"]["id"] == "food-001"
         assert data["data"]["title"] == "枸杞菊花茶"
+        assert data["data"]["review_status"] in ("待审核", "已审核")
 
     def test_get_content_404(self, client):
         response = client.get("/api/v1/contents/nonexistent-id")

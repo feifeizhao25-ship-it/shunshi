@@ -23,6 +23,7 @@ import 'elder_home_text.dart';
 import 'home_clock.dart';
 import 'home_recommend.dart';
 import '../../widgets/personal_home_strings_zh.dart';
+import '../../widgets/status_bar_area.dart';
 
 // ═══════════════════════════════════════════════════════════════
 // 十二时辰数据模型（本地计算）
@@ -658,7 +659,7 @@ class _UltimateHomePageState extends State<UltimateHomePage>
       enabled: _elderMode,
       child: Scaffold(
       backgroundColor: bg,
-      body: SafeArea(
+      body: StatusBarArea(
         child: RefreshIndicator(
           color: ShunShiColors.primary,
           backgroundColor: isDark ? ShunShiColors.darkSurface : ShunShiColors.background,

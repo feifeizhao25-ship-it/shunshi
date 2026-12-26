@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 from typing import Any
 
@@ -74,8 +75,29 @@ def empty_hint(*, plan_enabled: bool, member_count: int) -> str | None:
     return None
 
 
+_DAY_REST_PREFIX = re.compile(r"^第\d+天作息[：:]")
+_CARE_PREFIXES = ("饮食：", "饮食:", "作息：", "作息:", "禁忌：", "禁忌:", "动作：", "动作:", "心情：", "心情:")
+
+
+def strip_care_prefixes(text: str) -> str:
+    """去掉家人节气关怀里重复叠上的分类前缀，例如「饮食：饮食：」或「作息：第1天作息：」。"""
+    cleaned = (text or "").strip()
+    changed = True
+    while cleaned and changed:
+        changed = False
+        for prefix in _CARE_PREFIXES:
+            if cleaned.startswith(prefix):
+                cleaned = cleaned[len(prefix):].lstrip()
+                changed = True
+        matched = _DAY_REST_PREFIX.match(cleaned)
+        if matched:
+            cleaned = cleaned[matched.end():].lstrip()
+            changed = True
+    return cleaned
+
+
 def _plain_line(prefix: str, value: str, fallback: str) -> str:
-    text = value.strip() or fallback
+    text = strip_care_prefixes(value.strip() or fallback)
     return f"{prefix}{text}"
 
 

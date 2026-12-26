@@ -5,14 +5,37 @@ import 'desktop_shell.dart';
 import '../../../design_system/theme.dart';
 import '../../pages/home/elder_home_text.dart';
 
+/// 底部 Tab 是否对应当前路由。`/home` 视为今日；子路由保持父 Tab 高亮。
+bool shellTabIsActive(String currentPath, String tabPath) {
+  var path = currentPath;
+  if (path.length > 1 && path.endsWith('/')) {
+    path = path.substring(0, path.length - 1);
+  }
+  if (path == '/home' || path.startsWith('/home/')) {
+    path = '/today${path.substring('/home'.length)}';
+  }
+  if (path == tabPath) return true;
+  return path.startsWith('$tabPath/');
+}
+
+String shellCurrentPath(BuildContext context, {String? overridePath}) {
+  if (overridePath != null && overridePath.isNotEmpty) return overridePath;
+  final router = GoRouter.maybeOf(context);
+  if (router != null) {
+    return router.routerDelegate.currentConfiguration.uri.path;
+  }
+  return GoRouterState.of(context).uri.path;
+}
+
 /// MainShell — 5 Tab 底部导航
 ///
 /// 聊天 / 今日 / 节气 / 养生 / 我的
 /// V2: theme-aware nav bar, selected pill bg, raised center tab, animated switch
-class MainShell extends StatelessWidget {
+class MainShell extends StatefulWidget {
   final Widget child;
+  final String? currentPath;
 
-  const MainShell({super.key, required this.child});
+  const MainShell({super.key, required this.child, this.currentPath});
 
   static const _tabs = [
     _TabDef(path: '/chat', icon: Icons.chat_bubble_outline, activeIcon: Icons.chat_bubble, label: '聊天'),
@@ -26,8 +49,36 @@ class MainShell extends StatelessWidget {
   static const int _centerIndex = 1;
 
   @override
+  State<MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends State<MainShell> {
+  GoRouter? _router;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final router = GoRouter.maybeOf(context);
+    if (!identical(router, _router)) {
+      _router?.routerDelegate.removeListener(_onRoute);
+      _router = router;
+      _router?.routerDelegate.addListener(_onRoute);
+    }
+  }
+
+  void _onRoute() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _router?.routerDelegate.removeListener(_onRoute);
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final currentPath = GoRouterState.of(context).uri.path;
+    final currentPath = shellCurrentPath(context, overridePath: widget.currentPath);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // Theme-aware colors
@@ -44,14 +95,14 @@ class MainShell extends StatelessWidget {
         canPop: false,
         child: DesktopShell(
           title: '顺时',
-          items: [for (final t in _tabs) DesktopNavItem(path: t.path, icon: t.icon, activeIcon: t.activeIcon, label: t.label)],
+          items: [for (final t in MainShell._tabs) DesktopNavItem(path: t.path, icon: t.icon, activeIcon: t.activeIcon, label: t.label)],
           currentPath: currentPath,
           onSelect: (path) => context.go(path),
           background: isDark ? ShunShiColors.darkBackground : ShunShiColors.background,
           line: borderLine,
           active: ShunShiColors.primary,
           inactive: ShunShiColors.textTertiary,
-          child: child,
+          child: widget.child,
         ),
       );
     }
@@ -60,7 +111,7 @@ class MainShell extends StatelessWidget {
       canPop: false,
       child: Scaffold(
         backgroundColor: isDark ? ShunShiColors.darkBackground : ShunShiColors.background,
-        body: child,
+        body: widget.child,
         bottomNavigationBar: Container(
           decoration: BoxDecoration(
             color: navBg,
@@ -81,11 +132,11 @@ class MainShell extends StatelessWidget {
                     valueListenable: ElderModeState.enabled,
                     builder: (context, elder, _) => Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: _tabs.asMap().entries.map((entry) {
+                    children: MainShell._tabs.asMap().entries.map((entry) {
                       final index = entry.key;
                       final tab = entry.value;
-                      final isActive = currentPath == tab.path;
-                      final isCenter = index == _centerIndex;
+                      final isActive = shellTabIsActive(currentPath, tab.path);
+                      final isCenter = index == MainShell._centerIndex;
 
                       if (isCenter) {
                         return _CenterNavTab(
@@ -255,22 +306,28 @@ class _CenterNavTab extends StatelessWidget {
               width: 50,
               height: 50,
               decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    ShunShiColors.primary,
-                    ShunShiColors.primaryLight,
-                  ],
-                ),
+                gradient: isActive
+                    ? const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          ShunShiColors.primary,
+                          ShunShiColors.primaryLight,
+                        ],
+                      )
+                    : null,
+                color: isActive ? null : ShunShiColors.surfaceContainerLow,
                 shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: ShunShiColors.primary.withValues(alpha: 0.4),
-                    blurRadius: 12,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
+                border: isActive ? null : Border.all(color: ShunShiColors.borderGhost),
+                boxShadow: isActive
+                    ? [
+                        BoxShadow(
+                          color: ShunShiColors.primary.withValues(alpha: 0.4),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ]
+                    : const [],
               ),
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 250),
@@ -287,7 +344,7 @@ class _CenterNavTab extends StatelessWidget {
                   isActive ? activeIcon : icon,
                   key: ValueKey(isActive),
                   size: 24,
-                  color: Colors.white,
+                  color: isActive ? Colors.white : ShunShiColors.textTertiary,
                 ),
               ),
             ),

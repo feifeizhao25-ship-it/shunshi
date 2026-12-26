@@ -11,6 +11,7 @@ import '../../../data/services/image_upload_service.dart';
 import '../../../design_system/app_colors.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/network/domestic_headers.dart';
+import '../../../core/router/safe_pop.dart';
 
 const String aiGeneratedLabel = '【本内容由 AI 生成】';
 const String ingredientScanDisclaimer = '识别结果和营养、食性说明只作日常参考，不能替代医生或营养师的建议。';
@@ -135,7 +136,14 @@ class _IngredientScanPageState extends State<IngredientScanPage> {
     final data = _result;
     final ingredient = data?['ingredient'] is Map ? Map<String, dynamic>.from(data!['ingredient'] as Map) : null;
     return Scaffold(
-      appBar: AppBar(title: const Text('拍照识食材')),
+      appBar: AppBar(
+        title: const Text('拍照识食材'),
+        leading: IconButton(
+          tooltip: '返回',
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => safePop(context),
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
