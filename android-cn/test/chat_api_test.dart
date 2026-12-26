@@ -214,6 +214,11 @@ void main() {
             .data!;
         if (status == 401) expect(error, contains('登录'));
         if (status == 429) expect(error, contains('额度'));
+        if (status == 503) {
+          expect(error, contains('重新发送'));
+          expect(find.byKey(const Key('chat-retry')), findsOneWidget);
+          expect(find.byType(CircularProgressIndicator), findsNothing);
+        }
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox());
       },

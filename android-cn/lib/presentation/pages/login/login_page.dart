@@ -16,7 +16,7 @@ import '../../../core/theme/shunshi_spacing.dart';
 import '../../../core/theme/shunshi_text_styles.dart';
 import '../../../data/network/api_client.dart';
 import '../../../data/network/sms_send_error.dart';
-import '../../../data/storage/storage_manager.dart';
+import '../../../data/storage/login_session.dart';
 
 /// 登录方式
 enum _LoginMode { sms, email }
@@ -42,6 +42,7 @@ class _LoginPageState extends State<LoginPage>
 
   bool _isLoading = false;
   bool _codeSent = false;
+  bool _smsUnavailable = false;
   int _countdown = 0;
   String? _errorMessage;
   late AnimationController _logoBreathController;
@@ -98,8 +99,10 @@ class _LoginPageState extends State<LoginPage>
       });
       _startCountdown();
     } catch (error) {
+      final unconfigured = smsServiceUnconfigured(error);
       setState(() {
-        _errorMessage = smsSendError(error);
+        _smsUnavailable = unconfigured;
+        _errorMessage = unconfigured ? smsUnconfiguredGuide : smsSendError(error);
         _isLoading = false;
       });
     }
@@ -262,17 +265,15 @@ class _LoginPageState extends State<LoginPage>
     }
   }
 
-  void _handleLoginSuccess(Map<String, dynamic> data, {String? phone}) async {
-    final token =
-        data['access_token'] as String? ??
-        data['token'] as String? ??
-        data['data']?['access_token'] as String? ??
-        data['data']?['token'] as String?;
-    if (token != null) {
-      await StorageManager.user.saveToken(token);
-      if (mounted) {
-        ProviderScope.containerOf(context).read(authSessionProvider).markLoggedIn();
-      }
+  void _handleLoginSuccess(dynamic raw, {String? phone}) async {
+    final data = asStringKeyMap(raw);
+    // 登录页必须读取后端 access_token，再交给统一会话写入。
+    if (data['access_token'] is String) {
+      data['access_token'] = (data['access_token'] as String).trim();
+    }
+    final token = await persistLoginSession(data, phone: phone);
+    if (token != null && mounted) {
+      ProviderScope.containerOf(context).read(authSessionProvider).markLoggedIn();
     }
     if (phone != null) {
       final prefs = await SharedPreferences.getInstance();
@@ -383,6 +384,23 @@ class _LoginPageState extends State<LoginPage>
                   ),
                 ),
                 const SizedBox(height: 20),
+              ],
+
+              if (_smsUnavailable) ...[
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    key: const Key('login-switch-email'),
+                    onPressed: () {
+                      setState(() {
+                        _mode = _LoginMode.email;
+                        _errorMessage = smsUnconfiguredGuide;
+                      });
+                    },
+                    child: const Text('改用邮箱密码登录'),
+                  ),
+                ),
+                const SizedBox(height: 16),
               ],
 
               // ── Tab bar with underline indicator ──

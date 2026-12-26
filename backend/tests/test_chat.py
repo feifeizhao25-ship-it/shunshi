@@ -14,6 +14,12 @@ def test_chat_fail_closed_when_gateway_unconfigured(client, auth_headers, settin
     settings.redis_url = chat_redis_url
     monkeypatch.delenv("SHUNSHI_DEEPSEEK_API_KEY", raising=False)
     monkeypatch.delenv("SHUNSHI_SILICONFLOW_API_KEY", raising=False)
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
+    monkeypatch.delenv("SILICONFLOW_API_KEY", raising=False)
+    monkeypatch.delenv("SHUNSHI_ARK_API_KEY", raising=False)
+    monkeypatch.delenv("ARK_API_KEY", raising=False)
+    monkeypatch.delenv("SHUNSHI_DASHSCOPE_API_KEY", raising=False)
+    monkeypatch.delenv("DASHSCOPE_API_KEY", raising=False)
     for path in ("/api/v1/chat/send", "/api/v1/ai/chat"):
         response = client.post(path, headers=auth_headers, json={"message": "我昨晚没睡好"})
         assert response.status_code == 503

@@ -26,14 +26,16 @@ def _ok(text, model="deepseek-flash"):
     )
 
 
-def test_product_keys_are_not_the_openclaw_names():
+def test_product_keys_prefer_shunshi_names_and_accept_legacy_aliases():
     names = {name for provider in gw.PROVIDERS for name in provider.key_vars}
     assert "SHUNSHI_DEEPSEEK_API_KEY" in names
     assert "SHUNSHI_DASHSCOPE_API_KEY" in names
     assert "SHUNSHI_ARK_API_KEY" in names
-    assert "DEEPSEEK_API_KEY" not in names
-    assert "DASHSCOPE_API_KEY" not in names
-    assert "ARK_API_KEY" not in names
+    for provider in gw.PROVIDERS:
+        assert provider.key_vars[0].startswith("SHUNSHI_")
+    assert "DEEPSEEK_API_KEY" in names
+    assert "DASHSCOPE_API_KEY" in names
+    assert "ARK_API_KEY" in names
     assert {httpx.URL(provider.endpoint).host for provider in gw.PROVIDERS} <= gw.DOMESTIC_HOSTS
 
 
@@ -203,7 +205,8 @@ def test_guardrail_signature_changes_when_the_secret_changes():
 def test_timeout_setting_is_bounded():
     assert gw.llm_timeout({"SHUNSHI_LLM_TIMEOUT_SECONDS": "8"}) == 8
     assert gw.llm_timeout({"SHUNSHI_LLM_TIMEOUT_SECONDS": "999"}) == 60
-    assert gw.llm_timeout({}) == 20
+    assert gw.llm_timeout({}) == 30
+    assert gw.llm_timeout({"LLM_TIMEOUT_SECONDS": "12"}) == 12
 
 
 def test_offshore_host_is_not_allowed():

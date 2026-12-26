@@ -10,6 +10,15 @@ String smsSendError(Object error) {
   return '发送失败，请稍后重试';
 }
 
+bool smsServiceUnconfigured(Object error) {
+  if (smsSendError(error) == '短信服务尚未配置') return true;
+  return error is DioException && error.response?.statusCode == 503 &&
+      _flatten(error.response?.data).contains('尚未配置');
+}
+
+const smsUnconfiguredGuide =
+    '当前环境尚未开通短信验证码。请改用邮箱和密码登录或注册，不影响继续使用。';
+
 String _flatten(dynamic data) {
   if (data == null) return '';
   if (data is String) return data;

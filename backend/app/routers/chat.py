@@ -152,7 +152,9 @@ async def request_gateway(
     """
     headers = {"X-Membership-Tier": tier} if tier else None
     try:
-        async with httpx.AsyncClient(timeout=60) as client:
+        from ..llm.domestic_gateway import llm_timeout
+
+        async with httpx.AsyncClient(timeout=max(60.0, llm_timeout() + 15)) as client:
             response = await client.post(
                 f"{model_router_url.rstrip('/')}/v1/scene/complete",
                 json=payload,

@@ -48,25 +48,26 @@ class Provider:
 # 只列境内供应商。缺省地址写死，不接受境外主机。
 # 跑量：DeepSeek V4.1 Flash。备选：豆包 2.0-lite → qwen-plus。
 # 硅基流动只在迁移到百炼完成前保留（文档 12）。
-# 密钥只用顺时产品服务器的变量，不用 OpenClaw 的 DEEPSEEK_API_KEY / DASHSCOPE_API_KEY / ARK_API_KEY。
+# 优先读顺时产品变量；部分部署仍只配了不带 SHUNSHI_ 前缀的旧名，作为兼容回退。
+# 绝不把密钥写进日志或错误正文。
 PROVIDERS: tuple[Provider, ...] = (
     Provider(
         "deepseek",
-        ("SHUNSHI_DEEPSEEK_API_KEY",),
+        ("SHUNSHI_DEEPSEEK_API_KEY", "DEEPSEEK_API_KEY"),
         "https://api.deepseek.com/chat/completions",
         "deepseek-flash",
         "SHUNSHI_DEEPSEEK_MODEL",
     ),
     Provider(
         "ark",
-        ("SHUNSHI_ARK_API_KEY",),
+        ("SHUNSHI_ARK_API_KEY", "ARK_API_KEY"),
         "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
         "doubao-seed-2-0-lite-260428",
         "SHUNSHI_ARK_CHAT_MODEL",
     ),
     Provider(
         "dashscope",
-        ("SHUNSHI_DASHSCOPE_API_KEY",),
+        ("SHUNSHI_DASHSCOPE_API_KEY", "DASHSCOPE_API_KEY"),
         "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
         "qwen-plus",
         "SHUNSHI_QWEN_FALLBACK_MODEL",
@@ -107,11 +108,15 @@ def host_allowed(host: str | None) -> bool:
 
 def llm_timeout(env: dict | None = None) -> float:
     source = os.environ if env is None else env
-    raw = (source.get("SHUNSHI_LLM_TIMEOUT_SECONDS") or "20").strip()
+    raw = (
+        source.get("SHUNSHI_LLM_TIMEOUT_SECONDS")
+        or source.get("LLM_TIMEOUT_SECONDS")
+        or "30"
+    ).strip()
     try:
         value = float(raw)
     except ValueError:
-        value = 20.0
+        value = 30.0
     return min(max(value, 1.0), 60.0)
 
 
