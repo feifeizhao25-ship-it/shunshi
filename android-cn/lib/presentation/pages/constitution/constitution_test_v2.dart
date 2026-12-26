@@ -9,6 +9,7 @@ import '../../../design_system/theme.dart';
 import '../../../data/network/session.dart';
 import 'constitution_questions.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/network/domestic_headers.dart';
 
 class ConstitutionTestV2 extends StatefulWidget {
   const ConstitutionTestV2({super.key, this.loadQuestions});
@@ -22,7 +23,7 @@ class ConstitutionTestV2 extends StatefulWidget {
 
 class _ConstitutionTestV2State extends State<ConstitutionTestV2> {
   static final String _baseUrl = normalizeApiBaseUrl(AppConfig.apiBaseUrl);
-  final _dio = Dio(BaseOptions(baseUrl: _baseUrl, connectTimeout: const Duration(seconds: 8)));
+  final _dio = withDomesticHeaders(Dio(BaseOptions(baseUrl: _baseUrl, connectTimeout: const Duration(seconds: 8))));
 
   List<Map<String, dynamic>> _questions = [];
   final Map<int, int> _answers = {}; // question_id → answer_index

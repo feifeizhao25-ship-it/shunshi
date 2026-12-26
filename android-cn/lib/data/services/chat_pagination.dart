@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:dio/dio.dart';
+import '../../core/network/domestic_headers.dart';
 
 /// 消息模型
 class ChatMessage {
@@ -83,7 +84,7 @@ class ChatPaginationNotifier extends StateNotifier<ChatPaginationState> {
   ChatPaginationNotifier({
     required this.conversationId,
     Dio? dio,
-  }) : _dio = dio ?? Dio(), 
+  }) : _dio = dio ?? withDomesticHeaders(Dio()), 
        super(const ChatPaginationState());
   
   /// 加载历史消息

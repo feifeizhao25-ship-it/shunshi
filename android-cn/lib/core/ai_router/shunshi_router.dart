@@ -6,6 +6,7 @@ import '../config/models.dart';
 import '../prompt/prompt_builder.dart' show PromptBuilder, PromptBuildResult, UserContext;
 import '../prompt/task_prompts.dart' show TaskType;
 import '../security/safety_filter.dart';
+import '../network/domestic_headers.dart';
 
 /// 顺时 AI Router - 生产级实现
 /// 
@@ -31,7 +32,7 @@ class ShunShiRouter {
     Dio? dio,
     SafetyFilter? safetyFilter,
   })  : _config = config,
-        _dio = dio ?? Dio(),
+        _dio = dio ?? withDomesticHeaders(Dio()),
         _safetyFilter = safetyFilter ?? SafetyFilter();
 
   /// 主入口：处理 AI 请求

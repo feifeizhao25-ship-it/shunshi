@@ -3,18 +3,19 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/subscription.dart';
 import '../../core/config/app_config.dart';
 import '../storage/storage_manager.dart';
+import '../../core/network/domestic_headers.dart';
 
 /// 订阅服务 - 对接后端 API
 class SubscriptionService {
   // 订阅/套餐接口都要求登录：此前这个 Dio 没带 Authorization，已登录用户也拿到 401，
   // 页面因此显示“查询失败”（国内）或回退成假的“Free · ACTIVE”（国际）。
-  static final Dio _dio = _withAuth(Dio(
+  static final Dio _dio = _withAuth(withDomesticHeaders(Dio(
     BaseOptions(
       baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl),
       connectTimeout: const Duration(seconds: 8),
       receiveTimeout: const Duration(seconds: 10),
     ),
-  ));
+  )));
 
   static Dio _withAuth(Dio dio) {
     dio.interceptors.add(InterceptorsWrapper(onRequest: (options, handler) {
@@ -132,9 +133,10 @@ class SubscriptionService {
 
   static Map<String, String> _authHeaders() {
     final token = StorageManager.user.getToken();
-    return token == null || token.isEmpty
-        ? const {}
-        : {'Authorization': 'Bearer $token'}; // zh-gate:allow HTTP 头
+    return {
+      ...domesticRequestHeaders(),
+      if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token', // zh-gate:allow HTTP 头
+    };
   }
 
   /// 轮询订单状态（扫码支付场景）

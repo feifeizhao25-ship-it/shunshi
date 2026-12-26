@@ -11,6 +11,7 @@ import 'package:dio/dio.dart';
 import '../network/session.dart';
 import '../../core/config/app_config.dart';
 import 'voice_contract.dart';
+import '../../core/network/domestic_headers.dart';
 
 class VoiceService implements VoiceInput {
   static final VoiceService _instance = VoiceService._();
@@ -19,12 +20,12 @@ class VoiceService implements VoiceInput {
 
   final _recorder = AudioRecorder();
   static final String _baseUrl = normalizeApiBaseUrl(AppConfig.apiBaseUrl);
-  final _dio = Dio(BaseOptions(
+  final _dio = withDomesticHeaders(Dio(BaseOptions(
     baseUrl: _baseUrl,
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 30),
     headers: {'ngrok-skip-browser-warning': 'true'},
-  ));
+  )));
 
   bool _isListening = false;
   String _lastWords = '';

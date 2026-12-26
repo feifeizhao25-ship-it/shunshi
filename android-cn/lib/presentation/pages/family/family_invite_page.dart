@@ -6,6 +6,8 @@ import '../../../core/router/safe_pop.dart';
 import '../../../core/config/app_config.dart';
 import '../../widgets/cn_back_button.dart';
 import '../home/elder_home_text.dart';
+import '../../../core/network/domestic_headers.dart';
+import '../../../data/models/family_relation.dart';
 
 class FamilyInvitePage extends StatefulWidget {
   const FamilyInvitePage({super.key});
@@ -28,7 +30,7 @@ class _FamilyInvitePageState extends State<FamilyInvitePage> {
 
   Future<void> _generateCode() async {
     try {
-      final dio = Dio();
+      final dio = withDomesticHeaders(Dio());
       final res = await dio.post(resolveVersionedApiUrl(AppConfig.apiBaseUrl, '/family/invite'));
       if (res.data?['code'] != null) {
         setState(() {
@@ -48,7 +50,7 @@ class _FamilyInvitePageState extends State<FamilyInvitePage> {
   Future<void> _loadFamilyMembers() async {
     // Try backend first, fallback to demo
     try {
-      final dio = Dio();
+      final dio = withDomesticHeaders(Dio());
       final res = await dio.get(resolveVersionedApiUrl(AppConfig.apiBaseUrl, '/family/members'));
       if (res.data?['members'] != null) {
         final members = (res.data['members'] as List)
@@ -247,7 +249,7 @@ class _FamilyInvitePageState extends State<FamilyInvitePage> {
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
-                                    member['relation'] ?? '',
+                                    familyRelationLabel(member['relation']),
                                     style: TextStyle(
                                       fontSize: 13,
                                       color: ShunShiColors.textTertiary,

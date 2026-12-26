@@ -10,6 +10,7 @@ import '../../../data/network/api_client.dart';
 import '../../../data/services/image_upload_service.dart';
 import '../../../design_system/app_colors.dart';
 import 'package:go_router/go_router.dart';
+import '../../../core/network/domestic_headers.dart';
 
 const String aiGeneratedLabel = '【本内容由 AI 生成】';
 const String ingredientScanDisclaimer = '识别结果和营养、食性说明只作日常参考，不能替代医生或营养师的建议。';
@@ -37,11 +38,11 @@ class _IngredientScanPageState extends State<IngredientScanPage> {
 
   Dio get _dio =>
       widget.client ??
-      Dio(BaseOptions(
+      withDomesticHeaders(Dio(BaseOptions(
         baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl),
         connectTimeout: const Duration(seconds: 10),
         receiveTimeout: const Duration(seconds: 60),
-      ));
+      )));
 
   @override
   void dispose() {

@@ -1,6 +1,7 @@
 import '../../../core/router/safe_pop.dart';
 import 'package:flutter/material.dart';
 import '../../../data/models/share_poster_payload.dart';
+import '../../../data/models/family_relation.dart';
 import '../../../data/services/family_api.dart';
 import '../../../data/services/tts_player_service.dart';
 import '../../../design_system/theme.dart';
@@ -154,7 +155,7 @@ class _FamilyMemberDetailPageState extends State<FamilyMemberDetailPage> {
                       Text(_member?['name']?.toString() ?? '',
                           style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w600)),
                       const SizedBox(height: 8),
-                      Text('关系：${_member?['relation'] ?? '家人'}'),
+                      Text('关系：${familyRelationLabel(_member?['relation'])}'),
                       const SizedBox(height: 20),
                       const Text('这位家人的饮食、作息和禁忌单独保存，不会套用其他人的备注。',
                           style: TextStyle(height: 1.5)),

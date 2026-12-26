@@ -13,6 +13,7 @@ import '../../../core/config/app_config.dart';
 import '../../../design_system/app_colors.dart';
 import '../../../design_system/theme.dart';
 import 'meditation_player_page.dart';
+import '../../../core/network/domestic_headers.dart';
 
 class MeditationLibraryPage extends StatefulWidget {
   /// 测试时可注入自定义 Dio；正式使用不传。
@@ -25,11 +26,11 @@ class MeditationLibraryPage extends StatefulWidget {
 
 class _MeditationLibraryPageState extends State<MeditationLibraryPage> {
   late final Dio _dio = widget.dio ??
-      Dio(BaseOptions(
+      withDomesticHeaders(Dio(BaseOptions(
         baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl),
         connectTimeout: const Duration(seconds: 8),
         receiveTimeout: const Duration(seconds: 15),
-      ));
+      )));
 
   bool _loading = true;
   String? _error;

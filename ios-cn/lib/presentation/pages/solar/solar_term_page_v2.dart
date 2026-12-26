@@ -12,6 +12,7 @@ import '../../../core/config/app_config.dart';
 import '../../../design_system/app_colors.dart';
 import 'solar_companion_section.dart';
 import '../home/elder_home_text.dart';
+import '../../../core/network/domestic_headers.dart';
 
 /// 节气页没有数据 / 加载失败时的中文提示。
 const String solarEmptyText = '暂时没有节气内容，请稍后再来看看。';
@@ -27,11 +28,11 @@ class SolarTermPageV2 extends StatefulWidget {
 
 class _SolarTermPageV2State extends State<SolarTermPageV2> {
   static final _baseUrl = normalizeApiBaseUrl(AppConfig.apiBaseUrl);
-  final _dio = Dio(BaseOptions(
+  final _dio = withDomesticHeaders(Dio(BaseOptions(
     baseUrl: _baseUrl,
     connectTimeout: const Duration(seconds: 8),
     receiveTimeout: const Duration(seconds: 15),
-  ));
+  )));
 
   Map<String, dynamic> _term = {};
   Map<String, dynamic> _next = {};

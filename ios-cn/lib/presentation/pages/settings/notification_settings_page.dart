@@ -6,6 +6,13 @@ import '../../../data/services/notification_service.dart';
 import '../../../data/services/today_plan_reminder.dart';
 import '../../../design_system/app_colors.dart';
 
+/// 国内版提醒时间固定 24 小时制，避免 Web 英文环境下出现 AM/PM。
+String formatDomesticReminderTime(TimeOfDay time) {
+  final hour = time.hour.toString().padLeft(2, '0');
+  final minute = time.minute.toString().padLeft(2, '0');
+  return '$hour:$minute';
+}
+
 /// 通知设置页
 class NotificationSettingsPage extends StatefulWidget {
   const NotificationSettingsPage({super.key});
@@ -214,7 +221,7 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
                     children: [
                       Text('提醒时间', style: TextStyle(fontSize: 13, color: AppColors.textSecondary(context))),
                       Row(children: [
-                        Text(time.format(context),
+                        Text(formatDomesticReminderTime(time),
                             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.primary(context))),
                         const SizedBox(width: 8),
                         Icon(Icons.access_time, size: 18, color: AppColors.primary(context)),

@@ -157,6 +157,7 @@ void main() {
       expect(adapter.requests.single.path, '/api/v1/chat/send');
       expect(adapter.requests.single.data, {'message': '今天想放松一下'});
       expect(adapter.requests.single.headers['Authorization'], 'Bearer token');
+      expect(adapter.requests.single.headers['X-App-Market'], 'cn');
     },
   );
   test('empty or malformed success is rejected without retry', () async {

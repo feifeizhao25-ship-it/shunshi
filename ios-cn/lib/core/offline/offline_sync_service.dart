@@ -5,12 +5,13 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import '../network/network_service.dart';
 import '../storage/local_storage.dart';
+import '../network/domestic_headers.dart';
 
 class OfflineSyncService {
   static final OfflineSyncService _instance = OfflineSyncService._internal();
   factory OfflineSyncService() => _instance;
   
-  final _dio = Dio();
+  final _dio = withDomesticHeaders(Dio());
   Timer? _syncTimer;
   bool _isSyncing = false;
   

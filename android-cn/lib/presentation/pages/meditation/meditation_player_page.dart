@@ -12,6 +12,7 @@ import 'package:just_audio/just_audio.dart';
 import '../../../core/config/app_config.dart';
 import '../../../design_system/app_colors.dart';
 import '../../../design_system/theme.dart';
+import '../../../core/network/domestic_headers.dart';
 
 class MeditationPlayerPage extends StatefulWidget {
   final Map<String, dynamic> track;
@@ -74,11 +75,11 @@ class _MeditationPlayerPageState extends State<MeditationPlayerPage> {
 
   Future<void> _loadTranscript() async {
     try {
-      final dio = Dio(BaseOptions(
+      final dio = withDomesticHeaders(Dio(BaseOptions(
         baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl),
         connectTimeout: const Duration(seconds: 8),
         receiveTimeout: const Duration(seconds: 15),
-      ));
+      )));
       final resp = await dio.get('/api/v1/meditation/library/$_id');
       final data = (resp.data is Map ? resp.data['data'] : null) as Map?;
       if (!mounted || data == null) return;

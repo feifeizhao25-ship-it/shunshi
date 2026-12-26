@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import '../../core/config/app_config.dart';
+import '../../core/network/domestic_headers.dart';
 
 enum SubscriptionTier { free, serenity, harmony, family }
 
@@ -223,10 +224,10 @@ class SubscriptionService {
     String baseUrl = AppConfig.apiBaseUrl,
     required String userId,
   })  : _userId = userId,
-        _dio = Dio(BaseOptions(
+        _dio = withDomesticHeaders(Dio(BaseOptions(
           baseUrl: normalizeApiBaseUrl(baseUrl),
           connectTimeout: const Duration(seconds: 10),
-        ));
+        )));
 
   /// Fetch subscription state from SEASONS API
   /// GET /api/v1/seasons/subscription/status?user_id=X

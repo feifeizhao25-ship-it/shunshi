@@ -1,15 +1,16 @@
 import 'package:dio/dio.dart';
 import '../network/api_client.dart';
 import '../storage/storage_manager.dart';
+import '../../core/network/domestic_headers.dart';
 
 /// API 服务 (增强版 - 带重试和离线支持)
 class ApiService {
-  final Dio _dio = Dio(BaseOptions(
+  final Dio _dio = withDomesticHeaders(Dio(BaseOptions(
     baseUrl: ApiClient.baseUrl,
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 30),
     headers: {'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true'},
-  ));
+  )));
   
   // 重试次数
   static const int maxRetries = 2;
@@ -203,11 +204,11 @@ class ApiService {
 
 /// 用户服务
 class UserService {
-  final Dio _dio = Dio(BaseOptions(
+  final Dio _dio = withDomesticHeaders(Dio(BaseOptions(
     baseUrl: ApiClient.baseUrl,
     connectTimeout: const Duration(seconds: 10),
     headers: {'Content-Type': 'application/json'},
-  ));
+  )));
   
   // 模拟用户数据
   Map<String, dynamic>? _currentUser;

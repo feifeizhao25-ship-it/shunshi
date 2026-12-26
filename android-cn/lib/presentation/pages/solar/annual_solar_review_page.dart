@@ -7,6 +7,7 @@ import '../../../data/network/session.dart';
 import '../../../data/services/tts_player_service.dart';
 import '../../../design_system/app_colors.dart';
 import '../home/elder_home_text.dart';
+import '../../../core/network/domestic_headers.dart';
 
 /// 年度节气回顾：只汇总用户自己记下的节气、小事和状态。
 class AnnualSolarReviewPage extends StatefulWidget {
@@ -26,10 +27,10 @@ class _AnnualSolarReviewPageState extends State<AnnualSolarReviewPage> {
 
   Dio get _dio =>
       widget.client ??
-      Dio(BaseOptions(
+      withDomesticHeaders(Dio(BaseOptions(
         baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl),
         connectTimeout: const Duration(seconds: 8),
-      ));
+      )));
 
   @override
   void initState() {

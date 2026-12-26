@@ -2,13 +2,14 @@
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/config/app_config.dart';
+import '../../core/network/domestic_headers.dart';
 
 /// SafeMode 安全模式 - 异常情绪检测与处理
 class SafeModeService {
-  static final _dio = Dio(BaseOptions(
+  static final _dio = withDomesticHeaders(Dio(BaseOptions(
     baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl),
     connectTimeout: const Duration(seconds: 8),
-  ));
+  )));
 
   /// 检查是否需要进入 SafeMode
   Future<SafeModeResult> checkSafeMode({

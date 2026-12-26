@@ -13,6 +13,42 @@ BRAND = "顺时"
 AI_LABEL = "【本内容由 AI 生成】"
 POSTER_NOTE = "海报默认脱敏，只展示节气与记录摘要，不含私密健康明细。"
 
+# 家庭档案里存的是英文枚举；海报和国内界面只展示中文称呼。
+FAMILY_RELATION_ZH = {
+    "parent": "父母",
+    "father": "父亲",
+    "mother": "母亲",
+    "spouse": "配偶",
+    "husband": "丈夫",
+    "wife": "妻子",
+    "child": "子女",
+    "son": "儿子",
+    "daughter": "女儿",
+    "elder": "长辈",
+    "grandparent": "祖父母",
+    "grandfather": "祖父",
+    "grandmother": "祖母",
+    "sibling": "兄弟姐妹",
+    "brother": "兄弟",
+    "sister": "姐妹",
+    "friend": "亲友",
+    "relative": "亲友",
+    "other": "家人",
+    "family": "家人",
+}
+
+
+def family_relation_zh(raw: object) -> str:
+    text = str(raw or "").strip()
+    if not text:
+        return "家人"
+    mapped = FAMILY_RELATION_ZH.get(text.lower())
+    if mapped:
+        return mapped
+    if text.isascii() and text.replace("_", "").isalpha():
+        return "家人"
+    return text
+
 
 def build_review_poster(card: dict[str, Any]) -> dict[str, Any]:
     term = str(card.get("term") or "")
@@ -51,11 +87,16 @@ def build_review_poster(card: dict[str, Any]) -> dict[str, Any]:
 
 def build_family_care_poster(care: dict[str, Any]) -> dict[str, Any]:
     term = str(care.get("term") or "")
-    relation = str(care.get("relation") or "家人").strip() or "家人"
+    relation = family_relation_zh(care.get("relation"))
     # 只用关系称呼，不带姓名、年龄和档案备注。
     subtitle = f"给{relation}的日常关怀"
+    summary = (
+        f"{term}里的日常关怀摘要，只展示节气与作息安排，不含私密健康明细。"
+        if term
+        else "日常关怀摘要，只展示节气与作息安排，不含私密健康明细。"
+    )
     lines = [
-        f"{term}里，把作息和饭桌安排得从容一些。",
+        f"{term}里，把作息和饭桌安排得从容一些。" if term else "把作息和饭桌安排得从容一些。",
         "具体饮食、作息和禁忌仍以这位家人自己的习惯为准。",
     ]
     share = (
@@ -69,7 +110,7 @@ def build_family_care_poster(care: dict[str, Any]) -> dict[str, Any]:
         "title": f"{term}节气关怀",
         "term": term,
         "subtitle": subtitle,
-        "summary": subtitle,
+        "summary": summary,
         "lines": lines,
         "desensitized": True,
         "privacy_note": POSTER_NOTE,

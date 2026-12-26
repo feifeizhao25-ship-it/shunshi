@@ -21,6 +21,7 @@ import '../widgets/companion_session_notice.dart';
 import 'chat/chat_widgets.dart';
 import 'chat/voice_chrome.dart';
 import '../../core/solar_term/solar_term_table.dart';
+import '../../core/network/domestic_headers.dart';
 
 final String _baseUrl = normalizeApiBaseUrl(AppConfig.apiBaseUrl);
 
@@ -111,7 +112,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
   final _scrollController = ScrollController();
   final _focusNode = FocusNode();
   final List<ChatMessage> _messages = [];
-  late final _dio = widget.client ?? Dio(BaseOptions(baseUrl: _baseUrl, connectTimeout: const Duration(seconds: 10)));
+  late final _dio = widget.client ?? withDomesticHeaders(Dio(BaseOptions(baseUrl: _baseUrl, connectTimeout: const Duration(seconds: 10))));
   bool _isLoading = false;
   String? _chatError;
   bool _isRecording = false;

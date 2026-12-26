@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import '../../../design_system/theme.dart';
 import '../../../core/config/app_config.dart';
+import '../../../core/network/domestic_headers.dart';
 
 /// 日记页 — 横向日期选择 + 心情 + 标签 + 记录
 class DiaryPage extends StatefulWidget {
@@ -41,7 +42,7 @@ class _DiaryPageState extends State<DiaryPage> {
     try {
       final prefs = await SharedPreferences.getInstance();
       final userId = prefs.getString('user_id') ?? '';
-      final dio = Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl)));
+      final dio = withDomesticHeaders(Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl))));
       final res = await dio.get('/api/v1/journal/entries/$userId', queryParameters: {'user_id': userId});
       if (res.data is List) {
         setState(() => _entries = List<Map<String, dynamic>>.from(res.data));
@@ -73,7 +74,7 @@ class _DiaryPageState extends State<DiaryPage> {
     try {
       final prefs = await SharedPreferences.getInstance();
       final userId = prefs.getString('user_id') ?? '';
-      final dio = Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl)));
+      final dio = withDomesticHeaders(Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl))));
       await dio.post('/api/v1/journal/entry', data: {...data, 'user_id': userId});
     } catch (_) {
       // Save locally

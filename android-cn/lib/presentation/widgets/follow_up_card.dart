@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import '../../../design_system/theme.dart';
 import '../../../core/config/app_config.dart';
+import '../../core/network/domestic_headers.dart';
 
 /// 跟进卡片 — 显示在首页的养生提醒
 class FollowUpCard extends StatefulWidget {
@@ -23,7 +24,7 @@ class _FollowUpCardState extends State<FollowUpCard> {
 
   Future<void> _loadFollowUps() async {
     try {
-      final dio = Dio();
+      final dio = withDomesticHeaders(Dio());
       final res = await dio.get(resolveVersionedApiUrl(AppConfig.apiBaseUrl, '/followup/list'));
       if (res.data is List) {
         setState(() => _items = List<Map<String, dynamic>>.from(res.data));
@@ -40,7 +41,7 @@ class _FollowUpCardState extends State<FollowUpCard> {
 
   Future<void> _complete(String id) async {
     try {
-      final dio = Dio();
+      final dio = withDomesticHeaders(Dio());
       await dio.post(resolveVersionedApiUrl(AppConfig.apiBaseUrl, '/user/feedback'), data: {
         'followup_id': id, 'action': 'completed',
       });

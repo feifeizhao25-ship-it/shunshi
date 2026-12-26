@@ -5,16 +5,17 @@ import 'package:flutter/services.dart';
 import '../../core/config/app_config.dart';
 import '../models/home_widget_snapshot.dart';
 import '../network/session.dart';
+import '../../core/network/domestic_headers.dart';
 
 /// Home Widget 数据桥接：把 App 真实状态写入系统小组件可读存储。
 class HomeWidgetBridge {
   HomeWidgetBridge({Dio? client, MethodChannel? channel})
       : _dio = client ??
-            Dio(BaseOptions(
+            withDomesticHeaders(Dio(BaseOptions(
               baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl),
               connectTimeout: const Duration(seconds: 8),
               receiveTimeout: const Duration(seconds: 15),
-            )),
+            ))),
         _channel = channel ?? const MethodChannel('com.shunshi.app/home_widget');
 
   final Dio _dio;

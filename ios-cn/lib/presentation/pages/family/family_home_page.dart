@@ -2,6 +2,7 @@ import '../../../core/router/safe_pop.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../data/network/api_client.dart';
+import '../../../data/models/family_relation.dart';
 import '../../../data/services/family_api.dart';
 import '../../../design_system/theme.dart';
 import '../../../design_system/app_colors.dart';
@@ -183,7 +184,7 @@ class _FamilyHomePageState extends State<FamilyHomePage> {
             Text(m['name'] ?? '', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600,
                 color: AppColors.textPrimary(context))),
             const SizedBox(height: 2),
-            Text('${m['relation'] ?? ''} · ${_statusText(status)}',
+            Text('${familyRelationLabel(m['relation'])} · ${_statusText(status)}',
                 style: TextStyle(fontSize: 13, color: _statusColor(status))),
           ])),
           Text(_statusEmoji(status), style: const TextStyle(fontSize: 16)),

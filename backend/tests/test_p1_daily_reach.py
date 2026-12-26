@@ -116,6 +116,9 @@ def test_family_care_api_returns_desensitized_poster(client):
     assert "晚饭清淡" not in blob
     assert "不吃香菜" not in blob
     assert poster["kind"] == "family_care"
+    assert poster["subtitle"] == "给父母的日常关怀"
+    assert poster["summary"] != poster["subtitle"]
+    assert "parent" not in blob
 
 
 def test_widget_daily_tip_avoids_medical_claims(client):

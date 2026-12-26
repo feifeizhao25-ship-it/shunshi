@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import '../network/api_client.dart';
 import '../storage/storage_manager.dart';
+import '../../core/network/domestic_headers.dart';
 
 /// `/api/v1/family` 有时直接返回家庭对象，有时包在 `data` 里。两种都认，不认就抛错。
 Map<String, dynamic> familyBody(dynamic body) {
@@ -17,13 +18,13 @@ class FamilyApi {
   FamilyApi({Dio? dio, String? Function()? readToken})
     : _dio =
           dio ??
-          Dio(
+          withDomesticHeaders(Dio(
             BaseOptions(
               baseUrl: ApiClient.baseUrl,
               connectTimeout: const Duration(seconds: 10),
               receiveTimeout: const Duration(seconds: 20),
             ),
-          ),
+          )),
       _readToken = readToken ?? (() => StorageManager.user.getToken());
   final Dio _dio;
   final String? Function() _readToken;
@@ -40,7 +41,10 @@ class FamilyApi {
       data: data,
       options: Options(
         method: method,
-        headers: {'Authorization': 'Bearer $token'},
+        headers: {
+          'Authorization': 'Bearer $token', // zh-gate:allow HTTP 头
+          ...domesticRequestHeaders(),
+        },
       ),
     );
     if (_readToken() != token) throw StateError('登录状态已变化');

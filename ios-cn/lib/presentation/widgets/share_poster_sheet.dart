@@ -7,7 +7,6 @@ import 'package:flutter/services.dart';
 
 import '../../data/models/share_poster_payload.dart';
 import '../../design_system/theme.dart';
-import 'share_poster_download.dart';
 import 'share_poster_share.dart';
 
 /// 中文图文海报：默认脱敏，带顺时与合规标识。
@@ -136,24 +135,6 @@ class _SharePosterSheetBodyState extends State<_SharePosterSheetBody> {
     }
   }
 
-  Future<void> _downloadWeb() async {
-    setState(() => _busy = true);
-    try {
-      final bytes = await _capture();
-      if (bytes == null) throw StateError('海报还没有画好');
-      await downloadPosterBytes(bytes, 'shunshi-poster.png');
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('海报图片已开始下载')));
-      }
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('海报暂时下载不了，可以先复制文字')));
-      }
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -190,14 +171,6 @@ class _SharePosterSheetBodyState extends State<_SharePosterSheetBody> {
                   child: const Text('复制文字'),
                 ),
               ),
-              if (kIsWeb) ...[
-                const SizedBox(height: 8),
-                TextButton(
-                  key: const Key('share-poster-download'),
-                  onPressed: _busy ? null : _downloadWeb,
-                  child: const Text('再次下载图片'),
-                ),
-              ],
             ],
           ),
         ),

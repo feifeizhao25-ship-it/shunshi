@@ -11,6 +11,7 @@ import '../../../design_system/theme.dart';
 import '../../../core/config/app_config.dart';
 import '../../../design_system/app_colors.dart';
 import '../../../data/network/session.dart';
+import '../../../core/network/domestic_headers.dart';
 
 class RecordsPageV2 extends StatefulWidget {
   const RecordsPageV2({super.key});
@@ -20,7 +21,7 @@ class RecordsPageV2 extends StatefulWidget {
 
 class _RecordsPageV2State extends State<RecordsPageV2> {
   static final _baseUrl = normalizeApiBaseUrl(AppConfig.apiBaseUrl);
-  final _dio = Dio(BaseOptions(baseUrl: _baseUrl, connectTimeout: const Duration(seconds: 8)));
+  final _dio = withDomesticHeaders(Dio(BaseOptions(baseUrl: _baseUrl, connectTimeout: const Duration(seconds: 8))));
   
   int _weekStreak = 0;
   int _totalPoints = 0;
