@@ -52,9 +52,19 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
         _shichenReminder = prefs.getBool('shichen_reminder') ?? true;
         _checkinReminder = prefs.getBool('checkin_reminder') ?? false;
         _elderMode = prefs.getBool('elder_mode') ?? false;
-        _loggedIn = (prefs.getString('auth_token') ?? '').isNotEmpty;
+        _loggedIn = (prefs.getString('auth_token') ?? '').isNotEmpty ||
+            (prefs.getBool('is_logged_in') ?? false);
       });
     }
+    try {
+      final local = await loadLocalSettingsAccount();
+      if (mounted) {
+        setState(() {
+          _account = local;
+          _loggedIn = local.name != '未登录';
+        });
+      }
+    } catch (_) {}
     if (widget.loadPersonalization != null) {
       try {
         final on = await widget.loadPersonalization!();
@@ -63,8 +73,23 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
     }
     try {
       final account = await (widget.loadAccount ?? loadSettingsAccount)();
-      if (mounted) setState(() => _account = account);
-    } catch (_) {}
+      if (mounted) {
+        setState(() {
+          _account = account;
+          _loggedIn = account.name != '未登录';
+        });
+      }
+    } catch (_) {
+      try {
+        final local = await loadLocalSettingsAccount();
+        if (mounted) {
+          setState(() {
+            _account = local;
+            _loggedIn = local.name != '未登录';
+          });
+        }
+      } catch (_) {}
+    }
   }
 
   Future<void> _savePref(String key, bool value) async {

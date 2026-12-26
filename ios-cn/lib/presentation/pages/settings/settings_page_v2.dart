@@ -53,6 +53,10 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
       _elderMode = prefs.getBool('elder_mode') ?? false;
     });
     }
+    try {
+      final local = await loadLocalSettingsAccount();
+      if (mounted) setState(() => _account = local);
+    } catch (_) {}
     if (widget.loadPersonalization != null) {
       try {
         final on = await widget.loadPersonalization!();
@@ -63,8 +67,14 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
       final account = await (widget.loadAccount ?? loadSettingsAccount)();
       if (mounted) setState(() => _account = account);
     } catch (_) {
-      if (mounted) {
-        setState(() => _account = accountSurface(loggedIn: false, beijingDay: DateTime.now()));
+      if (!mounted) return;
+      try {
+        final local = await loadLocalSettingsAccount();
+        if (mounted) setState(() => _account = local);
+      } catch (_) {
+        if (mounted) {
+          setState(() => _account = accountSurface(loggedIn: false, beijingDay: DateTime.now()));
+        }
       }
     }
   }

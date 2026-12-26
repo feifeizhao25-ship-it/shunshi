@@ -15,10 +15,10 @@ import '../../../core/theme/shunshi_spacing.dart';
 import '../../../core/theme/shunshi_text_styles.dart';
 import '../../../data/network/api_client.dart';
 import '../../../data/network/sms_send_error.dart';
-import '../../../data/storage/storage_manager.dart';
+import '../../../data/storage/login_session.dart';
 
 /// 登录方式
-enum _LoginMode { sms, password }
+enum _LoginMode { sms, password, email }
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -30,17 +30,20 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   _LoginMode _mode = _LoginMode.sms;
   final _phoneController = TextEditingController();
+  final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   final _codeController = TextEditingController();
 
   bool _isLoading = false;
   bool _codeSent = false;
+  bool _smsUnavailable = false;
   int _countdown = 0;
   String? _errorMessage;
 
   @override
   void dispose() {
     _phoneController.dispose();
+    _emailController.dispose();
     _passwordController.dispose();
     _codeController.dispose();
     super.dispose();
@@ -67,8 +70,10 @@ class _LoginPageState extends State<LoginPage> {
       });
       _startCountdown();
     } catch (error) {
+      final unconfigured = smsServiceUnconfigured(error);
       setState(() {
-        _errorMessage = smsSendError(error);
+        _smsUnavailable = unconfigured;
+        _errorMessage = unconfigured ? smsUnconfiguredGuide : smsSendError(error);
         _isLoading = false;
       });
     }
@@ -108,6 +113,37 @@ class _LoginPageState extends State<LoginPage> {
     } catch (_) {
       setState(() {
         _errorMessage = '验证码错误或已过期';
+        _isLoading = false;
+      });
+    }
+  }
+
+  /// 邮箱密码登录。短信通道未开通时，这是登录页给出的备用入口。
+  Future<void> _emailLogin() async {
+    final email = _emailController.text.trim();
+    final password = _passwordController.text.trim();
+    if (!email.contains('@')) {
+      setState(() => _errorMessage = '请输入正确的邮箱地址');
+      return;
+    }
+    if (password.isEmpty) {
+      setState(() => _errorMessage = '请输入密码');
+      return;
+    }
+    setState(() {
+      _isLoading = true;
+      _errorMessage = null;
+    });
+    try {
+      final client = ApiClient();
+      final response = await client.post(
+        '/api/v1/auth/login',
+        data: {'email': email, 'password': password},
+      );
+      _handleLoginSuccess(response.data);
+    } catch (_) {
+      setState(() {
+        _errorMessage = '邮箱或密码错误';
         _isLoading = false;
       });
     }
@@ -230,18 +266,11 @@ class _LoginPageState extends State<LoginPage> {
     }
   }
 
-  void _handleLoginSuccess(Map<String, dynamic> data, {String? phone}) async {
-    final token =
-        data['access_token'] as String? ??
-        data['token'] as String? ??
-        data['data']?['access_token'] as String? ??
-        data['data']?['token'] as String?;
-    if (token != null) {
-      await StorageManager.user.saveToken(token);
-      await StorageManager.user.setLoggedIn(true);
-      if (mounted) {
-        ProviderScope.containerOf(context).read(authSessionProvider).markLoggedIn();
-      }
+  void _handleLoginSuccess(dynamic raw, {String? phone}) async {
+    final data = asStringKeyMap(raw);
+    final token = await persistLoginSession(data, phone: phone);
+    if (token != null && mounted) {
+      ProviderScope.containerOf(context).read(authSessionProvider).markLoggedIn();
     }
     // 保存手机号到本地
     if (phone != null) {
@@ -328,13 +357,38 @@ class _LoginPageState extends State<LoginPage> {
                 const SizedBox(height: 20),
               ],
 
-              // 手机号输入框
-              _buildInputField(
-                controller: _phoneController,
-                hint: '手机号',
-                prefix: Icons.phone_android_outlined,
-                keyboardType: TextInputType.phone,
-              ),
+              if (_smsUnavailable) ...[
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    key: const Key('login-switch-email'),
+                    onPressed: () {
+                      setState(() {
+                        _mode = _LoginMode.email;
+                        _errorMessage = smsUnconfiguredGuide;
+                      });
+                    },
+                    child: const Text('改用邮箱密码登录'),
+                  ),
+                ),
+                const SizedBox(height: 16),
+              ],
+
+              // 手机号 / 邮箱输入框
+              if (_mode == _LoginMode.email)
+                _buildInputField(
+                  controller: _emailController,
+                  hint: '邮箱地址',
+                  prefix: Icons.email_outlined,
+                  keyboardType: TextInputType.emailAddress,
+                )
+              else
+                _buildInputField(
+                  controller: _phoneController,
+                  hint: '手机号',
+                  prefix: Icons.phone_android_outlined,
+                  keyboardType: TextInputType.phone,
+                ),
               const SizedBox(height: 16),
 
               // 验证码 or 密码
@@ -384,21 +438,53 @@ class _LoginPageState extends State<LoginPage> {
               // 切换登录方式
               Align(
                 alignment: Alignment.centerRight,
-                child: TextButton(
-                  onPressed: () {
-                    setState(() {
-                      _mode = _mode == _LoginMode.sms
-                          ? _LoginMode.password
-                          : _LoginMode.sms;
-                      _errorMessage = null;
-                    });
-                  },
-                  child: Text(
-                    _mode == _LoginMode.sms ? '密码登录' : '验证码登录',
-                    style: ShunshiTextStyles.caption.copyWith(
-                      color: AppColors.primary(context),
+                child: Wrap(
+                  spacing: 4,
+                  children: [
+                    TextButton(
+                      onPressed: () {
+                        setState(() {
+                          _mode = _LoginMode.sms;
+                          _errorMessage = null;
+                        });
+                      },
+                      child: Text(
+                        '验证码登录',
+                        style: ShunshiTextStyles.caption.copyWith(
+                          color: AppColors.primary(context),
+                        ),
+                      ),
                     ),
-                  ),
+                    TextButton(
+                      key: const Key('login-email-mode'),
+                      onPressed: () {
+                        setState(() {
+                          _mode = _LoginMode.email;
+                          _errorMessage = null;
+                        });
+                      },
+                      child: Text(
+                        '邮箱登录',
+                        style: ShunshiTextStyles.caption.copyWith(
+                          color: AppColors.primary(context),
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        setState(() {
+                          _mode = _LoginMode.password;
+                          _errorMessage = null;
+                        });
+                      },
+                      child: Text(
+                        '手机密码登录',
+                        style: ShunshiTextStyles.caption.copyWith(
+                          color: AppColors.primary(context),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
 
@@ -411,7 +497,9 @@ class _LoginPageState extends State<LoginPage> {
                 child: ElevatedButton(
                   onPressed: _isLoading
                       ? null
-                      : (_mode == _LoginMode.sms ? _smsLogin : _passwordLogin),
+                      : (_mode == _LoginMode.sms
+                          ? _smsLogin
+                          : (_mode == _LoginMode.email ? _emailLogin : _passwordLogin)),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary(context),
                     foregroundColor: AppColors.onPrimary(context),

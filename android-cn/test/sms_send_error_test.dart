@@ -13,6 +13,8 @@ void main() {
       ),
     );
     expect(smsSendError(error), '短信服务尚未配置');
+    expect(smsServiceUnconfigured(error), isTrue);
+    expect(smsUnconfiguredGuide, contains('邮箱和密码'));
   });
 
   test('any other failure stays the generic retry sentence', () {

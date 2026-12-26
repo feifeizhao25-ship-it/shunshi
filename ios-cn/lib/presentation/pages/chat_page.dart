@@ -112,7 +112,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
   final _scrollController = ScrollController();
   final _focusNode = FocusNode();
   final List<ChatMessage> _messages = [];
-  late final _dio = widget.client ?? withDomesticHeaders(Dio(BaseOptions(baseUrl: _baseUrl, connectTimeout: const Duration(seconds: 10))));
+  late final _dio = widget.client ?? withDomesticHeaders(Dio(BaseOptions(baseUrl: _baseUrl, connectTimeout: const Duration(seconds: 10), receiveTimeout: const Duration(seconds: 90))));
   bool _isLoading = false;
   String? _chatError;
   bool _isRecording = false;
@@ -452,19 +452,48 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
         usageReminder: reply.usageReminder,
       );
     } catch (error) {
-      final prefs = await SharedPreferences.getInstance();
-      if (!mounted || prefs.getString('auth_token') != requestToken) return;
-      setState(() {
-        _chatError = isOfflineFailure(error)
-            ? _offlineChatNotice
-            : chatFailureMessage(error);
-        if (_controller.text.isEmpty) _controller.text = text;
-      });
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+          _chatError = isOfflineFailure(error)
+              ? _offlineChatNotice
+              : chatFailureMessage(error);
+          if (_controller.text.isEmpty) _controller.text = text;
+        });
+      }
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        if (!mounted || prefs.getString('auth_token') != requestToken) return;
+      } catch (_) {}
       await _saveConversation();
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
     _scrollToBottom();
+  }
+
+  Widget _chatErrorBanner() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            _chatError!,
+            key: const ValueKey('chat-error'),
+            style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 13, height: 1.4),
+          ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              key: const Key('chat-retry'),
+              onPressed: _isLoading ? null : _sendMessage,
+              child: const Text('重新发送'),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   String _fmt(DateTime dt) =>
@@ -1041,11 +1070,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
         mainAxisSize: MainAxisSize.min,
         children: [
           _pageSpeaker(),
-          if (_chatError != null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-              child: Text(_chatError!, key: const ValueKey('chat-error'), style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 13, height: 1.4)),
-            ),
+          if (_chatError != null) _chatErrorBanner(),
           BrowserCompose(
             field: _composerField(field: field, ink: ink, muted: muted, hint: '写下这个节气里想安排的事，或用语音说'),
             recording: _isRecording,
@@ -1090,15 +1115,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
                 Text('正在听你说', style: TextStyle(fontSize: 13, color: AppColors.textSecondary(context))),
               ]),
             ),
-          if (_chatError != null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
-              child: Text(
-                _chatError!,
-                key: const ValueKey('chat-error'),
-                style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 13, height: 1.4),
-              ),
-            ),
+          if (_chatError != null) _chatErrorBanner(),
           Row(
         children: [
           GestureDetector(
