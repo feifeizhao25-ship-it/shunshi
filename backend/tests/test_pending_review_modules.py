@@ -10,22 +10,9 @@ from importlib import import_module
 import pytest
 
 from app.main import PENDING_REVIEW_MODULES, app
+from tests.mounted_routes import mounted_endpoints
 
-
-def _mounted_endpoints(routes) -> list:
-    found = []
-    for route in routes:
-        nested = getattr(route, "effective_candidates", None)
-        if callable(nested):
-            found.extend(_mounted_endpoints(nested()))
-            continue
-        endpoint = getattr(route, "endpoint", None)
-        if endpoint is not None:
-            found.append(endpoint)
-    return found
-
-
-MOUNTED = _mounted_endpoints(app.routes)
+MOUNTED = mounted_endpoints(app.routes)
 
 
 def test_the_scan_is_not_vacuous():

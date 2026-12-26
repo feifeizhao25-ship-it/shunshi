@@ -13,23 +13,11 @@ from importlib import import_module
 import pytest
 
 from app.main import INTERNATIONAL_ONLY_MODULES, app
+from tests.mounted_routes import mounted_endpoints
 
-
-def _mounted_endpoints(routes) -> list:
-    """所有已挂载接口的函数。兼容新旧 FastAPI：新版把 include_router 的路由包成嵌套结构。"""
-    found = []
-    for route in routes:
-        nested = getattr(route, "effective_candidates", None)
-        if callable(nested):
-            found.extend(_mounted_endpoints(nested()))
-            continue
-        endpoint = getattr(route, "endpoint", None)
-        if endpoint is not None:
-            found.append(endpoint)
-    return found
-
-
-MOUNTED = _mounted_endpoints(app.routes)
+# 所有已挂载接口的函数。FastAPI 0.168.5 起 include_router 的候选路由不再直接带 endpoint，
+# 必须沿公开的路由上下文展开，否则扫描只能看到文档页那 4 个默认接口。
+MOUNTED = mounted_endpoints(app.routes)
 
 
 def test_the_scan_actually_sees_the_domestic_routes():
