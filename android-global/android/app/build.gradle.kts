@@ -41,7 +41,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.seasons.seasons"
+        applicationId = "com.seasons.care"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
