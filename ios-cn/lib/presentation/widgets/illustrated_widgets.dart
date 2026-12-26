@@ -221,7 +221,8 @@ class LibraryCard extends StatelessWidget {
   final String title;
   final String desc;
   final VoidCallback? onTap;
-  const LibraryCard({super.key, required this.asset, required this.categoryLabel, required this.icon, required this.title, required this.desc, this.onTap});
+  final bool pendingReview;
+  const LibraryCard({super.key, required this.asset, required this.categoryLabel, required this.icon, required this.title, required this.desc, this.onTap, this.pendingReview = false});
 
   @override
   Widget build(BuildContext context) {
@@ -274,6 +275,19 @@ class LibraryCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(title, style: TextStyle(fontSize: 17, height: 1.4, fontWeight: FontWeight.w600, color: titleColor, fontFamily: ShunShiTypography.serifFamily)),
+                    if (pendingReview) ...[
+                      const SizedBox(height: 6),
+                      Container(
+                        key: const Key('library-pending-badge'),
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFFF8E1),
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(color: const Color(0xFFFFD54F)),
+                        ),
+                        child: const Text('待审核', style: TextStyle(fontSize: 11, color: Color(0xFF8D6E00), fontWeight: FontWeight.w600)),
+                      ),
+                    ],
                     if (desc.isNotEmpty) ...[
                       const SizedBox(height: 4),
                       Text(desc, maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, height: 1.55, color: bodyColor)),

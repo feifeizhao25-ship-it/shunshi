@@ -7,6 +7,7 @@ import '../../../data/services/tts_player_service.dart';
 import '../../../design_system/theme.dart';
 import '../../widgets/share_poster_sheet.dart';
 import '../home/elder_home_text.dart';
+import 'family_care_copy.dart';
 
 /// 家庭成员档案与当季节气关怀。没有数据时给出中文空态，不展示示例家人。
 class FamilyMemberDetailPage extends StatefulWidget {
@@ -191,9 +192,9 @@ class _FamilyMemberDetailPageState extends State<FamilyMemberDetailPage> {
                         Text('${_care!['term'] ?? ''}节气关怀',
                             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
                         const SizedBox(height: 8),
-                        Text(_care!['diet']?.toString() ?? '', style: const TextStyle(height: 1.5)),
-                        Text(_care!['rest']?.toString() ?? '', style: const TextStyle(height: 1.5)),
-                        Text(_care!['taboo']?.toString() ?? '', style: const TextStyle(height: 1.5)),
+                        Text(displayFamilyCareLine('饮食：', _care!['diet']?.toString()), style: const TextStyle(height: 1.5)),
+                        Text(displayFamilyCareLine('作息：', _care!['rest']?.toString()), style: const TextStyle(height: 1.5)),
+                        Text(displayFamilyCareLine('禁忌：', _care!['taboo']?.toString()), style: const TextStyle(height: 1.5)),
                         const SizedBox(height: 12),
                         SizedBox(
                           width: double.infinity,

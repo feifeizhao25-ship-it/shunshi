@@ -10,11 +10,13 @@ class SubscriptionPageV2 extends StatefulWidget {
     super.key,
     this.loadStatus,
     this.loadPrices,
+    this.loadFallbackPrices,
     this.purchase,
     this.restore,
   });
   final Future<UserSubscriptionStatus> Function()? loadStatus;
   final Future<Map<String, String>> Function()? loadPrices;
+  final Future<Map<String, String>> Function()? loadFallbackPrices;
   final Future<bool> Function(String)? purchase;
   final Future<RestoreResult> Function()? restore;
   @override
@@ -27,8 +29,14 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
     'content_yearly': '内容订阅·年付',
     'member_yearly': '会员·年付',
   };
+  static const fallbackReferencePrices = {
+    'content_yearly': '¥399/年',
+    'member_yearly': '¥888/年',
+  };
   UserSubscriptionStatus? _status;
   Map<String, String> _prices = {};
+  Map<String, String> _fallbackPrices = fallbackReferencePrices;
+  bool _usingStorePrices = false;
   bool _loading = true, _busy = false;
   String? _error, _notice;
   String _selected = 'member_yearly';
@@ -71,6 +79,39 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
     };
   }
 
+  Future<Map<String, String>> _fetchFallbackPrices() async {
+    try {
+      final body = (await ApiClient().get('/api/v1/subscription/plans')).data;
+      final data = body is Map ? body['data'] : null;
+      final plans = data is Map ? data['plans'] ?? data['items'] ?? data : data;
+      final out = Map<String, String>.from(fallbackReferencePrices);
+      if (plans is List) {
+        for (final raw in plans.whereType<Map>()) {
+          final id = (raw['id'] ?? raw['plan_id'] ?? '').toString();
+          final yearly = raw['price_yearly'] ?? raw['price'];
+          if (id.contains('content') || id == 'yangxin' || id == 'content_yearly') {
+            if (yearly != null) out['content_yearly'] = '¥$yearly/年';
+          }
+          if (id.contains('member') || id == 'yiyang' || id == 'member_yearly') {
+            if (yearly != null) out['member_yearly'] = '¥$yearly/年';
+          }
+        }
+      } else if (plans is Map) {
+        final content = plans['yangxin'] ?? plans['content_yearly'];
+        final member = plans['yiyang'] ?? plans['member_yearly'];
+        if (content is Map && content['price_yearly'] != null) {
+          out['content_yearly'] = '¥${content['price_yearly']}/年';
+        }
+        if (member is Map && member['price_yearly'] != null) {
+          out['member_yearly'] = '¥${member['price_yearly']}/年';
+        }
+      }
+      return out;
+    } catch (_) {
+      return Map<String, String>.from(fallbackReferencePrices);
+    }
+  }
+
   Future<void> _reload() async {
     final generation = ++_generation;
     setState(() {
@@ -85,10 +126,20 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
       } catch (_) {
         prices = {};
       }
+      var fallback = Map<String, String>.from(fallbackReferencePrices);
+      if (prices.isEmpty) {
+        try {
+          fallback = await (widget.loadFallbackPrices ?? _fetchFallbackPrices)();
+        } catch (_) {
+          fallback = Map<String, String>.from(fallbackReferencePrices);
+        }
+      }
       if (!mounted || generation != _generation) return;
       setState(() {
         _status = status;
         _prices = prices;
+        _fallbackPrices = fallback;
+        _usingStorePrices = prices.isNotEmpty;
         _loading = false;
       });
     } catch (_) {
@@ -96,6 +147,8 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
       setState(() {
         _status = null;
         _prices = {};
+        _fallbackPrices = Map<String, String>.from(fallbackReferencePrices);
+        _usingStorePrices = false;
         _loading = false;
         _error = '会员状态暂时无法查询，请检查网络后重试';
       });
@@ -226,17 +279,30 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
                   vertical: 8,
                 ),
                 title: Text(plan.value),
-                subtitle: Text(_prices[plan.key] ?? '商店价格暂不可用'),
+                subtitle: Text(
+                  _prices[plan.key] ??
+                      _fallbackPrices[plan.key] ??
+                      fallbackReferencePrices[plan.key] ??
+                      '¥--/年',
+                ),
                 trailing: Icon(
                   _selected == plan.key
                       ? Icons.radio_button_checked
                       : Icons.radio_button_off,
                 ),
-                onTap: _busy || _loading || !_prices.containsKey(plan.key)
+                onTap: _busy || _loading
                     ? null
                     : () => setState(() => _selected = plan.key),
               ),
             ),
+          if (!_loading && !_usingStorePrices) ...[
+            const SizedBox(height: 8),
+            Text(
+              '以上为参考价，最终以 App Store 结算价为准。商店价格暂未返回时仍可查看套餐，购买需等商店返回商品后再确认。',
+              key: const Key('membership-price-fallback-hint'),
+              style: TextStyle(fontSize: 12, height: 1.5, color: AppColors.textSecondary(context)),
+            ),
+          ],
           const SizedBox(height: 20),
           const Text('会员权益', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),

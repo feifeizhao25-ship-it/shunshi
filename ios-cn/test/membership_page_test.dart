@@ -90,16 +90,23 @@ void main() {
     },
   );
   testWidgets(
-    'missing store prices disable purchase without fabricated price',
+    'missing store prices show backend reference prices and keep purchase disabled',
     (tester) async {
       await show(
         tester,
         SubscriptionPageV2(
           loadStatus: () async => status(),
           loadPrices: () async => {},
+          loadFallbackPrices: () async => {
+            'content_yearly': '¥399/年',
+            'member_yearly': '¥888/年',
+          },
         ),
       );
-      expect(find.text('商店价格暂不可用'), findsNWidgets(2));  // 0S3 在售 2 个年付 SKU
+      expect(find.text('商店价格暂不可用'), findsNothing);
+      expect(find.text('¥399/年'), findsOneWidget);
+      expect(find.text('¥888/年'), findsOneWidget);
+      expect(find.textContaining('最终以 App Store 结算价为准'), findsOneWidget);
       await tester.scrollUntilVisible(find.widgetWithText(FilledButton, '前往商店确认购买'), 300);
       expect(
         tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,

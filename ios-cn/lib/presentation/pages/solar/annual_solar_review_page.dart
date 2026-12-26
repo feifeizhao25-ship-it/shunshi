@@ -8,6 +8,7 @@ import '../../../data/services/tts_player_service.dart';
 import '../../../design_system/app_colors.dart';
 import '../home/elder_home_text.dart';
 import '../../../core/network/domestic_headers.dart';
+import '../../../core/router/safe_pop.dart';
 
 /// 年度节气回顾：只汇总用户自己记下的节气、小事和状态。
 class AnnualSolarReviewPage extends StatefulWidget {
@@ -78,7 +79,14 @@ class _AnnualSolarReviewPageState extends State<AnnualSolarReviewPage> {
   Widget build(BuildContext context) {
     return ElderModeHost(
       child: Scaffold(
-        appBar: AppBar(title: const Text('年度节气回顾')),
+        appBar: AppBar(
+          title: const Text('年度节气回顾'),
+          leading: IconButton(
+            tooltip: '返回',
+            icon: const Icon(Icons.arrow_back),
+            onPressed: () => safePop(context),
+          ),
+        ),
         body: _loading
             ? const Center(child: CircularProgressIndicator())
             : _error != null

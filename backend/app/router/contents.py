@@ -54,6 +54,8 @@ def _content_row_to_dict(row) -> dict:
     d["ingredients"] = _parse_json_str(d.get("ingredients"))
     d["steps"] = _parse_json_str(d.get("steps"))
     d["benefits"] = _parse_json_str(d.get("benefits"))
+    status = str(d.get("review_status") or "").strip()
+    d["review_status"] = status if status else "待审核"
     return d
 
 

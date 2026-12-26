@@ -1,8 +1,10 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shunshi/data/storage/storage_manager.dart';
+import 'package:shunshi/presentation/pages/library/wellness_library_page.dart';
 import 'package:shunshi/presentation/pages/profile/profile_page_v2.dart';
 import 'package:shunshi/presentation/pages/wellness/wellness_home_page.dart';
 import 'package:shunshi/presentation/widgets/status_bar_area.dart';
@@ -42,4 +44,31 @@ void main() {
       expect(scroll.top, greaterThanOrEqualTo(32), reason: '滚动区域不能伸进状态栏');
     });
   }
+
+  testWidgets('养生文库页浅色背景使用深色状态栏图标', (tester) async {
+    SharedPreferences.setMockInitialValues({'auth_token': 'local-test'});
+    await StorageManager.init();
+    final dio = Dio(BaseOptions(baseUrl: 'https://local.test'));
+    dio.httpClientAdapter = _LibraryAdapter();
+    await _pump(tester, WellnessLibraryPage(client: dio), Brightness.light);
+    final region = tester.widget<AnnotatedRegion<SystemUiOverlayStyle>>(
+      find.byWidgetPredicate((w) => w is AnnotatedRegion<SystemUiOverlayStyle>),
+    );
+    expect(region.value.statusBarIconBrightness, Brightness.dark);
+    expect(region.value.statusBarBrightness, Brightness.light);
+  });
+}
+
+class _LibraryAdapter implements HttpClientAdapter {
+  @override
+  Future<ResponseBody> fetch(RequestOptions options, Stream<Uint8List>? requestStream, Future<void>? cancelFuture) async {
+    return ResponseBody.fromString(
+      '{"success":true,"data":{"items":[{"id":"c1","title":"热粥","description":"晚饭喝一碗热粥","type":"food","category":"饮食","review_status":"待审核"}],"total":1}}',
+      200,
+      headers: {Headers.contentTypeHeader: [Headers.jsonContentType]},
+    );
+  }
+
+  @override
+  void close({bool force = false}) {}
 }

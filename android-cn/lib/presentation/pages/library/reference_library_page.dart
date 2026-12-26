@@ -570,7 +570,7 @@ class _ReferenceLibraryPageState extends State<ReferenceLibraryPage> {
       if (ls != null && e.visitBadge == 'updated') LiveBadgeChip(label: ls.updatedBadge, color: const Color(0xFFEF6C00), filled: true),
       _Badge(label: e.category, color: const Color(0xFF3949AB)),
       _Badge(label: e.status, color: _statusColor(idx < 0 ? 3 : idx)),
-      if (e.reviewStatus == s.pendingLabel) _Badge(label: s.pendingLabel, color: const Color(0xFFF9A825), filled: true),
+      if (e.reviewStatus == s.pendingLabel || e.display?.state == 'pending') _Badge(label: s.pendingLabel, color: const Color(0xFFF9A825), filled: true),
       for (final b in e.display?.badges ?? const <LiveBadge>[])
         LiveBadgeChip(label: b.text, color: b.kind == 'updated' ? const Color(0xFFEF6C00) : const Color(0xFF546E7A)),
     ]);
@@ -671,7 +671,7 @@ class LibraryEntryPage extends StatelessWidget {
               if (s.live != null && e.visitBadge == 'updated') LiveBadgeChip(label: s.live!.updatedBadge, color: const Color(0xFFEF6C00), filled: true),
               _Badge(label: e.category, color: const Color(0xFF3949AB)),
               _Badge(label: e.status, color: _statusColor(idx < 0 ? 3 : idx)),
-              if (e.reviewStatus == s.pendingLabel) _Badge(label: s.pendingLabel, color: const Color(0xFFF9A825), filled: true),
+              if (e.reviewStatus == s.pendingLabel || e.display?.state == 'pending') _Badge(label: s.pendingLabel, color: const Color(0xFFF9A825), filled: true),
               for (final b in e.display?.badges ?? const <LiveBadge>[]) LiveBadgeChip(label: b.text, color: b.kind == 'updated' ? const Color(0xFFEF6C00) : const Color(0xFF546E7A)),
             ]),
             if ((e.display?.banner ?? '').isNotEmpty) LiveBanner(text: e.display!.banner!, repealed: e.display!.state == 'repealed'),

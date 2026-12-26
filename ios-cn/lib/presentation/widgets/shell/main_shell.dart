@@ -10,10 +10,33 @@ import '../../../design_system/app_colors.dart';
 ///
 /// 聊天 / 今日 / 节气 / 养生 / 我的
 /// 参考: FINAL_UI_STRUCTURE.md
+/// 底部 Tab 是否对应当前路由。`/home` 视为今日；子路由保持父 Tab 高亮。
+bool shellTabIsActive(String currentPath, String tabPath) {
+  var path = currentPath;
+  if (path.length > 1 && path.endsWith('/')) {
+    path = path.substring(0, path.length - 1);
+  }
+  if (path == '/home' || path.startsWith('/home/')) {
+    path = '/today${path.substring('/home'.length)}';
+  }
+  if (path == tabPath) return true;
+  return path.startsWith('$tabPath/');
+}
+
+String shellCurrentPath(BuildContext context, {String? overridePath}) {
+  if (overridePath != null && overridePath.isNotEmpty) return overridePath;
+  final router = GoRouter.maybeOf(context);
+  if (router != null) {
+    return router.routerDelegate.currentConfiguration.uri.path;
+  }
+  return GoRouterState.of(context).uri.path;
+}
+
 class MainShell extends StatelessWidget {
   final Widget child;
+  final String? currentPath;
 
-  const MainShell({super.key, required this.child});
+  const MainShell({super.key, required this.child, this.currentPath});
 
   static const _tabs = [
     _TabDef(path: '/chat', icon: Icons.chat_bubble_outline, activeIcon: Icons.chat_bubble, label: '聊天'),
@@ -25,7 +48,7 @@ class MainShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final currentPath = GoRouterState.of(context).uri.path;
+    final currentPath = shellCurrentPath(context, overridePath: this.currentPath);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final background = isDark ? ShunShiColors.darkBackground : AppColors.background(context);
     final line = isDark ? ShunShiColors.darkBorderGhost : AppColors.borderGhost(context);
@@ -75,7 +98,7 @@ class MainShell extends StatelessWidget {
                     builder: (context, elder, _) => Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: _tabs.map((tab) {
-                      final isActive = currentPath == tab.path;
+                      final isActive = shellTabIsActive(currentPath, tab.path);
                       return _NavTab(
                         icon: tab.icon,
                         activeIcon: tab.activeIcon,

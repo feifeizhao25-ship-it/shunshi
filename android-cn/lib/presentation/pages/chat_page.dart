@@ -22,6 +22,7 @@ import 'chat/chat_widgets.dart';
 import 'chat/voice_chrome.dart';
 import '../../core/solar_term/solar_term_table.dart';
 import '../../core/network/domestic_headers.dart';
+import '../widgets/status_bar_area.dart';
 
 final String _baseUrl = normalizeApiBaseUrl(AppConfig.apiBaseUrl);
 
@@ -791,16 +792,16 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background(context),
-      body: SafeArea(
+      body: StatusBarArea(
         child: Column(
           children: [
             _buildTopBar(),
             Expanded(child: _buildList()),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
               child: Text(
-                '内容由AI生成，仅供作息与节气安排参考，不构成医疗诊断或治疗建议。',
-                style: TextStyle(fontSize: 11, color: AppColors.textTertiary(context)),
+                '内容由AI生成，仅供作息与节气安排参考，\n不构成医疗诊断或治疗建议。',
+                style: TextStyle(fontSize: 11, height: 1.35, color: AppColors.textTertiary(context)),
                 textAlign: TextAlign.center,
               ),
             ),
