@@ -54,6 +54,7 @@ import '../../presentation/pages/about/about_page.dart';
 import '../../presentation/pages/library/wellness_library_page.dart';
 import '../../presentation/pages/growth/growth_milestones_page.dart';
 import '../../presentation/pages/report/wellness_report_page.dart';
+import '../../presentation/pages/solar/annual_solar_review_page.dart';
 import '../../presentation/pages/seasons/seasons_page.dart';
 import '../../presentation/pages/meditation/meditation_focus_page.dart';
 import '../../presentation/pages/meditation/meditation_library_page.dart';
@@ -173,6 +174,7 @@ class AppRouter {
       GoRoute(path: '/library', builder: (context, state) => const WellnessLibraryPage()),
       GoRoute(path: '/growth', builder: (context, state) => const GrowthMilestonesPage()),
       GoRoute(path: '/wellness-report', builder: (context, state) => const WellnessReportPage()),
+      GoRoute(path: '/solar-annual-review', builder: (context, state) => const AnnualSolarReviewPage()),
       GoRoute(path: '/reference-library', builder: (context, state) => const ShunshiReferenceLibraryPage()),
       GoRoute(path: '/seasons', builder: (context, state) => const SeasonsPage()),
       GoRoute(path: '/meditation', builder: (context, state) => const MeditationLibraryPage()),

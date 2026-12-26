@@ -116,7 +116,7 @@ async def get_today_companion_widget(request: Request):
     plan = None
     checkins: list[dict] = []
     try:
-        plan = _plan_for(request, None, None)
+        plan = _plan_for(request, None, None, user_id=user_id)
         if user_id:
             checkins = _checkins(user_id, plan["term"])
     except Exception:

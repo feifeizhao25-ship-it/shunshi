@@ -1,0 +1,126 @@
+name: Play probe (SEASONS)
+
+# NOTE: android-emulator-runner executes each script line in its own
+# 'sh -c' invocation, so no variable or shell option survives from one
+# line to the next. The emulator script below is therefore a single line
+# (bash probe.sh); probe.sh and probe.py are written by a normal run step.
+
+on:
+  workflow_dispatch:
+    inputs:
+      probe_email:
+        description: 'Probe email'
+        required: false
+        default: 'feifeizhao25+sss1-1225@gmail.com'
+      probe_password:
+        description: 'Probe password'
+        required: false
+        default: ''
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.38.5'
+      - name: Build debug APK
+        run: |
+          cd android-global
+          flutter pub get
+          flutter build apk --debug
+      - name: Enable KVM for emulator
+        run: |
+          ls -l /dev/kvm || true
+          sudo chmod 666 /dev/kvm || true
+          ls -l /dev/kvm
+          id
+      - name: Write probe files
+        run: |
+          cat > probe.sh <<'SHEOF'
+          #!/bin/bash
+          set -e
+          ls -lh android-global/build/app/outputs/flutter-apk/app-debug.apk
+          adb install -r android-global/build/app/outputs/flutter-apk/app-debug.apk
+          adb shell wm size 1080x1920 || true
+          adb shell wm density 400 || true
+          sleep 2
+          adb shell wm size || true
+          mkdir -p probe
+          APP_ID=$(adb shell pm list packages com.seasons 2>/dev/null | grep -m 1 "package:com.seasons.care" | sed 's/package://' | tr -d '\r' || true)
+          if [ -z "$APP_ID" ]; then APP_ID=$(adb shell pm list packages com.seasons 2>/dev/null | head -n 1 | sed 's/package://' | tr -d '\r' || true); fi
+          if [ -z "$APP_ID" ]; then APP_ID="com.seasons.care"; fi
+          echo "Launching package: $APP_ID"
+          adb shell monkey -p "$APP_ID" -c android.intent.category.LAUNCHER 1 || true
+          sleep 8
+          python3 probe.py || true
+          ls -l probe || true
+          SHEOF
+          cat > probe.py <<'PYEOF'
+          import subprocess, time, os
+          def run(*a):
+              subprocess.run(list(a), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+          def shot(name):
+              with open(f"probe/{name}.png", "wb") as f:
+                  subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=f)
+              print("shot", name, flush=True)
+          def tap(x, y):
+              run("adb", "shell", "input", "tap", str(x), str(y)); time.sleep(2)
+          def typ(s):
+              esc = s.replace('%', '%25').replace(' ', '%s').replace('@', '%40').replace('+', '%2B').replace('!', '%21')
+              run("adb", "shell", "input", "text", esc); time.sleep(1)
+          def back():
+              run("adb", "shell", "input", "keyevent", "4"); time.sleep(2)
+          shot("01-launch")
+          tap(540, 760); shot("02-mood-tapped")
+          tap(540, 1760); shot("03-after-continue-1")
+          for i in range(2, 8):
+              tap(540, 760); tap(540, 1760); shot(f"{i+2:02d}-after-continue-{i}")
+          tap(540, 650); typ(os.environ.get("PROBE_EMAIL", ""))
+          tap(540, 820); typ(os.environ.get("PROBE_PASSWORD", ""))
+          run("adb", "shell", "input", "keyevent", "66"); time.sleep(3)
+          shot("10-after-login-attempt")
+          tap(540, 1150); shot("11-after-submit-tap")
+          for j, x in enumerate([135, 405, 675, 945]):
+              tap(x, 1810); shot(f"12-nav-{j+1}")
+          tap(540, 900); shot("13-card-tap")
+          back(); shot("14-after-back")
+          run("adb", "shell", "input", "swipe", "540", "1400", "540", "700", "300"); time.sleep(2); shot("15-scrolled")
+          PYEOF
+          chmod +x probe.sh
+          ls -l probe.sh probe.py
+      - name: Probe on emulator
+        env:
+          PROBE_EMAIL: ${{ inputs.probe_email }}
+          PROBE_PASSWORD: ${{ inputs.probe_password }}
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          heap-size: 512M
+          force-avd-creation: true
+          disable-linux-hw-accel: false
+          emulator-boot-timeout: 1800
+          emulator-options: -no-snapshot -no-window -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          pre-emulator-launch-script: |
+            ls -l /dev/kvm || true
+            free -h || true
+          script: bash probe.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: play-probe-seasons
+          path: probe
+          retention-days: 7

@@ -160,6 +160,14 @@ class _RecordsPageV2State extends State<RecordsPageV2> {
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push('/constitution-timeline'),
             ),
+            ListTile(
+              key: const Key('records-annual-review'),
+              contentPadding: EdgeInsets.zero,
+              title: const Text('年度节气回顾'),
+              subtitle: const Text('汇总你走过的节气、完成的小事和真实状态记录。没有记录时不会补写示例。'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/solar-annual-review'),
+            ),
             const SizedBox(height: 16),
 
             if (_sleepStats['avg_hours'] == null && _sleepStats['avg_quality'] == null && _emotionTrends.isEmpty) ...[

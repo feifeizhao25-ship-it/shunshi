@@ -1248,9 +1248,30 @@ async def constitution_history(user_id: str = Depends(current_user)):
     }
 
 
-@router.get("/timeline", response_model=dict, summary="体质变化时间线", description="两次及以上自测可查看时间线与前后对比。没有历史时返回规范空态。")
+@router.get("/timeline", response_model=dict, summary="体质变化时间线", description="两次及以上自测可查看时间线与前后对比。没有历史时返回规范空态。同期睡眠、心情、精力只叠加真实记录。")
 async def constitution_timeline(user_id: str = Depends(current_user)):
     timeline = build_timeline(_history_rows(user_id), lang="cn")
+    from app.services.solar_status import status_around
+
+    overlay_days = 0
+    for item in timeline.get("items") or []:
+        stamp = str(item.get("created_at") or "")[:10]
+        status = status_around(user_id, stamp) if stamp else {
+            "empty": True,
+            "empty_message": "这次自测前后还没有睡眠、心情或精力记录。没有记录时不展示示例状态。",
+            "metrics": {},
+            "recorded_days": 0,
+        }
+        item["status"] = status
+        if not status.get("empty"):
+            overlay_days += int(status.get("recorded_days") or 0)
+    timeline["status_overlay"] = True
+    timeline["status_overlay_empty"] = overlay_days == 0
+    timeline["status_overlay_message"] = (
+        "这些自测前后还没有睡眠、心情或精力记录。写下每日状态后，时间线会叠上同期真实记录，不会补写示例。"
+        if overlay_days == 0
+        else "时间线叠上了各次自测前后你自己记下的睡眠、心情和精力，方便对照日常节律。这不是诊断。"
+    )
     return {"success": True, "data": timeline}
 
 

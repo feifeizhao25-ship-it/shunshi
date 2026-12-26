@@ -16,14 +16,20 @@ POSTER_NOTE = "海报默认脱敏，只展示节气与记录摘要，不含私�
 
 def build_review_poster(card: dict[str, Any]) -> dict[str, Any]:
     term = str(card.get("term") or "")
-    empty = bool(card.get("empty"))
     count = int(card.get("checkin_count") or 0)
-    if empty:
+    # P0 回看卡的 empty 还会看状态记录；海报只按真实打卡天数脱敏展示。
+    checkin_empty = bool(card.get("checkin_empty")) if "checkin_empty" in card else count <= 0
+    if checkin_empty:
         summary = f"这个{term}还没有节气打卡记录。海报只统计真正记下的日子，不会补写示例。"
         lines = ["打开顺时，记下今天的一件小事。"]
     else:
         summary = f"这个{term}，记下了 {count} 天。"
         lines = [f"真实打卡 {count} 天"]
+    share = (
+        f"我在顺时记下了「{term}」的生活陪伴。"
+        f"{summary}这是跟着节气过日子的自我管理记录，仅供家人看看近况。"
+        f"{card.get('disclaimer') or DISCLAIMER}"
+    )
     return {
         "kind": "solar_review",
         "brand": BRAND,
@@ -32,14 +38,14 @@ def build_review_poster(card: dict[str, Any]) -> dict[str, Any]:
         "summary": summary,
         "lines": lines,
         "checkin_count": count,
-        "empty": empty,
+        "empty": checkin_empty,
         "desensitized": True,
         "privacy_note": POSTER_NOTE,
         "positioning": POSITIONING,
         "disclaimer": str(card.get("disclaimer") or DISCLAIMER),
         "ai_generated": bool(card.get("ai_generated")),
         "ai_label": AI_LABEL if card.get("ai_generated") else "",
-        "share_text": str(card.get("share_text") or summary),
+        "share_text": share,
     }
 
 

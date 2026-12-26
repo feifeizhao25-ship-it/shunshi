@@ -37,19 +37,20 @@ class SharePosterPayload {
         : (review?['poster'] is Map ? Map<String, dynamic>.from(review!['poster'] as Map) : null);
     if (poster != null) return SharePosterPayload.fromApi(poster, fallbackText: shareCard?['text']?.toString() ?? review?['share_text']?.toString() ?? '');
     final term = review?['term']?.toString() ?? shareCard?['term']?.toString() ?? '';
-    final empty = review?['empty'] == true || ((review?['checkin_count'] as num?)?.toInt() ?? 0) <= 0;
     final count = (review?['checkin_count'] as num?)?.toInt() ?? 0;
+    final empty = review?['checkin_empty'] == true || count <= 0;
     final summary = empty
         ? '这个$term还没有节气打卡记录。海报只统计真正记下的日子，不会补写示例。'
         : '这个$term，记下了 $count 天。';
+    final disclaimer = review?['disclaimer']?.toString() ?? shareCard?['disclaimer']?.toString() ?? '以上内容仅供日常生活参考，不构成医疗诊断。';
     return SharePosterPayload(
       kind: 'solar_review',
       title: review?['share_title']?.toString() ?? shareCard?['title']?.toString() ?? '$term回看卡',
       term: term,
       summary: summary,
       lines: empty ? const ['打开顺时，记下今天的一件小事。'] : ['真实打卡 $count 天'],
-      disclaimer: review?['disclaimer']?.toString() ?? shareCard?['disclaimer']?.toString() ?? '以上内容仅供日常生活参考，不构成医疗诊断。',
-      shareText: shareCard?['text']?.toString() ?? review?['share_text']?.toString() ?? summary,
+      disclaimer: disclaimer,
+      shareText: '我在顺时记下了「$term」的生活陪伴。$summary这是跟着节气过日子的自我管理记录，仅供家人看看近况。$disclaimer',
       aiLabel: review?['ai_generated'] == true ? '【本内容由 AI 生成】' : '',
     );
   }
