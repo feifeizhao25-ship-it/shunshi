@@ -40,7 +40,7 @@ class ApiClient {
 
   ApiClient() {
     // baseUrl 可能在 main() 中已通过 detectBaseUrl() 设置
-    _dio = Dio(
+    _dio = withDomesticHeaders(Dio(
       BaseOptions(
         baseUrl: baseUrl,
         connectTimeout: const Duration(seconds: 10),
@@ -50,7 +50,7 @@ class ApiClient {
           'ngrok-skip-browser-warning': 'true',
         },
       ),
-    );
+    ));
 
     // 添加拦截器
     _dio.interceptors.add(
@@ -72,7 +72,7 @@ class ApiClient {
             try {
               final refreshToken = StorageManager.user.getRefreshToken();
               if (refreshToken == null) return handler.next(error);
-              final resp = await Dio(BaseOptions(baseUrl: baseUrl)).post(
+              final resp = await withDomesticHeaders(Dio(BaseOptions(baseUrl: baseUrl))).post(
                 '/api/v1/auth/refresh',
                 data: {'refresh_token': refreshToken},
               );

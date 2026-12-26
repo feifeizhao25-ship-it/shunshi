@@ -6,6 +6,7 @@ import '../../../../design_system/theme.dart';
 import 'package:go_router/go_router.dart';
 import 'package:dio/dio.dart';
 import '../../../../core/config/app_config.dart';
+import '../../../../core/network/domestic_headers.dart';
 
 class SolarWellnessCard extends StatefulWidget {
   const SolarWellnessCard({super.key});
@@ -27,10 +28,10 @@ class _SolarWellnessCardState extends State<SolarWellnessCard> {
   Future<void> _loadData() async {
     try {
       // 使用 Dio 直接请求
-      final dio = Dio(BaseOptions(
+      final dio = withDomesticHeaders(Dio(BaseOptions(
         baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl),
         connectTimeout: const Duration(seconds: 5),
-      ));
+      )));
       final res = await dio.get('/api/v1/solar-wellness/daily-advice');
       if (res.data is Map && res.data['success'] == true) {
         _data = Map<String, dynamic>.from(res.data['data']);

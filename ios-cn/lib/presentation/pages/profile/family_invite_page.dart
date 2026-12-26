@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../core/router/safe_pop.dart';
+import '../../../data/models/family_relation.dart';
 import '../../../data/services/family_api.dart';
 import '../../../design_system/app_colors.dart';
 import '../home/elder_home_text.dart';
@@ -144,7 +145,7 @@ class _FamilyInvitePageState extends State<FamilyInvitePage> {
                         const SizedBox(width: 12),
                         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text(m['name'] ?? '', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500, color: AppColors.textPrimary(context))),
-                          Text(m['relation'] ?? '', style: TextStyle(fontSize: 13, color: AppColors.textTertiary(context))),
+                          Text(familyRelationLabel(m['relation']), style: TextStyle(fontSize: 13, color: AppColors.textTertiary(context))),
                         ])),
                         Icon(Icons.chevron_right, color: AppColors.textTertiary(context)),
                       ]),

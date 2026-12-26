@@ -12,6 +12,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:dio/dio.dart';
 import '../network/session.dart';
 import '../../core/config/app_config.dart';
+import '../../core/network/domestic_headers.dart';
 
 /// 语音输入服务
 abstract class VoiceInput {
@@ -37,12 +38,12 @@ class VoiceService implements VoiceInput, LateVoiceFailure {
 
   final _recorder = AudioRecorder();
   static String _baseUrl = normalizeApiBaseUrl(AppConfig.apiBaseUrl);
-  final _dio = Dio(BaseOptions(
+  final _dio = withDomesticHeaders(Dio(BaseOptions(
     baseUrl: _baseUrl,
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 30),
     headers: {'ngrok-skip-browser-warning': 'true'},
-  ));
+  )));
 
   bool _isListening = false;
   String _lastWords = '';

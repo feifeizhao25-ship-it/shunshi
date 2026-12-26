@@ -5,6 +5,7 @@ import '../../core/config/app_config.dart';
 import '../../core/storage/token_storage.dart';
 import '../network/session.dart';
 import 'storage_manager.dart';
+import '../../core/network/domestic_headers.dart';
 
 const _accountKeys = <String>[
   'profile_completed',
@@ -50,13 +51,13 @@ Future<void> revokeServerSession({Dio? client}) async {
   final origin = normalizeApiBaseUrl(client?.options.baseUrl ?? AppConfig.apiBaseUrl);
   final dio = withSessionAuth(
     client ??
-        Dio(
+        withDomesticHeaders(Dio(
           BaseOptions(
             baseUrl: origin,
             connectTimeout: const Duration(seconds: 8),
             receiveTimeout: const Duration(seconds: 8),
           ),
-        ),
+        )),
   );
   await dio.post(resolveVersionedApiUrl(origin, '/auth/logout'));
 }

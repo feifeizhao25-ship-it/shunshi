@@ -8,6 +8,7 @@ import 'package:shimmer/shimmer.dart';
 import '../../../design_system/theme.dart';
 import '../../../core/config/app_config.dart';
 import '../../../design_system/app_colors.dart';
+import '../../../core/network/domestic_headers.dart';
 
 class SolarTermDetailPage extends StatefulWidget {
   final String termName;
@@ -66,7 +67,7 @@ class _SolarTermDetailPageState extends State<SolarTermDetailPage> {
         AppConfig.apiBaseUrl,
         '/solar-terms/detail/${Uri.encodeComponent(widget.termName)}',
       );
-      final resp = await http.get(Uri.parse(url)).timeout(const Duration(seconds: 8));
+      final resp = await http.get(Uri.parse(url), headers: domesticRequestHeaders()).timeout(const Duration(seconds: 8));
       if (resp.statusCode == 200 && mounted) {
         final data = jsonDecode(utf8.decode(resp.bodyBytes)) as Map<String, dynamic>;
         setState(() {

@@ -12,7 +12,7 @@ class ApiClient {
   String get resolvedBaseUrl => _dio.options.baseUrl;
 
   ApiClient({String? baseUrl, String? authToken}) {
-    _dio = Dio(
+    _dio = withDomesticHeaders(Dio(
       BaseOptions(
         baseUrl: normalizeApiBaseUrl(baseUrl ?? AppConfig.apiBaseUrl),
         connectTimeout: const Duration(seconds: 30),
@@ -23,7 +23,7 @@ class ApiClient {
           if (authToken != null) 'Authorization': 'Bearer $authToken',
         },
       ),
-    );
+    ));
 
     _dio.interceptors.add(
       InterceptorsWrapper(

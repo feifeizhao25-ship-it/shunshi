@@ -99,7 +99,7 @@ class ApiClient {
   static const _maxRetryTimeout = 1; // 超时最多重试 1 次
 
   ApiClient({String? baseUrl}) {
-    _dio = Dio(
+    _dio = withDomesticHeaders(Dio(
       BaseOptions(
         baseUrl: normalizeApiBaseUrl(baseUrl ?? AppConfig.apiBaseUrl),
         connectTimeout: AppConfig.connectTimeout,
@@ -110,7 +110,7 @@ class ApiClient {
           'Accept': 'application/json', // zh-gate:allow HTTP 头
         },
       ),
-    );
+    ));
 
     _setupInterceptors();
   }
@@ -311,12 +311,12 @@ class ApiClient {
       }
 
       // 用独立的 Dio 实例发 refresh，避免拦截器循环
-      final dio = Dio(
+      final dio = withDomesticHeaders(Dio(
         BaseOptions(
           baseUrl: _dio.options.baseUrl,
           connectTimeout: const Duration(seconds: 3),
         ),
-      );
+      ));
       final response = await dio.post(
         versionedApiPath('/auth/refresh'),
         data: {'refresh_token': refreshToken},

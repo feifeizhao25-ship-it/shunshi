@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../data/models/family_relation.dart';
 
 class FamilyPage extends StatefulWidget {
   const FamilyPage({super.key});
@@ -198,7 +199,7 @@ class _FamilyPageState extends State<FamilyPage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(member['name'], style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                    Text('${member['relation']} · ${member['age']}岁', style: TextStyle(color: Colors.grey[600])),
+                    Text('${familyRelationLabel(member['relation'])} · ${member['age']}岁', style: TextStyle(color: Colors.grey[600])),
                     const SizedBox(height: 4),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
@@ -300,7 +301,7 @@ class _FamilyPageState extends State<FamilyPage> {
             ..._members.map((member) => ListTile(
               leading: Text(member['avatar'], style: const TextStyle(fontSize: 24)),
               title: Text(member['name']),
-              subtitle: Text(member['relation']),
+              subtitle: Text(familyRelationLabel(member['relation'])),
               onTap: () {
                 Navigator.pop(context);
                 _sendCare(member);
@@ -373,7 +374,7 @@ class _FamilyPageState extends State<FamilyPage> {
             Text(member['avatar'], style: const TextStyle(fontSize: 60)),
             const SizedBox(height: 12),
             Text(member['name'], style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-            Text('${member['relation']} · ${member['age']}岁', style: TextStyle(color: Colors.grey[600])),
+            Text('${familyRelationLabel(member['relation'])} · ${member['age']}岁', style: TextStyle(color: Colors.grey[600])),
             const SizedBox(height: 8),
             Chip(label: Text('${member['constitution']}'), backgroundColor: Colors.green[50]),
             const SizedBox(height: 20),

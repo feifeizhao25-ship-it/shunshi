@@ -2,6 +2,7 @@
 // 并行请求，单个失败不阻塞其他数据
 import 'package:dio/dio.dart';
 import '../../core/config/app_config.dart';
+import '../../core/network/domestic_headers.dart';
 
 class PersonalizedData {
   final String? constitutionType;
@@ -62,11 +63,11 @@ class ConstitutionExercise {
 class PersonalizationService {
   static final String _baseUrl = normalizeApiBaseUrl(AppConfig.apiBaseUrl);
 
-  static final _dio = Dio(BaseOptions(
+  static final _dio = withDomesticHeaders(Dio(BaseOptions(
     baseUrl: _baseUrl,
     connectTimeout: const Duration(seconds: 8),
     receiveTimeout: const Duration(seconds: 15),
-  ));
+  )));
 
   /// 并行获取所有个性化数据
   static Future<PersonalizedData> fetchPersonalizedData(String? userId) async {

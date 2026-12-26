@@ -686,7 +686,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   initialTime: TimeOfDay(hour: 22, minute: 0),
                 );
                 if (time != null) {
-                  setState(() => _dndStart = time.format(context));
+                  setState(() => _dndStart = '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}');
                 }
               },
             ),
@@ -706,7 +706,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   initialTime: TimeOfDay(hour: 8, minute: 0),
                 );
                 if (time != null) {
-                  setState(() => _dndEnd = time.format(context));
+                  setState(() => _dndEnd = '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}');
                 }
               },
             ),

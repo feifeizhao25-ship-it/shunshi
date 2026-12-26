@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../core/config/app_config.dart';
 import '../../../data/network/session.dart';
 import '../../../design_system/app_colors.dart';
+import '../../../core/network/domestic_headers.dart';
 
 class ConstitutionTimelinePage extends StatefulWidget {
   const ConstitutionTimelinePage({super.key, this.client});
@@ -21,10 +22,10 @@ class _ConstitutionTimelinePageState extends State<ConstitutionTimelinePage> {
 
   Dio get _dio =>
       widget.client ??
-      Dio(BaseOptions(
+      withDomesticHeaders(Dio(BaseOptions(
         baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl),
         connectTimeout: const Duration(seconds: 8),
-      ));
+      )));
 
   @override
   void initState() {

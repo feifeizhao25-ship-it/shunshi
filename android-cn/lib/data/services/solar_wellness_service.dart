@@ -3,13 +3,14 @@ library;
 
 import 'package:dio/dio.dart';
 import '../../core/config/app_config.dart';
+import '../../core/network/domestic_headers.dart';
 
 class SolarWellnessService {
   static final String _baseUrl = normalizeApiBaseUrl(AppConfig.apiBaseUrl);
-  final _dio = Dio(BaseOptions(
+  final _dio = withDomesticHeaders(Dio(BaseOptions(
     baseUrl: _baseUrl,
     connectTimeout: const Duration(seconds: 8),
-  ));
+  )));
 
   /// 获取当前节气
   Future<Map<String, dynamic>?> getCurrentTerm() async {

@@ -1,17 +1,21 @@
-/// Wellness Library — wired to /intl/contents/recommend API
+/// Wellness Library — wired to /api/v1/contents/recommend
 library;
 
 import '../../widgets/illustrated_widgets.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import '../../../core/config/app_config.dart';
+import '../../../core/network/domestic_headers.dart';
+import '../../../data/network/session.dart';
 import '../../../design_system/app_colors.dart';
 import '../../../design_system/theme.dart';
 import 'wellness_library_parse.dart';
 import '../../widgets/cn_back_button.dart';
 
 class WellnessLibraryPage extends StatefulWidget {
-  const WellnessLibraryPage({super.key});
+  const WellnessLibraryPage({super.key, this.client});
+
+  final Dio? client;
 
   @override
   State<WellnessLibraryPage> createState() => _WellnessLibraryPageState();
@@ -19,23 +23,40 @@ class WellnessLibraryPage extends StatefulWidget {
 
 class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
   static final String _baseUrl = normalizeApiBaseUrl(AppConfig.apiBaseUrl);
-  final _dio = Dio(BaseOptions(
-    baseUrl: _baseUrl,
-    connectTimeout: const Duration(seconds: 8),
-    receiveTimeout: const Duration(seconds: 15),
-  ));
+  late final Dio _dio = withSessionAuth(
+    widget.client ??
+        withDomesticHeaders(Dio(BaseOptions(
+          baseUrl: _baseUrl,
+          connectTimeout: const Duration(seconds: 8),
+          receiveTimeout: const Duration(seconds: 15),
+        ))),
+  );
 
   List<Map<String, dynamic>> _contents = [];
   List<Map<String, dynamic>> _filtered = [];
   String _activeFilter = '全部';
   bool _loading = true;
+  String? _error;
   final _searchController = TextEditingController();
 
   static const _filters = ['全部', '睡眠', '饮食', '运动', '冥想', '节气养生'];
 
+  String _failureMessage(Object error) {
+    if (error is DioException) {
+      final code = error.response?.statusCode;
+      if (code == 401 || code == 403) {
+        return '登录后才能查看养生文库。请重新登录后再试。';
+      }
+    }
+    return '养生文库暂时读不出来，请检查网络后重试。';
+  }
+
   Future<void> _search(String query) async {
     if (query.trim().isEmpty) {
-      setState(() { _filtered = _contents; });
+      setState(() {
+        _filtered = _contents;
+        _error = null;
+      });
       return;
     }
     try {
@@ -46,8 +67,11 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
         final items = data['data']['items'];
         if (items is List) _filtered = items.cast<Map<String, dynamic>>();
       }
-      setState(() {});
-    } catch (_) { if (mounted) setState(() {}); }
+      setState(() => _error = null);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _error = _failureMessage(error));
+    }
   }
 
   @override
@@ -56,20 +80,33 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
     _fetchContents();
   }
 
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
   Future<void> _fetchContents() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
     try {
       final res = await _dio.get('/api/v1/contents/recommend', queryParameters: {'limit': 20});
       if (!mounted) return;
       final data = res.data;
       final parsed = parseRecommendItems(data);
-      if (parsed.isNotEmpty) {
-        _contents = parsed;
-        _applyFilter(_activeFilter);
-      }
+      _contents = parsed;
+      _applyFilter(_activeFilter);
       setState(() => _loading = false);
-    } catch (_) {
+    } catch (error) {
       if (!mounted) return;
-      setState(() => _loading = false);
+      setState(() {
+        _loading = false;
+        _contents = [];
+        _filtered = [];
+        _error = _failureMessage(error);
+      });
     }
   }
 
@@ -117,7 +154,6 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
               child: CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
                 slivers: [
-                  // Header
                   SliverToBoxAdapter(
                     child: SafeArea(
                       child: Padding(
@@ -140,8 +176,6 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
                       ),
                     ),
                   ),
-
-                  // Title
                   SliverToBoxAdapter(
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
@@ -151,8 +185,6 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
                       )),
                     ),
                   ),
-
-                  // Search
                   SliverToBoxAdapter(
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
@@ -180,8 +212,6 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
                       ),
                     ),
                   ),
-
-                  // Filter chips
                   SliverToBoxAdapter(
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
@@ -191,28 +221,42 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
                       ),
                     ),
                   ),
-
-                  // Content items
                   SliverToBoxAdapter(
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(24, 16, 24, 40),
-                      child: _filtered.isEmpty
-                          ? const Center(child: IllustratedEmptyState(
-                              title: '这个分类下还没有内容',
-                              message: '换一个分类看看，或稍后再来。我们会陆续整理并审核新的养生内容。',
-                            ))
-                          : Column(
-                              children: _filtered.map((item) => Padding(
-                                padding: const EdgeInsets.only(bottom: 10),
-                                child: _buildContentCard(
-                                  icon: _iconForType(item['type']),
-                                  category: (item['category'] ?? '').toString(),
-                                  title: item['title'] ?? '未命名',
-                                  desc: item['subtitle'] ?? item['description']?.toString().substring(0, (item['description']?.toString().length ?? 50).clamp(0, 80)) ?? '',
-                                  color: _colorForCategory(item['category']),
+                      child: _error != null
+                          ? Center(
+                              child: Column(
+                                key: const Key('library-error'),
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(_error!, textAlign: TextAlign.center),
+                                  const SizedBox(height: 16),
+                                  FilledButton(
+                                    key: const Key('library-retry'),
+                                    onPressed: _fetchContents,
+                                    child: const Text('重新加载'),
+                                  ),
+                                ],
+                              ),
+                            )
+                          : _filtered.isEmpty
+                              ? const Center(child: IllustratedEmptyState(
+                                  title: '这个分类下还没有内容',
+                                  message: '换一个分类看看，或稍后再来。我们会陆续整理并审核新的养生内容。',
+                                ))
+                              : Column(
+                                  children: _filtered.map((item) => Padding(
+                                    padding: const EdgeInsets.only(bottom: 10),
+                                    child: _buildContentCard(
+                                      icon: _iconForType(item['type']),
+                                      category: (item['category'] ?? '').toString(),
+                                      title: item['title'] ?? '未命名',
+                                      desc: item['subtitle'] ?? item['description']?.toString().substring(0, (item['description']?.toString().length ?? 50).clamp(0, 80)) ?? '',
+                                      color: _colorForCategory(item['category']),
+                                    ),
+                                  )).toList(),
                                 ),
-                              )).toList(),
-                            ),
                     ),
                   ),
                 ],

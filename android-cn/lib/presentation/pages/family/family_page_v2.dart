@@ -1,19 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import '../../../data/models/family_relation.dart';
 import '../../../data/services/family_api.dart';
 import '../../../data/services/tts_player_service.dart';
 import '../home/elder_home_text.dart';
 
-const _relations = {
-  'parent': '父母',
-  'father': '父亲',
-  'mother': '母亲',
-  'spouse': '配偶',
-  'child': '子女',
-  'grandparent': '祖父母',
-  'sibling': '兄弟姐妹',
-  'other': '其他',
-};
+const _relations = familyRelationLabels;
 
 class FamilyPageV2 extends StatefulWidget {
   const FamilyPageV2({super.key, this.api});
@@ -222,7 +214,7 @@ class _FamilyPageV2State extends State<FamilyPageV2> {
                                     ),
                                     const SizedBox(height: 6),
                                     Text(
-                                      '${_relations[member['relation']] ?? '家人'} · ${member['age'] == null ? '年龄未填写' : '${member['age']} 岁'}',
+                                      '${familyRelationLabel(member['relation'])} · ${member['age'] == null ? '年龄未填写' : '${member['age']} 岁'}',
                                     ),
                                     const SizedBox(height: 4),
                                     const Text('查看这位家人的节气关怀'),

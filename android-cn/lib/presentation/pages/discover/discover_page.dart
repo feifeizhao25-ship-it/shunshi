@@ -13,6 +13,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/config/app_config.dart';
 import '../../../design_system/theme.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../../core/network/domestic_headers.dart';
 
 class DiscoverPage extends StatefulWidget {
   const DiscoverPage({super.key});
@@ -23,11 +24,11 @@ class DiscoverPage extends StatefulWidget {
 
 class _DiscoverPageState extends State<DiscoverPage> {
   static final String _baseUrl = normalizeApiBaseUrl(AppConfig.apiBaseUrl);
-  final _dio = Dio(BaseOptions(
+  final _dio = withDomesticHeaders(Dio(BaseOptions(
     baseUrl: _baseUrl,
     connectTimeout: const Duration(seconds: 8),
     receiveTimeout: const Duration(seconds: 15),
-  ));
+  )));
 
   List<Map<String, dynamic>> _articles = [];
   List<Map<String, dynamic>> _categoryArticles = [];

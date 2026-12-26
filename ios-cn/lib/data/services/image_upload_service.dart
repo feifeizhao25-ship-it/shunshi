@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:uuid/uuid.dart';
 import '../storage/storage_manager.dart';
 import '../../core/config/app_config.dart';
+import '../../core/network/domestic_headers.dart';
 
 /// 图片上传状态
 enum ImageUploadState {
@@ -102,7 +103,7 @@ class ImageUploadService {
       final id = const Uuid().v4();
       
       // 调用后端真实上传 API
-      final dio = Dio();
+      final dio = withDomesticHeaders(Dio());
       final token = _getToken();
       
       final formData = FormData.fromMap({

@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import '../prompt/prompt_manager.dart';
 import '../security/safety_filter.dart';
 import '../config/models.dart';
+import '../network/domestic_headers.dart';
 
 /// AI Router - 负责 Prompt 管理、模型路由、安全过滤、JSON Schema 校验
 class AIRouter {
@@ -20,7 +21,7 @@ class AIRouter {
   })  : _config = config,
         _promptManager = promptManager ?? PromptManager(),
         _safetyFilter = safetyFilter ?? SafetyFilter(),
-        _dio = dio ?? Dio();
+        _dio = dio ?? withDomesticHeaders(Dio());
 
   /// 主入口：处理 AI 请求
   Future<AIResponse> route(AIRequest request) async {

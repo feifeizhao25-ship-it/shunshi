@@ -5,6 +5,7 @@ import '../network/api_client.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:dio/dio.dart';
 import '../storage/storage_manager.dart';
+import '../../core/network/domestic_headers.dart';
 
 /// 应用内购服务 - 国内版（顺时）
 /// 支持 iOS StoreKit + Android Google Billing
@@ -167,7 +168,7 @@ class StoreService {
   }) async {
     try {
       final baseUrl = ApiClient.baseUrl;
-      final dio = Dio(
+      final dio = withDomesticHeaders(Dio(
         BaseOptions(
           baseUrl: baseUrl,
           connectTimeout: const Duration(seconds: 10),
@@ -176,7 +177,7 @@ class StoreService {
             'ngrok-skip-browser-warning': 'true',
           },
         ),
-      );
+      ));
 
       // 添加 Token
       final token = StorageManager.user.getToken();
@@ -210,7 +211,7 @@ class StoreService {
   }) async {
     try {
       final baseUrl = ApiClient.baseUrl;
-      final dio = Dio(
+      final dio = withDomesticHeaders(Dio(
         BaseOptions(
           baseUrl: baseUrl,
           connectTimeout: const Duration(seconds: 15),
@@ -219,7 +220,7 @@ class StoreService {
             'ngrok-skip-browser-warning': 'true',
           },
         ),
-      );
+      ));
 
       // 添加 Token
       final token = StorageManager.user.getToken();

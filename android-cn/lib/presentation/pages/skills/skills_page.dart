@@ -4,6 +4,7 @@ import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import '../../../core/config/app_config.dart';
 import '../../../data/storage/storage_manager.dart';
 import '../../widgets/empty_state.dart';
+import '../../../core/network/domestic_headers.dart';
 
 /// Displays the real Skills API contract without inventing confidence or actions.
 class SkillsPage extends StatefulWidget {
@@ -17,13 +18,13 @@ class SkillsPage extends StatefulWidget {
 class _SkillsPageState extends State<SkillsPage> {
   late final Dio _dio =
       widget.client ??
-      Dio(
+      withDomesticHeaders(Dio(
         BaseOptions(
           baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl),
           connectTimeout: const Duration(seconds: 10),
           receiveTimeout: const Duration(seconds: 90),
         ),
-      );
+      ));
   List<Map<String, dynamic>> _skills = [];
   bool _loading = true;
   String? _error;

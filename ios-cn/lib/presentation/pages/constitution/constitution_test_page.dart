@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../design_system/theme.dart';
 import '../../../core/config/app_config.dart';
+import '../../../core/network/domestic_headers.dart';
 
 /// 节气生活习惯自测页 — 20 题 5 选项问卷 + 结果页
 class ConstitutionTestFlowPage extends StatefulWidget {
@@ -70,7 +71,7 @@ class _ConstitutionTestFlowPageState extends State<ConstitutionTestFlowPage> {
     try {
       final prefs = await SharedPreferences.getInstance();
       final userId = prefs.getString('user_id') ?? '';
-      final dio = Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl)));
+      final dio = withDomesticHeaders(Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl))));
       await dio.post('/api/v1/constitution/submit', data: {
         'user_id': userId,
         'primary_type': primary,

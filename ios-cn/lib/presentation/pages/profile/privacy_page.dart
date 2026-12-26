@@ -9,6 +9,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import '../../../design_system/theme.dart';
 import '../../../design_system/app_colors.dart';
+import '../../../core/network/domestic_headers.dart';
 
 /// 隐私数据页 — 导出/删除/清空
 class PrivacyPage extends StatefulWidget {
@@ -28,14 +29,14 @@ class _PrivacyPageState extends State<PrivacyPage> {
     if (widget.request != null) return widget.request!(method, path);
     final token = StorageManager.user.getToken();
     if (token == null || token.isEmpty) throw StateError('请先登录');
-    final dio = Dio(
+    final dio = withDomesticHeaders(Dio(
       BaseOptions(
         baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl),
         connectTimeout: const Duration(seconds: 15),
         receiveTimeout: const Duration(seconds: 30),
         headers: {'Authorization': 'Bearer $token'},
       ),
-    );
+    ));
     try {
       return await dio.request<dynamic>(path, options: Options(method: method));
     } finally {

@@ -10,6 +10,7 @@ import '../../../data/services/home_widget_bridge.dart';
 import '../../../data/services/tts_player_service.dart';
 import '../../../design_system/app_colors.dart';
 import '../../widgets/share_poster_sheet.dart';
+import '../../../core/network/domestic_headers.dart';
 
 /// 节气页上的七日小计划、完成项打卡和回看入口。
 class SolarCompanionSection extends StatefulWidget {
@@ -30,11 +31,11 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
 
   Dio get _dio =>
       widget.client ??
-      Dio(BaseOptions(
+      withDomesticHeaders(Dio(BaseOptions(
         baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl),
         connectTimeout: const Duration(seconds: 8),
         receiveTimeout: const Duration(seconds: 15),
-      ));
+      )));
 
   @override
   void initState() {

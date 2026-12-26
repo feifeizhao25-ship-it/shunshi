@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../../core/config/app_config.dart';
 import '../../../design_system/theme.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../../core/network/domestic_headers.dart';
 
 class _TypeFilter {
   final String label;
@@ -21,7 +22,7 @@ class SearchPage extends StatefulWidget {
 
 class _SearchPageState extends State<SearchPage> {
   final _controller = TextEditingController();
-  final _dio = Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl), connectTimeout: const Duration(seconds: 8)));
+  final _dio = withDomesticHeaders(Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl), connectTimeout: const Duration(seconds: 8))));
   List<Map<String, dynamic>> _results = [];
   bool _loading = false;
   String _query = '';

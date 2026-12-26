@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import '../../../design_system/theme.dart';
 import '../../../core/config/app_config.dart';
+import '../../core/network/domestic_headers.dart';
 
 final String _baseUrl = normalizeApiBaseUrl(AppConfig.apiBaseUrl);
 
@@ -67,7 +68,7 @@ Future<void> showPracticeFeedback(BuildContext context, {
 
   if (result == true && context.mounted) {
     try {
-      final dio = Dio(BaseOptions(baseUrl: _baseUrl));
+      final dio = withDomesticHeaders(Dio(BaseOptions(baseUrl: _baseUrl)));
       await dio.post('/api/v1/user/feedback', data: {
         'action': 'completed_practice',
         'item_id': itemId,

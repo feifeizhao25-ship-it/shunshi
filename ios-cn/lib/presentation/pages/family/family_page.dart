@@ -7,6 +7,7 @@ import '../../../design_system/theme.dart';
 import '../../widgets/skeleton_loading.dart';
 import '../../widgets/paywall_banner.dart';
 import '../../../core/config/app_config.dart';
+import '../../../core/network/domestic_headers.dart';
 
 /// 家庭养生管理页 - API wired with local fallback
 class FamilyPage extends StatefulWidget {
@@ -36,7 +37,7 @@ class _FamilyPageState extends State<FamilyPage> {
     try {
       final prefs = await _getPrefs();
       final userId = prefs.getString('user_id') ?? '';
-      final dio = Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl)));
+      final dio = withDomesticHeaders(Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl))));
       final res = await dio.get('/api/v1/family/members', queryParameters: {'user_id': userId});
       final data = res.data;
       if (data is Map && data['members'] != null) {
@@ -72,7 +73,7 @@ class _FamilyPageState extends State<FamilyPage> {
     try {
       final prefs = await _getPrefs();
       final userId = prefs.getString('user_id') ?? '';
-      final dio = Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl)));
+      final dio = withDomesticHeaders(Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl))));
       final res = await dio.post('/api/v1/family/create', data: {'user_id': userId});
       final data = res.data;
       setState(() {
@@ -108,7 +109,7 @@ class _FamilyPageState extends State<FamilyPage> {
     try {
       final prefs = await _getPrefs();
       final userId = prefs.getString('user_id') ?? '';
-      final dio = Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl)));
+      final dio = withDomesticHeaders(Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl))));
       final res = await dio.post('/api/v1/family/join', data: {'user_id': userId, 'invite_code': code});
       final data = res.data;
       setState(() {
@@ -131,7 +132,7 @@ class _FamilyPageState extends State<FamilyPage> {
 
   Future<void> _removeMember(String memberId) async {
     try {
-      final dio = Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl)));
+      final dio = withDomesticHeaders(Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl))));
       await dio.delete('/api/v1/family/member/$memberId');
       setState(() => _members.removeWhere((m) => m['id'] == memberId));
       if (mounted) {

@@ -1,3 +1,5 @@
+import 'family_relation.dart';
+
 /// 分享海报数据。默认脱敏，只保留可发给家人的摘要。
 class SharePosterPayload {
   const SharePosterPayload({
@@ -60,14 +62,17 @@ class SharePosterPayload {
       return SharePosterPayload.fromApi(Map<String, dynamic>.from(care['poster'] as Map), fallbackText: '');
     }
     final term = care['term']?.toString() ?? '';
-    final relation = (care['relation']?.toString() ?? '家人').trim();
-    final subtitle = '给${relation.isEmpty ? '家人' : relation}的日常关怀';
+    final relation = familyRelationLabel(care['relation']);
+    final subtitle = '给$relation的日常关怀';
+    final summary = term.isEmpty
+        ? '日常关怀摘要，只展示节气与作息安排，不含私密健康明细。'
+        : '$term里的日常关怀摘要，只展示节气与作息安排，不含私密健康明细。';
     return SharePosterPayload(
       kind: 'family_care',
       title: '$term节气关怀',
       term: term,
       subtitle: subtitle,
-      summary: subtitle,
+      summary: summary,
       lines: const [
         '把作息和饭桌安排得从容一些。',
         '具体饮食、作息和禁忌仍以这位家人自己的习惯为准。',

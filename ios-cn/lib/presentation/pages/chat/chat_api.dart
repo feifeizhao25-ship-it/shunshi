@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 
+import '../../../core/network/domestic_headers.dart';
 import '../../widgets/chat_sources.dart';
 
 String parseGuestToken(dynamic body) {
@@ -23,7 +24,10 @@ Future<ChatReply> sendChat(Dio client, String token, String text) async {
     '/api/v1/chat/send',
     data: {'message': text},
     options: Options(
-      headers: {'Authorization': 'Bearer $token'},
+      headers: {
+        'Authorization': 'Bearer $token', // zh-gate:allow HTTP 头
+        ...domesticRequestHeaders(),
+      },
       receiveTimeout: const Duration(seconds: 75),
     ),
   );

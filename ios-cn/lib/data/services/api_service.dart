@@ -1,15 +1,16 @@
 import 'package:dio/dio.dart';
 import '../network/api_client.dart';
 import '../storage/storage_manager.dart';
+import '../../core/network/domestic_headers.dart';
 
 /// API 服务 (增强版 - 带重试和离线支持)
 class ApiService {
-  final Dio _dio = Dio(BaseOptions(
+  final Dio _dio = withDomesticHeaders(Dio(BaseOptions(
     baseUrl: ApiClient.baseUrl,
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 30),
     headers: {'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true'},
-  ));
+  )));
   
   // 重试次数
   static const int maxRetries = 2;
@@ -201,12 +202,12 @@ class ApiService {
 
 /// 用户服务 — 对接 /api/v1/auth/* 后端 API
 class UserService {
-  final Dio _dio = Dio(BaseOptions(
+  final Dio _dio = withDomesticHeaders(Dio(BaseOptions(
     baseUrl: ApiClient.baseUrl,
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 15),
     headers: {'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true'},
-  ));
+  )));
 
   Map<String, dynamic>? _currentUser;
 
@@ -386,12 +387,12 @@ class UserService {
 
 /// 内容服务 — 对接 /api/v1/contents/* 后端 API
 class ContentService {
-  final Dio _dio = Dio(BaseOptions(
+  final Dio _dio = withDomesticHeaders(Dio(BaseOptions(
     baseUrl: ApiClient.baseUrl,
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 15),
     headers: {'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true'},
-  ));
+  )));
 
   ContentService() {
     _dio.interceptors.add(InterceptorsWrapper(
@@ -606,12 +607,12 @@ class HabitService {
 
 /// 家庭服务 — 对接 /api/v1/family/* 后端 API
 class FamilyService {
-  final Dio _dio = Dio(BaseOptions(
+  final Dio _dio = withDomesticHeaders(Dio(BaseOptions(
     baseUrl: ApiClient.baseUrl,
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 15),
     headers: {'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true'},
-  ));
+  )));
 
   FamilyService() {
     _dio.interceptors.add(InterceptorsWrapper(
@@ -751,12 +752,12 @@ class FamilyService {
 
 /// 订阅服务 — 对接 /api/v1/subscription/* 后端 API
 class SubscriptionService {
-  final Dio _dio = Dio(BaseOptions(
+  final Dio _dio = withDomesticHeaders(Dio(BaseOptions(
     baseUrl: ApiClient.baseUrl,
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 15),
     headers: {'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true'},
-  ));
+  )));
 
   SubscriptionService() {
     _dio.interceptors.add(InterceptorsWrapper(

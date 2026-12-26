@@ -13,6 +13,7 @@ import '../../widgets/share_poster_sheet.dart';
 import '../../../design_system/theme.dart';
 import '../../../design_system/app_colors.dart';
 import '../home/elder_home_text.dart';
+import '../../../core/network/domestic_headers.dart';
 
 class WellnessReportPage extends StatefulWidget {
   const WellnessReportPage({super.key, this.client, this.speech});
@@ -29,10 +30,10 @@ class _WellnessReportPageState extends State<WellnessReportPage> {
 
   Dio get _dio =>
       widget.client ??
-      Dio(BaseOptions(
+      withDomesticHeaders(Dio(BaseOptions(
         baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl),
         connectTimeout: const Duration(seconds: 8),
-      ));
+      )));
 
   @override
   void initState() {

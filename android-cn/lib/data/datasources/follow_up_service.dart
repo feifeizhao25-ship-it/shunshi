@@ -2,13 +2,14 @@
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/config/app_config.dart';
+import '../../core/network/domestic_headers.dart';
 
 /// Follow-up 跟进服务 - AI 主动关怀系统
 class FollowUpService {
-  static final _dio = Dio(BaseOptions(
+  static final _dio = withDomesticHeaders(Dio(BaseOptions(
     baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl),
     connectTimeout: const Duration(seconds: 8),
-  ));
+  )));
 
   /// 创建跟进任务
   Future<FollowUpTask> createFollowUp({

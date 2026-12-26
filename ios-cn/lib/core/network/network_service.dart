@@ -8,6 +8,7 @@ import 'package:dio/dio.dart';
 import '../config/app_config.dart';
 import '../storage/token_storage.dart';
 import '../storage/local_storage.dart';
+import 'domestic_headers.dart';
 
 enum NetworkStatus {
   online,
@@ -37,7 +38,7 @@ class NetworkService {
   Dio get client => _dio;
   
   Dio _createDio() {
-    final dio = Dio(BaseOptions(
+    final dio = withDomesticHeaders(Dio(BaseOptions(
       baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl),
       connectTimeout: const Duration(seconds: 5),
       receiveTimeout: const Duration(seconds: 15),
@@ -47,7 +48,7 @@ class NetworkService {
         'Accept': 'application/json',
         'ngrok-skip-browser-warning': 'true',
       },
-    ));
+    )));
     
     // Add interceptors
     dio.interceptors.addAll([
@@ -120,7 +121,7 @@ class _AuthInterceptor extends Interceptor {
       // Token expired, try to refresh
       final refreshed = await tokenStorage.refreshToken((refreshToken) async {
         // Call refresh endpoint
-        final dio = Dio();
+        final dio = withDomesticHeaders(Dio());
         final response = await dio.post(
           resolveVersionedApiUrl(AppConfig.apiBaseUrl, '/auth/refresh'),
           data: {'refresh_token': refreshToken},
@@ -134,7 +135,7 @@ class _AuthInterceptor extends Interceptor {
           final token = await tokenStorage.getAccessToken();
           err.requestOptions.headers['Authorization'] = 'Bearer $token';
           
-          final dio = Dio();
+          final dio = withDomesticHeaders(Dio());
           final response = await dio.fetch(err.requestOptions);
           return handler.resolve(response);
         } catch (e) {
@@ -174,7 +175,7 @@ class _RetryInterceptor extends Interceptor {
       options.extra['retryCount'] = retryCount + 1;
       
       try {
-        final dio = Dio();
+        final dio = withDomesticHeaders(Dio());
         final response = await dio.fetch(options);
         return handler.resolve(response);
       } catch (e) {

@@ -12,6 +12,7 @@ import '../../../core/theme/shunshi_colors.dart';
 import '../../../core/theme/shunshi_spacing.dart';
 import '../../../core/theme/shunshi_text_styles.dart';
 import '../../../core/theme/shunshi_animations.dart';
+import '../../../core/network/domestic_headers.dart';
 
 /// 音频播放器 — 沉浸式设计
 ///
@@ -60,10 +61,10 @@ class _AudioPlayerPageState extends State<AudioPlayerPage>
 
   String? _audioUrl;
 
-  final _dio = Dio(BaseOptions(
+  final _dio = withDomesticHeaders(Dio(BaseOptions(
     baseUrl: ApiClient.baseUrl,
     connectTimeout: const Duration(seconds: 10),
-  ));
+  )));
 
   final _clock = ListenClock();
   StreamSubscription? _stateSub;

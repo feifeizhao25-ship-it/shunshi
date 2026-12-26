@@ -5,6 +5,7 @@ import '../../../data/network/session.dart';
 import '../../../design_system/theme.dart';
 import '../../../core/config/app_config.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../../core/network/domestic_headers.dart';
 
 final String _baseUrl = normalizeApiBaseUrl(AppConfig.apiBaseUrl);
 
@@ -34,7 +35,7 @@ class _DailyCheckinPageState extends State<DailyCheckinPage> {
   Future<void> _solarCheckin() async {
     setState(() => _isSubmitting = true);
     try {
-      final dio = Dio(BaseOptions(baseUrl: _baseUrl));
+      final dio = withDomesticHeaders(Dio(BaseOptions(baseUrl: _baseUrl)));
       final token = await ensureSessionToken(dio);
       if (token == null) throw StateError('no session');
       await dio.post('/api/v1/solar-companion/checkin', data: {
@@ -59,7 +60,7 @@ class _DailyCheckinPageState extends State<DailyCheckinPage> {
   Future<void> _submit() async {
     setState(() => _isSubmitting = true);
     try {
-      final dio = Dio(BaseOptions(baseUrl: _baseUrl));
+      final dio = withDomesticHeaders(Dio(BaseOptions(baseUrl: _baseUrl)));
       // 打卡 = 写一条今日日记（心情 / 精力 / 睡眠）；服务端同时记一次打卡、发积分。
       // 以前这里 POST 一个不存在的 /user/daily-checkin 且不带登录令牌，提交必然失败，「记录」「成就」页自然永远是 0。
       final token = await ensureSessionToken(dio);
