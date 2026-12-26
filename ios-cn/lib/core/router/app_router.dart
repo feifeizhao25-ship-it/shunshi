@@ -66,6 +66,11 @@ import '../../presentation/pages/legal/privacy_policy_page.dart';
 import '../../presentation/widgets/shell/main_shell.dart';
 import '../../presentation/pages/error/error_page.dart';
 import '../../presentation/pages/library/shunshi_reference_library.dart';
+import '../../presentation/pages/skills/skills_page.dart';
+import '../../presentation/pages/diary/wellness_diary_page.dart';
+import '../../presentation/pages/solar/solar_term_ai_detail_page.dart';
+import '../../presentation/pages/audio/audio_player_page.dart';
+import '../../presentation/pages/exercise/exercise_detail_page.dart';
 
 class AppRouter {
   AppRouter._();
@@ -125,7 +130,7 @@ class AppRouter {
       GoRoute(path: '/weather', builder: (context, state) => Scaffold(appBar: AppBar(title: const Text('天气')), body: WeatherBoard(load: fetchLiveWeather))),
       GoRoute(path: '/family', builder: (context, state) => const FamilyPageV2()),
       GoRoute(path: '/food-detail', redirect: (context, state) => '/wellness-category/food_therapy'),
-      GoRoute(path: '/exercise-detail', redirect: (context, state) => '/wellness-category/exercise'),
+      GoRoute(path: '/exercise-detail', builder: (context, state) => const ExerciseDetailPage()),
       GoRoute(path: '/constitution-test', builder: (context, state) => const ConstitutionTestV2()),
       GoRoute(path: '/diary', builder: (context, state) => const DiaryPageV2()),
       GoRoute(path: '/diary-report', builder: (context, state) => const DiaryReportPage()),
@@ -189,6 +194,14 @@ class AppRouter {
       GoRoute(path: '/feedback', builder: (context, state) => const fb.FeedbackPage()),
       GoRoute(path: '/terms-and-conditions', builder: (context, state) => const TermsPage()),
       GoRoute(path: '/privacy-policy', builder: (context, state) => const PrivacyPolicyPage()),
+
+      // 与 android-cn 对齐的国内核心入口，避免双端死链
+      GoRoute(path: '/achievements', builder: (context, state) => const AchievementPageV2()),
+      GoRoute(path: '/skills', builder: (context, state) => const SkillsPage()),
+      GoRoute(path: '/wellness-diary', builder: (context, state) => const WellnessDiaryPage()),
+      GoRoute(path: '/solar-ai/:name', builder: (context, state) => SolarTermAIDetailPage(termName: state.pathParameters['name'] ?? '')),
+      GoRoute(path: '/constitution-result', redirect: (context, state) => '/constitution'),
+      GoRoute(path: '/audio-player', builder: (context, state) => const AudioPlayerPage()),
 
       // Main Shell — 5 Tab: 聊天/今日/节气/养生/我的
       ShellRoute(

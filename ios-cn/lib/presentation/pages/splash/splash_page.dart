@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../core/router/widget_deep_link.dart';
 import '../../../core/theme/theme.dart';
 import '../../../data/storage/storage_manager.dart';
 import '../../../design_system/app_colors.dart';
@@ -71,7 +72,9 @@ class _SplashPageState extends State<SplashPage>
       } else if (!profileCompleted) {
         context.go('/profile-setup');
       } else {
-        context.go('/today');
+        final pending = await WidgetDeepLink.takePendingRoute();
+        if (!mounted) return;
+        context.go(pending ?? '/today');
       }
     });
   }

@@ -132,6 +132,24 @@ jobs:
       - name: Build APK (debug)
         run: flutter build apk --debug --dart-define=API_BASE_URL=http://localhost --dart-define=APP_VARIANT=android-cn
 
+  flutter-ios-cn:
+    needs: mobile-network-security
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ios-cn
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.5'
+      - name: Get deps
+        run: flutter pub get
+      - name: Analyze
+        run: flutter analyze --no-fatal-infos
+      - name: Test
+        run: flutter test
+
   flutter-global:
     needs: mobile-network-security
     runs-on: ubuntu-latest

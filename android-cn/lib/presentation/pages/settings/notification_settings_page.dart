@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../design_system/theme.dart';
 import '../../../data/services/notification_service.dart';
+import '../../../data/services/today_plan_reminder.dart';
 import '../../widgets/cn_back_button.dart';
 
 /// 通知设置页
@@ -21,6 +22,8 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
   bool _sleepReminder = true;
   TimeOfDay _sleepReminderTime = const TimeOfDay(hour: 21, minute: 30);
   bool _healthNews = true;
+  bool _todayPlan = false;
+  TimeOfDay _todayPlanTime = const TimeOfDay(hour: 8, minute: 0);
 
   @override
   void initState() {
@@ -42,6 +45,11 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
       final sh = prefs.getInt('notify_sleep_hour') ?? 21;
       final sm = prefs.getInt('notify_sleep_minute') ?? 30;
       _sleepReminderTime = TimeOfDay(hour: sh, minute: sm);
+      _todayPlan = prefs.getBool(TodayPlanReminder.enabledKey) ?? false;
+      _todayPlanTime = TimeOfDay(
+        hour: prefs.getInt(TodayPlanReminder.hourKey) ?? TodayPlanReminder.defaultHour,
+        minute: prefs.getInt(TodayPlanReminder.minuteKey) ?? TodayPlanReminder.defaultMinute,
+      );
     });
   }
 
@@ -57,6 +65,15 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
     await prefs.setInt('notify_sleep_hour', _sleepReminderTime.hour);
     await prefs.setInt('notify_sleep_minute', _sleepReminderTime.minute);
     if (_jieqiReminder || _dailyCheckin || _exerciseReminder || _sleepReminder) NotificationService().askForPermissionInContext();
+    final result = await TodayPlanReminder().save(enabled: _todayPlan, time: _todayPlanTime);
+    if (!mounted) return;
+    setState(() {
+      _todayPlan = result.enabled;
+      _todayPlanTime = result.time;
+    });
+    if (result.message != null) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(result.message!)));
+    }
   }
 
   @override
@@ -81,6 +98,15 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
             subtitle: '每个节气到来时通知你',
             value: _jieqiReminder,
             onChanged: (v) { setState(() => _jieqiReminder = v); _save(); },
+          ),
+          _buildTimeTile(
+            icon: Icons.wb_sunny_outlined,
+            title: '今日小计划提醒',
+            subtitle: '按你选的时间，轻轻提醒今天的一件小事',
+            value: _todayPlan,
+            time: _todayPlanTime,
+            onToggle: (v) { setState(() => _todayPlan = v); _save(); },
+            onTimeChanged: (t) { setState(() => _todayPlanTime = t); _save(); },
           ),
           _buildTimeTile(
             icon: Icons.check_circle_outline,

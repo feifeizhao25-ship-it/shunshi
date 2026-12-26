@@ -4,5 +4,9 @@
 <dict>
 	<key>com.apple.developer.in-app-purchase</key>
 	<true/>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.shunshi.app</string>
+	</array>
 </dict>
 </plist>

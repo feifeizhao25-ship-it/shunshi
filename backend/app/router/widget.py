@@ -3,36 +3,37 @@
 iOS/Android桌面小组件数据接口
 """
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query, Request
 from typing import Optional
 from datetime import datetime, date
 
 router = APIRouter(prefix="/api/v1/widget", tags=["widget"])
 
 WIDGET_TYPES = [
-    {"id": "solar_term", "name": "节气倒计时", "sizes": ["small", "medium"], "description": "显示当前节气及养生要点"},
-    {"id": "daily_tip", "name": "每日养生提示", "sizes": ["small", "medium", "large"], "description": "每日一条养生小知识"},
+    {"id": "solar_term", "name": "节气倒计时", "sizes": ["small", "medium"], "description": "显示当前节气及日常安排"},
+    {"id": "today_companion", "name": "今日陪伴", "sizes": ["small", "medium"], "description": "显示当前节气、今日一件事和连续记录天数"},
+    {"id": "daily_tip", "name": "每日生活提示", "sizes": ["small", "medium", "large"], "description": "每日一条生活小提示"},
     {"id": "water_tracker", "name": "饮水进度", "sizes": ["small"], "description": "显示今日饮水量进度"},
-    {"id": "constitution_tip", "name": "体质养生", "sizes": ["medium"], "description": "根据体质显示当日养生建议"},
+    {"id": "constitution_tip", "name": "体质生活提示", "sizes": ["medium"], "description": "根据自测倾向显示当日生活建议"},
     {"id": "checkin_streak", "name": "已记下的天数", "sizes": ["small"], "description": "显示已记下的天数"},
-    {"id": "shichen", "name": "时辰养生", "sizes": ["small", "medium"], "description": "当前时辰的养生建议"},
+    {"id": "shichen", "name": "时辰作息", "sizes": ["small", "medium"], "description": "当前时辰的作息提示"},
 ]
 
 DAILY_TIPS = [
-    "立春之后，肝气升发，宜多食绿色食物，保持心情舒畅",
+    "立春之后，宜保持心情舒畅，饮食按日常饭量安排",
     "每日饮水应根据体重调整，一般成人约1500-1700ml",
-    "子时（23:00-1:00）前入睡，有助于胆经的自我修复",
-    "足三里穴是'长寿穴'，每天按压5分钟，强身健体",
-    "顺应节气饮食，是中医养生的核心智慧",
-    "情绪是健康的重要因素，'七情'过度均会伤及脏腑",
-    "八段锦每日15分钟，调和气血，强筋健骨",
+    "晚上尽量在固定时间休息，给自己一段不被打扰的安静",
+    "晚饭后可以轻松散步，以舒适完成为准",
+    "顺应节气安排日常饮食，是跟着节气过日子的一种方式",
+    "情绪起伏时，先停一停，喝口温水再继续手头的事",
+    "八段锦每日15分钟，以轻松完成为准，不追求强度",
 ]
 
 SOLAR_TERMS_MINI = {
-    "lichun": {"name": "立春", "date_typical": "2月4日", "key_tip": "养肝护阳，顺应升发"},
-    "yushui": {"name": "雨水", "date_typical": "2月19日", "key_tip": "健脾祛湿，防湿邪"},
-    "jingzhe": {"name": "惊蛰", "date_typical": "3月6日", "key_tip": "顺肝气，避免情绪激动"},
-    "chunfen": {"name": "春分", "date_typical": "3月21日", "key_tip": "阴阳平衡，注意保暖"},
+    "lichun": {"name": "立春", "date_typical": "2月4日", "key_tip": "春天保持规律作息"},
+    "yushui": {"name": "雨水", "date_typical": "2月19日", "key_tip": "饮食清淡，少油腻"},
+    "jingzhe": {"name": "惊蛰", "date_typical": "3月6日", "key_tip": "情绪起伏时先停一停"},
+    "chunfen": {"name": "春分", "date_typical": "3月21日", "key_tip": "作息保持平稳，注意保暖"},
 }
 
 
@@ -53,19 +54,32 @@ def _get_current_shichen_code() -> str:
 
 
 SHICHEN_MINI = {
-    "zi": {"name": "子时", "tip": "深度睡眠，胆经修复"},
-    "chou": {"name": "丑时", "tip": "熟睡，血归于肝"},
-    "yin": {"name": "寅时", "tip": "肺经当令，注意保暖"},
-    "mao": {"name": "卯时", "tip": "排便时间，喝温水"},
-    "chen": {"name": "辰时", "tip": "吃早餐，消化最旺"},
-    "si": {"name": "巳时", "tip": "脾经当令，专注工作"},
-    "wu": {"name": "午时", "tip": "心经当令，午休养神"},
-    "wei": {"name": "未时", "tip": "小肠吸收，适量喝水"},
-    "shen": {"name": "申时", "tip": "膀胱经，适合学习"},
-    "you": {"name": "酉时", "tip": "肾经当令，温和运动"},
-    "xu": {"name": "戌时", "tip": "心包经，家庭放松"},
-    "hai": {"name": "亥时", "tip": "三焦经，准备入睡"},
+    "zi": {"name": "子时", "tip": "夜深了，适合放下手头的事去休息"},
+    "chou": {"name": "丑时", "tip": "继续安睡，让身体慢慢恢复"},
+    "yin": {"name": "寅时", "tip": "天快亮时注意保暖"},
+    "mao": {"name": "卯时", "tip": "起床后先喝一杯温水"},
+    "chen": {"name": "辰时", "tip": "按时吃早餐"},
+    "si": {"name": "巳时", "tip": "上午适合专注手头的事"},
+    "wu": {"name": "午时", "tip": "中午可以稍作休息"},
+    "wei": {"name": "未时", "tip": "适量喝水，继续日常安排"},
+    "shen": {"name": "申时", "tip": "下午适合把事情收一收"},
+    "you": {"name": "酉时", "tip": "傍晚可以轻松走动"},
+    "xu": {"name": "戌时", "tip": "晚上和家人待一会儿"},
+    "hai": {"name": "亥时", "tip": "准备休息，把灯光调暗"},
 }
+
+
+def _maybe_user(request: Request) -> str | None:
+    auth = request.headers.get("authorization") or ""
+    if not auth.lower().startswith("bearer "):
+        return None
+    try:
+        from app.deps import get_settings
+        from app.security import verify_token
+
+        return verify_token(get_settings(request), auth.split(" ", 1)[1].strip())
+    except Exception:
+        return None
 
 
 @router.get("/types", summary="小组件类型列表")
@@ -90,6 +104,31 @@ async def get_solar_term_widget():
             "date": today.isoformat()
         }
     }
+
+
+@router.get("/data/today", summary="今日陪伴小组件：真实计划与打卡")
+async def get_today_companion_widget(request: Request):
+    from app.router.solar_companion import _checkins, _plan_for, _today
+    from app.services.widget_snapshot import build_today_widget_snapshot
+
+    day = _today(request)
+    user_id = _maybe_user(request)
+    plan = None
+    checkins: list[dict] = []
+    try:
+        plan = _plan_for(request, None, None, user_id=user_id)
+        if user_id:
+            checkins = _checkins(user_id, plan["term"])
+    except Exception:
+        plan = None
+        checkins = []
+    snapshot = build_today_widget_snapshot(
+        day=day,
+        plan=plan,
+        checkins=checkins,
+        signed_in=bool(user_id),
+    )
+    return {"success": True, "data": snapshot}
 
 
 @router.get("/data/daily-tip", summary="每日提示小组件")

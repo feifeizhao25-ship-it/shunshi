@@ -426,7 +426,11 @@ async def get_member_seasonal_care(
 
     db = get_db()
     member = _owned_member(db, user_id, member_id)
-    return {"success": True, "data": build_member_seasonal_care(member)}
+    care = build_member_seasonal_care(member)
+    from app.services.share_poster import build_family_care_poster
+
+    care = {**care, "poster": build_family_care_poster(care)}
+    return {"success": True, "data": care}
 
 
 @router.get("/members")

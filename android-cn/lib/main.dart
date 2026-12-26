@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/l10n/cn_tooltips.dart';
 import 'core/router/app_router.dart';
 import 'data/storage/storage_manager.dart';
+import 'data/services/home_widget_bridge.dart';
 import 'data/services/notification_service.dart';
+import 'data/services/today_plan_reminder.dart';
 import 'data/services/wechat_pay_client.dart';
 import 'design_system/theme.dart';
 import 'presentation/widgets/error_boundary.dart';
@@ -19,8 +21,9 @@ void main() async {
 
   await StorageManager.init();
   Future.wait([
-    NotificationService().init(),
+    NotificationService().init().then((_) => TodayPlanReminder().restoreIfEnabled()),
     WechatPayClient.initialize(),
+    HomeWidgetBridge().syncFromApp(),
   ]).catchError((Object e) {
     debugPrint('Init error: $e');
     return <void>[];
