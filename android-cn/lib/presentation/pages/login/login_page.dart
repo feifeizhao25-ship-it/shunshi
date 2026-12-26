@@ -267,6 +267,10 @@ class _LoginPageState extends State<LoginPage>
 
   void _handleLoginSuccess(dynamic raw, {String? phone}) async {
     final data = asStringKeyMap(raw);
+    // 登录页必须读取后端 access_token，再交给统一会话写入。
+    if (data['access_token'] is String) {
+      data['access_token'] = (data['access_token'] as String).trim();
+    }
     final token = await persistLoginSession(data, phone: phone);
     if (token != null && mounted) {
       ProviderScope.containerOf(context).read(authSessionProvider).markLoggedIn();
