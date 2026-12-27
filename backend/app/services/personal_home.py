@@ -445,7 +445,7 @@ def compose(profile: Profile, activity: Activity, user_key: str, now: datetime, 
         for c in extra_cards
         if not _blocked_for_life_stage(str(c.get("title") or "") + str(c.get("description") or ""), profile.life_stage)
     ][:2]
-    cards = anchors + picked[: max(1, 8 - len(anchors))]
+    cards = (anchors + picked)[:limit]
     hero = next((c for c in cards if str(c.get("id", "")).startswith("day_")), picked[0] if picked else (cards[0] if cards else None))
     streak_card = _streak_card(streak, activity, day, lang)
     lightest = min(picked, key=lambda c: (c["duration_min"], c["id"])) if picked else None
