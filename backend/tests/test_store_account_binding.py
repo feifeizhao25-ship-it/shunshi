@@ -18,10 +18,15 @@ def other_account(client):
     return {'Authorization': f'Bearer {token}'}
 
 
+# Keep one expiry for the whole helper so a repeated restore of the same
+# receipt stays idempotent even when the two calls cross a wall-clock second.
+_EXPIRES_AT_MS = int((time.time() + 86400) * 1000)
+
+
 def verified(monkeypatch, account):
     result = dict(valid=True, product_id='com.shunshi.yiyang.yearly',
                   transaction_id='transaction', original_transaction_id='chain',
-                  expires_at_ms=int((time.time()+86400)*1000))
+                  expires_at_ms=_EXPIRES_AT_MS)
     if account is not None:
         result['app_account_token'] = account
     monkeypatch.setattr('app.services.apple_receipt.verify_apple_receipt', AsyncMock(return_value=result))

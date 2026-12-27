@@ -14,6 +14,7 @@ class FoodCardData {
   final String effect;
   final String recipe;
   final IconData icon;
+  final String? imageAsset;
 
   const FoodCardData({
     required this.name,
@@ -26,6 +27,7 @@ class FoodCardData {
     required this.effect,
     required this.recipe,
     required this.icon,
+    this.imageAsset,
   });
 }
 
@@ -50,15 +52,30 @@ class FoodCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            // Food icon
-            Container(
-              width: 56,
-              height: 56,
-              decoration: BoxDecoration(
-                color: _seasonColor.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Icon(food.icon, color: _seasonColor, size: 28),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(14),
+              child: food.imageAsset == null
+                  ? Container(
+                      width: 56,
+                      height: 56,
+                      decoration: BoxDecoration(
+                        color: _seasonColor.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Icon(food.icon, color: _seasonColor, size: 28),
+                    )
+                  : Image.asset(
+                      food.imageAsset!,
+                      width: 56,
+                      height: 56,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Container(
+                        width: 56,
+                        height: 56,
+                        color: _seasonColor.withValues(alpha: 0.1),
+                        child: Icon(food.icon, color: _seasonColor, size: 28),
+                      ),
+                    ),
             ),
             const SizedBox(width: 14),
             // Info

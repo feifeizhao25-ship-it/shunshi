@@ -66,8 +66,16 @@ void main() {
   group('页面', () {
     Widget host(Widget child) => MaterialApp(home: child);
 
+    Future<void> pumpTall(WidgetTester tester, Widget child) async {
+      tester.view.physicalSize = const Size(800, 1600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(host(child));
+    }
+
     testWidgets('加载中显示提示，加载后显示卡片和待审核标记', (tester) async {
-      await tester.pumpWidget(host(ReferenceLibraryPage(strings: strings, loader: () async => raw, showPending: true)));
+      await pumpTall(tester, ReferenceLibraryPage(strings: strings, loader: () async => raw, showPending: true));
       expect(find.text('正在加载资料…'), findsOneWidget);
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('library-preview-banner')), findsOneWidget);
@@ -84,7 +92,7 @@ void main() {
     });
 
     testWidgets('搜索没有结果时显示空状态；清除后恢复', (tester) async {
-      await tester.pumpWidget(host(ReferenceLibraryPage(strings: strings, loader: () async => raw, showPending: true)));
+      await pumpTall(tester, ReferenceLibraryPage(strings: strings, loader: () async => raw, showPending: true));
       await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const Key('library-search')), 'zzzz不存在');
       await tester.pumpAndSettle();
@@ -95,7 +103,7 @@ void main() {
     });
 
     testWidgets('详情页有喇叭朗读按钮', (tester) async {
-      await tester.pumpWidget(host(ReferenceLibraryPage(strings: strings, loader: () async => raw, showPending: true)));
+      await pumpTall(tester, ReferenceLibraryPage(strings: strings, loader: () async => raw, showPending: true));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('library-card-ss-lib-001')));
       await tester.pumpAndSettle();
@@ -104,7 +112,7 @@ void main() {
 
     testWidgets('点开卡片进入详情：要点、注意、出处和原文链接', (tester) async {
       String? opened;
-      await tester.pumpWidget(host(ReferenceLibraryPage(strings: strings, loader: () async => raw, showPending: true, openUrl: (u) async => opened = u)));
+      await pumpTall(tester, ReferenceLibraryPage(strings: strings, loader: () async => raw, showPending: true, openUrl: (u) async => opened = u));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('library-card-ss-lib-001')));
       await tester.pumpAndSettle();

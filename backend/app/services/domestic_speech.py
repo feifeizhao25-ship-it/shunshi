@@ -16,6 +16,12 @@ import aiohttp
 
 logger = logging.getLogger(__name__)
 
+NO_SPEECH_MESSAGE = "未检测到有效语音，请重试"
+
+
+class AsrNoSpeechError(Exception):
+    """识别成功但没有有效语音，不应再降级到其他厂商。"""
+
 GLM_HOSTS = frozenset({"open.bigmodel.cn"})
 MINIMAX_HOSTS = frozenset({"api.minimax.cn", "api.minimaxi.com", "api-bj.minimaxi.com"})
 
@@ -295,7 +301,7 @@ async def transcribe_minimax(
         return None
     text = text.strip()
     if not text:
-        return None
+        raise AsrNoSpeechError(NO_SPEECH_MESSAGE)
     return DomesticAsrHit(text=text, model=model, duration_ms=_duration_ms(payload))
 
 
@@ -322,6 +328,8 @@ async def transcribe_domestic(
                 if glm_text:
                     model = (_env("SHUNSHI_GLM_ASR_MODEL") or DEFAULT_GLM_ASR_MODEL).strip()
                     return DomesticAsrHit(text=glm_text, model=model)
+        except AsrNoSpeechError:
+            raise
         except AsrQuotaOrBusyError:
             quota_or_busy = True
             continue

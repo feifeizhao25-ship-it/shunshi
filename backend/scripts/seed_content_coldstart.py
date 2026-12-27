@@ -6,7 +6,12 @@
 import sqlite3
 import json
 import uuid
+import sys
 from datetime import datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dedicated_image_map import image_for
 
 DB_PATH = "data/shunshi.db"
 
@@ -1228,17 +1233,24 @@ def insert_content(conn, item, index, type_prefix):
 
     # 检查是否已存在
     cur = conn.cursor()
-    cur.execute("SELECT id FROM contents WHERE id = ?", (content_id,))
-    if cur.fetchone():
-        print(f"  跳过已存在: {content_id}")
+    cur.execute("SELECT id, image_url FROM contents WHERE id = ?", (content_id,))
+    existing = cur.fetchone()
+    if existing:
+        mapped = image_for(content_id, item["title"])
+        current = (existing[1] or "").strip()
+        if mapped and (not current or not current.startswith("assets/images/dedicated/")):
+            cur.execute("UPDATE contents SET image_url = ? WHERE id = ?", (mapped, content_id))
+            print(f"  补全图片: {content_id} - {item['title']}")
+        else:
+            print(f"  跳过已存在: {content_id}")
         return
 
     cur.execute("""
         INSERT INTO contents (id, title, description, type, category, tags, difficulty, 
             time, duration, ingredients, steps, location, method, effect, benefits, 
             best_time, season_tag, locale, view_count, like_count, is_premium, 
-            created_at, updated_at)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            created_at, updated_at, image_url)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
         content_id,
         item["title"],
@@ -1263,6 +1275,7 @@ def insert_content(conn, item, index, type_prefix):
         0,
         now,
         now,
+        image_for(content_id, item["title"]),
     ))
     print(f"  插入: {content_id} - {item['title']}")
 

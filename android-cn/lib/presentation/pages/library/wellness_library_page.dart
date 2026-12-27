@@ -2,6 +2,7 @@
 library;
 
 import '../../widgets/illustrated_widgets.dart';
+import '../../../data/content/dedicated_image_map.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -199,12 +200,18 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
                         children: [
                           ClipRRect(
                             borderRadius: BorderRadius.circular(20),
-                            child: Image.asset(
-                              ShunshiArt.libraryCover,
-                              height: 148,
-                              width: double.infinity,
-                              fit: BoxFit.cover,
-                            ),
+                            child: LayoutBuilder(builder: (context, constraints) {
+                              final coverHeight = (constraints.maxWidth * 3 / 4).clamp(168.0, 292.0);
+                              return SizedBox(
+                                height: coverHeight,
+                                width: double.infinity,
+                                child: Image.asset(
+                                  ShunshiArt.libraryCover,
+                                  fit: BoxFit.cover,
+                                  alignment: Alignment.center,
+                                ),
+                              );
+                            }),
                           ),
                           const SizedBox(height: 10),
                           Text('权威养生资料', style: TextStyle(
@@ -331,7 +338,12 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
     final pending = status != '已审核' && status != 'reviewed';
     final id = (item['id'] ?? '').toString();
     return LibraryCard(
-      asset: libraryCategoryCover(category),
+      asset: dedicatedImageFor(
+            id: id,
+            title: title,
+            imageUrl: (item['image_url'] ?? item['image'])?.toString(),
+          ) ??
+          libraryCategoryCover(category),
       categoryLabel: libraryCategoryLabel(category),
       icon: icon,
       title: title,

@@ -15,11 +15,13 @@ from __future__ import annotations
 import re
 from typing import Optional
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Request
 
 from app.database.db import get_db
 from app.locale_context import RequestLocale, request_locale
+from app.product_access import _is_admin
 from app.router.contents import _content_row_to_dict
+from app.services.content_review import is_publicly_visible, public_review_sql
 
 router = APIRouter(prefix="/api/v1/knowledge", tags=["知识库搜索"])
 
@@ -59,6 +61,7 @@ def _terms(q: str) -> list[str]:
 
 @router.get("/search")
 async def knowledge_search(
+    request: Request,
     q: str = Query(..., min_length=1, max_length=100, description="搜索关键词"),
     content_type: Optional[str] = Query(None, description="diet/tea/recipe/herb/exercise/meridian/acupoint"),
     top_k: int = Query(20, ge=1, le=100),
@@ -79,6 +82,8 @@ async def knowledge_search(
     for t in terms:
         params.extend([f"%{t}%"] * 4)
     sql = f"SELECT * FROM contents WHERE locale = ? AND ({clauses})"
+    if not _is_admin(request):
+        sql += f" AND {public_review_sql(db=get_db())}"
     if db_types:
         sql += " AND type IN (%s)" % ",".join("?" * len(db_types))
         params.extend(db_types)
@@ -88,6 +93,8 @@ async def knowledge_search(
     scored = []
     for row in rows:
         item = _content_row_to_dict(row)
+        if not _is_admin(request) and not is_publicly_visible(item.get("review_status")):
+            continue
         title = (item.get("title") or "").lower()
         desc = (item.get("description") or "").lower()
         side = f"{item.get('category') or ''} {' '.join(item.get('tags') or [])}".lower()

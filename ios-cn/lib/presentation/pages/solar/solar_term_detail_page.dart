@@ -179,7 +179,7 @@ class _SolarTermDetailPageState extends State<SolarTermDetailPage> {
               height: 220,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
-                image: DecorationImage(image: AssetImage(solarCoverAsset(termName, fallback: 'assets/images/ref_10.jpg')), fit: BoxFit.cover),
+                image: DecorationImage(image: AssetImage(solarCoverAsset(termName)), fit: BoxFit.cover),
               ),
             ),
             const SizedBox(height: 24),

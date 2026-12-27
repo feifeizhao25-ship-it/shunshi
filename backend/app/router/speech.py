@@ -243,6 +243,8 @@ async def speech_to_text(
             )
         if "尚未" in raw or "未配置" in raw or "API_KEY" in raw:
             raise HTTPException(status_code=503, detail=asr_unconfigured_message() if lang == "zh" else catalog_text("speech_asr_unconfigured", lang))
+        if "未检测到有效语音" in raw:
+            raise HTTPException(status_code=400, detail=raw if lang == "zh" else _msg(locale, "no_speech"))
         raise HTTPException(status_code=400, detail=_msg(locale, "asr_failed"))
     except HTTPException:
         raise

@@ -12,9 +12,11 @@ from datetime import datetime, timedelta, date
 
 # 确保项目根目录
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from app.db.database import engine, Session, init_db
 from app.models.base import Base
+from dedicated_image_map import IMAGE_BY_ID, IMAGE_BY_TITLE, image_for
 
 
 def seed_all():
@@ -30,6 +32,7 @@ def seed_all():
         _seed_notification_settings(db)
         _seed_gamification(db)
         _seed_sample_journal(db)
+        _seed_content_images(db)
         db.commit()
         print("[SEED] 全部 seed 数据写入完成")
     except Exception as e:
@@ -275,6 +278,38 @@ def _seed_sample_journal(db):
     ))
     db.flush()
     print("[SEED] 2 条示例日记创建完成")
+
+
+def _seed_content_images(db):
+    """把已生成的专属配图路径写回 contents.image_url。"""
+    from sqlalchemy import text, inspect
+
+    bind = db.get_bind()
+    inspector = inspect(bind)
+    if "contents" not in inspector.get_table_names():
+        print("[SEED] contents 表不存在，跳过图片映射")
+        return
+    columns = {col["name"] for col in inspector.get_columns("contents")}
+    if "image_url" not in columns:
+        print("[SEED] contents.image_url 不存在，跳过图片映射")
+        return
+
+    updated = 0
+    rows = db.execute(text("SELECT id, title, image_url FROM contents")).fetchall()
+    for row in rows:
+        content_id, title, current = row[0], row[1], row[2]
+        mapped = image_for(content_id, title)
+        current_text = (current or "").strip()
+        if mapped and (not current_text or (mapped.startswith("assets/images/dedicated/") and current_text != mapped)):
+            db.execute(
+                text("UPDATE contents SET image_url = :image_url WHERE id = :id"),
+                {"image_url": mapped, "id": content_id},
+            )
+            updated += 1
+    db.flush()
+    print(f"[SEED] 已为 {updated} 条内容写入专属配图路径")
+    # Keep imported maps referenced so seed_db stays the mapping entry point.
+    _ = (IMAGE_BY_ID, IMAGE_BY_TITLE)
 
 
 if __name__ == "__main__":

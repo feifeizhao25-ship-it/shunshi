@@ -4,6 +4,7 @@ import '../../../data/network/api_client.dart';
 import '../../widgets/food_card.dart';
 import '../../widgets/skeleton_loading.dart';
 import '../../widgets/illustrated_widgets.dart';
+import '../../../data/content/dedicated_image_map.dart';
 
 /// 食疗推荐页面
 class FoodPage extends StatefulWidget {
@@ -127,11 +128,14 @@ class _FoodPageState extends State<FoodPage> {
       ),
       body: Column(
         children: [
-          SizedBox(
-            height: 148,
-            width: double.infinity,
-            child: Image.asset(ShunshiArt.dietCard, fit: BoxFit.cover),
-          ),
+          LayoutBuilder(builder: (context, constraints) {
+            final headerHeight = (constraints.maxWidth * 3 / 4).clamp(160.0, 292.0);
+            return SizedBox(
+              height: headerHeight,
+              width: double.infinity,
+              child: Image.asset(ShunshiArt.seasonalRecipes, fit: BoxFit.cover, alignment: Alignment.center),
+            );
+          }),
           Container(
             padding: const EdgeInsets.all(16),
             color: Colors.red[50],
@@ -226,6 +230,11 @@ class _FoodPageState extends State<FoodPage> {
                   ? (food['steps'] as List).asMap().entries.map((e) => '${e.key + 1}. ${e.value}').join('\n')
                   : (food['steps'] ?? ''),
               icon: _seasonIcon(season),
+              imageAsset: dedicatedImageFor(
+                id: food['id']?.toString(),
+                title: food['title']?.toString(),
+                imageUrl: (food['image_url'] ?? food['image'])?.toString(),
+              ),
             ),
           );
         },

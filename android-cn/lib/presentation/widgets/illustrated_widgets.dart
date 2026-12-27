@@ -8,8 +8,11 @@ import '../../design_system/theme.dart';
 class ShunshiArt {
   static const heroBanner = 'assets/images/wellness/shunshi_hero_banner.jpg';
   static const emptyState = 'assets/images/wellness/shunshi_empty_state.jpg';
-  static const libraryCover = 'assets/images/wellness/shunshi_library_cover.jpg';
-  static const dietCard = 'assets/images/wellness/shunshi_diet_card.jpg';
+  static const libraryCover = 'assets/images/dedicated/category_general_wellness.jpg';
+  static const dietCard = 'assets/images/dedicated/category_daily_diet.jpg';
+  static const teaCard = 'assets/images/dedicated/category_tea.jpg';
+  static const seasonalRecipes = 'assets/images/dedicated/category_seasonal_recipes.jpg';
+  static const foodMedicine = 'assets/images/dedicated/category_food_medicine.jpg';
 }
 
 class CategoryCover extends StatelessWidget {
@@ -23,57 +26,61 @@ class CategoryCover extends StatelessWidget {
   Widget build(BuildContext context) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(20),
-      child: SizedBox(
-        height: 168,
-        width: double.infinity,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            const DecoratedBox(decoration: BoxDecoration(color: ShunShiColors.primaryContainer)),
-            Image.asset(asset, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox.shrink()),
-            const DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0x00000000), Color(0xB3000000)],
-                  stops: [0.35, 1.0],
-                ),
-              ),
-            ),
-            Positioned(
-              left: 18,
-              right: 18,
-              bottom: 16,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.22), shape: BoxShape.circle),
-                    child: Icon(icon, size: 22, color: Colors.white),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(title, style: const TextStyle(
-                          fontSize: 22, height: 1.25, color: Colors.white, fontWeight: FontWeight.w600,
-                          fontFamily: ShunShiTypography.serifFamily,
-                          shadows: [Shadow(color: Color(0x66000000), blurRadius: 8)],
-                        )),
-                        const SizedBox(height: 2),
-                        Text(subtitle, style: TextStyle(fontSize: 14, height: 1.4, color: Colors.white.withValues(alpha: 0.92))),
-                      ],
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final coverHeight = (constraints.maxWidth * 3 / 4).clamp(168.0, 292.0).toDouble();
+          return SizedBox(
+            height: coverHeight,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                const DecoratedBox(decoration: BoxDecoration(color: ShunShiColors.primaryContainer)),
+                Image.asset(asset, fit: BoxFit.cover, alignment: Alignment.center, errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+                const DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Color(0x00000000), Color(0x99000000)],
+                      stops: [0.45, 1.0],
                     ),
                   ),
-                ],
-              ),
+                ),
+                Positioned(
+                  left: 18,
+                  right: 18,
+                  bottom: 16,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.22), shape: BoxShape.circle),
+                        child: Icon(icon, size: 22, color: Colors.white),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(title, style: const TextStyle(
+                              fontSize: 22, height: 1.25, color: Colors.white, fontWeight: FontWeight.w600,
+                              fontFamily: ShunShiTypography.serifFamily,
+                              shadows: [Shadow(color: Color(0x66000000), blurRadius: 8)],
+                            )),
+                            const SizedBox(height: 2),
+                            Text(subtitle, style: TextStyle(fontSize: 14, height: 1.4, color: Colors.white.withValues(alpha: 0.92))),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
@@ -97,8 +104,8 @@ class IllustratedCard extends StatelessWidget {
   });
 
   Widget _placeholder() => Container(
-        width: 88,
-        height: 88,
+        width: 96,
+        height: 72,
         color: ShunShiColors.primary.withValues(alpha: 0.08),
         child: Icon(fallbackIcon, size: 30, color: ShunShiColors.primary),
       );
@@ -129,7 +136,7 @@ class IllustratedCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(14),
                 child: asset == null
                     ? _placeholder()
-                    : Image.asset(asset!, width: 88, height: 88, fit: BoxFit.cover, errorBuilder: (_, __, ___) => _placeholder()),
+                    : Image.asset(asset!, width: 96, height: 72, fit: BoxFit.cover, alignment: Alignment.center, errorBuilder: (_, __, ___) => _placeholder()),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -257,29 +264,33 @@ class LibraryCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                height: 132,
-                width: double.infinity,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    const DecoratedBox(decoration: BoxDecoration(color: ShunShiColors.primaryContainer)),
-                    Image.asset(asset, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox.shrink()),
-                    Positioned(
-                      left: 12,
-                      top: 12,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                        decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.9), borderRadius: BorderRadius.circular(999)),
-                        child: Row(mainAxisSize: MainAxisSize.min, children: [
-                          Icon(icon, size: 16, color: ShunShiColors.primary),
-                          const SizedBox(width: 4),
-                          Text(categoryLabel, style: const TextStyle(fontSize: 14, height: 1.2, color: ShunShiColors.primary, fontWeight: FontWeight.w500)),
-                        ]),
-                      ),
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  final imageHeight = (constraints.maxWidth * 3 / 4).clamp(132.0, 280.0).toDouble();
+                  return SizedBox(
+                    height: imageHeight,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        const DecoratedBox(decoration: BoxDecoration(color: ShunShiColors.primaryContainer)),
+                        Image.asset(asset, fit: BoxFit.cover, alignment: Alignment.center, errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+                        Positioned(
+                          left: 12,
+                          top: 12,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                            decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.9), borderRadius: BorderRadius.circular(999)),
+                            child: Row(mainAxisSize: MainAxisSize.min, children: [
+                              Icon(icon, size: 16, color: ShunShiColors.primary),
+                              const SizedBox(width: 4),
+                              Text(categoryLabel, style: const TextStyle(fontSize: 14, height: 1.2, color: ShunShiColors.primary, fontWeight: FontWeight.w500)),
+                            ]),
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  );
+                },
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
@@ -329,12 +340,12 @@ String libraryCategoryLabel(String? c) {
 
 String libraryCategoryCover(String? c) {
   switch (c) {
-    case 'sleep': return 'assets/images/wellness/cover_sleep.webp';
-    case 'nutrition': return ShunshiArt.dietCard;
-    case 'movement': return 'assets/images/wellness/cover_exercise.webp';
-    case 'mindfulness': return 'assets/images/wellness/cat_sl_meditation.webp';
-    case 'seasonal': return ShunshiArt.heroBanner;
-    default: return ShunshiArt.libraryCover;
+    case 'sleep': return 'assets/images/dedicated/category_sleep_emotion.jpg';
+    case 'nutrition': return 'assets/images/dedicated/category_daily_diet.jpg';
+    case 'movement': return 'assets/images/dedicated/category_exercise.jpg';
+    case 'mindfulness': return 'assets/images/dedicated/category_mindfulness.jpg';
+    case 'seasonal': return 'assets/images/dedicated/category_solar_terms.jpg';
+    default: return 'assets/images/dedicated/category_general_wellness.jpg';
   }
 }
 
@@ -428,7 +439,7 @@ class PageHeroBanner extends StatelessWidget {
   final String title;
   final String subtitle;
   final double height;
-  const PageHeroBanner({super.key, required this.asset, required this.title, required this.subtitle, this.height = 150});
+  const PageHeroBanner({super.key, required this.asset, required this.title, required this.subtitle, this.height = 180});
 
   @override
   Widget build(BuildContext context) {
@@ -437,30 +448,35 @@ class PageHeroBanner extends StatelessWidget {
       child: SizedBox(
         width: double.infinity,
         // minHeight, not a fixed height: 200% text grows the banner instead of pushing the title out of it.
-        child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: height),
-        child: Stack(alignment: Alignment.bottomLeft, children: [
-          const Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(color: ShunShiColors.primaryContainer))),
-          Positioned.fill(child: Image.asset(asset, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox.shrink())),
-          const Positioned.fill(child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter, end: Alignment.bottomCenter,
-                colors: [Color(0x33000000), Color(0xCC000000)], stops: [0.18, 1.0]),
-            ),
-          )),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-              Text(title, style: const TextStyle(
-                fontSize: 22, height: 1.25, color: Colors.white, fontWeight: FontWeight.w600,
-                fontFamily: ShunShiTypography.serifFamily,
-                shadows: [Shadow(color: Color(0x66000000), blurRadius: 8)])),
-              const SizedBox(height: 2),
-              Text(subtitle, style: TextStyle(fontSize: 14, height: 1.4, color: Colors.white.withValues(alpha: 0.92))),
-            ]),
-          ),
-        ]),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final bannerHeight = (constraints.maxWidth * 3 / 4).clamp(height, 292.0).toDouble();
+            return ConstrainedBox(
+              constraints: BoxConstraints(minHeight: bannerHeight),
+              child: Stack(alignment: Alignment.bottomLeft, children: [
+                const Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(color: ShunShiColors.primaryContainer))),
+                Positioned.fill(child: Image.asset(asset, fit: BoxFit.cover, alignment: Alignment.center, errorBuilder: (_, __, ___) => const SizedBox.shrink())),
+                const Positioned.fill(child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter, end: Alignment.bottomCenter,
+                      colors: [Color(0x14000000), Color(0x99000000)], stops: [0.35, 1.0]),
+                  ),
+                )),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                    Text(title, style: const TextStyle(
+                      fontSize: 22, height: 1.25, color: Colors.white, fontWeight: FontWeight.w600,
+                      fontFamily: ShunShiTypography.serifFamily,
+                      shadows: [Shadow(color: Color(0x66000000), blurRadius: 8)])),
+                    const SizedBox(height: 2),
+                    Text(subtitle, style: TextStyle(fontSize: 14, height: 1.4, color: Colors.white.withValues(alpha: 0.92))),
+                  ]),
+                ),
+              ]),
+            );
+          },
         ),
       ),
     );

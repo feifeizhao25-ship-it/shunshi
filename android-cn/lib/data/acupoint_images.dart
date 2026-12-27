@@ -55,7 +55,7 @@ class AcupointImages {
     '华盖': 'assets/images/acupoints/华盖.jpg',
     '印堂': 'assets/images/acupoints/印堂.jpg',
     '厥阴俞': 'assets/images/acupoints/厥阴俞.jpg',
-    '合谷': 'assets/images/acupoints/合谷.jpg',
+    '合谷': 'assets/images/dedicated/acu_003.jpg',
     '合阳': 'assets/images/acupoints/合阳.jpg',
     '后溪': 'assets/images/acupoints/后溪.jpg',
     '听会': 'assets/images/acupoints/听会.jpg',

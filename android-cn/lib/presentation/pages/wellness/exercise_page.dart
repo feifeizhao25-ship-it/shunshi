@@ -8,6 +8,7 @@ import '../../../design_system/theme.dart';
 import '../../widgets/exercise_demo.dart';
 import '../../widgets/skeleton_loading.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../../data/content/dedicated_image_map.dart';
 
 /// 运动功法页面
 class ExercisePage extends StatefulWidget {
@@ -46,14 +47,14 @@ class _ExercisePageState extends State<ExercisePage> {
     try {
       final prefs = await SharedPreferences.getInstance();
       final constitution = prefs.getString('constitution_type');
-      final queryParams = <String, String>{
-        'type': 'exercise',
-        'limit': '20',
-      };
+      final queryParams = <String, String>{'type': 'exercise', 'limit': '20'};
       if (constitution != null) {
         queryParams['constitution'] = constitution;
       }
-      final res = await _api.get('/api/v1/contents', queryParameters: queryParams);
+      final res = await _api.get(
+        '/api/v1/contents',
+        queryParameters: queryParams,
+      );
       final data = res.data;
       final items = _parseItems(data);
       setState(() {
@@ -88,8 +89,9 @@ class _ExercisePageState extends State<ExercisePage> {
     return Scaffold(
       appBar: AppBar(
         leading: CnBackButton(
-            icon: const Icon(Icons.arrow_back_ios, size: 20),
-            onPressed: () => safePop(context)),
+          icon: const Icon(Icons.arrow_back_ios, size: 20),
+          onPressed: () => safePop(context),
+        ),
         title: const Text('运动功法'),
         backgroundColor: Colors.orange[50],
       ),
@@ -128,7 +130,10 @@ class _ExercisePageState extends State<ExercisePage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('运动类型', style: TextStyle(fontWeight: FontWeight.bold)),
+                const Text(
+                  '运动类型',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -138,21 +143,21 @@ class _ExercisePageState extends State<ExercisePage> {
                       selected: _selectedCategory == null,
                       onSelected: (_) =>
                           setState(() => _selectedCategory = null),
-                      selectedColor:
-                          Colors.orange.withValues(alpha: 0.2),
+                      selectedColor: Colors.orange.withValues(alpha: 0.2),
                     ),
                     ..._categories.map((c) {
-                      final isSelected =
-                          _selectedCategory == c['value'];
+                      final isSelected = _selectedCategory == c['value'];
                       return FilterChip(
                         label: Text('${c['emoji']} ${c['label']}'),
                         selected: isSelected,
                         onSelected: (selected) {
-                          setState(() => _selectedCategory =
-                              selected ? c['value'] : null);
+                          setState(
+                            () => _selectedCategory = selected
+                                ? c['value']
+                                : null,
+                          );
                         },
-                        selectedColor:
-                            Colors.orange.withValues(alpha: 0.2),
+                        selectedColor: Colors.orange.withValues(alpha: 0.2),
                       );
                     }),
                   ],
@@ -185,7 +190,8 @@ class _ExercisePageState extends State<ExercisePage> {
     final filtered = _filteredExercises;
     if (filtered.isEmpty) {
       return const Center(
-          child: Text('暂无内容', style: TextStyle(color: Colors.grey)));
+        child: Text('暂无内容', style: TextStyle(color: Colors.grey)),
+      );
     }
     return RefreshIndicator(
       onRefresh: _loadData,
@@ -203,18 +209,24 @@ class _ExercisePageState extends State<ExercisePage> {
             ),
           ),
           const SizedBox(height: 12),
-          ...filtered.map((exercise) => _ExerciseCard(
-                exercise: exercise,
-                onTap: () => _showExerciseDetail(exercise),
-              )),
+          ...filtered.map(
+            (exercise) => _ExerciseCard(
+              exercise: exercise,
+              onTap: () => _showExerciseDetail(exercise),
+            ),
+          ),
         ],
       ),
     );
   }
 
   void _showExerciseDetail(Map<String, dynamic> exercise) {
-    final steps = exercise['steps'] is List ? exercise['steps'] as List : <dynamic>[];
-    final tags = exercise['tags'] is List ? exercise['tags'] as List : <dynamic>[];
+    final steps = exercise['steps'] is List
+        ? exercise['steps'] as List
+        : <dynamic>[];
+    final tags = exercise['tags'] is List
+        ? exercise['tags'] as List
+        : <dynamic>[];
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -231,14 +243,18 @@ class _ExercisePageState extends State<ExercisePage> {
             children: [
               Row(
                 children: [
-                  Text(exercise['emoji'] ?? '🧘‍♂️',
-                      style: const TextStyle(fontSize: 32)),
+                  Text(
+                    exercise['emoji'] ?? '🧘‍♂️',
+                    style: const TextStyle(fontSize: 32),
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
                       exercise['title'] ?? '',
                       style: const TextStyle(
-                          fontSize: 24, fontWeight: FontWeight.bold),
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                   IconButton(
@@ -253,15 +269,20 @@ class _ExercisePageState extends State<ExercisePage> {
                 spacing: 8,
                 children: [
                   _buildTag(exercise['duration'] ?? '', Colors.grey[200]!),
-                  _buildTag(ZhLabels.difficulty(exercise['difficulty']), Colors.green[100]!),
+                  _buildTag(
+                    ZhLabels.difficulty(exercise['difficulty']),
+                    Colors.green[100]!,
+                  ),
                   _buildTag(exercise['category'] ?? '', Colors.orange[100]!),
                   ...tags.map((t) => _buildTag(t.toString(), Colors.blue[50]!)),
                 ],
               ),
               const SizedBox(height: 16),
               if (exercise['description'] != null)
-                Text(exercise['description'],
-                    style: const TextStyle(fontSize: 15)),
+                Text(
+                  exercise['description'],
+                  style: const TextStyle(fontSize: 15),
+                ),
               const SizedBox(height: 8),
               if (exercise['benefits'] != null)
                 Card(
@@ -286,8 +307,10 @@ class _ExercisePageState extends State<ExercisePage> {
                 ),
               if (steps.isNotEmpty) ...[
                 const SizedBox(height: 20),
-                const Text('动作分解',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                const Text(
+                  '动作分解',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
                 const SizedBox(height: 12),
                 ...List.generate(
                   steps.length,
@@ -299,14 +322,20 @@ class _ExercisePageState extends State<ExercisePage> {
                         CircleAvatar(
                           radius: 14,
                           backgroundColor: Colors.orange[100],
-                          child: Text('${i + 1}',
-                              style: TextStyle(
-                                  fontSize: 12, color: Colors.orange[800])),
+                          child: Text(
+                            '${i + 1}',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colors.orange[800],
+                            ),
+                          ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
-                          child: Text(steps[i].toString(),
-                              style: const TextStyle(fontSize: 15)),
+                          child: Text(
+                            steps[i].toString(),
+                            style: const TextStyle(fontSize: 15),
+                          ),
                         ),
                       ],
                     ),
@@ -347,8 +376,13 @@ class _ExercisePageState extends State<ExercisePage> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-          color: color, borderRadius: BorderRadius.circular(12)),
-      child: Text(text, style: TextStyle(fontSize: 12, color: Colors.grey[700])),
+        color: color,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(fontSize: 12, color: Colors.grey[700]),
+      ),
     );
   }
 }
@@ -373,17 +407,7 @@ class _ExerciseCard extends StatelessWidget {
           padding: const EdgeInsets.all(16),
           child: Row(
             children: [
-              Container(
-                width: 60,
-                height: 60,
-                decoration: BoxDecoration(
-                  color: Colors.orange[100],
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Center(
-                    child: Text(exercise['emoji'] ?? '🧘‍♂️',
-                        style: const TextStyle(fontSize: 28))),
-              ),
+              _ExerciseThumb(exercise: exercise),
               const SizedBox(width: 16),
               Expanded(
                 child: Column(
@@ -392,7 +416,9 @@ class _ExerciseCard extends StatelessWidget {
                     Text(
                       exercise['title'] ?? '',
                       style: const TextStyle(
-                          fontSize: 18, fontWeight: FontWeight.bold),
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Text(
@@ -406,7 +432,9 @@ class _ExerciseCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                            fontSize: 12, color: Colors.orange[700]),
+                          fontSize: 12,
+                          color: Colors.orange[700],
+                        ),
                       ),
                     ],
                   ],
@@ -416,6 +444,42 @@ class _ExerciseCard extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _ExerciseThumb extends StatelessWidget {
+  final Map<String, dynamic> exercise;
+  const _ExerciseThumb({required this.exercise});
+
+  @override
+  Widget build(BuildContext context) {
+    final asset = dedicatedImageFor(
+      id: exercise['id']?.toString(),
+      title: exercise['title']?.toString(),
+      imageUrl: (exercise['image_url'] ?? exercise['image'])?.toString(),
+    );
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: SizedBox(
+        width: 96,
+        height: 72,
+        child: asset == null
+            ? ColoredBox(
+                color: Colors.orange[100]!,
+                child: Center(
+                  child: Text(
+                    exercise['emoji'] ?? '🧘‍♂️',
+                    style: const TextStyle(fontSize: 28),
+                  ),
+                ),
+              )
+            : Image.asset(
+                asset,
+                fit: BoxFit.cover,
+                alignment: Alignment.center,
+              ),
       ),
     );
   }

@@ -6,6 +6,7 @@ import '../../../core/network/api_client.dart';
 import '../../../core/cache/cache_service.dart';
 import '../../../core/loading/loading_state_manager.dart';
 import '../../../design_system/theme.dart';
+import '../../../core/solar_term/solar_cover.dart';
 import '../../widgets/cn_back_button.dart';
 
 class SolarTermDetailPage extends StatefulWidget {
@@ -207,7 +208,7 @@ class _SolarTermDetailPageState extends State<SolarTermDetailPage> {
               height: 180,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
-                image: const DecorationImage(image: AssetImage('assets/images/ref_10.jpg'), fit: BoxFit.cover),
+                image: DecorationImage(image: AssetImage(solarCoverAsset(termName)), fit: BoxFit.cover),
               ),
             ),
             const SizedBox(height: 24),

@@ -1,4 +1,5 @@
 import '../../widgets/illustrated_widgets.dart';
+import '../../../data/content/dedicated_image_map.dart';
 import 'wellness_content.dart';
 import '../../../core/router/safe_pop.dart';
 import 'package:flutter/material.dart';
@@ -73,7 +74,12 @@ class _WellnessCategoryPageState extends State<WellnessCategoryPage> {
               tip: m['benefits'] is List
                   ? (m['benefits'] as List).join('、')
                   : (m['benefits'] as String? ?? ''),
-              image: (m['image'] as String?) ?? wellnessImageForName(m['title'] as String? ?? ''),
+              image: dedicatedImageFor(
+                    id: m['id']?.toString(),
+                    title: m['title'] as String?,
+                    imageUrl: (m['image_url'] ?? m['image']) as String?,
+                  ) ??
+                  wellnessImageForName(m['title'] as String? ?? ''),
               id: m['id']?.toString(),
               extra: m,
             );
