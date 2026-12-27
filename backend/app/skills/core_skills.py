@@ -830,29 +830,31 @@ class CoreSkillExecutor:
         constraints = params.get("constraints", [])
         
         result = await self._call_orchestrator(
-            f"请推荐{req_type}，目标: {goal}，禁忌: {', '.join(constraints)}",
+            f"请用家常说法介绍{req_type}，目标: {goal}，禁忌: {', '.join(constraints)}。不要写剂量、克数、次数或处方。",
             inp.user_context,
         )
-        
+        from app.skills.food_tea_text import without_dosage_language
+
+        spoken = without_dosage_language(result.final_response or "")
         card_type = "tea" if req_type == "tea" else "diet"
         
         return CoreSkillOutput(
             skill="FoodTeaRecommender",
-            text=result.final_response or f"为你推荐适合的{req_type}方案。",
+            text=spoken or "可以按家里现有的食材做一份温热的吃食。",
             cards=[ContentCard(
                 type=card_type,
-                title=f"推荐{req_type}",
-                content="具体配方和做法",
+                title="家常吃食" if req_type != "tea" else "家常茶饮",
+                content="先备好食材，再按家里的做法做熟。",
                 emoji="🍵" if req_type == "tea" else "🥣",
                 steps=[
                     "准备食材",
-                    "按步骤烹饪",
-                    "注意食用时间和量",
+                    "按家里的做法做熟",
+                    "觉得不舒服就停下来",
                 ],
             )],
             safety_flag=SafetyFlag.NONE,
             presence_level=PresenceLevel.NORMAL,
-            contraindications=constraints or ["过敏体质请谨慎", "孕妇遵医嘱"],
+            contraindications=constraints or ["对其中某种食材过敏时不要用"],
             when_to_seek_help=None,
             model_used=result.skills_executed[0].model if result.skills_executed else "fallback",
             tokens_used=result.total_tokens,
