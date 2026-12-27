@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../core/content_report.dart';
+
 /// Per-user personalised home block.
 ///
 /// One widget for every app of both products. It only draws what the backend sends:
@@ -48,6 +50,8 @@ class PersonalHomeStrings {
     required this.recallLabel,
     this.markDone = '',
     this.markedDone = '',
+    this.reportError = '',
+    this.reportAck = '',
   });
 
   final String heading;
@@ -57,6 +61,12 @@ class PersonalHomeStrings {
 
   /// 记下后弹出的一句提示。
   final String markedDone;
+
+  /// 卡片上「报告错误」。空串时不显示。
+  final String reportError;
+
+  /// 记下举报后的一句提示。
+  final String reportAck;
   final String why;
   final String notRecommend;
   final String turnOff;
@@ -271,6 +281,7 @@ class _PersonalHomeSectionState extends State<PersonalHomeSection> {
   PersonalHomeData? _data;
   bool _saving = false;
   bool _recallDismissed = false;
+  final Map<String, DateTime> _reports = {};
   int _loadGen = 0;
 
   @override
@@ -500,6 +511,15 @@ class _PersonalHomeSectionState extends State<PersonalHomeSection> {
             onTap: widget.onOpen == null || d.cards[i].href == null ? null : () => widget.onOpen!(d.cards[i]),
             onDismiss: d.enabled ? () => _hideCard(d.cards[i].id) : null,
             onDone: widget.api.complete == null || _t.markDone.isEmpty || _saving ? null : () => _completeCard(d.cards[i]),
+            onReport: _t.reportError.isEmpty
+                ? null
+                : () {
+                    openContentReport(d.cards[i].id, DateTime.now().toUtc(), _reports);
+                    final messenger = ScaffoldMessenger.maybeOf(context);
+                    if (messenger != null && _t.reportAck.isNotEmpty) {
+                      messenger.showSnackBar(SnackBar(content: Text(_t.reportAck)));
+                    }
+                  },
           ),
           const SizedBox(height: 8),
         ],
@@ -667,13 +687,14 @@ IconData _iconFor(String kind) {
 }
 
 class _CardTile extends StatelessWidget {
-  const _CardTile({required this.card, required this.strings, required this.featured, this.onTap, this.onDismiss, this.onDone});
+  const _CardTile({required this.card, required this.strings, required this.featured, this.onTap, this.onDismiss, this.onDone, this.onReport});
   final PersonalHomeCard card;
   final PersonalHomeStrings strings;
   final bool featured;
   final VoidCallback? onTap;
   final VoidCallback? onDismiss;
   final VoidCallback? onDone;
+  final VoidCallback? onReport;
 
   @override
   Widget build(BuildContext context) {
@@ -736,7 +757,7 @@ class _CardTile extends StatelessWidget {
             color: Colors.transparent,
             child: InkWell(borderRadius: BorderRadius.circular(16), onTap: onTap, child: tile),
           );
-    if (onDismiss == null && onDone == null) return body;
+    if (onDismiss == null && onDone == null && onReport == null) return body;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -749,6 +770,13 @@ class _CardTile extends StatelessWidget {
               icon: const Icon(Icons.check_circle_outline_rounded, size: 18),
               style: TextButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 8)),
               label: Text(strings.markDone),
+            ),
+          if (onReport != null)
+            TextButton(
+              key: Key('personal-home-report-${card.id}'),
+              onPressed: onReport,
+              style: TextButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 8)),
+              child: Text(strings.reportError),
             ),
           if (onDismiss != null)
             TextButton(
