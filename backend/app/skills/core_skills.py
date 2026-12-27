@@ -1029,35 +1029,27 @@ class CoreSkillExecutor:
         )
     
     async def _execute_family_care(self, inp: CoreSkillInput) -> CoreSkillOutput:
-        """家庭可感知摘要"""
-        params = inp.task_params
-        family_members = params.get("family_members", [])
-        
-        result = await self._call_orchestrator(
-            f"生成家庭健康摘要。家庭成员: {len(family_members)}人",
-            inp.user_context,
-        )
-        
+        """家庭名单摘要。不根据人数编健康结论，也不外发。"""
+        from app.skills.family_digest import digest_lines, digest_text
+
+        family_members = inp.task_params.get("family_members", [])
+        lines = digest_lines(family_members)
         return CoreSkillOutput(
             skill="FamilyCareDigest",
-            text=result.final_response or "家人的健康状态一览。",
+            text=digest_text(family_members),
             cards=[ContentCard(
                 type="suggestion",
-                title="家庭健康摘要",
-                content="各成员健康状态及关怀建议",
+                title="家人名单",
+                content=lines[0],
                 emoji="🏠",
-                steps=[
-                    "查看各成员近期健康趋势",
-                    "关注异常提醒",
-                    "适时发送关怀消息",
-                ],
+                steps=lines,
             )],
             safety_flag=SafetyFlag.NONE,
             presence_level=PresenceLevel.NORMAL,
-            contraindications=["家庭共享需获得成员同意", "敏感信息注意隐私"],
-            when_to_seek_help="如家庭成员出现紧急健康状况，请立即就医。",
-            model_used=result.skills_executed[0].model if result.skills_executed else "fallback",
-            tokens_used=result.total_tokens,
+            contraindications=["家庭共享需获得成员同意"],
+            when_to_seek_help=None,
+            model_used="local",
+            tokens_used=0,
         )
     
     # ============ 辅助方法 ============
