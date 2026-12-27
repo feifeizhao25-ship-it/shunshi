@@ -22,6 +22,8 @@ TOPICS = {
     "season": {"zh": "节气与四季", "en": "Solar terms", "categories": ["节气"]},
     "body": {"zh": "体质调养", "en": "Constitution", "categories": ["体质"]},
     "buy": {"zh": "消费提醒", "en": "Buying tips", "categories": ["消费提醒"]},
+    "point": {"zh": "穴位保健", "en": "Acupoint care", "categories": ["穴位保健"]},
+    "diet": {"zh": "日常食养", "en": "Daily eating", "categories": ["日常食养"]},
 }
 CATEGORY_TOPIC = {c: t for t, v in TOPICS.items() for c in v["categories"]}
 GOAL_TOPICS = {"sleep": ["sleep"], "breathing": ["sleep"], "mood": ["sleep"], "exercise": ["move"], "food": ["food", "buy"], "family": ["move"]}

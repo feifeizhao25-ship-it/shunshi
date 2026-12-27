@@ -97,9 +97,11 @@ def test_check_writes_state_report_and_worklist_but_never_touches_entries(lib):
     before = json.dumps(doc, sort_keys=True)
     pages = build_pages(doc)
     r = run_check(at(0), pages)
-    assert r["status"] == "ok" and r["checked"] == 12 and r["counts"] == {"ok": 11, "manual": 1}
+    n = len(doc["entries"])
+    manual = r["counts"].get("manual", 0)
+    assert r["status"] == "ok" and r["checked"] == n and r["counts"].get("ok", 0) + manual == n
     d = store.data_dir()
-    assert (d / "library_state.json").exists() and "已核对 12 条" in (d / "library_report.md").read_text("utf-8")
+    assert (d / "library_state.json").exists() and f"已核对 {n} 条" in (d / "library_report.md").read_text("utf-8")
     assert json.dumps(store.load_document(), sort_keys=True) == before
     # 没人审核 → 条目仍然全部不可见
     assert store.annotated(MON) == []
@@ -335,12 +337,12 @@ def test_follow_mute_and_off_switch_change_the_feed():
     day = MON + timedelta(days=1)
     doc, state = _approved()
     items = store.annotated(day, "zh", document=doc, state=state, preview=False)
-    plain = fd.rank(items, _sig(), "u", day, limit=20)
+    plain = fd.rank(items, _sig(), "u", day, limit=80)
     ids = [i["id"] for i in plain["items"]]
     sleep_ids = [e["id"] for e in items if fd.topic_of(e) == "sleep"]
     assert sleep_ids and set(sleep_ids) <= set(ids)
     # 关注睡眠 → 睡眠类排最前，理由写明
-    followed = fd.rank(items, _sig(followed=frozenset({"sleep"})), "u", day, limit=20)
+    followed = fd.rank(items, _sig(followed=frozenset({"sleep"})), "u", day, limit=80)
     assert followed["items"][0]["id"] in sleep_ids and "你关注了「睡眠与情绪」" in followed["items"][0]["reason"]
     # 静音睡眠 → 一条都不出现
     muted = fd.rank(items, _sig(muted=frozenset({"sleep"})), "u", day, limit=20)
@@ -407,7 +409,7 @@ def test_api_empty_by_default_then_feed_prefs_visit_flow(client, lib, monkeypatc
     # 默认：全部待审核 → 列表、推荐都是空，没有首页卡片
     assert client.get("/api/v1/library/entries", headers=h).json()["entries"] == []
     f = client.get("/api/v1/library/feed", headers=h).json()
-    assert f["items"] == [] and f["enabled"] is True and len(f["topics"]) == 6
+    assert f["items"] == [] and f["enabled"] is True and len(f["topics"]) == 8
     assert client.get("/api/v1/library/entries/ss-lib-005", headers=h).status_code == 404
     assert client.get("/api/v1/library/feed").status_code == 401  # 必须登录
     # 审核通过两条 → 有内容

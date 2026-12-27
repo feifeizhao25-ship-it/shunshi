@@ -235,6 +235,20 @@ class SpeechService:
         Raises:
             TTSError: TTS 转换失败
         """
+        from app.services.domestic_speech import synthesize_minimax
+
+        if not isinstance(text, str) or not text.strip():
+            raise TTSError("播报文本不能为空")
+        minimax_audio = await synthesize_minimax(text.strip(), response_format=response_format, speed=speed)
+        if minimax_audio is not None:
+            return TTSResult(
+                audio_data=minimax_audio,
+                format=response_format if response_format in {"mp3", "wav", "pcm"} else "mp3",
+                model=os.getenv("SHUNSHI_MINIMAX_TTS_MODEL", "speech-02-hd"),
+                voice=os.getenv("SHUNSHI_MINIMAX_TTS_VOICE", "female-yujie"),
+                input_text=text,
+                latency_ms=0,
+            )
         dashscope_audio = await self._dashscope_tts(text, response_format)
         if dashscope_audio is not None:
             return TTSResult(
@@ -246,7 +260,7 @@ class SpeechService:
                 latency_ms=0,
             )
         if not self.api_key:
-            raise TTSError("SILICONFLOW_API_KEY 未配置")
+            raise TTSError("朗读服务尚未配置")
         
         model_config = TTS_MODELS.get(model)
         if not model_config:
@@ -345,8 +359,14 @@ class SpeechService:
         Raises:
             ASRError: ASR 识别失败
         """
+        from app.services.domestic_speech import transcribe_glm
+
+        glm_text = await transcribe_glm(audio_data, filename)
+        if glm_text:
+            return ASRResult(text=glm_text, model="glm-asr-2512", language=language or "zh")
+
         if not self.api_key:
-            raise ASRError("SILICONFLOW_API_KEY 未配置")
+            raise ASRError("语音识别服务尚未开通")
         
         model_config = ASR_MODELS.get(model)
         if not model_config:

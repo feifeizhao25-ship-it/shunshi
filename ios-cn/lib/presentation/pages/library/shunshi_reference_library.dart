@@ -12,7 +12,7 @@ const String kShunshiLibraryAsset = 'assets/library/reference_entries_v1.json';
 
 final LibraryStrings kShunshiLibraryStrings = libraryStringsZh(
   title: '官方资料库',
-  intro: '药食同源、运动、睡眠、节气、消费避坑……每一条都对照官方文件整理，写明出处、文号和读取日期，点进去可以看原文。',
+  intro: '二十四节气、九种体质、药食同源、穴位保健、睡眠情志与日常食养……每一条都对照官方文件整理，写明出处、文号和读取日期。未审核条目默认不展示。',
   footer: '这里是科普整理，不是诊断或治疗建议；身体不舒服请及时就医。未经审核的条目不会出现，也不会被 AI 当作依据。',
 );
 

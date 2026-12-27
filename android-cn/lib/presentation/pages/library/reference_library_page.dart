@@ -9,6 +9,10 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData, rootBundle;
 
+import '../../../data/services/speech_text.dart';
+import '../../../data/services/tts_player_service.dart';
+import '../chat/voice_chrome.dart';
+import 'library_asset_io.dart' if (dart.library.html) 'library_asset_web.dart';
 import 'library_live.dart';
 
 const bool kShowPendingLibrary = bool.fromEnvironment('SHOW_PENDING_LIBRARY');
@@ -139,6 +143,7 @@ class LibraryEntry {
     required this.effectiveDate,
     required this.retrievedAt,
     required this.reviewStatus,
+    this.cover = '',
     this.display,
     this.visitBadge,
   });
@@ -159,6 +164,7 @@ class LibraryEntry {
         effectiveDate: (j['effective_date'] ?? '') as String,
         retrievedAt: (j['retrieved_at'] ?? '') as String,
         reviewStatus: (j['review_status'] ?? '') as String,
+        cover: (j['cover'] ?? '') as String,
         display: j['display'] is Map ? LiveDisplay.fromJson(Map<String, dynamic>.from(j['display'] as Map)) : null,
         visitBadge: j['badge'] as String?,
       );
@@ -178,6 +184,9 @@ class LibraryEntry {
   final String effectiveDate;
   final String retrievedAt;
   final String reviewStatus;
+  final String cover;
+
+  String get spokenText => speakablePlainText([title, summary, ...points, plainTip, caution].where((s) => s.trim().isNotEmpty).join('。'));
 
   /// 后端给的展示结论（连不上后端、读的是离线资料时为空）。
   final LiveDisplay? display;
@@ -204,6 +213,13 @@ List<LibraryEntry> visibleLibraryEntries(
         if (e.reviewStatus == approvedLabel || (showPending && e.reviewStatus == pendingLabel)) e,
     ];
 
+Future<String> _readLibraryAsset(String path) async {
+  // 单测环境里较大的资料 JSON 可能让 rootBundle 挂起；本地文件存在时直接读盘。
+  final local = await readLibraryAssetFile(path);
+  if (local != null) return local;
+  return rootBundle.loadString(path);
+}
+
 /// 读取并按审核门禁过滤。[loader] 优先（测试用），否则读 [assetPath]。
 Future<List<LibraryEntry>> loadVisibleLibrary({
   required LibraryStrings strings,
@@ -211,7 +227,7 @@ Future<List<LibraryEntry>> loadVisibleLibrary({
   Future<String> Function()? loader,
   bool showPending = kShowPendingLibrary,
 }) async {
-  final text = loader != null ? await loader() : await rootBundle.loadString(assetPath!);
+  final text = loader != null ? await loader() : await _readLibraryAsset(assetPath!);
   return visibleLibraryEntries(parseLibrary(text), showPending: showPending, pendingLabel: strings.pendingLabel, approvedLabel: strings.approvedLabel);
 }
 
@@ -590,6 +606,14 @@ class _ReferenceLibraryPageState extends State<ReferenceLibraryPage> {
         child: Padding(
           padding: const EdgeInsets.all(14),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            if (e.cover.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset(e.cover, height: 96, width: double.infinity, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+                ),
+              ),
             _badges(s, e),
             if ((e.display?.banner ?? '').isNotEmpty) LiveBanner(text: e.display!.banner!, repealed: e.display!.state == 'repealed'),
             const SizedBox(height: 10),
@@ -606,12 +630,51 @@ class _ReferenceLibraryPageState extends State<ReferenceLibraryPage> {
   }
 }
 
-class LibraryEntryPage extends StatelessWidget {
-  const LibraryEntryPage({super.key, required this.entry, required this.strings, this.openUrl, this.fontFamily});
+class LibraryEntryPage extends StatefulWidget {
+  const LibraryEntryPage({super.key, required this.entry, required this.strings, this.openUrl, this.fontFamily, this.playback});
   final String? fontFamily;
   final LibraryEntry entry;
   final LibraryStrings strings;
   final Future<void> Function(String url)? openUrl;
+  final SpeechPlayback? playback;
+
+  @override
+  State<LibraryEntryPage> createState() => _LibraryEntryPageState();
+}
+
+class _LibraryEntryPageState extends State<LibraryEntryPage> {
+  SpeechPlayback? _owned;
+  SpeechPlayback get _playback => widget.playback ?? (_owned ??= TtsPlayerService());
+
+  @override
+  void initState() {
+    super.initState();
+    _playback.addListener(_onSpeak);
+  }
+
+  @override
+  void dispose() {
+    _playback.removeListener(_onSpeak);
+    _owned?.stop();
+    super.dispose();
+  }
+
+  void _onSpeak() {
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _toggleSpeak() async {
+    await SpeechToggle(_playback).toggle('library-${widget.entry.id}', widget.entry.spokenText);
+    if (!mounted) return;
+    if (_playback.errorMsg.isNotEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_playback.errorMsg)));
+    }
+  }
+
+  LibraryEntry get entry => widget.entry;
+  LibraryStrings get strings => widget.strings;
+  Future<void> Function(String url)? get openUrl => widget.openUrl;
+  String? get fontFamily => widget.fontFamily;
 
   Future<void> _open(BuildContext context, String url) async {
     if (openUrl != null) return openUrl!(url);
@@ -676,7 +739,24 @@ class LibraryEntryPage extends StatelessWidget {
             ]),
             if ((e.display?.banner ?? '').isNotEmpty) LiveBanner(text: e.display!.banner!, repealed: e.display!.state == 'repealed'),
             const SizedBox(height: 12),
-            Text(e.title, style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800, height: 1.3)),
+            if (e.cover.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: Image.asset(e.cover, height: 160, width: double.infinity, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox.shrink()),
+                ),
+              ),
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(child: Text(e.title, style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800, height: 1.3))),
+              ReplySpeaker(
+                chrome: VoiceChrome.handset,
+                speaking: _playback.isSpeaking && _playback.activeKey == 'library-${e.id}',
+                onPressed: _toggleSpeak,
+                readTip: '朗读本条',
+                stopTip: '停止朗读',
+              ),
+            ]),
             const SizedBox(height: 10),
             Text(e.summary, style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant, height: 1.6)),
             if (s.live != null && (e.display?.changeNote ?? '').isNotEmpty)
