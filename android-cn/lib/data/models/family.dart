@@ -308,13 +308,9 @@ class FamilyNotifier extends StateNotifier<FamilyState> {
     state = state.copyWith(invite: invite);
   }
   
-  /// 使用邀请码加入家庭
+  /// 使用邀请码加入家庭。没有服务端确认时不改本地状态。
   void joinFamily(String code) {
-    // TODO: 调用 API 验证并加入家庭
-    state = state.copyWith(
-      familyId: 'joined',
-      familyName: '已加入的家庭',
-    );
+    if (code.trim().isEmpty) return;
   }
   
   /// 离开家庭

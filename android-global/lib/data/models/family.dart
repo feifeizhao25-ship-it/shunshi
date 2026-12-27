@@ -319,13 +319,8 @@ class FamilyNotifier extends StateNotifier<FamilyState> {
       if (res.data?["success"] == true) {
         final d = res.data["data"];
         state = state.copyWith(familyId: d["family_id"], familyName: d["family_name"]);
-        return;
       }
     } catch (_) {}
-    state = state.copyWith(
-      familyId: 'joined',
-      familyName: 'Joined Family',
-    );
   }
   
   /// 离开家庭
