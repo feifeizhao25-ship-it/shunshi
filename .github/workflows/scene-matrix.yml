@@ -1,0 +1,28 @@
+name: 场景问法矩阵
+
+on:
+  schedule:
+    - cron: "0 16 * * *"
+  workflow_dispatch:
+
+jobs:
+  matrix:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install -r requirements.txt PyYAML==6.0.3
+      - name: 十二个场景三种问法
+        env:
+          DATABASE_URL: sqlite:///test.db
+          REDIS_URL: redis://localhost
+          JWT_SECRET: ci-only-secret-with-at-least-32-characters
+          SHUNSHI_JWT_SECRET: ci-only-secret-with-at-least-32-characters
+          APP_ENV: testing
+        run: python -m pytest tests/test_scene_matrix.py --tb=short
