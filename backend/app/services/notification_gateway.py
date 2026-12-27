@@ -31,7 +31,7 @@ logger = logging.getLogger(__name__)
 
 # ==================== 配置 ====================
 
-NOTIFICATION_MODE = os.getenv("NOTIFICATION_MODE", "production")
+NOTIFICATION_MODE = os.getenv("NOTIFICATION_MODE", "mock")
 
 # ==================== 数据模型 ====================
 

@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 
 # ==================== 配置 ====================
 
-FCM_MODE = os.getenv("FCM_MODE", "production")
+FCM_MODE = os.getenv("FCM_MODE", "mock")
 
 FCM_CREDENTIALS_PATH = os.getenv("FCM_CREDENTIALS_PATH", "")
 FCM_CREDENTIALS_JSON = os.getenv("FCM_CREDENTIALS_JSON", "")  # JSON 字符串

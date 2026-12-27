@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 
 # ==================== 配置 ====================
 
-APNS_MODE = os.getenv("APNS_MODE", "production")
+APNS_MODE = os.getenv("APNS_MODE", "mock")
 
 APNS_KEY_ID = os.getenv("APNS_KEY_ID", "")
 APNS_TEAM_ID = os.getenv("APNS_TEAM_ID", "")
