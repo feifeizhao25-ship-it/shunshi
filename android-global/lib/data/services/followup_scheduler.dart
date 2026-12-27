@@ -345,12 +345,7 @@ class FollowUpReminderService {
   }
   
   Future<void> _sendReminder(String taskId, String userId, String title) async {
-    // 调用推送服务
-    try {
-      final dio = Dio();
-      await dio.post('${AppConfig.apiBaseUrl}/api/v1/notifications/send', data: {
-        'user_id': userId, 'title': title, 'task_id': taskId,
-      });
-    } catch (_) {}
+    // Push stays empty. Do not send, and do not log the title.
+    if (taskId.isEmpty && userId.isEmpty && title.isEmpty) return;
   }
 }
