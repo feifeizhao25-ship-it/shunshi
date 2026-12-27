@@ -1,7 +1,7 @@
-"""2026-11-10 decision: yearly plans only, 3 family seats including the buyer.
+"""2026-12-27 owner pricing: monthly and yearly plans, 3 family seats including the buyer.
 
-User-facing app copy and the family API message must not offer a monthly plan,
-a 4-seat household, or an unlimited family.
+User-facing app copy and the family API message may offer monthly billing,
+but must not offer a 4-seat household or an unlimited family.
 """
 from pathlib import Path
 
@@ -14,12 +14,6 @@ SURFACES = [
     ROOT / "backend/app/router/family.py",
 ]
 STALE = (
-    "月付",
-    "月度会员",
-    "月度卡",
-    "¥28",
-    "period: 'month'",
-    "periodName: 'month'",
     "4 seats",
     "(4人",
     "4 members maximum",
@@ -49,6 +43,16 @@ def test_no_stale_monthly_or_four_seat_copy():
                 if token in line:
                     hits.append(f"{path.relative_to(ROOT)}:{n}: {token}: {stripped[:160]}")
     assert hits == [], "\n".join(hits)
+
+
+def test_cn_membership_pages_offer_monthly_and_yearly():
+    android = (ROOT / "android-cn/lib/presentation/pages/subscription/subscription_page_v2.dart").read_text(encoding="utf-8")
+    ios = (ROOT / "ios-cn/lib/presentation/pages/subscription/subscription_page_v2.dart").read_text(encoding="utf-8")
+    for text, rel in ((android, "android-cn"), (ios, "ios-cn")):
+        assert "按月付" in text, rel
+        assert "按年付" in text, rel
+        assert "¥28" in text, rel
+        assert "¥1280" in text, rel
 
 
 def test_family_cap_message_comes_from_the_registry():
