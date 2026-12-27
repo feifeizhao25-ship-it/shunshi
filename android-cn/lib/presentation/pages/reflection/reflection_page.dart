@@ -4,8 +4,11 @@
 // 用户操作≤10秒：选情绪 → 可选写一句话 → 记录
 // 情绪：😊😌😢😰 | GentleButton | 跳过今天
 
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/theme/shunshi_colors.dart';
 import '../../../core/theme/shunshi_spacing.dart';
 import '../../../core/theme/shunshi_text_styles.dart';
@@ -79,14 +82,18 @@ class _ReflectionPageState extends State<ReflectionPage> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     if (_selectedMood == null) return;
-
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('reflection_latest', jsonEncode({
+      'mood': _selectedMood!.name,
+      'note': _notesController.text,
+      'question': _todayQuestion,
+    }));
+    if (!mounted) return;
     setState(() {
       _submitted = true;
     });
-
-    // TODO: 调用provider保存数据
 
     // 2秒后重置
     Future.delayed(const Duration(milliseconds: 2000), () {
