@@ -14,24 +14,32 @@ CJK = re.compile(r"[\u4e00-\u9fff]")
 GLOBAL = {"X-App-Market": "global", "Accept-Language": "en-US"}
 
 
-def test_global_practices_are_english_and_match_what_the_clients_parse():
+def test_practices_without_sources_stay_offline():
     body = client.get("/api/v1/skills/practices", headers=GLOBAL).json()
     assert body["locale"] == "en"
-    assert body["count"] == len(body["skills"]) >= 5
-    for item in body["skills"]:
+    assert body["skills"] == []
+    assert body["count"] == 0
+    assert skill_registry.released("cn") == []
+
+
+def test_a_sourced_practice_is_listed_and_keeps_its_language():
+    skill = skill_registry.get("generate_daily_plan_sleep")
+    old_sources, old_method = list(skill.sources), skill.method
+    skill.sources = ["公开页"]
+    skill.method = "摘录"
+    try:
+        body = client.get("/api/v1/skills/practices", headers=GLOBAL).json()
+        assert body["count"] == len(body["skills"]) == 1
+        item = body["skills"][0]
+        assert item["id"] == "sleep_optimization"
         assert set(item) >= {"id", "skill_id", "name", "description", "category", "is_premium"}
-        assert not CJK.search(item["name"] + item["description"]), item
-        assert skill_registry.get(item["skill_id"]) is not None
-    # 客户端按这几个 id 配图标
-    ids = {i["id"] for i in body["skills"]}
-    assert {"sleep_optimization", "focus_improvement", "stress_relief",
-            "nutrition_guidance", "mental_reset"} <= ids
-
-
-def test_domestic_practices_keep_the_chinese_registry_names():
-    body = client.get("/api/v1/skills/practices", headers={"X-App-Market": "cn"}).json()
-    assert body["locale"] == "zh"
-    assert all(CJK.search(i["name"]) for i in body["skills"])
+        assert not CJK.search(item["name"] + item["description"])
+        home = client.get("/api/v1/skills/practices", headers={"X-App-Market": "cn"}).json()
+        assert home["locale"] == "zh"
+        assert CJK.search(home["skills"][0]["name"])
+    finally:
+        skill.sources = old_sources
+        skill.method = old_method
 
 
 def test_the_internal_catalogue_keeps_its_shape_for_the_domestic_apps_and_admin():
