@@ -8,6 +8,7 @@ import '../../../data/network/api_client.dart';
 import '../../widgets/state_view.dart';
 import '../../../design_system/app_colors.dart';
 import '../../../data/network/session.dart';
+import '../../widgets/illustrated_widgets.dart';
 
 class FavoritesPage extends StatefulWidget {
   const FavoritesPage({super.key});
@@ -94,7 +95,14 @@ class _FavoritesPageState extends State<FavoritesPage> {
         title: Text('我的收藏 (${_items.length})',
           style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 18, fontWeight: FontWeight.w600)),
       ),
-      body: StateView<List<dynamic>>(
+      body: !_loading && _error == null && _items.isEmpty
+          ? const Center(
+              child: IllustratedEmptyState(
+                title: '还没有收藏内容',
+                message: '看到喜欢的食疗、茶饮或节气内容时，点收藏就会出现在这里。',
+              ),
+            )
+          : StateView<List<dynamic>>(
         loading: _loading,
         error: _error,
         data: _items.isEmpty && !_loading ? null : _items,

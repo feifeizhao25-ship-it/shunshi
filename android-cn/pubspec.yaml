@@ -101,6 +101,10 @@ flutter:
     - assets/audio/
     - assets/images/
     - assets/images/wellness/
+    - assets/images/wellness/shunshi_hero_banner.jpg
+    - assets/images/wellness/shunshi_empty_state.jpg
+    - assets/images/wellness/shunshi_library_cover.jpg
+    - assets/images/wellness/shunshi_diet_card.jpg
     - assets/icons/
     - assets/images/acupoints/
     - assets/images/foods/

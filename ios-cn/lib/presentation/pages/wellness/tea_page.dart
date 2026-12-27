@@ -3,6 +3,7 @@ import '../../../core/router/safe_pop.dart';
 import 'package:flutter/material.dart';
 import '../../../data/network/api_client.dart';
 import '../../widgets/skeleton_loading.dart';
+import '../../widgets/illustrated_widgets.dart';
 /// 茶饮推荐页面
 class TeaPage extends StatefulWidget {
   const TeaPage({super.key});
@@ -88,6 +89,11 @@ class _TeaPageState extends State<TeaPage> {
       ),
       body: Column(
         children: [
+          SizedBox(
+            height: 148,
+            width: double.infinity,
+            child: Image.asset(ShunshiArt.dietCard, fit: BoxFit.cover),
+          ),
           Container(
             padding: const EdgeInsets.all(16),
             color: Colors.green[50],
@@ -152,7 +158,10 @@ class _TeaPageState extends State<TeaPage> {
     final filtered = _filteredTeas;
     if (filtered.isEmpty) {
       return const Center(
-          child: Text('暂无内容', style: TextStyle(color: Colors.grey)));
+          child: IllustratedEmptyState(
+            title: '暂无茶饮内容',
+            message: '换一个时段或季节看看，内容会随时令更新。',
+          ));
     }
     return RefreshIndicator(
       onRefresh: _loadData,

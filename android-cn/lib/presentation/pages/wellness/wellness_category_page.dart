@@ -219,7 +219,10 @@ class _WellnessCategoryPageState extends State<WellnessCategoryPage> {
           Expanded(child: _isLoading
               ? const Center(child: CircularProgressIndicator(color: ShunShiColors.primary))
               : _items.isEmpty
-                  ? const Center(child: Text('暂无内容', style: TextStyle(color: Colors.grey)))
+                  ? const Center(child: IllustratedEmptyState(
+                      title: '这个分类下还没有内容',
+                      message: '换一个分类看看，或稍后再来。',
+                    ))
                   : RefreshIndicator(
                       onRefresh: _loadData,
                       child: ListView.builder(

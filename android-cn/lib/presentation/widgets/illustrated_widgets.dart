@@ -4,6 +4,14 @@ library;
 import 'package:flutter/material.dart';
 import '../../design_system/theme.dart';
 
+/// 国内版定制国风配图。网页端同步放在 web/images/。
+class ShunshiArt {
+  static const heroBanner = 'assets/images/wellness/shunshi_hero_banner.jpg';
+  static const emptyState = 'assets/images/wellness/shunshi_empty_state.jpg';
+  static const libraryCover = 'assets/images/wellness/shunshi_library_cover.jpg';
+  static const dietCard = 'assets/images/wellness/shunshi_diet_card.jpg';
+}
+
 class CategoryCover extends StatelessWidget {
   final String asset;
   final IconData icon;
@@ -178,7 +186,7 @@ class IllustratedEmptyState extends StatelessWidget {
     super.key,
     required this.title,
     required this.message,
-    this.asset = 'assets/images/wellness/empty_basket.webp',
+    this.asset = ShunshiArt.emptyState,
     this.action,
   });
 
@@ -190,11 +198,15 @@ class IllustratedEmptyState extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(20),
-            child: Image.asset(asset, width: 240, height: 180, fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const SizedBox(width: 240, height: 180)),
-          ),
+          LayoutBuilder(builder: (context, constraints) {
+            final width = constraints.maxWidth.isFinite ? constraints.maxWidth.clamp(220.0, 420.0) : 280.0;
+            final height = width * 0.68;
+            return ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: Image.asset(asset, width: width, height: height, fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => SizedBox(width: width, height: height)),
+            );
+          }),
           const SizedBox(height: 16),
           Text(title, textAlign: TextAlign.center, style: TextStyle(
             fontSize: 18, height: 1.4, fontWeight: FontWeight.w600,
@@ -318,11 +330,95 @@ String libraryCategoryLabel(String? c) {
 String libraryCategoryCover(String? c) {
   switch (c) {
     case 'sleep': return 'assets/images/wellness/cover_sleep.webp';
-    case 'nutrition': return 'assets/images/wellness/cover_tea.webp';
+    case 'nutrition': return ShunshiArt.dietCard;
     case 'movement': return 'assets/images/wellness/cover_exercise.webp';
     case 'mindfulness': return 'assets/images/wellness/cat_sl_meditation.webp';
-    case 'seasonal': return 'assets/images/wellness/cover_food_therapy.webp';
-    default: return 'assets/images/wellness/cover_constitution.webp';
+    case 'seasonal': return ShunshiArt.heroBanner;
+    default: return ShunshiArt.libraryCover;
+  }
+}
+
+/// 首页节气主视觉：国风横幅 + 高对比文字卡片，宽屏自适应高度。
+class HomeHeroBanner extends StatelessWidget {
+  final String heading;
+  final String principle;
+  const HomeHeroBanner({super.key, required this.heading, required this.principle});
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final bg = isDark ? ShunShiColors.darkBackground : ShunShiColors.background;
+    return LayoutBuilder(builder: (context, constraints) {
+      final height = (constraints.maxWidth * 0.56).clamp(220.0, 340.0);
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: SizedBox(
+          height: height,
+          width: double.infinity,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              const DecoratedBox(decoration: BoxDecoration(color: ShunShiColors.primaryContainer)),
+              Image.asset(
+                ShunshiArt.heroBanner,
+                fit: BoxFit.cover,
+                alignment: Alignment.center,
+                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+              ),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0x14000000), Color(0x00000000), Color(0x99000000)],
+                    stops: [0.0, 0.42, 1.0],
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 16,
+                right: 16,
+                bottom: 16,
+                child: Container(
+                  padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: bg.withValues(alpha: 0.94),
+                    borderRadius: BorderRadius.circular(14),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.10),
+                        blurRadius: 18,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        heading,
+                        style: ShunShiTypography.caption.copyWith(
+                          color: ShunShiColors.secondary,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        principle,
+                        style: ShunShiTypography.serifTitle.copyWith(
+                          fontSize: 18,
+                          color: isDark ? ShunShiColors.darkTextPrimary : ShunShiColors.primary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    });
   }
 }
 
@@ -350,7 +446,7 @@ class PageHeroBanner extends StatelessWidget {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter, end: Alignment.bottomCenter,
-                colors: [Color(0x00000000), Color(0xB3000000)], stops: [0.3, 1.0]),
+                colors: [Color(0x33000000), Color(0xCC000000)], stops: [0.18, 1.0]),
             ),
           )),
           Padding(

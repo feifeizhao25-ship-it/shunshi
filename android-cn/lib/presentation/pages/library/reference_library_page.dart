@@ -14,6 +14,7 @@ import '../../../data/services/tts_player_service.dart';
 import '../chat/voice_chrome.dart';
 import 'library_asset_io.dart' if (dart.library.html) 'library_asset_web.dart';
 import 'library_live.dart';
+import '../../widgets/illustrated_widgets.dart';
 
 const bool kShowPendingLibrary = bool.fromEnvironment('SHOW_PENDING_LIBRARY');
 
@@ -449,6 +450,13 @@ class _ReferenceLibraryPageState extends State<ReferenceLibraryPage> {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
       children: [
         Text(s.intro, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant, height: 1.5)),
+        const SizedBox(height: 12),
+        PageHeroBanner(
+          asset: ShunshiArt.libraryCover,
+          title: s.title,
+          subtitle: '对照出处慢慢读，未审核条目不会展示',
+          height: 148,
+        ),
         if (widget.showPending)
           Container(
             key: const Key('library-preview-banner'),
@@ -490,7 +498,11 @@ class _ReferenceLibraryPageState extends State<ReferenceLibraryPage> {
             padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5), borderRadius: BorderRadius.circular(16)),
             child: Column(children: [
-              Icon(Icons.fact_check_outlined, size: 40, color: theme.colorScheme.primary),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: Image.asset(ShunshiArt.emptyState, height: 140, width: double.infinity, fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) => const SizedBox(height: 140)),
+              ),
               const SizedBox(height: 12),
               Text(s.emptyReviewTitle, style: theme.textTheme.titleMedium),
               const SizedBox(height: 8),
@@ -562,7 +574,11 @@ class _ReferenceLibraryPageState extends State<ReferenceLibraryPage> {
               key: const Key('library-empty-search'),
               padding: const EdgeInsets.all(24),
               child: Column(children: [
-                Icon(Icons.search_off, size: 36, color: theme.colorScheme.outline),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: Image.asset(ShunshiArt.emptyState, height: 132, width: double.infinity, fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => const SizedBox(height: 132)),
+                ),
                 const SizedBox(height: 8),
                 Text(s.emptySearchTitle, style: theme.textTheme.titleSmall),
                 const SizedBox(height: 4),

@@ -141,7 +141,7 @@ class _DietRecommendPageState extends State<DietRecommendPage> {
         const Padding(
           padding: EdgeInsets.fromLTRB(20, 4, 20, 12),
           child: PageHeroBanner(
-            asset: 'assets/images/wellness/cover_food_therapy.webp',
+            asset: ShunshiArt.dietCard,
             title: '时令饮食灵感',
             subtitle: '食疗、茶饮、食谱，按分类慢慢看',
             height: 120,
@@ -183,7 +183,7 @@ class _DietRecommendPageState extends State<DietRecommendPage> {
                           child: IllustratedEmptyState(
                             title: '暂无推荐内容',
                             message: '换一个分类看看，或稍后再来。内容会随节气持续更新。',
-                            asset: 'assets/images/wellness/ss_empty_diet.webp',
+                            asset: ShunshiArt.emptyState,
                           ),
                         )
                       : RefreshIndicator(
