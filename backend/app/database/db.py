@@ -1798,7 +1798,10 @@ def init_db():
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """, row)
             
-            conn.executescript(SEED_USER_SQL)
+            # 演示账号 user-001 默认不种。只有主人把 SEED_DEMO_ACCOUNTS 设成 1 才写入。
+            import os
+            if os.environ.get("SEED_DEMO_ACCOUNTS", "").strip() == "1":
+                conn.executescript(SEED_USER_SQL)
             
             conn.commit()
             # 统计各类型数量
@@ -1806,7 +1809,8 @@ def init_db():
             type_counts = ", ".join(f"{t[0]}:{t[1]}" for t in types)
             locales = conn.execute("SELECT locale, COUNT(*) FROM contents GROUP BY locale").fetchall()
             locale_counts = ", ".join(f"{l[0]}:{l[1]}" for l in locales)
-            print(f"[DB] 种子数据已插入: {len(SEED_CONTENTS)}条中文 + {len(SEED_CONTENTS_EN)}条英文 + {len(SEED_SOLAR_TERMS)}条节气 + 1个用户")
+            demo = "，未写入演示账号" if os.environ.get("SEED_DEMO_ACCOUNTS", "").strip() != "1" else " + 1个演示账号"
+            print(f"[DB] 种子数据已插入: {len(SEED_CONTENTS)}条中文 + {len(SEED_CONTENTS_EN)}条英文 + {len(SEED_SOLAR_TERMS)}条节气{demo}")
             print(f"[DB] 类型分布: {type_counts}")
             print(f"[DB] 语言分布: {locale_counts}")
         else:

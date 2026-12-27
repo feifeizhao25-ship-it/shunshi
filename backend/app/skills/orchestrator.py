@@ -244,12 +244,9 @@ class SkillOrchestrator:
                 selected = self._registry.get(skill_id)
                 if selected is None:
                     raise ValueError("指定的能力不存在")
-                if selected.is_premium and not allow_premium:
-                    raise PermissionError("此能力需要有效会员权益")
                 matched_skills.append(selected)
         else:
-            matched_skills = [skill for skill in self._match_skills(intent_pairs, user_context)
-                              if allow_premium or not skill.is_premium]
+            matched_skills = list(self._match_skills(intent_pairs, user_context))
         logger.info(f"[Orchestrator] 匹配 Skill: {[s.skill_id for s in matched_skills]}")
 
         if not matched_skills:
