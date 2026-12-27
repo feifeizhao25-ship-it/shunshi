@@ -1,0 +1,14 @@
+// Only adjust pluginManagement for included Flutter Gradle builds.
+// Do not inject allprojects/buildscript repositories: Flutter prefers settings
+// repositories, and project-level Google/Maven Central declarations then fail.
+beforeSettings { settings ->
+    settings.pluginManagement.repositories {
+        google()
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven { url 'https://maven.aliyun.com/repository/central' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}

@@ -53,9 +53,12 @@ class ApiClient {
         // ngrok 免费版跳过浏览器警告
         options.headers['ngrok-skip-browser-warning'] = 'true';
         options.headers.addAll(domesticRequestHeaders());
-        // 自动添加 Token
-        final token = StorageManager.user.getToken();
-        if (token != null) {
+        // 自动添加 Token。存储未就绪时不要让整次请求失败。
+        String? token;
+        try {
+          token = StorageManager.user.getToken();
+        } catch (_) {}
+        if (token != null && token.trim().isNotEmpty) {
           options.headers['Authorization'] = 'Bearer $token';
         }
         return handler.next(options);

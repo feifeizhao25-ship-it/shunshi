@@ -57,7 +57,7 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
       });
     }
     try {
-      final local = await loadLocalSettingsAccount();
+      final local = await loadLocalSettingsAccount(membershipPending: true);
       if (mounted) {
         setState(() {
           _account = local;
@@ -65,14 +65,10 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
         });
       }
     } catch (_) {}
-    if (widget.loadPersonalization != null) {
-      try {
-        final on = await widget.loadPersonalization!();
-        if (mounted) setState(() => _personalization = on);
-      } catch (_) {}
-    }
+    final accountFuture = (widget.loadAccount ?? loadSettingsAccount)();
+    final personalizationFuture = widget.loadPersonalization?.call();
     try {
-      final account = await (widget.loadAccount ?? loadSettingsAccount)();
+      final account = await accountFuture;
       if (mounted) {
         setState(() {
           _account = account;
@@ -88,6 +84,12 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
             _loggedIn = local.name != '未登录';
           });
         }
+      } catch (_) {}
+    }
+    if (personalizationFuture != null) {
+      try {
+        final on = await personalizationFuture;
+        if (mounted) setState(() => _personalization = on);
       } catch (_) {}
     }
   }

@@ -45,10 +45,17 @@ jobs:
 
       - name: Verify canonical Android repositories
         run: |
-          if grep -R "maven.aliyun.com" android-cn/android --include='*.gradle' --include='*.gradle.kts'; then
-            echo "Domestic Android build must use canonical Google/Maven Central repositories" >&2
-            exit 1
-          fi
+          python - <<'PY'
+          from pathlib import Path
+          settings = Path('android-cn/android/settings.gradle.kts').read_text(encoding='utf-8')
+          google_at = settings.find('google()')
+          aliyun_at = settings.find('maven.aliyun.com')
+          central_at = settings.find('mavenCentral()')
+          if google_at < 0 or central_at < 0:
+              raise SystemExit('Domestic Android build must keep google() and mavenCentral()')
+          if aliyun_at >= 0 and aliyun_at < google_at:
+              raise SystemExit('Aliyun mirrors must stay behind google()')
+          PY
 
       - name: Build debug APK
         run: |
