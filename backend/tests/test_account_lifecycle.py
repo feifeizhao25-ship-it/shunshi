@@ -184,6 +184,7 @@ def app(db, monkeypatch, tmp_path):
     """
     from fastapi import FastAPI
 
+    monkeypatch.setenv("SMS_DEBUG_ECHO", "1")
     # 清空 auth 模块的全局状态
     monkeypatch.setattr("app.router.auth._token_blacklock", {})
     monkeypatch.setattr("app.router.auth._active_tokens", {})

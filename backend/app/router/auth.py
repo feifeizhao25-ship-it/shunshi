@@ -1282,13 +1282,13 @@ async def send_sms_code(request: SmsSendRequest):
     - 同一手机号60秒冷却
     - 同一手机号每天最多5次
     """
+    if os.getenv("SMS_DEBUG_ECHO") != "1":
+        raise HTTPException(status_code=503, detail="短信服务暂未开通")
     code = _send_sms_code(request.phone)
-    
     return {
         "success": True,
         "message": "验证码已发送",
-        # 开发环境返回验证码，生产环境应移除
-        "_debug_code": code if settings.APP_ENV != "production" else None,
+        "_debug_code": code,
     }
 
 @router.post("/sms/verify", response_model=dict, summary="验证短信验证码", description="验证手机收到的短信验证码是否正确")

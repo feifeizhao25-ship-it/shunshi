@@ -355,8 +355,9 @@ def _create_test_app(db_conn):
 
 
 @pytest_asyncio.fixture(loop_scope="function")
-async def client(mock_db, tmp_path):
+async def client(mock_db, tmp_path, monkeypatch):
     """创建异步测试客户端"""
+    monkeypatch.setenv("SMS_DEBUG_ECHO", "1")
     # 清理 thread-local 缓存的连接, 强制使用 mock 的 _get_connection
     from app.database import db as db_mod
     if hasattr(db_mod._local, "connection"):
