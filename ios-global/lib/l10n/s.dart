@@ -46,7 +46,7 @@ class S {
   static const String typeTea = 'Tea';
   static const String typeExercise = 'Exercise';
   static const String typeRecipe = 'Recipe';
-  static const String typeMeridian = 'Meridian';
+  static const String typeMeridian = 'daily rhythm';
   static const String typeAcupoint = 'Acupoint';
 
   static const String solarReminder = 'Solar Reminders';

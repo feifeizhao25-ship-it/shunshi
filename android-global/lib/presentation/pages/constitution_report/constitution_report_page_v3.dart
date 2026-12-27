@@ -144,7 +144,7 @@ class _ConstitutionReportPageV3State extends State<ConstitutionReportPageV3> {
                   const SizedBox(height: 12),
                   _buildPlanCard(Icons.restaurant, 'recommended Recipes', _advice?['advice']?['diet'] ?? 'Qi & Blood Tonifying Recipes', 'View'),
                   const SizedBox(height: 10),
-                  _buildPlanCard(Icons.spa, 'recommended Meridian', '$name Meridian Wellness', 'View'),
+                  _buildPlanCard(Icons.spa, 'recommended daily rhythm', '$name daily rhythm Wellness', 'View'),
                   const SizedBox(height: 10),
                   _buildPlanCard(Icons.self_improvement, 'recommended Qigong', 'Baduanjin · ConditioningSpleenStomach', 'View'),
                   const SizedBox(height: 20),

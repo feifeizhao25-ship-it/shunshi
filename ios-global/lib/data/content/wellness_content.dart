@@ -108,7 +108,7 @@ class WellnessContent {
       traits: ['High energy levels', 'Strong digestion', 'Good sleep quality', 'Natural resilience'],
       recommendations: [
         'Maintain variety in diet and movement',
-        'Practice regular digital detox',
+        'Practice regular screen breaks',
         'Enjoy seasonal transitions mindfully',
         'Challenge yourself with new activities',
       ],
@@ -198,7 +198,7 @@ class WellnessContent {
       emoji: '☕',
       ingredients: ['1 cup oat milk', '1 tsp turmeric', '1/2 tsp cinnamon', 'Pinch of black pepper', '1 tsp honey'],
       steps: ['Warm milk in a saucepan', 'Whisk in turmeric, cinnamon, and pepper', 'Heat gently for 3 minutes', 'Sweeten with honey and serve'],
-      benefits: 'Anti-inflammatory and warming, boosts immunity during cold months.',
+      benefits: 'Anti-inflammatory and warming, Helps on cold days during cold months.',
     ),
     Recipe(
       name: 'Mediterranean Quinoa Salad',
@@ -241,12 +241,12 @@ class WellnessContent {
       benefits: 'Balanced breakfast with healthy fats, protein, and fiber.',
     ),
     Recipe(
-      name: 'Herbal Detox Water',
+      name: 'Herbal Citrus Water',
       season: 'Summer',
       emoji: '🍋',
       ingredients: ['1 lemon sliced', 'Fresh mint leaves', '1 cucumber sliced', '1 liter filtered water', 'Ice cubes'],
       steps: ['Add all ingredients to a pitcher', 'Fill with filtered water', 'Refrigerate for 2 hours', 'Serve over ice'],
-      benefits: 'Hydrating, cleansing, and refreshing — supports natural detoxification.',
+      benefits: 'Hydrating, cleansing, and refreshing — supports natural a lighter afternoon.',
     ),
     Recipe(
       name: 'Warm Apple Cinnamon Porridge',
@@ -285,7 +285,7 @@ class WellnessContent {
       name: 'Ginger',
       emoji: '🫚',
       subtitle: 'Warm and energize your body',
-      benefits: ['Fights nausea', 'Boosts immunity', 'Reduces inflammation', 'Aids circulation'],
+      benefits: ['Fights nausea', 'Helps on cold days', 'Reduces inflammation', 'Aids circulation'],
       brewing: 'Simmer 1 tbsp sliced fresh ginger in 200ml water for 10 minutes. Add honey to taste.',
     ),
     HerbalTea(
@@ -298,8 +298,8 @@ class WellnessContent {
     HerbalTea(
       name: 'Echinacea',
       emoji: '🌺',
-      subtitle: 'Strengthen your immune defense',
-      benefits: ['Boosts immunity', 'Shortens colds', 'Anti-inflammatory', 'Rich in antioxidants'],
+      subtitle: 'Strengthen your everyday energy',
+      benefits: ['Helps on cold days', 'Shortens colds', 'Anti-inflammatory', 'Rich in antioxidants'],
       brewing: 'Steep 1–2 tsp dried echinacea in 200ml boiling water for 10–15 minutes.',
     ),
     HerbalTea(
@@ -380,7 +380,7 @@ class WellnessContent {
       location: 'In the web between the thumb and index finger',
       technique: 'Pinch firmly with the opposite thumb and index finger',
       duration: '2-3 minutes per hand',
-      benefits: ['Relieves headache and toothache', 'Reduces stress', 'Boosts immunity'],
+      benefits: ['Relieves headache and toothache', 'Reduces stress', 'Helps on cold days'],
       caution: 'Avoid during pregnancy — may stimulate contractions.',
     ),
     PressurePoint(

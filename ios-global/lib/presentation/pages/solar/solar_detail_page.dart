@@ -98,9 +98,9 @@ class _SolarDetailPageState extends State<SolarDetailPage> {
                   Row(children: [
                     _buildBadge('${solar['element'] ?? ''} element'),
                     const SizedBox(width: 8),
-                    _buildBadge('${solar['organ'] ?? ''} meridian'),
+                    _buildBadge('${solar['organ'] ?? ''} daily rhythm'),
                     const SizedBox(width: 8),
-                    _buildBadge('${shichen['name'] ?? ''} ${shichen['organ'] ?? ''} meridian'),
+                    _buildBadge('${shichen['name'] ?? ''} ${shichen['organ'] ?? ''} daily rhythm'),
                   ]),
                 ],
               ),
@@ -131,7 +131,7 @@ class _SolarDetailPageState extends State<SolarDetailPage> {
 
             // 时辰
             _buildInfoCard('Current period', Icons.access_time,
-              '${shichen['name'] ?? ''} (${shichen['organ'] ?? ''} meridian in charge)\n${shichen['advice'] ?? ''}'),
+              '${shichen['name'] ?? ''} (${shichen['organ'] ?? ''} daily rhythm in charge)\n${shichen['advice'] ?? ''}'),
             const SizedBox(height: 16),
 
             // 下一个节气

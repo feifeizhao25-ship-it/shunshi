@@ -48,7 +48,7 @@ class _MeridianDetailPageState extends State<MeridianDetailPage> {
     return Scaffold(backgroundColor: isDark ? ShunshiDarkColors.background : AppColors.background(context),
       appBar: AppBar(
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
-        title: Text(_data?['title'] ?? 'Meridian Details',
+        title: Text(_data?['title'] ?? 'daily rhythm Details',
           style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 18, fontWeight: FontWeight.w600)),
       ),
       body: StateView<Map<String, dynamic>>(

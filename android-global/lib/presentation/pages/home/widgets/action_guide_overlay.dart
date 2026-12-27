@@ -146,7 +146,7 @@ class ActionGuideOverlay extends StatelessWidget {
         if (h >= 14 && h < 18) {
           return _GuideData(
             icon: Icons.water_drop_outlined,
-            title: 'Shen (15-17) Bladder is active — drink more water to detoxify',
+            title: 'Shen (15-17) Bladder is active — drink more water to feel lighter',
             subtitle: AppLocalizations.of(context).t('home_log_water_intake'),
             color: const Color(0xFF29B6F6),
             stepNum: 2,

@@ -230,7 +230,7 @@ class FoodDetailPage extends StatelessWidget {
                   // ── 适宜人群 ──
                   _sectionTitle('Suitable For'),
                   const SizedBox(height: 8),
-                  _tagList(['Qi Deficient', 'Yang Deficient', 'Prone to colds', 'Low immunity', 'Fatigue and weakness']),
+                  _tagList(['Qi Deficient', 'Yang Deficient', 'Prone to colds', 'low energy', 'Fatigue and weakness']),
                   const SizedBox(height: 16),
 
                   // ── not suitable for 人群 ──

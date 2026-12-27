@@ -41,7 +41,7 @@ const List<_AcupointDiagramData> _kKeyAcupoints = [
     bodyIcon: Icons.back_hand,
     location: 'Between 1st and 2nd metacarpal bones, highest point of web',
     positioning: 'Press thumb and index finger together, the highest point in the web',
-    effect: 'Calms pain, unblocks meridians, clears heat',
+    effect: 'Calms pain, unblocks daily rhythm, clears heat',
     method: 'Press opposite Hegu with thumb, gradually increasing pressure',
     duration: '2-3min',
     frequency: '2-3 times per week',

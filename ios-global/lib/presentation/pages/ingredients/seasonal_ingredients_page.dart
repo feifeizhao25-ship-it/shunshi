@@ -23,7 +23,7 @@ class _SeasonalIngredientsPageState extends State<SeasonalIngredientsPage> {
   static const _filters = ['All Items', 'Vegetables', 'Fruits', 'Herbs'];
 
   static const _ingredients = [
-    _Ingredient('Asparagus', 'Vegetables', 'Rich in folate and chromium, supporting detoxification and blood sugar regulation.', ['Vata Cooling', 'Kapha Light']),
+    _Ingredient('Asparagus', 'Vegetables', 'Rich in folate and chromium, supporting a lighter afternoon and blood sugar regulation.', ['Vata Cooling', 'Kapha Light']),
     _Ingredient('Rhubarb', 'Fruits', 'High in fiber and antioxidants. Supports digestive health.', ['Pitta Cooling']),
     _Ingredient('Mint', 'Herbs', 'Soothing digestive aid with cooling properties.', ['Pitta Cooling', 'Kapha Light']),
     _Ingredient('Peas', 'Vegetables', 'Protein-rich spring staple supporting muscle recovery.', ['Vata Grounding', 'Kapha Light']),

@@ -85,7 +85,7 @@ class WellnessHomePage extends StatelessWidget {
                       _gridIcon(Icons.health_and_safety, 'Constitution care', () => context.push('/wellness/constitution')),
                       _gridIcon(Icons.restaurant_menu, 'Seasonal recipes', () => context.push('/wellness/food_therapy')),
                       _gridIcon(Icons.emoji_food_beverage, 'Wellness teas', () => context.push('/wellness/tea')),
-                      _gridIcon(Icons.architecture, 'Meridians & acupoints', () => context.push('/wellness/acupressure')),
+                      _gridIcon(Icons.architecture, 'Stretches', () => context.push('/wellness/acupressure')),
                       _gridIcon(Icons.self_improvement, 'Traditional practices', () => context.push('/wellness/exercise')),
                       _gridIcon(Icons.graphic_eq, 'Sleep audio', () => context.push('/wellness/sleep')),
                     ],
@@ -149,7 +149,7 @@ class WellnessHomePage extends StatelessWidget {
                       _editorCard(
                         tag: 'Practice',
                         readTime: '8 min read',
-                        title: 'Baduanjin: awaken the body\'s meridian energy',
+                        title: 'Baduanjin: a short morning sequence',
                         desc: 'A simple traditional practice — ten minutes a day to ease neck and shoulder stiffness from sitting.',
                         likes: '3,450',
                         gradient: [ShunShiColors.primaryContainer, AppColors.primaryLight(context)],

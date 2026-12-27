@@ -18,14 +18,14 @@ class TodayActionCard extends StatelessWidget {
 
   (String, IconData, Color, String, String) _getTodayFocus(int h) {
     if (h >= 5 && h < 9) return ('Nourish Yang in the morning — a glass of warm water awakens the body', Icons.wb_twilight, const Color(0xFF43A047), 'Start Today', '/daily-checkin');
-    if (h >= 9 && h < 12) return ('Chen (7-9) Stomach Meridian active — a light breakfast nourishes the Spleen-Stomach', Icons.restaurant_rounded, const Color(0xFFFF8A65), 'ViewWellnessRecipes', '/diet-recommend');
-    if (h >= 12 && h < 14) return ('Wu (11-13) Heart Meridian active — rest for 15 min to nourish the Heart', Icons.self_improvement, const Color(0xFFEC407A), 'Heart Meridian Acupressure Guide', '/meridian-detail');
-    if (h >= 14 && h < 18) return ('Shen (15-17) Bladder Meridian active — drink water to support detoxification', Icons.water_drop_rounded, const Color(0xFF29B6F6), 'Log Water', '/daily-checkin');
-    if (h >= 18 && h < 22) return ('Xu (19-21) Pericardium Meridian — a relaxing walk is ideal', Icons.directions_walk_rounded, const Color(0xFFAB47BC), 'Pericardium Meridian Acupressure', '/meridian-detail');
-    return ('Hai (21-23) Triple Burner Meridian — prepare for restful sleep', Icons.bedtime_rounded, const Color(0xFF5C6BC0), 'Pre-Sleep Log', '/daily-checkin');
+    if (h >= 9 && h < 12) return ('Morning — have a light breakfast', Icons.restaurant_rounded, const Color(0xFFFF8A65), 'Recipes', '/diet-recommend');
+    if (h >= 12 && h < 14) return ('Midday — rest for 15 minutes', Icons.self_improvement, const Color(0xFFEC407A), 'A short rest', '/meridian-detail');
+    if (h >= 14 && h < 18) return ('Afternoon — drink some water', Icons.water_drop_rounded, const Color(0xFF29B6F6), 'Log Water', '/daily-checkin');
+    if (h >= 18 && h < 22) return ('Evening — a relaxing walk is ideal', Icons.directions_walk_rounded, const Color(0xFFAB47BC), 'An evening walk', '/meridian-detail');
+    return ('Night — get ready for sleep', Icons.bedtime_rounded, const Color(0xFF5C6BC0), 'Pre-Sleep Log', '/daily-checkin');
   }
 
-  /// Map shichen to corresponding meridian ID
+  /// Map shichen to corresponding daily rhythm ID
   String? _getMeridianId(int h) {
     if (h >= 23 || h < 1) return 'meridian_gallbladder';
     if (h >= 1 && h < 3) return 'meridian_liver';
@@ -47,7 +47,7 @@ class TodayActionCard extends StatelessWidget {
     final h = DateTime.now().hour;
     var (title, icon, color, actionLabel, actionRoute) = _getTodayFocus(h);
 
-    // If route goes to meridian detail, add the correct meridian ID
+    // If route goes to daily rhythm detail, add the correct daily rhythm ID
     Map<String, dynamic>? routeExtra;
     if (actionRoute == '/meridian-detail') {
       final meridianId = _getMeridianId(h);

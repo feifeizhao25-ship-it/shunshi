@@ -97,7 +97,7 @@ class FoodDetailPage extends StatelessWidget {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Boosts qi, supports immunity, warms the middle',
+                          'Keeps meals simple and warm, warms the middle',
                           style: TextStyle(
                             fontSize: 15,
                             color: Colors.white70,
@@ -225,7 +225,7 @@ class FoodDetailPage extends StatelessWidget {
                   // ── 适宜人群 ──
                   _sectionTitle('Good for'),
                   const SizedBox(height: 8),
-                  _tagList(['Qi Deficiency', 'Yang Deficiency', 'Frequent colds', 'Low immunity', 'Fatigue']),
+                  _tagList(['Qi Deficiency', 'Yang Deficiency', 'Frequent colds', 'low energy', 'Fatigue']),
                   const SizedBox(height: 16),
 
                   // ── 不宜人群 ──

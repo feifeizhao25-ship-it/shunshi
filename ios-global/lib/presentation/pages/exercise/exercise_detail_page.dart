@@ -323,7 +323,7 @@ class _ExerciseDetailPageState extends State<ExerciseDetailPage>
                   _infoCard(
                     'Principle',
                     'The spleen and stomach are the foundation of postnatal health and the source of qi and blood. When one arm lifts, one side of the abdomen is stretched and the other compressed,'
-                    'massaging the spleen and stomach. The movement directly stimulates the areas along the Spleen and Stomach meridians.',
+                    'massaging the spleen and stomach. The movement directly stimulates the areas along the Spleen and Stomach daily rhythm.',
                     AppColors.primary(context),
                   ),
                   const SizedBox(height: 12),

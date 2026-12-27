@@ -47,7 +47,7 @@ class _MeridianDetailPageState extends State<MeridianDetailPage> {
       appBar: AppBar(
         backgroundColor: AppColors.background(context),
         leading: IconButton(icon: Icon(Icons.arrow_back), onPressed: () => context.pop()),
-        title: Text(_data?['title'] ?? 'Meridian details',
+        title: Text(_data?['title'] ?? 'daily rhythm details',
           style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 18, fontWeight: FontWeight.w600)),
       ),
       body: StateView<Map<String, dynamic>>(
@@ -91,7 +91,7 @@ class _MeridianDetailPageState extends State<MeridianDetailPage> {
                     const SizedBox(height: 20),
 
                     // Description
-                    Text('Meridian overview', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context))),
+                    Text('daily rhythm overview', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context))),
                     const SizedBox(height: 8),
                     Text(_data?['description'] ?? '', style: TextStyle(fontSize: 14, color: AppColors.textSecondary(context), height: 1.8)),
                     const SizedBox(height: 20),

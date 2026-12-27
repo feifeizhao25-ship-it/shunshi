@@ -100,9 +100,9 @@ class _SolarDetailPageState extends State<SolarDetailPage> {
                   Row(children: [
                     _buildBadge('${solar['element'] ?? ''} Element'),
                     const SizedBox(width: 8),
-                    _buildBadge('${solar['organ'] ?? ''} Meridian'),
+                    _buildBadge('${solar['organ'] ?? ''} daily rhythm'),
                     const SizedBox(width: 8),
-                    _buildBadge('${shichen['name'] ?? ''} ${shichen['organ'] ?? ''} Meridian'),
+                    _buildBadge('${shichen['name'] ?? ''} ${shichen['organ'] ?? ''} daily rhythm'),
                   ]),
                 ],
               ),
@@ -133,7 +133,7 @@ class _SolarDetailPageState extends State<SolarDetailPage> {
 
             // Shichen
             _buildInfoCard('Current Shichen', Icons.access_time,
-              '${shichen['name'] ?? ''} (${shichen['organ'] ?? ''} Meridian)\n${shichen['advice'] ?? ''}'),
+              '${shichen['name'] ?? ''} (${shichen['organ'] ?? ''} daily rhythm)\n${shichen['advice'] ?? ''}'),
             const SizedBox(height: 16),
 
             // 下一个Solar Term

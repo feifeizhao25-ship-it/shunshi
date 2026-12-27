@@ -36,7 +36,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
     _Category(Icons.health_and_safety, 'Constitution care', const Color(0xFFE8F5E9), 'constitution'),
     _Category(Icons.restaurant_menu, 'Seasonal recipes', const Color(0xFFFFF3E0), 'diet'),
     _Category(Icons.emoji_food_beverage, 'Wellness teas', const Color(0xFFE3F2FD), 'tea'),
-    _Category(Icons.architecture, 'Meridians & acupoints', const Color(0xFFFCE4EC), 'meridian'),
+    _Category(Icons.architecture, 'daily rhythm & acupoints', const Color(0xFFFCE4EC), 'meridian'),
     _Category(Icons.self_improvement, 'Traditional practices', const Color(0xFFE8EAF6), 'exercise'),
     _Category(Icons.settings_voice, 'Sleep & calm', const Color(0xFFE0F2F1), 'sleep'),
   ];

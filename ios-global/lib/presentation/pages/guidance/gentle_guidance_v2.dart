@@ -61,7 +61,7 @@ class GentleGuidanceV2 extends StatelessWidget {
               iconColor: Color(0xFF4CAF50),
               title: 'Seasonal Tip',
               time: '2h ago',
-              content: 'Time for bitter greens. Dandelion and arugula will support your liver\'s natural detoxification this afternoon.',
+              content: 'Time for bitter greens. Dandelion and arugula will support your liver\'s natural a lighter afternoon this afternoon.',
               action: null,
             ),
           )),

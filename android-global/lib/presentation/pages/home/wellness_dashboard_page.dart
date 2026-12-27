@@ -312,7 +312,7 @@ class WellnessDashboardPage extends StatelessWidget {
                                         color: AppColors.textPrimary(context),
                                       )),
                                       const SizedBox(height: 4),
-                                      const Text('A light, warming meal designed for gentle detox after winter.', style: TextStyle(
+                                      const Text('A light, warming meal designed for gentle lighter after winter.', style: TextStyle(
                                         fontSize: 13, color: ShunShiColors.textTertiary, height: 1.5,
                                       )),
                                     ],

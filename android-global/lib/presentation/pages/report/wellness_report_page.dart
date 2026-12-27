@@ -135,7 +135,7 @@ class WellnessReportPage extends StatelessWidget {
                               )),
                               const SizedBox(height: 6),
                               Text(
-                                'Liver meridian activation is crucial as the yang energy peaks. Focus on bitter greens and gentle stretching.',
+                                'Liver daily rhythm activation is crucial as the yang energy peaks. Focus on bitter greens and gentle stretching.',
                                 style: TextStyle(
                                   fontSize: 13, color: AppColors.textSecondary(context),
                                   height: 1.6, fontFamily: ShunShiTypography.sansFamily,

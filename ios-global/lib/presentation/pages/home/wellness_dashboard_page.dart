@@ -164,7 +164,7 @@ class WellnessDashboardPage extends StatelessWidget {
                   SizedBox(width: 16),
                   _RitualCard(
                     icon: Icons.self_improvement,
-                    title: 'Meridian care',
+                    title: 'Stretch break',
                     desc: 'Press Taichong (LV3) for 5 minutes to release emotional stress.',
                     cta: 'Tutorial',
                   ),
@@ -515,16 +515,16 @@ class WellnessDashboardPage extends StatelessWidget {
   String _currentShiChenLabel() {
     final hour = DateTime.now().hour;
     const data = [
-      (0, '11 p.m.–1 a.m. · Gallbladder meridian'), (1, '1–3 a.m. · Liver meridian'), (3, '3–5 a.m. · Lung meridian'),
-      (5, '5–7 a.m. · Large Intestine meridian'), (7, '7–9 a.m. · Stomach meridian'), (9, '9–11 a.m. · Spleen meridian'),
-      (11, '11 a.m.–1 p.m. · Heart meridian'), (13, '1–3 p.m. · Small Intestine meridian'), (15, '3–5 p.m. · Bladder meridian'),
-      (17, '5–7 p.m. · Kidney meridian'), (19, '7–9 p.m. · Pericardium meridian'), (21, '9–11 p.m. · Triple Burner meridian'),
-      (23, '11 p.m.–1 a.m. · Gallbladder meridian'),
+      (0, '11 p.m.–1 a.m. · Wind down'), (1, '1–3 a.m. · Stay asleep'), (3, '3–5 a.m. · Quiet hours'),
+      (5, '5–7 a.m. · Wake gently'), (7, '7–9 a.m. · Breakfast'), (9, '9–11 a.m. · Focus'),
+      (11, '11 a.m.–1 p.m. · Midday rest'), (13, '1–3 p.m. · Afternoon'), (15, '3–5 p.m. · Drink some water'),
+      (17, '5–7 p.m. · Easy movement'), (19, '7–9 p.m. · Evening'), (21, '9–11 p.m. · Wind down'),
+      (23, '11 p.m.–1 a.m. · Wind down'),
     ];
     for (final (h, label) in data) {
       if (hour < h) return data[data.indexOf((h, label)) - 1].$2;
     }
-    return '9–11 p.m. · Triple Burner meridian';
+    return '9–11 p.m. · Wind down';
   }
 }
 

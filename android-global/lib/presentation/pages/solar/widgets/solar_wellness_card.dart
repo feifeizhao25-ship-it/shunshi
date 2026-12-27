@@ -96,7 +96,7 @@ class _SolarWellnessCardState extends State<SolarWellnessCard> {
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
-                  '${shichen['name'] ?? ''} ${shichen['organ'] ?? ''} Meridian Active',
+                  '${shichen['name'] ?? ''} ${shichen['organ'] ?? ''} daily rhythm Active',
                   style: const TextStyle(
                     color: Color(0xFF74593C),
                     fontSize: 12,

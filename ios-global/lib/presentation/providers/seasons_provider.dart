@@ -185,7 +185,7 @@ class SeasonsNotifier extends StateNotifier<SeasonsState> {
           'Root vegetables — carrots, parsnips, beets, and turnips',
           'Hearty stews and casseroles — comfort in every spoonful',
           'Herbal infusions — ginger, echinacea, and elderberry',
-          'Dark leafy greens — kale and collard greens for winter immunity',
+          'Dark leafy greens — kale and collard greens for winter everyday energy',
         ],
         stretchRoutines: [
           'Gentle indoor yoga — slow, intentional movement',
