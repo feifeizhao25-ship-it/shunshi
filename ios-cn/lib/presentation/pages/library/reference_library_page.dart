@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData, rootBundle;
 
+import 'content_times.dart';
 import 'library_live.dart';
 
 const bool kShowPendingLibrary = bool.fromEnvironment('SHOW_PENDING_LIBRARY');
@@ -138,6 +139,8 @@ class LibraryEntry {
     required this.publishDate,
     required this.effectiveDate,
     required this.retrievedAt,
+    this.reviewedAt = '',
+    this.expiresAt = '',
     required this.reviewStatus,
     this.display,
     this.visitBadge,
@@ -158,6 +161,8 @@ class LibraryEntry {
         publishDate: (j['publish_date'] ?? '') as String,
         effectiveDate: (j['effective_date'] ?? '') as String,
         retrievedAt: (j['retrieved_at'] ?? '') as String,
+        reviewedAt: (j['reviewed_at'] ?? '') as String,
+        expiresAt: (j['valid_until'] ?? j['expires_at'] ?? '') as String,
         reviewStatus: (j['review_status'] ?? '') as String,
         display: j['display'] is Map ? LiveDisplay.fromJson(Map<String, dynamic>.from(j['display'] as Map)) : null,
         visitBadge: j['badge'] as String?,
@@ -177,6 +182,8 @@ class LibraryEntry {
   final String publishDate;
   final String effectiveDate;
   final String retrievedAt;
+  final String reviewedAt;
+  final String expiresAt;
   final String reviewStatus;
 
   /// 后端给的展示结论（连不上后端、读的是离线资料时为空）。
@@ -598,7 +605,7 @@ class _ReferenceLibraryPageState extends State<ReferenceLibraryPage> {
             Text(e.summary, maxLines: 3, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant, height: 1.5)),
             const SizedBox(height: 10),
             Text('${s.sourceLabel}${s.colon}${e.source.publisher} · ${e.source.title}', maxLines: 2, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-            Text('${s.publishedLabel} ${s.formatDate(e.publishDate)} · ${s.retrievedLabel} ${s.formatDate(e.retrievedAt)}', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+            Text('${s.publishedLabel} ${contentStampLine(e.publishDate, s.formatDate)} · ${s.retrievedLabel} ${contentStampLine(e.retrievedAt, s.formatDate)}', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
           ]),
         ),
       ),
@@ -724,9 +731,11 @@ class LibraryEntryPage extends StatelessWidget {
                 _row(context, s.fileLabel, e.source.title),
                 _row(context, s.publisherLabel, e.source.publisher),
                 _row(context, s.docNoLabel, e.source.docNo),
-                _row(context, s.publishedLabel, s.formatDate(e.publishDate)),
-                _row(context, s.effectiveLabel, e.effectiveDate.isEmpty ? '' : s.formatDate(e.effectiveDate)),
-                _row(context, s.retrievedLabel, s.formatDate(e.retrievedAt)),
+                _row(context, s.publishedLabel, contentStampLine(e.publishDate, s.formatDate)),
+                _row(context, s.retrievedLabel, contentStampLine(e.retrievedAt, s.formatDate)),
+                _row(context, '复核', contentStampLine(e.reviewedAt, s.formatDate)),
+                _row(context, s.effectiveLabel, contentStampLine(e.effectiveDate, s.formatDate)),
+                _row(context, '失效', contentExpiryLine(e.expiresAt, s.formatDate)),
                 _row(context, s.readScopeLabel, e.source.readScope),
                 if (e.source.urlNote.isNotEmpty) _row(context, '', e.source.urlNote),
                 const SizedBox(height: 4),

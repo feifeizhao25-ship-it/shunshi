@@ -57,7 +57,7 @@ LibraryStrings libraryStringsZh({required String title, required String intro, r
       countLabel: (n) => '共 $n 条',
       sourceLabel: '出处',
       publishedLabel: '发布',
-      retrievedLabel: '读取于',
+      retrievedLabel: '抓取',
       effectiveLabel: '生效日期',
       pointsTitle: '要点',
       tipTitle: '通俗理解',
