@@ -11,7 +11,7 @@ export default defineConfig({
   projects: [
     {
       name: 'chrome',
-      testIgnore: /display-regression/,
+      testIgnore: /display-regression|route-screenshots/,
       use: {
         browserName: 'chromium',
         channel: 'chrome',
@@ -32,6 +32,11 @@ export default defineConfig({
       // 显示回归要同时拉起 WebKit。全局 channel=chrome 会让 WebKit 启动失败。
       name: 'display',
       testMatch: /display-regression/,
+      use: { browserName: 'chromium' },
+    },
+    {
+      name: 'screenshots',
+      testMatch: /route-screenshots/,
       use: { browserName: 'chromium' },
     },
   ],
