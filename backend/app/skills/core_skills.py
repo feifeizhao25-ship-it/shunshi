@@ -567,42 +567,33 @@ class CoreSkillExecutor:
         )
     
     async def _execute_sleep_winddown(self, inp: CoreSkillInput) -> CoreSkillOutput:
-        """睡前仪式 - 步骤 + 提示 + 安全标记"""
-        params = inp.task_params
-        duration = params.get("duration", 20)
-        scenario = params.get("scenario", "general")
-        
-        result = await self._call_orchestrator(
-            f"我睡不着，请帮我准备一个{duration}分钟的睡前仪式。场景: {scenario}",
-            inp.user_context,
-        )
-        
+        """睡前放松。用仓库里已有的呼吸音频，不另编一段。"""
         from app.rag.sleep_light import sleep_schedule_brief
 
         brief = sleep_schedule_brief("zh")
         return CoreSkillOutput(
             skill="SleepWindDown",
-            text=result.final_response or brief["conclusion"],
+            text=brief["conclusion"],
             cards=[ContentCard(
                 type="sleep",
-                title=f"{duration}分钟睡前仪式",
-                content=brief["conclusion"] + "\n" + brief["today_action"],
+                title="睡前放松",
+                content=brief["conclusion"] + "\n" + brief["today_action"] + "\n可以播放应用内的呼吸音频。",
                 emoji="🌙",
                 steps=[
                     "调暗卧室灯光",
                     "把手机放到够不着的地方",
-                    "做几次放慢的呼吸，不把短练习说成某项 5 分钟研究的同等效果",
+                    "跟着应用里的呼吸音频放慢呼吸",
                     brief["today_action"],
                 ],
-                duration_min=duration,
+                duration_min=None,
                 contraindications=["这是作息安排，不是疾病诊断。"],
             )],
             safety_flag=SafetyFlag.NONE,
-            presence_level=PresenceLevel.REDUCED,  # 睡前减少打扰
+            presence_level=PresenceLevel.REDUCED,
             contraindications=["这是作息安排，不是疾病诊断。"],
             when_to_seek_help="如果睡眠问题持续并影响白天安排，请咨询专业人员。",
-            model_used=result.skills_executed[0].model if result.skills_executed else "fallback",
-            tokens_used=result.total_tokens,
+            model_used="local",
+            tokens_used=0,
         )
     
     async def _execute_office_micro(self, inp: CoreSkillInput) -> CoreSkillOutput:
