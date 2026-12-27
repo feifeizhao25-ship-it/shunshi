@@ -625,6 +625,8 @@ def save_profile(
             value=json.dumps(payload, ensure_ascii=False),
         )
     )
+    from app.collection_points import record_from_page
+    record_from_page("profile", user_id)
     return {"saved": True, "nickname": user.nickname}
 
 

@@ -709,7 +709,9 @@ async def register(request: RegisterRequest, settings: Settings = Depends(get_se
     legacy_token = generate_token()
     db.execute("INSERT INTO auth_tokens (token, user_id) VALUES (?, ?)", (legacy_token, user_id))
     db.commit()
-    
+    from app.collection_points import record_from_page
+    record_from_page("signup", user_id, db, now=datetime.now(timezone.utc))
+
     response = {
         "success": True,
         "data": {

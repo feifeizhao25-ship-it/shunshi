@@ -915,6 +915,8 @@ async def get_enhanced_current_term(
 ):
     """获取当前节气（含倒计时和进度）。带上体质或人生阶段时附上人群提示。"""
     data = solar_term_enhanced_service.get_current_term()
+    from app.collection_points import record_from_page, subject_from_request
+    record_from_page("solar", subject_from_request(request))
     cons, stage = _resolve_audience(request, constitution, life_stage)
     if cons or stage:
         from app.services.solar_audience import filter_solar_term
@@ -948,6 +950,8 @@ async def get_enhanced_term_detail(
         data = solar_term_enhanced_service.get_term_detail(term_name, locale)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
+    from app.collection_points import record_from_page, subject_from_request
+    record_from_page("solar", subject_from_request(request))
     cons, stage = _resolve_audience(request, constitution, life_stage)
     if locale != "en-US" and (cons or stage):
         from app.services.solar_audience import filter_solar_term, filter_text_items
