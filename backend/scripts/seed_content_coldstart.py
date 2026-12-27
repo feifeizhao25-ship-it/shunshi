@@ -1237,7 +1237,8 @@ def insert_content(conn, item, index, type_prefix):
     existing = cur.fetchone()
     if existing:
         mapped = image_for(content_id, item["title"])
-        if mapped and not (existing[1] or "").strip():
+        current = (existing[1] or "").strip()
+        if mapped and (not current or not current.startswith("assets/images/dedicated/")):
             cur.execute("UPDATE contents SET image_url = ? WHERE id = ?", (mapped, content_id))
             print(f"  补全图片: {content_id} - {item['title']}")
         else:

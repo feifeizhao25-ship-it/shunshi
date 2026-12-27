@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../data/network/api_client.dart';
 import '../../widgets/skeleton_loading.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../../data/content/dedicated_image_map.dart';
 
 /// 睡眠改善页面
 class SleepPage extends StatefulWidget {
@@ -44,14 +45,14 @@ class _SleepPageState extends State<SleepPage> {
     try {
       final prefs = await SharedPreferences.getInstance();
       final constitution = prefs.getString('constitution_type');
-      final queryParams = <String, String>{
-        'type': 'sleep',
-        'limit': '20',
-      };
+      final queryParams = <String, String>{'type': 'sleep', 'limit': '20'};
       if (constitution != null) {
         queryParams['constitution'] = constitution;
       }
-      final res = await _api.get('/api/v1/contents', queryParameters: queryParams);
+      final res = await _api.get(
+        '/api/v1/contents',
+        queryParameters: queryParams,
+      );
       final data = res.data;
       final items = _parseItems(data);
       setState(() {
@@ -86,8 +87,9 @@ class _SleepPageState extends State<SleepPage> {
     return Scaffold(
       appBar: AppBar(
         leading: CnBackButton(
-            icon: const Icon(Icons.arrow_back_ios, size: 20),
-            onPressed: () => safePop(context)),
+          icon: const Icon(Icons.arrow_back_ios, size: 20),
+          onPressed: () => safePop(context),
+        ),
         title: const Text('睡眠改善'),
         backgroundColor: Colors.indigo[50],
       ),
@@ -126,8 +128,10 @@ class _SleepPageState extends State<SleepPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('昨晚睡眠质量如何？',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                const Text(
+                  '昨晚睡眠质量如何？',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                ),
                 const SizedBox(height: 12),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -138,7 +142,10 @@ class _SleepPageState extends State<SleepPage> {
                   ],
                 ),
                 const SizedBox(height: 12),
-                const Text('建议分类', style: TextStyle(fontWeight: FontWeight.bold)),
+                const Text(
+                  '建议分类',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -148,21 +155,21 @@ class _SleepPageState extends State<SleepPage> {
                       selected: _selectedCategory == null,
                       onSelected: (_) =>
                           setState(() => _selectedCategory = null),
-                      selectedColor:
-                          Colors.indigo.withValues(alpha: 0.2),
+                      selectedColor: Colors.indigo.withValues(alpha: 0.2),
                     ),
                     ..._categories.map((c) {
-                      final isSelected =
-                          _selectedCategory == c['value'];
+                      final isSelected = _selectedCategory == c['value'];
                       return FilterChip(
                         label: Text(c['label']!),
                         selected: isSelected,
                         onSelected: (selected) {
-                          setState(() => _selectedCategory =
-                              selected ? c['value'] : null);
+                          setState(
+                            () => _selectedCategory = selected
+                                ? c['value']
+                                : null,
+                          );
                         },
-                        selectedColor:
-                            Colors.indigo.withValues(alpha: 0.2),
+                        selectedColor: Colors.indigo.withValues(alpha: 0.2),
                       );
                     }),
                   ],
@@ -195,7 +202,8 @@ class _SleepPageState extends State<SleepPage> {
     final filtered = _filteredTips;
     if (filtered.isEmpty) {
       return const Center(
-          child: Text('暂无内容', style: TextStyle(color: Colors.grey)));
+        child: Text('暂无内容', style: TextStyle(color: Colors.grey)),
+      );
     }
     return RefreshIndicator(
       onRefresh: _loadData,
@@ -228,18 +236,22 @@ class _SleepPageState extends State<SleepPage> {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: ListTile(
-        leading: CircleAvatar(
-          backgroundColor: Colors.indigo[100],
-          child: Icon(icon, color: Colors.indigo[700]),
+        leading: _SleepThumb(tip: tip, icon: icon),
+        title: Text(
+          tip['title'] ?? '',
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
-        title: Text(tip['title'] ?? '',
-            style: const TextStyle(fontWeight: FontWeight.bold)),
-        subtitle: Text(tip['description'] ?? '',
-            maxLines: 2, overflow: TextOverflow.ellipsis),
+        subtitle: Text(
+          tip['description'] ?? '',
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
         trailing: tip['category'] != null
             ? Chip(
-                label: Text(tip['category'],
-                    style: const TextStyle(fontSize: 10)),
+                label: Text(
+                  tip['category'],
+                  style: const TextStyle(fontSize: 10),
+                ),
                 backgroundColor: Colors.indigo[50],
                 padding: EdgeInsets.zero,
                 materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
@@ -290,9 +302,13 @@ class _SleepPageState extends State<SleepPage> {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(tip['title'] ?? '',
-                        style: const TextStyle(
-                            fontSize: 20, fontWeight: FontWeight.bold)),
+                    child: Text(
+                      tip['title'] ?? '',
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                   ),
                   IconButton(
                     tooltip: '关闭',
@@ -303,35 +319,46 @@ class _SleepPageState extends State<SleepPage> {
               ),
               const SizedBox(height: 16),
               if (tip['description'] != null)
-                Text(tip['description'],
-                    style: const TextStyle(fontSize: 15, height: 1.6)),
+                Text(
+                  tip['description'],
+                  style: const TextStyle(fontSize: 15, height: 1.6),
+                ),
               if (steps.isNotEmpty) ...[
                 const SizedBox(height: 20),
-                const Text('具体步骤',
-                    style: TextStyle(
-                        fontSize: 16, fontWeight: FontWeight.bold)),
+                const Text(
+                  '具体步骤',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                ),
                 const SizedBox(height: 12),
-                ...List.generate(steps.length, (i) => Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          CircleAvatar(
-                            radius: 12,
-                            backgroundColor: Colors.indigo[100],
-                            child: Text('${i + 1}',
-                                style: TextStyle(
-                                    fontSize: 11,
-                                    color: Colors.indigo[800])),
+                ...List.generate(
+                  steps.length,
+                  (i) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        CircleAvatar(
+                          radius: 12,
+                          backgroundColor: Colors.indigo[100],
+                          child: Text(
+                            '${i + 1}',
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: Colors.indigo[800],
+                            ),
                           ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                              child: Text(steps[i].toString(),
-                                  style: const TextStyle(
-                                      fontSize: 14, height: 1.4))),
-                        ],
-                      ),
-                    )),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            steps[i].toString(),
+                            style: const TextStyle(fontSize: 14, height: 1.4),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ],
               const SizedBox(height: 20),
               SizedBox(
@@ -347,6 +374,38 @@ class _SleepPageState extends State<SleepPage> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _SleepThumb extends StatelessWidget {
+  final Map<String, dynamic> tip;
+  final IconData icon;
+  const _SleepThumb({required this.tip, required this.icon});
+
+  @override
+  Widget build(BuildContext context) {
+    final asset = dedicatedImageFor(
+      id: tip['id']?.toString(),
+      title: tip['title']?.toString(),
+      imageUrl: (tip['image_url'] ?? tip['image'])?.toString(),
+    );
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: SizedBox(
+        width: 96,
+        height: 72,
+        child: asset == null
+            ? ColoredBox(
+                color: Colors.indigo[100]!,
+                child: Icon(icon, color: Colors.indigo[700]),
+              )
+            : Image.asset(
+                asset,
+                fit: BoxFit.cover,
+                alignment: Alignment.center,
+              ),
       ),
     );
   }

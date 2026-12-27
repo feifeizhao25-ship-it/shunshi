@@ -14,6 +14,7 @@ import '../../../design_system/app_colors.dart';
 import '../../../design_system/theme.dart';
 import 'meditation_player_page.dart';
 import '../../../core/network/domestic_headers.dart';
+import '../../../data/content/dedicated_image_map.dart';
 
 class MeditationLibraryPage extends StatefulWidget {
   /// 测试时可注入自定义 Dio；正式使用不传。
@@ -25,12 +26,17 @@ class MeditationLibraryPage extends StatefulWidget {
 }
 
 class _MeditationLibraryPageState extends State<MeditationLibraryPage> {
-  late final Dio _dio = widget.dio ??
-      withDomesticHeaders(Dio(BaseOptions(
-        baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl),
-        connectTimeout: const Duration(seconds: 8),
-        receiveTimeout: const Duration(seconds: 15),
-      )));
+  late final Dio _dio =
+      widget.dio ??
+      withDomesticHeaders(
+        Dio(
+          BaseOptions(
+            baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl),
+            connectTimeout: const Duration(seconds: 8),
+            receiveTimeout: const Duration(seconds: 15),
+          ),
+        ),
+      );
 
   bool _loading = true;
   String? _error;
@@ -74,7 +80,8 @@ class _MeditationLibraryPageState extends State<MeditationLibraryPage> {
     } on DioException catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = (e.type == DioExceptionType.connectionError ||
+        _error =
+            (e.type == DioExceptionType.connectionError ||
                 e.type == DioExceptionType.connectionTimeout ||
                 e.type == DioExceptionType.receiveTimeout)
             ? '网络连接不稳定，请检查网络后重试。'
@@ -107,10 +114,13 @@ class _MeditationLibraryPageState extends State<MeditationLibraryPage> {
     return Scaffold(
       backgroundColor: AppColors.background(context),
       appBar: AppBar(
-        title: Text('冥想音频', style: TextStyle(
-          fontFamily: ShunShiTypography.serifFamily,
-          color: AppColors.textPrimary(context),
-        )),
+        title: Text(
+          '冥想音频',
+          style: TextStyle(
+            fontFamily: ShunShiTypography.serifFamily,
+            color: AppColors.textPrimary(context),
+          ),
+        ),
         backgroundColor: AppColors.background(context),
         elevation: 0,
         iconTheme: IconThemeData(color: AppColors.textPrimary(context)),
@@ -122,15 +132,26 @@ class _MeditationLibraryPageState extends State<MeditationLibraryPage> {
   Widget _body(BuildContext context) {
     if (_loading) {
       return Center(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const CircularProgressIndicator(),
-          const SizedBox(height: 16),
-          Text('正在加载冥想音频…', style: TextStyle(color: AppColors.textSecondary(context))),
-        ]),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const CircularProgressIndicator(),
+            const SizedBox(height: 16),
+            Text(
+              '正在加载冥想音频…',
+              style: TextStyle(color: AppColors.textSecondary(context)),
+            ),
+          ],
+        ),
       );
     }
     if (_error != null) {
-      return _message(context, Icons.cloud_off_outlined, _error!, actionLabel: '重新加载');
+      return _message(
+        context,
+        Icons.cloud_off_outlined,
+        _error!,
+        actionLabel: '重新加载',
+      );
     }
     if (_items.isEmpty) {
       return _message(
@@ -146,49 +167,89 @@ class _MeditationLibraryPageState extends State<MeditationLibraryPage> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
-          Row(children: [
-            _badge(context, Icons.record_voice_over_outlined, _aiLabel),
-            const SizedBox(width: 8),
-            _badge(context, Icons.edit_note_outlined, '原创文稿'),
-          ]),
+          Row(
+            children: [
+              _badge(context, Icons.record_voice_over_outlined, _aiLabel),
+              const SizedBox(width: 8),
+              _badge(context, Icons.edit_note_outlined, '原创文稿'),
+            ],
+          ),
           const SizedBox(height: 14),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            child: Row(children: [
-              _chip(context, '全部', _activeCategory.isEmpty, () => setState(() => _activeCategory = '')),
-              for (final c in _categories)
-                if (_items.any((e) => '${e['category']}' == c['id']))
-                  _chip(context, c['label']!, _activeCategory == c['id'],
-                      () => setState(() => _activeCategory = c['id']!)),
-            ]),
+            child: Row(
+              children: [
+                _chip(
+                  context,
+                  '全部',
+                  _activeCategory.isEmpty,
+                  () => setState(() => _activeCategory = ''),
+                ),
+                for (final c in _categories)
+                  if (_items.any((e) => '${e['category']}' == c['id']))
+                    _chip(
+                      context,
+                      c['label']!,
+                      _activeCategory == c['id'],
+                      () => setState(() => _activeCategory = c['id']!),
+                    ),
+              ],
+            ),
           ),
           const SizedBox(height: 16),
           if (visible.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 40),
-              child: Center(child: Text('这个分类下暂时没有音频。', style: TextStyle(color: AppColors.textSecondary(context)))),
+              child: Center(
+                child: Text(
+                  '这个分类下暂时没有音频。',
+                  style: TextStyle(color: AppColors.textSecondary(context)),
+                ),
+              ),
             ),
           for (final item in visible) _card(context, item),
           const SizedBox(height: 12),
           if (_disclaimer.isNotEmpty)
-            Text(_disclaimer, style: TextStyle(fontSize: 11, height: 1.6, color: AppColors.textTertiary(context))),
+            Text(
+              _disclaimer,
+              style: TextStyle(
+                fontSize: 11,
+                height: 1.6,
+                color: AppColors.textTertiary(context),
+              ),
+            ),
         ],
       ),
     );
   }
 
-  Widget _message(BuildContext context, IconData icon, String text, {required String actionLabel}) {
+  Widget _message(
+    BuildContext context,
+    IconData icon,
+    String text, {
+    required String actionLabel,
+  }) {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, size: 48, color: AppColors.textTertiary(context)),
-          const SizedBox(height: 16),
-          Text(text, textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14, height: 1.7, color: AppColors.textSecondary(context))),
-          const SizedBox(height: 20),
-          OutlinedButton(onPressed: _load, child: Text(actionLabel)),
-        ]),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 48, color: AppColors.textTertiary(context)),
+            const SizedBox(height: 16),
+            Text(
+              text,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 14,
+                height: 1.7,
+                color: AppColors.textSecondary(context),
+              ),
+            ),
+            const SizedBox(height: 20),
+            OutlinedButton(onPressed: _load, child: Text(actionLabel)),
+          ],
+        ),
       ),
     );
   }
@@ -200,15 +261,29 @@ class _MeditationLibraryPageState extends State<MeditationLibraryPage> {
         color: AppColors.surfaceContainerLow(context),
         borderRadius: BorderRadius.circular(20),
       ),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(icon, size: 14, color: AppColors.primary(context)),
-        const SizedBox(width: 4),
-        Text(label, style: TextStyle(fontSize: 12, color: AppColors.textSecondary(context))),
-      ]),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: AppColors.primary(context)),
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              color: AppColors.textSecondary(context),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
-  Widget _chip(BuildContext context, String label, bool active, VoidCallback onTap) {
+  Widget _chip(
+    BuildContext context,
+    String label,
+    bool active,
+    VoidCallback onTap,
+  ) {
     return Padding(
       padding: const EdgeInsets.only(right: 8),
       child: ChoiceChip(
@@ -234,48 +309,103 @@ class _MeditationLibraryPageState extends State<MeditationLibraryPage> {
           decoration: BoxDecoration(
             color: AppColors.surfaceContainerLowest(context),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.textTertiary(context).withValues(alpha: 0.12)),
+            border: Border.all(
+              color: AppColors.textTertiary(context).withValues(alpha: 0.12),
+            ),
           ),
-          child: Row(children: [
-            Container(
-              width: 48, height: 48,
-              decoration: BoxDecoration(
-                color: AppColors.surfaceContainerLow(context),
-                borderRadius: BorderRadius.circular(14),
+          child: Row(
+            children: [
+              _TrackThumb(item: item),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${item['title']}',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        fontFamily: ShunShiTypography.serifFamily,
+                        color: AppColors.textPrimary(context),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${item['subtitle']}',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12,
+                        height: 1.5,
+                        color: AppColors.textSecondary(context),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      children: [
+                        _tag(context, '${item['category_label']}'),
+                        if (term != null) _tag(context, '$term'),
+                        _tag(context, _duration(item['duration_seconds'])),
+                        if (recommended) _tag(context, '当季推荐', highlight: true),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-              child: Icon(Icons.play_arrow_rounded, color: AppColors.primary(context), size: 28),
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${item['title']}', style: TextStyle(
-                  fontSize: 16, fontWeight: FontWeight.w600,
-                  fontFamily: ShunShiTypography.serifFamily,
-                  color: AppColors.textPrimary(context),
-                )),
-                const SizedBox(height: 4),
-                Text('${item['subtitle']}', maxLines: 2, overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 12, height: 1.5, color: AppColors.textSecondary(context))),
-                const SizedBox(height: 8),
-                Wrap(spacing: 8, runSpacing: 4, children: [
-                  _tag(context, '${item['category_label']}'),
-                  if (term != null) _tag(context, '$term'),
-                  _tag(context, _duration(item['duration_seconds'])),
-                  if (recommended) _tag(context, '当季推荐', highlight: true),
-                ]),
-              ]),
-            ),
-          ]),
+            ],
+          ),
         ),
       ),
     );
   }
 
   Widget _tag(BuildContext context, String text, {bool highlight = false}) {
-    return Text(text, style: TextStyle(
-      fontSize: 11,
-      fontWeight: highlight ? FontWeight.w700 : FontWeight.w400,
-      color: highlight ? AppColors.primary(context) : AppColors.textTertiary(context),
-    ));
+    return Text(
+      text,
+      style: TextStyle(
+        fontSize: 11,
+        fontWeight: highlight ? FontWeight.w700 : FontWeight.w400,
+        color: highlight
+            ? AppColors.primary(context)
+            : AppColors.textTertiary(context),
+      ),
+    );
+  }
+}
+
+class _TrackThumb extends StatelessWidget {
+  final Map<String, dynamic> item;
+  const _TrackThumb({required this.item});
+
+  @override
+  Widget build(BuildContext context) {
+    final asset = dedicatedImageFor(
+      id: item['id']?.toString(),
+      title: item['title']?.toString(),
+    );
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: SizedBox(
+        width: 96,
+        height: 72,
+        child: asset == null
+            ? ColoredBox(
+                color: AppColors.surfaceContainerLow(context),
+                child: Icon(
+                  Icons.play_arrow_rounded,
+                  color: AppColors.primary(context),
+                  size: 28,
+                ),
+              )
+            : Image.asset(
+                asset,
+                fit: BoxFit.cover,
+                alignment: Alignment.center,
+              ),
+      ),
+    );
   }
 }

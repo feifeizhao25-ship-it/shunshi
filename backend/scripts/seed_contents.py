@@ -74,7 +74,12 @@ def seed():
                 inserted += 1
             elif image_url:
                 cursor.execute(
-                    "UPDATE contents SET image_url = ? WHERE id = ? AND (image_url IS NULL OR image_url = '')",
+                    """
+                    UPDATE contents SET image_url = ?
+                    WHERE id = ? AND (
+                        image_url IS NULL OR image_url = '' OR image_url NOT LIKE 'assets/images/dedicated/%'
+                    )
+                    """,
                     (image_url, id_),
                 )
         except Exception as e:

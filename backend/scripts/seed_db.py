@@ -299,7 +299,8 @@ def _seed_content_images(db):
     for row in rows:
         content_id, title, current = row[0], row[1], row[2]
         mapped = image_for(content_id, title)
-        if mapped and (not current):
+        current_text = (current or "").strip()
+        if mapped and (not current_text or (mapped.startswith("assets/images/dedicated/") and current_text != mapped)):
             db.execute(
                 text("UPDATE contents SET image_url = :image_url WHERE id = :id"),
                 {"image_url": mapped, "id": content_id},

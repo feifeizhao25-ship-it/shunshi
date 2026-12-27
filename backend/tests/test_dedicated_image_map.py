@@ -1,5 +1,6 @@
-"""Phase-1 dedicated image mapping for CN 顺时 seed data."""
+"""Dedicated image mapping for CN 顺时 seed data."""
 from pathlib import Path
+import json
 import sqlite3
 import sys
 
@@ -7,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from dedicated_image_map import (  # noqa: E402
+    DEDICATED_FILES,
     IMAGE_BY_ID,
     IMAGE_BY_TITLE,
     PHASE1_DEDICATED_FILES,
@@ -14,12 +16,13 @@ from dedicated_image_map import (  # noqa: E402
 )
 
 
-def test_phase1_has_71_dedicated_files():
-    assert len(PHASE1_DEDICATED_FILES) == 71
+def test_all_329_dedicated_files_exist_on_disk():
+    assert len(DEDICATED_FILES) == 329
+    assert PHASE1_DEDICATED_FILES == DEDICATED_FILES
     static_dir = ROOT / "app" / "static" / "images" / "dedicated"
     android_dir = ROOT.parent / "android-cn" / "assets" / "images" / "dedicated"
     ios_dir = ROOT.parent / "ios-cn" / "assets" / "images" / "dedicated"
-    for name in PHASE1_DEDICATED_FILES:
+    for name in DEDICATED_FILES:
         assert (static_dir / name).is_file(), name
         assert (android_dir / name).is_file(), name
         assert (ios_dir / name).is_file(), name
@@ -33,17 +36,26 @@ def test_core_food_tea_and_hegu_mappings():
     assert image_for(title="合谷穴").endswith("acu_003.jpg")
     assert image_for(title="合谷").endswith("acu_003.jpg")
     assert "cat_acu_hegu" not in image_for(title="合谷穴")
+    assert image_for("food-005", "生姜红糖水").endswith("food_001.jpg")
+    assert image_for("seed-ex-001", "八段锦·双手托天理三焦").endswith("exercise_027.jpg")
+    assert image_for("ss-lib-001", "什么是“药食同源”").endswith("library_001.jpg")
+    assert image_for("med_cn_breath_01", "三分钟腹式呼吸").endswith("audio_breath_01.jpg")
+    assert image_for(title="春饼").endswith("solar_food_001.jpg")
+    assert image_for("emotion-001", "腹式呼吸法").endswith("emotion_001.jpg")
 
 
-def test_pending_phase2_items_are_not_mapped_to_missing_files():
-    assert image_for("food-005", "生姜红糖水") == ""
+def test_generated_titles_resolve_to_unique_dedicated_files():
     mapped_paths = set(IMAGE_BY_ID.values()) | set(IMAGE_BY_TITLE.values())
     repo = ROOT.parent
-    for path in mapped_paths:
-        if path.startswith("assets/images/dedicated/"):
-            name = path.rsplit("/", 1)[-1]
-            assert name in PHASE1_DEDICATED_FILES
-            assert (repo / "android-cn" / path).is_file()
+    dedicated = [path for path in mapped_paths if path.startswith("assets/images/dedicated/")]
+    for path in dedicated:
+        name = path.rsplit("/", 1)[-1]
+        assert name in DEDICATED_FILES
+        assert (repo / "android-cn" / path).is_file()
+
+    # Each generated file is bound to at least one title.
+    bound = {path.rsplit("/", 1)[-1] for path in IMAGE_BY_TITLE.values() if path.startswith("assets/images/dedicated/")}
+    assert set(DEDICATED_FILES) <= bound
 
 
 def test_seed_contents_writes_image_url(tmp_path):
@@ -99,5 +111,6 @@ def test_seed_contents_writes_image_url(tmp_path):
     assert rows["seed-ft-005"].endswith("food_angelica_ginger_lamb_soup.jpg")
     assert rows["seed-tea-001"].endswith("cat_tea_juhua.webp")
     assert rows["seed-sleep-002"].endswith("food_lily_lotus_porridge.jpg")
-    # Phase 2 items stay empty rather than reusing another dish photo.
-    assert rows["seed-ex-001"] in ("", None)
+    assert rows["seed-ex-001"].endswith("exercise_027.jpg")
+    assert rows["seed-sleep-001"].endswith("sleep_029.jpg")
+    assert rows["seed-emo-001"].endswith("sleep_030.jpg")
