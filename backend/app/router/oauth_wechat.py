@@ -11,6 +11,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from app.database.db import get_db
+from app.services.seven_day_once import claim_seven_day
 from app.router.auth import (
     create_access_token,
     create_refresh_token,
@@ -142,11 +143,13 @@ async def wechat_login(request: WechatLoginRequest):
     
     db.execute("UPDATE users SET last_active_at = ?, updated_at = ? WHERE id = ?",
                (now, now, user_id))
+    seven_day = claim_seven_day(db, unionid or "", now)
     db.commit()
     
     return {
         "success": True,
         "data": {
+            "seven_day": seven_day,
             "user": {
                 "id": user_id,
                 "name": name,
