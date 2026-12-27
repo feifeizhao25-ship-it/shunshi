@@ -399,11 +399,13 @@ async def execute_skill(
             allow_premium=access.premium,
         )
         final_response = result.final_response
-        if english and _has_cjk(final_response):
-            final_response = (
-                _ENGLISH_CHECK_FAILED if result.safety_flag not in (None, "", "none")
-                else _ENGLISH_FALLBACK_REPLY
-            )
+        if english and _has_cjk(final_response) and result.safety_flag not in (None, "", "none"):
+            final_response = _ENGLISH_CHECK_FAILED
+        else:
+            from ..services.model_language import fit_model_text
+
+            fitted = fit_model_text(final_response, chinese=not english)
+            final_response = _ENGLISH_FALLBACK_REPLY if english and fitted != final_response else fitted
         return ExecuteResponse(
             status=result.status.value,
             final_response=final_response,
