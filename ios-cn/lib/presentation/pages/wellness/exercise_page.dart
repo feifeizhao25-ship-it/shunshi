@@ -5,6 +5,7 @@ import '../../../data/network/api_client.dart';
 import '../../../design_system/theme.dart';
 import '../../widgets/exercise_demo.dart';
 import '../../widgets/skeleton_loading.dart';
+import '../../widgets/empty_state.dart';
 
 /// 运动功法页面
 class ExercisePage extends StatefulWidget {
@@ -148,8 +149,7 @@ class _ExercisePageState extends State<ExercisePage> {
     }
     final filtered = _filteredExercises;
     if (filtered.isEmpty) {
-      return const Center(
-          child: Text('暂无内容', style: TextStyle(color: Colors.grey)));
+      return const EmptyNextStep();
     }
     return RefreshIndicator(
       onRefresh: _loadData,

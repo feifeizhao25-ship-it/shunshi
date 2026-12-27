@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'empty_state.dart';
+
 /// 状态封装
 enum LoadingState { initial, loading, loaded, error, empty }
 
@@ -30,7 +32,7 @@ class AsyncStateWidget<T> extends StatelessWidget {
       case LoadingState.loading:
         return loadingWidget ?? _buildLoading();
       case LoadingState.error:
-        return errorBuilder?.call(errorMessage ?? '加载失败') ?? _buildError();
+        return errorBuilder?.call(errorMessage ?? '加载失败') ?? _buildError(context);
       case LoadingState.empty:
         return emptyWidget ?? _buildEmpty();
       case LoadingState.loaded:
@@ -40,40 +42,21 @@ class AsyncStateWidget<T> extends StatelessWidget {
   }
   
   Widget _buildLoading() {
-    return const Center(
-      child: CircularProgressIndicator(),
-    );
+    return const LoadingExplain();
   }
   
-  Widget _buildError() {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(Icons.error_outline, size: 48, color: Colors.red),
-          const SizedBox(height: 16),
-          Text(errorMessage ?? '加载失败'),
-          const SizedBox(height: 16),
-          ElevatedButton(
-            onPressed: () {},
-            child: const Text('重试'),
-          ),
-        ],
-      ),
+  Widget _buildError(BuildContext context) {
+    return EmptyState(
+      icon: Icons.error_outline,
+      title: '加载失败',
+      description: errorMessage ?? '这次没有加载出来。返回后再打开一次。',
+      actionLabel: Navigator.of(context).canPop() ? '返回' : null,
+      onAction: Navigator.of(context).canPop() ? () => Navigator.of(context).pop() : null,
     );
   }
   
   Widget _buildEmpty() {
-    return const Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.inbox, size: 48, color: Colors.grey),
-          SizedBox(height: 16),
-          Text('暂无数据'),
-        ],
-      ),
-    );
+    return const EmptyNextStep();
   }
 }
 

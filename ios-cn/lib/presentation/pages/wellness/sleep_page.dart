@@ -2,6 +2,7 @@ import '../../../core/router/safe_pop.dart';
 import 'package:flutter/material.dart';
 import '../../../data/network/api_client.dart';
 import '../../widgets/skeleton_loading.dart';
+import '../../widgets/empty_state.dart';
 
 /// 睡眠改善页面
 class SleepPage extends StatefulWidget {
@@ -158,8 +159,7 @@ class _SleepPageState extends State<SleepPage> {
     }
     final filtered = _filteredTips;
     if (filtered.isEmpty) {
-      return const Center(
-          child: Text('暂无内容', style: TextStyle(color: Colors.grey)));
+      return const EmptyNextStep();
     }
     return RefreshIndicator(
       onRefresh: _loadData,

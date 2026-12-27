@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../data/network/api_client.dart';
 import '../../widgets/food_card.dart';
 import '../../widgets/skeleton_loading.dart';
+import '../../widgets/empty_state.dart';
 
 /// 食疗推荐页面
 class FoodPage extends StatefulWidget {
@@ -188,8 +189,7 @@ class _FoodPageState extends State<FoodPage> {
     }
     final filtered = _filteredFoods;
     if (filtered.isEmpty) {
-      return const Center(
-          child: Text('暂无内容', style: TextStyle(color: Colors.grey)));
+      return const EmptyNextStep();
     }
     return RefreshIndicator(
       onRefresh: _loadData,

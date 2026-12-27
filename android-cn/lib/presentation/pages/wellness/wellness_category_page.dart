@@ -8,6 +8,7 @@ import '../../../data/network/api_client.dart';
 import '../../../core/solar_term/solar_term_table.dart';
 import '../../../design_system/theme.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../widgets/empty_state.dart';
 
 /// 养生馆 - 分类详情页
 /// 根据 type 展示具体内容列表，支持 API 获取 + 个性化 + fallback
@@ -217,9 +218,9 @@ class _WellnessCategoryPageState extends State<WellnessCategoryPage> {
             ),
           ),
           Expanded(child: _isLoading
-              ? const Center(child: CircularProgressIndicator(color: ShunShiColors.primary))
+              ? const LoadingExplain()
               : _items.isEmpty
-                  ? const Center(child: Text('暂无内容', style: TextStyle(color: Colors.grey)))
+                  ? const EmptyNextStep()
                   : RefreshIndicator(
                       onRefresh: _loadData,
                       child: ListView.builder(

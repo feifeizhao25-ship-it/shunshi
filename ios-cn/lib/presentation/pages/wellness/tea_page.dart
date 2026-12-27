@@ -3,6 +3,7 @@ import '../../../core/router/safe_pop.dart';
 import 'package:flutter/material.dart';
 import '../../../data/network/api_client.dart';
 import '../../widgets/skeleton_loading.dart';
+import '../../widgets/empty_state.dart';
 /// 茶饮推荐页面
 class TeaPage extends StatefulWidget {
   const TeaPage({super.key});
@@ -151,8 +152,7 @@ class _TeaPageState extends State<TeaPage> {
     }
     final filtered = _filteredTeas;
     if (filtered.isEmpty) {
-      return const Center(
-          child: Text('暂无内容', style: TextStyle(color: Colors.grey)));
+      return const EmptyNextStep();
     }
     return RefreshIndicator(
       onRefresh: _loadData,

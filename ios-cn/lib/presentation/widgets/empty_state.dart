@@ -124,3 +124,20 @@ class LoadingExplain extends StatelessWidget {
     );
   }
 }
+
+/// 空状态带下一步：说明原因，并能返回。
+class EmptyNextStep extends StatelessWidget {
+  const EmptyNextStep({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final canPop = Navigator.of(context).canPop();
+    return EmptyState(
+      icon: Icons.inbox_outlined,
+      title: '这里还没有内容',
+      description: '可以换个条件，或者返回后再进来。',
+      actionLabel: canPop ? '返回' : null,
+      onAction: canPop ? () => Navigator.of(context).pop() : null,
+    );
+  }
+}

@@ -13,6 +13,10 @@ import 'package:flutter/material.dart';
 /// Everything the block says, in one language. One instance per edition: `personal_home_strings_zh.dart`
 /// (domestic apps only) or `personal_home_strings_en.dart` (international apps only). This file holds no
 /// user-visible text of its own, so neither edition ships the other one's language.
+
+/// 首页一主三辅，最多 4 张。
+List<T> homeCardsWithinLimit<T>(List<T> cards) => cards.length <= 4 ? cards : cards.sublist(0, 4);
+
 class PersonalHomeStrings {
   const PersonalHomeStrings({
     required this.heading,
@@ -492,14 +496,14 @@ class _PersonalHomeSectionState extends State<PersonalHomeSection> {
           _WeekStrip(strings: _t, days: d.week),
         ],
         const SizedBox(height: 12),
-        for (var i = 0; i < d.cards.length; i++) ...[
+        for (var i = 0; i < homeCardsWithinLimit(d.cards).length; i++) ...[
           _CardTile(
-            card: d.cards[i],
+            card: homeCardsWithinLimit(d.cards)[i],
             strings: _t,
             featured: i == 0,
-            onTap: widget.onOpen == null || d.cards[i].href == null ? null : () => widget.onOpen!(d.cards[i]),
-            onDismiss: d.enabled ? () => _hideCard(d.cards[i].id) : null,
-            onDone: widget.api.complete == null || _t.markDone.isEmpty || _saving ? null : () => _completeCard(d.cards[i]),
+            onTap: widget.onOpen == null || homeCardsWithinLimit(d.cards)[i].href == null ? null : () => widget.onOpen!(homeCardsWithinLimit(d.cards)[i]),
+            onDismiss: d.enabled ? () => _hideCard(homeCardsWithinLimit(d.cards)[i].id) : null,
+            onDone: widget.api.complete == null || _t.markDone.isEmpty || _saving ? null : () => _completeCard(homeCardsWithinLimit(d.cards)[i]),
           ),
           const SizedBox(height: 8),
         ],
