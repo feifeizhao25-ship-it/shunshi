@@ -146,12 +146,14 @@ void main() {
       }),
     )));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('personal-home-turn-off')));
     await tester.tap(find.byKey(const Key('personal-home-turn-off')));
     await tester.pumpAndSettle();
     expect(find.textContaining(zh ? '关闭个性化推荐' : 'Turn off personalised'), findsOneWidget);
     await tester.tap(find.byKey(const Key('personal-home-cancel')));
     await tester.pumpAndSettle();
     expect(saved, isEmpty);
+    await tester.ensureVisible(find.byKey(const Key('personal-home-turn-off')));
     await tester.tap(find.byKey(const Key('personal-home-turn-off')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('personal-home-confirm')));
@@ -194,6 +196,7 @@ void main() {
   testWidgets('a failed save keeps the page and tells the user', (tester) async {
     await tester.pumpWidget(host(PersonalHomeSection(strings: strings, api: fake(() async => shunshiJson(), (_) async => throw Exception('500')))));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('personal-home-turn-off')));
     await tester.tap(find.byKey(const Key('personal-home-turn-off')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('personal-home-confirm')));
