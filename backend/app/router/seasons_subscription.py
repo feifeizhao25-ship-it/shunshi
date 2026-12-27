@@ -22,10 +22,13 @@ router = APIRouter(prefix="/api/v1/seasons/subscription", tags=["seasons-subscri
 # In-memory subscription state
 subscriptions_db: dict = {}
 
-from app.seasons_plans import PAID_PLAN_IDS, PLANS, canonical_plan_id
-
-# 年付唯一：Free + Premium + Family（app/seasons_plans.py 是唯一定义）。
-TRIAL_DAYS = {pid: PLANS[pid]["trial_days"] for pid in PAID_PLAN_IDS}
+from app.seasons_plans import (
+    PAID_PLAN_IDS,
+    PLANS,
+    canonical_plan_id,
+    configured_trial_days,
+    stripe_subscription_data,
+)
 
 SUBSCRIPTION_PLANS = {pid: PLANS[pid] for pid in PAID_PLAN_IDS}
 
@@ -122,10 +125,9 @@ async def create_checkout(body: CheckoutRequest, user_id: str = Query(...)):
             success_url=success_url,
             cancel_url=cancel_url,
             metadata={"user_id": user_id, "plan_id": product_id},
-            subscription_data={
-                "metadata": {"user_id": user_id, "plan": product_id},
-                "trial_period_days": TRIAL_DAYS[product_id],
-            },
+            subscription_data=stripe_subscription_data(
+                {"user_id": user_id, "plan": product_id}
+            ),
         )
     except stripe.error.StripeError as exc:
         logger.exception("[SEASONS Stripe] checkout creation failed")
@@ -163,7 +165,7 @@ async def get_products():
             "yearly_price": plan["yearly_price"],
             "billing": "yearly",
             "currency": "usd",
-            "trial_days": plan.get("trial_days", 0),
+            "trial_days": configured_trial_days(),
             "has_intro_offer": False,
             "intro_offer_price": None,
             "features": plan["features"],

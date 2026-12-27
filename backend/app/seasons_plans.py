@@ -23,6 +23,28 @@ FAMILY_MEMBERS = 3  # 含购买人
 
 LEGACY_ALIASES = {"serenity": "premium", "harmony": "premium"}
 
+
+def configured_trial_days() -> Optional[int]:
+    """试用天数待主人定。环境变量 TRIAL_DAYS 留空或无法使用时，不发放试用。"""
+    raw = os.getenv("TRIAL_DAYS", "").strip()
+    if not raw:
+        return None
+    try:
+        days = int(raw)
+    except ValueError:
+        return None
+    if days <= 0:
+        return None
+    return days
+
+
+def stripe_subscription_data(metadata: dict) -> dict:
+    payload = {"metadata": metadata}
+    days = configured_trial_days()
+    if days is not None:
+        payload["trial_period_days"] = days
+    return payload
+
 PLANS: dict[str, dict] = {
     "free": {
         "id": "free",
@@ -31,7 +53,6 @@ PLANS: dict[str, dict] = {
         "currency": CURRENCY,
         "period": None,
         "yearly_price": 0,
-        "trial_days": 0,
         "features": [
             "20 AI messages a day",
             "Basic content library",
@@ -47,7 +68,6 @@ PLANS: dict[str, dict] = {
         "currency": CURRENCY,
         "period": "year",
         "yearly_price": 79.99,
-        "trial_days": 7,
         "features": [
             "200 AI messages a day",
             "Full content library",
@@ -63,7 +83,6 @@ PLANS: dict[str, dict] = {
         "currency": CURRENCY,
         "period": "year",
         "yearly_price": 159.99,
-        "trial_days": 14,
         "family_members": FAMILY_MEMBERS,
         "features": [
             "Everything in Premium",

@@ -46,7 +46,7 @@ class PremiumTeaser extends StatelessWidget {
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Text('7天免费',
+            child: const Text('了解会员',
               style: TextStyle(color: Color(0xFFFFA500), fontSize: 12, fontWeight: FontWeight.w700)),
           ),
         ],

@@ -1831,7 +1831,7 @@ def _request_locale_dep(
 
 def _global_plans(current_plan: str) -> list:
     """国际版档位：数据只从 app/seasons_plans.py 读（唯一定义），格式与国内 /plans 保持一致，字段多一个 currency。"""
-    from app.seasons_plans import PLANS, canonical_plan_id
+    from app.seasons_plans import PLANS, canonical_plan_id, configured_trial_days
     current = canonical_plan_id(current_plan) or "free"
     flags = {
         "free": dict(basic_chat=True, solar_terms=True, unlimited_chat=False, today_plan=False, deep_suggestions=False, weekly_summary=False, family=False),
@@ -1855,7 +1855,7 @@ def _global_plans(current_plan: str) -> list:
             "feature_list": plan.get("features", []),
             "is_current": pid == current,
             "description": plan.get("description", ""),
-            "trial_days": plan.get("trial_days", 0),
+            "trial_days": configured_trial_days(),
             "family_seats": max(0, int(plan.get("family_members", 0)) - 1) if pid == "family" else 0,
             "on_sale": True,
         })

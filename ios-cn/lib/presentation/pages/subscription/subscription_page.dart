@@ -187,7 +187,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> with SingleTickerPr
                   Text(_isSubscribed ? '顺时年付已开通' : '顺时年付', style: const TextStyle(
                     fontSize: 26, fontWeight: FontWeight.w700, color: Colors.white, fontFamily: ShunShiTypography.serifFamily)),
                   const SizedBox(height: 6),
-                  Text(_isSubscribed ? '享受全部养生智慧' : '解锁全部养生智慧 · 7天免费体验',
+                  Text(_isSubscribed ? '享受全部养生智慧' : '解锁全部养生智慧',
                       style: const TextStyle(fontSize: 14, color: Colors.white70)),
                 ]),
               ),
@@ -273,7 +273,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> with SingleTickerPr
                     elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
                   child: _isLoading
                       ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                      : Text(_isSubscribed ? '已订阅 · 畅享全部权益' : '立即订阅 · 7天免费体验',
+                      : Text(_isSubscribed ? '已订阅 · 畅享全部权益' : '立即订阅',
                           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
                 ),
               ),

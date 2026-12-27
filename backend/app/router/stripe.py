@@ -24,7 +24,12 @@ STRIPE_PUBLISHABLE_KEY = os.getenv("STRIPE_PUBLISHABLE_KEY", "").strip()
 # Stripe 价格 ID (需要在 Stripe Dashboard 中创建)
 # 测试模式下创建 Price Objects 后填入
 # 年付 Price（STRIPE_PRICE_PREMIUM_YEARLY / STRIPE_PRICE_FAMILY_YEARLY；旧月付 Price 不能复用）
-from app.seasons_plans import PLANS as _SEASONS_PLANS, canonical_plan_id, stripe_price_ids
+from app.seasons_plans import (
+    PLANS as _SEASONS_PLANS,
+    canonical_plan_id,
+    stripe_price_ids,
+    stripe_subscription_data,
+)
 
 STRIPE_PRICE_IDS = stripe_price_ids()
 
@@ -183,13 +188,10 @@ async def create_checkout_session(request: CreateCheckoutRequest):
                 "plan_id": request.plan_id,
                 "locale": request.locale,
             },
-            subscription_data={
-                "metadata": {
-                    "user_id": request.user_id,
-                    "plan_id": request.plan_id,
-                },
-                "trial_period_days": 7,
-            },
+            subscription_data=stripe_subscription_data({
+                "user_id": request.user_id,
+                "plan_id": request.plan_id,
+            }),
             locale=request.locale.split("-")[0],
         )
 
