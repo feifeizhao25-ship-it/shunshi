@@ -37,3 +37,13 @@ class ZhLabels {
   static String difficulty(Object? v) => _lookup(_difficulty, v);
   static String contentType(Object? v) => _lookup(_type, v);
 }
+
+/// 搜索标签、养生馆分类。内部值（如 sleep_tip）显示中文，识别不了的英文不原样露出。
+String visibleContentTag(Object? raw) {
+  final label = ZhLabels.contentType(raw);
+  if (label.isNotEmpty) return label;
+  final s = (raw ?? '').toString().trim();
+  if (s.isEmpty) return '';
+  if (RegExp(r'[A-Za-z_]').hasMatch(s)) return '养生';
+  return s;
+}

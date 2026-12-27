@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../core/utils/zh_labels.dart';
 import '../../../data/network/api_client.dart';
 import '../../../design_system/app_colors.dart';
 
@@ -230,11 +231,6 @@ class _GlobalSearchPageState extends State<GlobalSearchPage> {
       'recipe': Colors.orange, 'herb': Colors.purple, 'meridian': AppColors.primary(context),
       'acupoint': Colors.pink, 'acupressure': Colors.pink,
     };
-    final labels = {
-      'diet': '饮食', 'tea': '茶饮', 'exercise': '运动',
-      'recipe': '药膳', 'herb': '草药', 'meridian': '经络',
-      'acupoint': '穴位', 'acupressure': '穴位',
-    };
     final color = colors[type] ?? Colors.grey;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
@@ -242,7 +238,7 @@ class _GlobalSearchPageState extends State<GlobalSearchPage> {
         color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(6),
       ),
-      child: Text(labels[type] ?? type, style: TextStyle(fontSize: 11, color: color, fontWeight: FontWeight.w600)),
+      child: Text(visibleContentTag(type), style: TextStyle(fontSize: 11, color: color, fontWeight: FontWeight.w600)),
     );
   }
 }
