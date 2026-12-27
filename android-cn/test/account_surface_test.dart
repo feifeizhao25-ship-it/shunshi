@@ -49,6 +49,46 @@ void main() {
     expect(surface.seasonText, '立冬 · 孟冬之节');
   });
 
+  test('signed-in settings loader uses stored nickname and membership', () async {
+    SharedPreferences.setMockInitialValues({
+      'auth_token': 'session-token',
+      'is_logged_in': true,
+      'user_info': '{"name":"林晓雨"}',
+    });
+    final surface = await loadSettingsAccount(
+      readMembership: () async => false,
+      readRemoteName: () async => null,
+      beijingDay: DateTime(2026, 11, 11),
+    );
+    expect(surface.name, '林晓雨');
+    expect(surface.membership, '免费版');
+  });
+
+  test('login flag without a cleared token still counts as signed in', () async {
+    SharedPreferences.setMockInitialValues({
+      'is_logged_in': true,
+      'user_name': '林晓雨',
+    });
+    final surface = await loadLocalSettingsAccount(beijingDay: DateTime(2026, 11, 11));
+    expect(surface.name, '林晓雨');
+    expect(surface.membership, '状态待查询');
+  });
+
+  test('logout clears the signed-in settings lines', () async {
+    SharedPreferences.setMockInitialValues({
+      'auth_token': 'session-token',
+      'is_logged_in': true,
+      'user_name': '林晓雨',
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove('auth_token');
+    await prefs.remove('is_logged_in');
+    await prefs.remove('user_name');
+    final surface = await loadSettingsAccount(beijingDay: DateTime(2026, 11, 11));
+    expect(surface.name, '未登录');
+    expect(surface.membership, '未登录');
+  });
+
   testWidgets('settings shows the shared lines, not 朋友 or 云水禅心', (tester) async {
     SharedPreferences.setMockInitialValues({});
     tester.view.physicalSize = const Size(900, 2800);
@@ -79,5 +119,28 @@ void main() {
     expect(find.text('小林'), findsOneWidget);
     expect(find.text('免费版'), findsOneWidget);
     expect(find.text('立冬 · 孟冬之节'), findsOneWidget);
+  });
+
+  testWidgets('signed-in settings page shows the stored nickname instead of 未登录', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'auth_token': 'session-token',
+      'is_logged_in': true,
+      'user_info': '{"name":"林晓雨"}',
+    });
+    tester.view.physicalSize = const Size(900, 2800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final router = GoRouter(initialLocation: '/settings', routes: [
+      GoRoute(path: '/settings', builder: (context, state) => const SettingsPageV2()),
+      GoRoute(path: '/plan-usage', builder: (context, state) => const Scaffold(body: Text('PLAN'))),
+      GoRoute(path: '/privacy', builder: (context, state) => const Scaffold(body: Text('PRIVACY'))),
+      GoRoute(path: '/privacy-policy', builder: (context, state) => const Scaffold(body: Text('POLICY'))),
+      GoRoute(path: '/login', builder: (context, state) => const Scaffold(body: Text('LOGIN'))),
+    ]);
+    await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+    await tester.pumpAndSettle();
+    expect(find.text('未登录'), findsNothing);
+    expect(find.text('林晓雨'), findsOneWidget);
   });
 }

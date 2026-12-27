@@ -79,6 +79,30 @@ def test_no_domestic_key_is_503_and_names_the_variables():
     assert "SHUNSHI_DEEPSEEK_API_KEY" in json.dumps(info.value.detail, ensure_ascii=False)
 
 
+def test_legacy_deepseek_key_alias_is_accepted_without_logging_the_secret():
+    seen = []
+
+    def handler(request):
+        seen.append(request)
+        return _ok("早点放下手机")
+
+    text = asyncio.run(gw.complete(MESSAGES, "free", client=_mock(handler), env={"DEEPSEEK_API_KEY": "legacy-fixture"}))
+    assert text == "早点放下手机"
+    assert seen[0].headers["authorization"] == "Bearer legacy-fixture"
+
+
+def test_shunshi_key_wins_over_legacy_alias():
+    seen = []
+
+    def handler(request):
+        seen.append(request)
+        return _ok("产品密钥优先")
+
+    env = {"SHUNSHI_DEEPSEEK_API_KEY": "product-fixture", "DEEPSEEK_API_KEY": "legacy-fixture"}
+    asyncio.run(gw.complete(MESSAGES, "free", client=_mock(handler), env=env))
+    assert seen[0].headers["authorization"] == "Bearer product-fixture"
+
+
 def test_calls_deepseek_with_the_key_and_messages():
     seen = []
 

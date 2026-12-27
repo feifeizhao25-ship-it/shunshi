@@ -28,7 +28,8 @@ Future<ChatReply> sendChat(Dio client, String token, String text) async {
         'Authorization': 'Bearer $token', // zh-gate:allow HTTP 头
         ...domesticRequestHeaders(),
       },
-      receiveTimeout: const Duration(seconds: 75),
+      sendTimeout: const Duration(seconds: 20),
+      receiveTimeout: const Duration(seconds: 90),
     ),
   );
   final body = response.data;
@@ -69,6 +70,9 @@ String chatFailureMessage(Object error) {
         return '当前对话额度或服务频率已达上限，请稍后重试或查看会员权益。';
       case 422:
         return '消息未被接受，请检查内容长度和格式后重试。';
+      case 502:
+      case 503:
+        return '对话服务暂时不可用，请稍后重新发送。';
     }
     if (error.type == DioExceptionType.receiveTimeout ||
         error.type == DioExceptionType.connectionTimeout) {

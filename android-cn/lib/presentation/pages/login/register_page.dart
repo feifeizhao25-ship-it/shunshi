@@ -118,6 +118,10 @@ class _RegisterPageState extends State<RegisterPage> {
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
+          const Padding(
+            padding: EdgeInsets.only(bottom: 16),
+            child: Text('使用邮箱和密码注册。若当前环境尚未开通短信验证码，也可以从这里完成注册。'),
+          ),
           TextField(
             key: const Key('register-email'),
             controller: _email,

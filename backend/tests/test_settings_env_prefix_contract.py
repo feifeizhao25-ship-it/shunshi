@@ -63,6 +63,18 @@ def test_prefixed_redis_url_is_read(monkeypatch):
     assert Settings(_env_file=None).redis_url == "redis://:pw@redis:6379/0"
 
 
+def test_unprefixed_redis_url_is_accepted_when_prefixed_missing(monkeypatch):
+    monkeypatch.delenv("SHUNSHI_REDIS_URL", raising=False)
+    monkeypatch.setenv("REDIS_URL", "redis://:pw@redis:6379/0")
+    assert Settings(_env_file=None).redis_url == "redis://:pw@redis:6379/0"
+
+
+def test_prefixed_redis_url_wins_over_unprefixed(monkeypatch):
+    monkeypatch.setenv("SHUNSHI_REDIS_URL", "redis://:first@redis:6379/0")
+    monkeypatch.setenv("REDIS_URL", "redis://:second@redis:6379/1")
+    assert Settings(_env_file=None).redis_url == "redis://:first@redis:6379/0"
+
+
 # ── 二、compose 给 backend 的变量名必须带前缀 ────────────────────
 
 COMPOSE = REPO / "docker-compose.yml"
