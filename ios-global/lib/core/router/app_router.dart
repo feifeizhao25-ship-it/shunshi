@@ -44,7 +44,6 @@ import '../../presentation/pages/feedback/feedback_page.dart' as fb;
 import '../../presentation/pages/family/family_page_v2.dart';
 import '../../presentation/pages/family/family_home_page.dart';
 import '../../presentation/pages/family/family_member_detail_page.dart';
-import '../../presentation/pages/food/food_detail_page.dart';
 import '../../presentation/pages/exercise/exercise_detail_page.dart';
 import '../../presentation/pages/diary/diary_page_v2.dart';
 import '../../presentation/pages/diary/diary_report_page.dart';
@@ -121,7 +120,7 @@ class AppRouter {
       GoRoute(path: '/solar-wellness', builder: (context, state) => const SolarDetailPage()),
       GoRoute(path: '/weather', builder: (context, state) => Scaffold(appBar: AppBar(title: const Text('Weather')), body: WeatherBoard(load: fetchLiveWeather))),
       GoRoute(path: '/family', builder: (context, state) => const FamilyPageV2()),
-      GoRoute(path: '/food-detail', builder: (context, state) => const FoodDetailPage()),
+      GoRoute(path: '/food-detail', redirect: (context, state) => '/wellness-category/food_therapy'),
       GoRoute(path: '/exercise-detail', builder: (context, state) => const ExerciseDetailPage()),
       GoRoute(path: '/constitution-test', redirect: (context, state) => '/home'),
       GoRoute(path: '/diary', builder: (context, state) => const DiaryPageV2()),
