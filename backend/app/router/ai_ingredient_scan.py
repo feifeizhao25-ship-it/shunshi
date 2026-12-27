@@ -105,7 +105,13 @@ def _find_ingredient(name: str) -> Optional[dict]:
 # 模型名可用 SHUNSHI_VISION_MODEL 覆盖。密钥只读环境变量，不写进代码、不进日志。
 VISION_ENDPOINT = "https://api.minimax.cn/v1/chat/completions"
 DEFAULT_VISION_MODEL = "MiniMax-M3"
-VISION_KEY_VARS = ("SHUNSHI_MINIMAX_API_KEY", "MINIMAX_API_KEY")
+# 国内站密钥优先：生产环境通常只配 MINIMAX_CN_API_KEY。旧名仍兼容。
+VISION_KEY_VARS = (
+    "MINIMAX_CN_API_KEY",
+    "SHUNSHI_MINIMAX_CN_API_KEY",
+    "SHUNSHI_MINIMAX_API_KEY",
+    "MINIMAX_API_KEY",
+)
 VISION_PROMPT = (
     "识别图片中最主要的可食用食材。只返回JSON："
     "{\"ingredient_name_cn\":\"名称或未知\",\"confidence\":0到1}。"

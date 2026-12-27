@@ -45,6 +45,14 @@ void main() {
     expect(fail.error, contains('文字'));
   });
 
+  test('云端额度不足或繁忙时提示重试或改用文字，不说尚未开通', () {
+    final fail = CloudAsrResult.fail('云端语音额度不足/服务繁忙，请稍后重试或改用文字输入');
+    expect(fail.text, isNull);
+    expect(fail.error, contains('额度不足'));
+    expect(fail.error, contains('文字'));
+    expect(fail.error, isNot(contains('尚未开通')));
+  });
+
   test('原生识别不可用时给出中文引导，不假装识别成功', () async {
     final voice = VoiceService.detached(native: _UnavailableNative());
     expect(await voice.startRecording(), isFalse);

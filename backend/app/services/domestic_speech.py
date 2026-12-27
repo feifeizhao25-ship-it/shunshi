@@ -68,12 +68,49 @@ def asr_unconfigured_message() -> str:
     return "语音识别服务尚未开通。请先改用文字输入；开通后即可把录音转成文字。"
 
 
+def asr_quota_or_busy_message() -> str:
+    return "云端语音额度不足/服务繁忙，请稍后重试或改用文字输入"
+
+
+class AsrQuotaOrBusyError(Exception):
+    """上游 ASR 余额不足、无资源包或繁忙。不含密钥、不含供应商原文。"""
+
+
+_QUOTA_OR_BUSY_CODES = frozenset({"1113"})
+
+
+def _payload_error_code(payload: object) -> str:
+    if not isinstance(payload, dict):
+        return ""
+    error = payload.get("error")
+    if isinstance(error, dict):
+        for key in ("code", "error_code", "errorCode"):
+            value = error.get(key)
+            if value is not None and str(value).strip():
+                return str(value).strip()
+    for key in ("code", "error_code", "errorCode"):
+        value = payload.get(key)
+        if value is not None and str(value).strip():
+            return str(value).strip()
+    return ""
+
+
+def asr_upstream_quota_or_busy(status: int | None, payload: object = None) -> bool:
+    """HTTP 402/429，或业务错误码 1113（余额不足/无可用资源包），都按额度或繁忙处理。"""
+    if status in {402, 429}:
+        return True
+    return _payload_error_code(payload) in _QUOTA_OR_BUSY_CODES
+
+
 def tts_unconfigured_message() -> str:
     return "云端朗读尚未开通。将尝试使用本机中文语音；若本机也没有中文语音，请稍后再试。"
 
 
 async def transcribe_glm(audio_data: bytes, filename: str, timeout: int = 45) -> Optional[str]:
-    """调用智谱 GLM-ASR。未配置、地址不合法或失败时返回 None，不抛出带密钥的异常。"""
+    """调用智谱 GLM-ASR。未配置、地址不合法或失败时返回 None，不抛出带密钥的异常。
+
+    余额不足、无资源包或上游繁忙时抛出 AsrQuotaOrBusyError，避免被误报成「尚未开通」。
+    """
     key = glm_api_key()
     if not key:
         return None
@@ -88,6 +125,7 @@ async def transcribe_glm(audio_data: bytes, filename: str, timeout: int = 45) ->
     form.add_field("file", audio_data, filename=filename or "audio.wav", content_type=content_type)
     form.add_field("model", model)
     form.add_field("stream", "false")
+    payload = None
     try:
         async with aiohttp.ClientSession() as session:
             async with session.post(
@@ -96,15 +134,34 @@ async def transcribe_glm(audio_data: bytes, filename: str, timeout: int = 45) ->
                 data=form,
                 timeout=aiohttp.ClientTimeout(total=timeout),
             ) as response:
+                payload = None
+                try:
+                    payload = await response.json(content_type=None)
+                except Exception:  # noqa: BLE001
+                    payload = None
+                if asr_upstream_quota_or_busy(response.status, payload):
+                    logger.error(
+                        "[DomesticSpeech] GLM ASR quota or busy status=%s code=%s",
+                        response.status,
+                        _payload_error_code(payload) or "-",
+                    )
+                    raise AsrQuotaOrBusyError(asr_quota_or_busy_message())
                 if response.status != 200:
                     logger.error("[DomesticSpeech] GLM ASR status=%s", response.status)
                     return None
-                payload = await response.json(content_type=None)
+    except AsrQuotaOrBusyError:
+        raise
     except Exception as exc:  # noqa: BLE001
         logger.error("[DomesticSpeech] GLM ASR failed (%s)", type(exc).__name__)
         return None
     if not isinstance(payload, dict):
         return None
+    if asr_upstream_quota_or_busy(200, payload):
+        logger.error(
+            "[DomesticSpeech] GLM ASR quota or busy status=200 code=%s",
+            _payload_error_code(payload) or "-",
+        )
+        raise AsrQuotaOrBusyError(asr_quota_or_busy_message())
     text = payload.get("text")
     if not isinstance(text, str):
         return None

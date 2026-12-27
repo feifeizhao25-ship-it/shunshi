@@ -49,10 +49,13 @@ class RefundRequest(BaseModel):
 async def list_products():
     """列出所有支付宝产品"""
     from app.services.alipay_service import ALIPAY_PRODUCTS
+    from app.services.pricing_approval import plan_sale_fields
+
     products = []
     for sku, product in ALIPAY_PRODUCTS.items():
-        if not product.get("on_sale"):
+        if sku not in {"content_yearly", "member_yearly"}:
             continue
+        sale = plan_sale_fields(product["tier"])
         products.append({
             "sku": sku,
             "product_id": product["product_id"],
@@ -63,7 +66,9 @@ async def list_products():
             "duration_days": product["duration_days"],
             "period": "year",
             "max_family_seats": product["max_family_seats"],
-            "on_sale": True,
+            "on_sale": sale["on_sale"],
+            "available_for_purchase": sale["available_for_purchase"],
+            "sale_status": sale["sale_status"],
         })
     return {"success": True, "data": products}
 

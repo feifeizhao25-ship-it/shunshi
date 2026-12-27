@@ -48,7 +48,9 @@ def test_list_tiers_returns_all_tiers():
     assert "yangxin" in tier_names
     assert "yiyang" in tier_names
     assert "jiahe" not in tier_names
-    assert all(t["on_sale"] is True for t in data["tiers"])
+    # 测试进程默认打开主人审批开关，便于其余下单用例；草稿态由 test_pricing_draft 覆盖。
+    paid = [t for t in data["tiers"] if t["tier"] in {"yangxin", "yiyang"}]
+    assert paid and all(t["on_sale"] is True and t["available_for_purchase"] is True for t in paid)
 
 
 def test_tiers_have_required_fields():
@@ -72,7 +74,7 @@ def test_tier_pricing():
     # 价格只有一份：SUBSCRIPTION_PLANS（支付宝/微信/Apple 实际收费）。以前这里是 18/38/58，与收费的 29/59/99 矛盾
     from app.router.subscription import SUBSCRIPTION_PLANS
     for plan_id, plan in SUBSCRIPTION_PLANS.items():
-        if plan.get("on_sale") is False:
+        if plan_id == "jiahe" or plan.get("sale_status") == "已停售":
             assert plan_id not in tier_dict
             continue
         assert tier_dict[plan_id]["price_monthly"] == plan["price"]

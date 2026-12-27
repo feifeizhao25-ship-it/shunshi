@@ -63,7 +63,10 @@ class CloudAsrClient {
     if (code == 413 || code == 400) {
       return text.isNotEmpty ? text : '这段录音无法识别，请缩短后再试，或改用文字输入。';
     }
-    if (code == 429) return text.isNotEmpty ? text : '今日语音识别次数已达上限，请明天再试或改用文字。';
+    if (code == 429) {
+      if (text.isNotEmpty) return text;
+      return '云端语音额度不足/服务繁忙，请稍后重试或改用文字输入';
+    }
     if (code == 503) {
       return text.isNotEmpty ? text : '语音识别服务尚未开通。请先改用文字输入；开通后即可把录音转成文字。';
     }
