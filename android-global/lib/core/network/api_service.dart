@@ -3,6 +3,8 @@ import '../config/app_config.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
+const chatMarket = 'intl';
+
 /// API Service for SEASONS
 /// Handles all backend communication with retry logic, caching, and error handling
 
@@ -73,6 +75,7 @@ class ApiService {
       '/ai/chat',
       data: {
         'prompt': prompt,
+        'market': chatMarket,
         if (conversationId != null) 'conversation_id': conversationId,
         if (userId != null) 'user_id': userId,
         if (model != null) 'model': model,
@@ -86,6 +89,7 @@ class ApiService {
       '/ai/chat/stream',
       data: {
         'prompt': prompt,
+        'market': chatMarket,
         if (conversationId != null) 'conversation_id': conversationId,
       },
       options: Options(responseType: ResponseType.stream),

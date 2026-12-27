@@ -19,10 +19,12 @@ class ChatReply {
   ChatReply(this.text, this.sources, {this.usageReminder, this.sourceDetails = const []});
 }
 
+const chatMarket = 'cn';
+
 Future<ChatReply> sendChat(Dio client, String token, String text) async {
   final response = await client.post(
     '/api/v1/chat/send',
-    data: {'message': text},
+    data: {'message': text, 'market': chatMarket},
     options: Options(
       headers: {
         'Authorization': 'Bearer $token', // zh-gate:allow HTTP 头
