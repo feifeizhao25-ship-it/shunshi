@@ -1,5 +1,5 @@
 /// 节气AI详情页 — 对齐UI参考 _10
-/// 固定顶栏(返回+ShunShi AI+分享) → Hero水墨画 → 节气内涵卡片 → Bento Grid(饮食/起居/功法) → 冥想音频卡 → 浮动分享
+/// 固定顶栏(返回+顺时+分享) → Hero水墨画 → 节气内涵卡片 → Bento Grid(饮食/起居/功法) → 冥想音频卡 → 浮动分享
 library;
 
 import 'package:flutter/material.dart';
