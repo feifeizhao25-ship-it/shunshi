@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../../data/network/api_client.dart';
 import '../../widgets/skeleton_loading.dart';
 import '../../widgets/illustrated_widgets.dart';
+import '../../../data/content/dedicated_image_map.dart';
 /// 茶饮推荐页面
 class TeaPage extends StatefulWidget {
   const TeaPage({super.key});
@@ -89,11 +90,14 @@ class _TeaPageState extends State<TeaPage> {
       ),
       body: Column(
         children: [
-          SizedBox(
-            height: 148,
-            width: double.infinity,
-            child: Image.asset(ShunshiArt.dietCard, fit: BoxFit.cover),
-          ),
+          LayoutBuilder(builder: (context, constraints) {
+            final headerHeight = (constraints.maxWidth * 3 / 4).clamp(160.0, 292.0);
+            return SizedBox(
+              height: headerHeight,
+              width: double.infinity,
+              child: Image.asset(ShunshiArt.teaCard, fit: BoxFit.cover, alignment: Alignment.center),
+            );
+          }),
           Container(
             padding: const EdgeInsets.all(16),
             color: Colors.green[50],
@@ -235,16 +239,29 @@ class _TeaCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 56,
-                  height: 56,
-                  decoration: BoxDecoration(
-                    color: _teaColor.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Center(
-                      child: Text(tea['emoji'] ?? '🍵',
-                          style: const TextStyle(fontSize: 28))),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: () {
+                    final asset = dedicatedImageFor(
+                      id: tea['id']?.toString(),
+                      title: tea['title']?.toString(),
+                      imageUrl: (tea['image_url'] ?? tea['image'])?.toString(),
+                    );
+                    if (asset == null) {
+                      return Container(
+                        width: 56,
+                        height: 56,
+                        decoration: BoxDecoration(
+                          color: _teaColor.withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Center(
+                            child: Text(tea['emoji'] ?? '🍵',
+                                style: const TextStyle(fontSize: 28))),
+                      );
+                    }
+                    return Image.asset(asset, width: 56, height: 56, fit: BoxFit.cover);
+                  }(),
                 ),
                 const SizedBox(width: 16),
                 Expanded(

@@ -1743,6 +1743,17 @@ def init_db():
             conn.execute("ALTER TABLE contents ADD COLUMN locale TEXT DEFAULT 'zh-CN'")
         except sqlite3.OperationalError:
             pass  # 列已存在
+
+        # 审核门禁：补列；历史上已上线、状态为空的目录保持可见。显式「待审核」不回填。
+        content_cols = {row[1] for row in conn.execute("PRAGMA table_info(contents)").fetchall()}
+        if "review_status" not in content_cols:
+            conn.execute("ALTER TABLE contents ADD COLUMN review_status TEXT")
+        conn.execute(
+            "UPDATE contents SET review_status = '已审核' "
+            "WHERE review_status IS NULL OR trim(review_status) = ''"
+        )
+        if "image_url" not in content_cols:
+            conn.execute("ALTER TABLE contents ADD COLUMN image_url TEXT DEFAULT ''")
         
         # 确保新增列存在（国际版 OAuth + Stripe 支持）
         for col_sql in [

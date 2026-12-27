@@ -6,8 +6,12 @@ Run: python3 scripts/seed_contents.py
 """
 import sqlite3
 import json
+import sys
 from pathlib import Path
 from datetime import datetime
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dedicated_image_map import image_for
 
 DB_PATH = Path(__file__).resolve().parent.parent / "data" / "shunshi.db"
 
@@ -55,6 +59,7 @@ def seed():
         (id_, title, desc, type_, category, tags, difficulty, time_, duration,
          ingredients, steps, location, method, effect, benefits,
          best_time, season_tag) = item
+        image_url = image_for(id_, title)
         try:
             cursor.execute("""
                 INSERT OR IGNORE INTO contents
@@ -64,9 +69,14 @@ def seed():
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, (id_, title, desc, type_, category, tags, difficulty, time_, duration,
                   ingredients, steps, location, method, effect, benefits, best_time,
-                  season_tag, "zh-CN", 0, 0, 0, now, ""))
+                  season_tag, "zh-CN", 0, 0, 0, now, image_url))
             if cursor.rowcount > 0:
                 inserted += 1
+            elif image_url:
+                cursor.execute(
+                    "UPDATE contents SET image_url = ? WHERE id = ? AND (image_url IS NULL OR image_url = '')",
+                    (image_url, id_),
+                )
         except Exception as e:
             print(f"  Error inserting {id_}: {e}")
 

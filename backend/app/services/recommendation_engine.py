@@ -227,7 +227,12 @@ def get_personalized_recommendations(
         排序后的推荐列表，每项含 match_score 和 match_reasons
     """
     db = get_db()
-    conn = db.execute("SELECT * FROM contents WHERE locale = ?", (locale,))
+    from app.services.content_review import public_review_sql
+
+    conn = db.execute(
+        f"SELECT * FROM contents WHERE locale = ? AND {public_review_sql(db=db)}",
+        (locale,),
+    )
     all_items = [row_to_dict(r) for r in conn.fetchall()]
 
     # 类型过滤

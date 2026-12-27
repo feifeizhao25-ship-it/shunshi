@@ -452,7 +452,7 @@ class _ReferenceLibraryPageState extends State<ReferenceLibraryPage> {
         Text(s.intro, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant, height: 1.5)),
         const SizedBox(height: 12),
         PageHeroBanner(
-          asset: ShunshiArt.libraryCover,
+          asset: ShunshiArt.foodMedicine,
           title: s.title,
           subtitle: '对照出处慢慢读，未审核条目不会展示',
           height: 148,

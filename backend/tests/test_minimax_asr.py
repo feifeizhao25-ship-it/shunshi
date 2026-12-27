@@ -146,7 +146,8 @@ async def test_minimax_asr_parses_empty_and_invalid_payload(monkeypatch, minimax
         "ClientSession",
         lambda: _CapturingSession(_FakeResponse(200, {"text": "  ", "duration": 1})),
     )
-    assert await domestic_speech.transcribe_minimax(_wav_bytes(), "voice.wav") is None
+    with pytest.raises(domestic_speech.AsrNoSpeechError, match="未检测到有效语音"):
+        await domestic_speech.transcribe_minimax(_wav_bytes(), "voice.wav")
 
     monkeypatch.setattr(
         domestic_speech.aiohttp,

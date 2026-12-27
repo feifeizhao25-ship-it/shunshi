@@ -11,6 +11,10 @@ List<Map<String, dynamic>> parseRecommendItems(dynamic body) {
   return data
       .whereType<Map>()
       .map((e) => Map<String, dynamic>.from(e))
+      .where((e) {
+        final status = (e['review_status'] ?? '').toString().trim();
+        return status != '待审核' && status != 'pending' && status != 'pending_review';
+      })
       .toList();
 }
 

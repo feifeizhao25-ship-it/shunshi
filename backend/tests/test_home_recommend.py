@@ -239,6 +239,7 @@ def _winter_seed_teas() -> list[dict]:
     for raw in dbmod.SEED_CONTENTS:
         item = dict(zip(_SEED_COLS, raw))
         if item["type"] == "tea" and item.get("season_tag") == "winter":
+            item["review_status"] = "已审核"
             rows.append(item)
     titles = {row["title"] for row in rows}
     assert set(_WINTER_TEA_TITLES) <= titles
@@ -298,6 +299,7 @@ def test_recommend_endpoint_drops_seed_teas_and_keeps_plain_porridge_for_each_st
         "ingredients": "[]",
         "benefits": "[]",
         "steps": "[]",
+        "review_status": "已审核",
     })
     rows.append({
         "id": "marked-soup",
@@ -311,6 +313,7 @@ def test_recommend_endpoint_drops_seed_teas_and_keeps_plain_porridge_for_each_st
         "ingredients": "[]",
         "benefits": "[]",
         "steps": "[]",
+        "review_status": "已审核",
     })
     rows.append({
         "id": "dg-soup",
@@ -324,6 +327,7 @@ def test_recommend_endpoint_drops_seed_teas_and_keeps_plain_porridge_for_each_st
         "ingredients": "[]",
         "benefits": "[]",
         "steps": "[]",
+        "review_status": "已审核",
     })
     rows.append({
         "id": "mint-soup",
@@ -337,6 +341,7 @@ def test_recommend_endpoint_drops_seed_teas_and_keeps_plain_porridge_for_each_st
         "ingredients": "[]",
         "benefits": "[]",
         "steps": "[]",
+        "review_status": "已审核",
     })
 
     parsed = [_content_row_to_dict(row) for row in rows]

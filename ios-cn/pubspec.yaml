@@ -107,6 +107,7 @@ flutter:
     - assets/icons/
     - assets/images/acupoints/
     - assets/images/foods/
+    - assets/images/dedicated/
     - assets/library/
     - assets/images/solar/
 

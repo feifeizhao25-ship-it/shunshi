@@ -1,9 +1,13 @@
 """Seed the database with initial data."""
 import sys
+from pathlib import Path
 sys.path.insert(0, '/opt/shunshi/backend')
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
 
 from app.db.database import Session, engine
 from sqlalchemy import text
+from dedicated_image_map import image_for
 
 db = Session()
 
@@ -87,13 +91,22 @@ recipes_data = [
 
 print("Seeding recipes...")
 for r in recipes_data:
+    payload = dict(r)
+    payload["image_url"] = image_for(title=r["title"])
     try:
         db.execute(text("""
-            INSERT INTO recipes (title, subtitle, category, functions, suitable_constitutions, prep_time, cook_time, difficulty, ingredients, steps, tips)
-            VALUES (:title, :subtitle, :category, :functions, :suitable_constitutions, :prep_time, :cook_time, :difficulty, :ingredients, :steps, :tips)
-        """), r)
+            INSERT INTO recipes (title, subtitle, category, functions, suitable_constitutions, prep_time, cook_time, difficulty, ingredients, steps, tips, image_url)
+            VALUES (:title, :subtitle, :category, :functions, :suitable_constitutions, :prep_time, :cook_time, :difficulty, :ingredients, :steps, :tips, :image_url)
+        """), payload)
     except Exception as e:
         print(f"  Recipe {r['title']}: {e}")
+        try:
+            db.execute(text("""
+                INSERT INTO recipes (title, subtitle, category, functions, suitable_constitutions, prep_time, cook_time, difficulty, ingredients, steps, tips)
+                VALUES (:title, :subtitle, :category, :functions, :suitable_constitutions, :prep_time, :cook_time, :difficulty, :ingredients, :steps, :tips)
+            """), r)
+        except Exception as e2:
+            print(f"  Recipe fallback {r['title']}: {e2}")
 
 db.commit()
 count = db.execute(text("SELECT count(*) FROM recipes")).fetchone()[0]
@@ -113,13 +126,22 @@ acupoints_data = [
 
 print("Seeding acupoints...")
 for a in acupoints_data:
+    payload = dict(a)
+    payload["location_image"] = image_for(title=a["name_cn"])
     try:
         db.execute(text("""
-            INSERT INTO acupoints (name_cn, name_pinyin, name_en, meridian, location_description, functions, indications, massage_method, massage_duration, related_constitutions)
-            VALUES (:name_cn, :name_pinyin, :name_en, :meridian, :location_description, :functions, :indications, :massage_method, :massage_duration, :related_constitutions)
-        """), a)
+            INSERT INTO acupoints (name_cn, name_pinyin, name_en, meridian, location_description, functions, indications, massage_method, massage_duration, related_constitutions, location_image)
+            VALUES (:name_cn, :name_pinyin, :name_en, :meridian, :location_description, :functions, :indications, :massage_method, :massage_duration, :related_constitutions, :location_image)
+        """), payload)
     except Exception as e:
         print(f"  Acupoint {a['name_cn']}: {e}")
+        try:
+            db.execute(text("""
+                INSERT INTO acupoints (name_cn, name_pinyin, name_en, meridian, location_description, functions, indications, massage_method, massage_duration, related_constitutions)
+                VALUES (:name_cn, :name_pinyin, :name_en, :meridian, :location_description, :functions, :indications, :massage_method, :massage_duration, :related_constitutions)
+            """), a)
+        except Exception as e2:
+            print(f"  Acupoint fallback {a['name_cn']}: {e2}")
 
 db.commit()
 count = db.execute(text("SELECT count(*) FROM acupoints")).fetchone()[0]

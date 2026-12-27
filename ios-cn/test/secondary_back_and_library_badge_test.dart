@@ -101,7 +101,7 @@ void main() {
     }));
     await tester.pumpWidget(MaterialApp(home: WellnessLibraryPage(client: dio)));
     await tester.pumpAndSettle();
-    expect(find.text('热粥'), findsOneWidget);
-    expect(find.text('待审核'), findsWidgets);
+    expect(find.text('热粥'), findsNothing);
+    expect(find.text('待审核'), findsNothing);
   });
 }

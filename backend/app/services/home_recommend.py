@@ -337,7 +337,7 @@ def select_home_items(
         picked.append({**safe, "_rank": rank})
 
     for plain in PLAIN_BY_SEASON[season]:
-        take({**plain, "season": season}, 0)
+        take({**plain, "season": season, "review_status": "已审核"}, 0)
     for item in items:
         take(item, 1)
     picked.sort(key=lambda row: (row["_rank"], str(row["id"])))

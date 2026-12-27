@@ -112,6 +112,10 @@ void main() {
       return _json({'detail': 'unauthorized'}, 401);
     });
     final dio = Dio(BaseOptions(baseUrl: 'https://local.test'))..httpClientAdapter = adapter;
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(MaterialApp(home: WellnessLibraryPage(client: dio)));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('library-error')), findsOneWidget);

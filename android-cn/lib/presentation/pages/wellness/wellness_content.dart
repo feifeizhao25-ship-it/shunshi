@@ -2,6 +2,8 @@
 /// 全部为传统文化与生活方式介绍，不含疗效/诊断声明；每个条目配有插画。
 library;
 
+import '../../../data/content/dedicated_image_map.dart';
+
 class WellnessEntry {
   final String name;
   final String desc;
@@ -30,14 +32,42 @@ const Map<String, List<WellnessEntry>> kWellnessEntries = {
     WellnessEntry('红枣桂圆茶', '红枣与桂圆干同煮的甜茶，味道温润。', '红枣 5 枚、桂圆肉 10 g，沸水冲泡 10 分钟。', '${_w}cat_tea_hongzao.webp'),
     WellnessEntry('菊花枸杞茶', '菊花与枸杞同泡，是常见的家常茶饮，色泽清亮。', '菊花 5 朵、枸杞 10 g，沸水冲泡。', '${_w}cat_tea_juhua.webp'),
     WellnessEntry('生姜红枣茶', '生姜片与红枣同煮的热饮，辛甜暖口。', '生姜 3 片、红枣 5 枚，煮约 15 分钟。', '${_w}cat_tea_shengjiang.webp'),
+    WellnessEntry('菊花茶', '以干燥菊花冲泡的清香花茶，汤色浅黄。', '菊花 5–8 朵，沸水冲泡。', 'assets/images/dedicated/tea_001.jpg'),
+    WellnessEntry('茉莉花茶', '茉莉花与绿茶同窨的花茶，香气清雅。', '取适量茶叶，沸水冲泡。', 'assets/images/dedicated/tea_002.jpg'),
+    WellnessEntry('薄荷茶', '新鲜或干燥薄荷叶冲泡的清凉茶饮。', '薄荷叶洗净后沸水冲泡。', 'assets/images/dedicated/tea_003.jpg'),
+    WellnessEntry('决明子茶', '炒制决明子冲泡的琥珀色茶饮。', '决明子冲洗后沸水冲泡。', 'assets/images/dedicated/tea_004.jpg'),
+    WellnessEntry('荷叶茶', '干荷叶片冲泡的清淡茶饮。', '荷叶撕小片，沸水冲泡。', 'assets/images/dedicated/tea_005.jpg'),
+    WellnessEntry('酸梅汤', '乌梅等材料熬煮的传统酸甜饮品。', '材料洗净后加水煮制，放凉饮用。', 'assets/images/dedicated/tea_006.jpg'),
+    WellnessEntry('金银花茶', '金银花冲泡的浅色花茶。', '金银花冲洗后沸水冲泡。', 'assets/images/dedicated/tea_007.jpg'),
+    WellnessEntry('薄荷绿茶', '绿茶与薄荷同泡，口感清爽。', '绿茶与薄荷叶一同冲泡。', 'assets/images/dedicated/tea_008.jpg'),
+    WellnessEntry('竹叶茶', '新鲜或干燥竹叶冲泡的浅绿色茶饮。', '竹叶洗净后沸水冲泡。', 'assets/images/dedicated/tea_009.jpg'),
+    WellnessEntry('银耳莲子茶', '银耳与莲子同煮的甜润饮品。', '银耳泡发后与莲子同煮。', 'assets/images/dedicated/tea_010.jpg'),
+    WellnessEntry('百合雪梨茶', '百合与雪梨同煮的清甜饮品。', '雪梨切片，与百合同煮。', 'assets/images/dedicated/tea_011.jpg'),
+    WellnessEntry('桂花茶', '干桂花冲泡的芳香茶饮。', '桂花少许，沸水冲泡。', 'assets/images/dedicated/tea_012.jpg'),
+    WellnessEntry('杏仁茶', '杏仁研磨后冲调的乳白色饮品。', '杏仁浸泡研磨后加水煮开。', 'assets/images/dedicated/tea_013.jpg'),
+    WellnessEntry('罗汉果茶', '罗汉果掰块冲泡的清甜茶饮。', '罗汉果洗净掰开，沸水冲泡。', 'assets/images/dedicated/tea_014.jpg'),
+    WellnessEntry('黑芝麻茶', '熟黑芝麻冲调的浓香饮品。', '熟黑芝麻研磨后热水冲调。', 'assets/images/dedicated/tea_015.jpg'),
+    WellnessEntry('枸杞红枣茶', '枸杞与红枣同泡的家常茶饮。', '枸杞、红枣冲洗后沸水冲泡。', 'assets/images/dedicated/tea_016.jpg'),
+    WellnessEntry('核桃露', '核桃研磨后煮成的浓香饮品。', '核桃仁浸泡后研磨煮制。', 'assets/images/dedicated/tea_017.jpg'),
+    WellnessEntry('枸杞茶', '枸杞干果冲泡的清甜茶饮。', '枸杞冲洗后沸水冲泡。', 'assets/images/dedicated/tea_018.jpg'),
+    WellnessEntry('陈皮茶', '干燥橘皮冲泡的柑香茶饮。', '陈皮洗净后沸水冲泡。', 'assets/images/dedicated/tea_019.jpg'),
+    WellnessEntry('蜂蜜水', '蜂蜜用温水调开的日常饮品。', '蜂蜜加入温水搅匀即可。', 'assets/images/dedicated/tea_020.jpg'),
+    WellnessEntry('玫瑰花红枣茶', '玫瑰花与红枣同泡的花果茶。', '玫瑰花与红枣冲洗后冲泡。', 'assets/images/dedicated/tea_021.jpg'),
+    WellnessEntry('薏米红豆茶', '薏米与红豆煮成的清淡饮品。', '薏米红豆提前浸泡后煮至软熟。', 'assets/images/dedicated/tea_022.jpg'),
   ],
   'acupressure': [
-    WellnessEntry('合谷穴', '位于手背第一、二掌骨之间，约在虎口处，是传统按摩中常提到的穴位。', '用拇指轻柔按揉，力度以舒适为宜，每次约 3 分钟。', '${_w}cat_acu_hegu.webp'),
+    WellnessEntry('合谷穴', '位于手背第一、二掌骨之间，约在虎口处，是传统按摩中常提到的穴位。', '用拇指轻柔按揉，力度以舒适为宜，每次约 3 分钟。', 'assets/images/dedicated/acu_003.jpg'),
     WellnessEntry('足三里', '位于外膝眼下四横指、胫骨外侧一横指处。', '每日轻轻按揉约 5 分钟，同时放松小腿。', '${_w}cat_acu_zusanli.webp'),
     WellnessEntry('三阴交', '位于内踝尖上四横指、胫骨内侧缘后方。', '用拇指轻柔按揉 3–5 分钟；孕期请先咨询医生。', '${_w}cat_acu_sanyinjiao.webp'),
     WellnessEntry('涌泉穴', '位于足底前部凹陷处，约在足底前三分之一处。', '睡前可轻轻搓揉足底，以舒适为宜。', '${_w}cat_acu_yongquan.webp'),
     WellnessEntry('太冲穴', '位于足背第一、二跖骨结合部之前的凹陷中。', '按揉 3–5 分钟，力度由轻到适中。', '${_w}cat_acu_taichong.webp'),
     WellnessEntry('内关穴', '位于前臂掌侧，腕横纹上约三横指、两筋之间。', '轻柔按揉约 3 分钟，不适请立即停止。', '${_w}cat_acu_neiguan.webp'),
+    WellnessEntry('四白穴', '位于面部瞳孔直下，眶下孔附近。', '用指腹轻柔按揉，每次约 1–2 分钟。', 'assets/images/dedicated/acu_010.jpg'),
+    WellnessEntry('迎香穴', '位于鼻翼外缘中点旁的鼻唇沟中。', '用食指轻柔按揉两侧，每次约 1–2 分钟。', 'assets/images/dedicated/acu_011.jpg'),
+    WellnessEntry('率谷穴', '位于耳尖直上，入发际约一横指半处。', '用指腹轻柔按揉，每次约 1–2 分钟。', 'assets/images/dedicated/acu_012.jpg'),
+    WellnessEntry('八髎穴', '位于骶部，左右各有上、次、中、下四对穴位。', '可轻柔按揉腰骶区域，力度以舒适为宜。', 'assets/images/dedicated/acu_041.jpg'),
+    WellnessEntry('天枢穴', '位于腹部，横平肚脐，前正中线旁开约两寸。', '饭后可顺时针轻柔按揉腹部，力度宜轻。', 'assets/images/dedicated/acu_045.jpg'),
+    WellnessEntry('太白穴', '位于足内侧，第一跖趾关节后下方凹陷处。', '用拇指轻柔按揉，每次约 2–3 分钟。', 'assets/images/dedicated/acu_051.jpg'),
   ],
   'exercise': [
     WellnessEntry('八段锦', '由八个舒缓动作组成的传统健身功法，简单易学。', '晨起练习约 15 分钟，动作舒缓，呼吸自然。', '${_w}cat_ex_baduanjin.webp'),
@@ -57,12 +87,28 @@ const Map<String, List<WellnessEntry>> kWellnessEntries = {
 
 /// 分类封面插画
 String wellnessCoverAsset(String type) {
-  if (type == 'food_therapy' || type == 'tea') return '${_w}shunshi_diet_card.jpg';
-  return '${_w}cover_$type.webp';
+  switch (type) {
+    case 'constitution':
+      return categoryCoverAsset('constitution');
+    case 'food_therapy':
+      return categoryCoverAsset('food_therapy');
+    case 'tea':
+      return categoryCoverAsset('tea');
+    case 'acupressure':
+      return categoryCoverAsset('acupressure');
+    case 'exercise':
+      return categoryCoverAsset('exercise');
+    case 'sleep':
+      return categoryCoverAsset('sleep');
+    default:
+      return categoryCoverAsset('general_wellness');
+  }
 }
 
 /// 按名称查找条目插画（API 返回的条目没有图片时使用）。
 String? wellnessImageForName(String name) {
+  final dedicated = dedicatedImageFor(title: name);
+  if (dedicated != null) return dedicated;
   for (final list in kWellnessEntries.values) {
     for (final e in list) {
       if (e.name == name) return e.image;

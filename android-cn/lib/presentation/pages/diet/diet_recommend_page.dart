@@ -8,6 +8,7 @@ import '../../../data/network/api_client.dart';
 import '../../widgets/state_view.dart';
 import '../../widgets/illustrated_widgets.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../../data/content/dedicated_image_map.dart';
 
 class DietRecommendPage extends StatefulWidget {
   final String? constitutionType;
@@ -52,6 +53,10 @@ class _DietRecommendPageState extends State<DietRecommendPage> {
       final data = resp.data;
       if (data != null && data['success'] == true) {
         var results = (data['data']['results'] ?? data['data']['items'] ?? []) as List<dynamic>;
+        results = results.where((r) {
+          final status = (r['review_status'] ?? '').toString().trim();
+          return status != '待审核' && status != 'pending' && status != 'pending_review';
+        }).toList();
         if (_activeFilter == 'all') {
           results = results.where((r) =>
             ['diet', 'tea', 'recipe', 'herb'].contains(r['type'])
@@ -98,13 +103,12 @@ class _DietRecommendPageState extends State<DietRecommendPage> {
     }
   }
 
-  String _typeAsset(String? type) {
-    switch (type) {
-      case 'tea': return 'assets/images/wellness/cover_tea.webp';
-      case 'recipe': return 'assets/images/wellness/cover_food_therapy.webp';
-      case 'herb': return 'assets/images/wellness/ss_ben_library.webp';
-      default: return 'assets/images/wellness/cover_food_therapy.webp';
-    }
+  String? _itemAsset(dynamic item) {
+    return dedicatedImageFor(
+      id: item['id']?.toString(),
+      title: item['title']?.toString(),
+      imageUrl: (item['image_url'] ?? item['image'])?.toString(),
+    );
   }
 
   Color _typeColor(String? type) {
@@ -144,10 +148,10 @@ class _DietRecommendPageState extends State<DietRecommendPage> {
         const Padding(
           padding: EdgeInsets.fromLTRB(20, 4, 20, 12),
           child: PageHeroBanner(
-            asset: ShunshiArt.dietCard,
+            asset: ShunshiArt.seasonalRecipes,
             title: '时令饮食灵感',
             subtitle: '食疗、茶饮、食谱，按分类慢慢看',
-            height: 120,
+            height: 168,
           ),
         ),
         // Filter chips
@@ -206,6 +210,7 @@ class _DietRecommendPageState extends State<DietRecommendPage> {
   Widget _buildItemCard(dynamic item) {
     final type = item['type'] as String?;
     final color = _typeColor(type);
+    final asset = _itemAsset(item);
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -215,10 +220,14 @@ class _DietRecommendPageState extends State<DietRecommendPage> {
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(12),
-          child: Image.asset(_typeAsset(type), width: 76, height: 76, fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => Container(
-              width: 76, height: 76, color: color.withOpacity(0.1),
-              child: Icon(_typeIcon(type), color: color, size: 26))),
+          child: asset == null
+              ? Container(
+                  width: 96, height: 72, color: color.withOpacity(0.1),
+                  child: Icon(_typeIcon(type), color: color, size: 26))
+              : Image.asset(asset, width: 96, height: 72, fit: BoxFit.cover, alignment: Alignment.center,
+                  errorBuilder: (_, __, ___) => Container(
+                    width: 96, height: 72, color: color.withOpacity(0.1),
+                    child: Icon(_typeIcon(type), color: color, size: 26))),
         ),
         const SizedBox(width: 12),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -229,7 +238,6 @@ class _DietRecommendPageState extends State<DietRecommendPage> {
               child: Text(_typeLabel(type), style: TextStyle(fontSize: 12, color: color, fontWeight: FontWeight.w500)),
             ),
             const Spacer(),
-            Text('查看', style: TextStyle(fontSize: 12, color: ShunShiColors.primary)),
             GestureDetector(
           onTap: () {
             final id = item['id'];

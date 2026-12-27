@@ -1,0 +1,66 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shunshi/core/solar_term/solar_cover.dart';
+import 'package:shunshi/data/content/dedicated_image_map.dart';
+import 'package:shunshi/presentation/pages/wellness/wellness_content.dart';
+import 'package:shunshi/presentation/widgets/illustrated_widgets.dart';
+
+void main() {
+  test('phase 1 dedicated assets are registered on disk', () {
+    expect(kPhase1DedicatedAssets, hasLength(71));
+    for (final asset in kPhase1DedicatedAssets) {
+      expect(File(asset).existsSync(), isTrue, reason: asset);
+    }
+  });
+
+  test('diet items resolve by id then title instead of a shared cover', () {
+    expect(
+      dedicatedImageFor(id: 'food-002', title: '红枣桂圆粥'),
+      'assets/images/dedicated/food_jujube_longan_porridge.jpg',
+    );
+    expect(
+      dedicatedImageFor(title: '菊花茶'),
+      'assets/images/dedicated/tea_001.jpg',
+    );
+    expect(
+      dedicatedImageFor(title: '薏米红豆茶'),
+      'assets/images/dedicated/tea_022.jpg',
+    );
+    expect(dedicatedImageFor(title: '生姜红糖水'), isNull);
+    expect(
+      dedicatedImageFor(id: 'food-002'),
+      isNot(equals(dedicatedImageFor(id: 'food-003'))),
+    );
+  });
+
+  test('hegu uses the corrected hand photo', () {
+    expect(dedicatedImageFor(title: '合谷穴'), 'assets/images/dedicated/acu_003.jpg');
+    expect(wellnessImageForName('合谷穴'), 'assets/images/dedicated/acu_003.jpg');
+    final hegu = kWellnessEntries['acupressure']!.firstWhere((e) => e.name == '合谷穴');
+    expect(hegu.image, 'assets/images/dedicated/acu_003.jpg');
+  });
+
+  test('category covers are unique dedicated images', () {
+    expect(wellnessCoverAsset('food_therapy'), 'assets/images/dedicated/category_seasonal_recipes.jpg');
+    expect(wellnessCoverAsset('tea'), 'assets/images/dedicated/category_tea.jpg');
+    expect(libraryCategoryCover('nutrition'), 'assets/images/dedicated/category_daily_diet.jpg');
+    expect(libraryCategoryCover('seasonal'), 'assets/images/dedicated/category_solar_terms.jpg');
+    expect(ShunshiArt.teaCard, isNot(equals(ShunshiArt.seasonalRecipes)));
+  });
+
+  test('each solar term detail cover binds its own illustration', () {
+    const terms = [
+      '立春', '雨水', '惊蛰', '春分', '清明', '谷雨',
+      '立夏', '小满', '芒种', '夏至', '小暑', '大暑',
+      '立秋', '处暑', '白露', '秋分', '寒露', '霜降',
+      '立冬', '小雪', '大雪', '冬至', '小寒', '大寒',
+    ];
+    final covers = terms.map(solarCoverAsset).toSet();
+    expect(covers, hasLength(24));
+    expect(covers.contains('assets/images/ref_10.jpg'), isFalse);
+    for (final cover in covers) {
+      expect(File(cover).existsSync(), isTrue, reason: cover);
+    }
+  });
+}

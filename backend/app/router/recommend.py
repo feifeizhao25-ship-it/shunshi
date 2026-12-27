@@ -97,6 +97,9 @@ async def get_content_detail(content_id: str):
     if not row:
         return {"success": False, "error": "内容不存在"}
     item = row_to_dict(row)
+    from app.services.content_review import is_publicly_visible
+    if not is_publicly_visible(item.get("review_status")):
+        return {"success": False, "error": "内容不存在"}
     return {"success": True, "data": _format_item(item)}
 
 

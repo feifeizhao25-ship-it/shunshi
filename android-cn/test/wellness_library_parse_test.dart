@@ -28,4 +28,15 @@ void main() {
     expect(parseRecommendItems(null), isEmpty);
     expect(parseRecommendItems({'data': 'nope'}), isEmpty);
   });
+  test('drops pending review items from ordinary library lists', () {
+    final items = parseRecommendItems({
+      'data': {
+        'items': [
+          {'id': 'ok', 'review_status': '已审核'},
+          {'id': 'pending', 'review_status': '待审核'},
+        ],
+      },
+    });
+    expect(items.map((e) => e['id']), ['ok']);
+  });
 }

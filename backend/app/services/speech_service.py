@@ -360,7 +360,9 @@ class SpeechService:
             ASRError: ASR 识别失败
         """
         from app.services.domestic_speech import (
+            AsrNoSpeechError,
             AsrQuotaOrBusyError,
+            NO_SPEECH_MESSAGE,
             asr_quota_or_busy_message,
             asr_upstream_quota_or_busy,
             transcribe_domestic,
@@ -371,6 +373,8 @@ class SpeechService:
         if language != "en":
             try:
                 domestic_hit = await transcribe_domestic(audio_data, filename, language=language)
+            except AsrNoSpeechError:
+                raise ASRError(NO_SPEECH_MESSAGE)
             except AsrQuotaOrBusyError:
                 domestic_quota_or_busy = True
                 domestic_hit = None
