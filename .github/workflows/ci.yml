@@ -129,8 +129,31 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Cache Gradle packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-android-cn-${{ runner.os }}-${{ hashFiles('android-cn/android/**/*.gradle*', 'android-cn/android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-android-cn-${{ runner.os }}-
+      # Maven Central sometimes answers 429. Flutter retries once after 100ms,
+      # which is too short for that limit, so wait and rebuild.
       - name: Build APK (debug)
-        run: flutter build apk --debug --dart-define=API_BASE_URL=http://localhost --dart-define=APP_VARIANT=android-cn
+        run: |
+          attempt=1
+          while [ "$attempt" -le 4 ]; do
+            if flutter build apk --debug --dart-define=API_BASE_URL=http://localhost --dart-define=APP_VARIANT=android-cn; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 4 ]; then
+              exit 1
+            fi
+            echo "Debug APK build failed on attempt ${attempt}; waiting before retry"
+            sleep $((attempt * 25))
+            attempt=$((attempt + 1))
+          done
 
   flutter-ios-cn:
     needs: mobile-network-security
@@ -186,5 +209,27 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - name: Cache Gradle packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-android-global-${{ runner.os }}-${{ hashFiles('android-global/android/**/*.gradle*', 'android-global/android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-android-global-${{ runner.os }}-
+      # Same Maven Central 429 window as flutter-cn. See that job.
       - name: Build APK (debug)
-        run: flutter build apk --debug --dart-define=API_BASE_URL=http://localhost --dart-define=APP_VARIANT=android-global
+        run: |
+          attempt=1
+          while [ "$attempt" -le 4 ]; do
+            if flutter build apk --debug --dart-define=API_BASE_URL=http://localhost --dart-define=APP_VARIANT=android-global; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 4 ]; then
+              exit 1
+            fi
+            echo "Debug APK build failed on attempt ${attempt}; waiting before retry"
+            sleep $((attempt * 25))
+            attempt=$((attempt + 1))
+          done
