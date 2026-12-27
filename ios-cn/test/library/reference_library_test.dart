@@ -17,7 +17,11 @@ void main() {
     final entries = (data['entries'] as List).cast<Map<String, dynamic>>();
 
     test('每条都有出处、文号、状态和日期，状态合法，id 不重复，只收 A 级来源', () {
-      expect(entries.length, greaterThanOrEqualTo(10));
+      expect(entries.length, greaterThanOrEqualTo(80));
+      final titles = entries.map((e) => e['title'] as String).join();
+      for (final term in ['立春', '雨水', '惊蛰', '春分', '清明', '谷雨', '立夏', '小满', '芒种', '夏至', '小暑', '大暑', '立秋', '处暑', '白露', '秋分', '寒露', '霜降', '立冬', '小雪', '大雪', '冬至', '小寒', '大寒']) {
+        expect(titles.contains(term), isTrue, reason: '缺少节气 $term');
+      }
       final ids = <String>{};
       for (final e in entries) {
         expect(ids.add(e['id'] as String), isTrue, reason: '重复 id ${e['id']}');
@@ -68,7 +72,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('library-preview-banner')), findsOneWidget);
       expect(find.text('待审核'), findsWidgets);
-      expect(find.textContaining('共 12 条'), findsOneWidget);
+      expect(find.textContaining('共 ${parseLibrary(raw).length} 条'), findsOneWidget);
     });
 
     testWidgets('没有已审核条目时显示“资料正在审核中”，不显示任何条目', (tester) async {
@@ -88,6 +92,14 @@ void main() {
       await tester.enterText(find.byKey(const Key('library-search')), '');
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('library-empty-search')), findsNothing);
+    });
+
+    testWidgets('详情页有喇叭朗读按钮', (tester) async {
+      await tester.pumpWidget(host(ReferenceLibraryPage(strings: strings, loader: () async => raw, showPending: true)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('library-card-ss-lib-001')));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('朗读本条'), findsOneWidget);
     });
 
     testWidgets('点开卡片进入详情：要点、注意、出处和原文链接', (tester) async {

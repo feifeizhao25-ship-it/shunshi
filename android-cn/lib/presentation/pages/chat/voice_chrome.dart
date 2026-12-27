@@ -31,6 +31,12 @@ class ReplySpeaker extends StatelessWidget {
   final String readLabel;
   final String stopLabel;
 
+  Widget _speakerIcon({required bool stop, double size = 18}) {
+    final icon = Icon(stop ? Icons.stop_circle : Icons.volume_up, size: size);
+    if (!speaking) return icon;
+    return Icon(stop ? Icons.stop_circle : Icons.volume_up, size: size, color: const Color(0xFFB85450));
+  }
+
   @override
   Widget build(BuildContext context) {
     if (chrome == VoiceChrome.browser) {
@@ -38,7 +44,7 @@ class ReplySpeaker extends StatelessWidget {
       return TextButton.icon(
         key: const ValueKey('reply-speaker'),
         onPressed: onPressed,
-        icon: Icon(speaking ? Icons.stop_rounded : Icons.menu_book_outlined, size: 18),
+        icon: _speakerIcon(stop: speaking),
         label: Text(speaking ? stopLabel : readLabel),
         style: TextButton.styleFrom(
           visualDensity: VisualDensity.compact,
@@ -51,10 +57,11 @@ class ReplySpeaker extends StatelessWidget {
       key: const ValueKey('reply-speaker'),
       tooltip: tip,
       onPressed: onPressed,
-      icon: Icon(speaking ? Icons.stop_circle : Icons.volume_up, size: 18),
+      icon: _speakerIcon(stop: speaking),
     );
   }
 }
+
 
 /// Web compose: a writing field, then a labeled voice action. Not the phone's
 /// thumb row of round buttons.

@@ -69,7 +69,10 @@ def load_state() -> dict:
 
 
 def show_pending() -> bool:
-    return os.environ.get("SHUNSHI_LIBRARY_SHOW_PENDING", "0").lower() in ("1", "true", "yes", "on")
+    if os.environ.get("SHUNSHI_LIBRARY_SHOW_PENDING", "0").lower() in ("1", "true", "yes", "on"):
+        return True
+    state = load_state()
+    return bool(state.get("preview_pending"))
 
 
 def annotated(today: date, lang: str = "zh", *, document: Optional[dict] = None, state: Optional[dict] = None, preview: Optional[bool] = None,

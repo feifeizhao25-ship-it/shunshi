@@ -13,25 +13,23 @@
 日期: 2026-03-19
 """
 
-import io
 import logging
-import tempfile
-import os
+import re
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, Query
+from fastapi import APIRouter, Depends, HTTPException, Request, UploadFile, File, Form
 from fastapi.responses import Response, JSONResponse
 from pydantic import BaseModel, Field
 
-from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.config import Settings
 from app.deps import current_user, get_session, get_settings
 from app.error_catalog import text as catalog_text
 from app.locale_context import RequestLocale, request_locale
+from app.services.domestic_speech import asr_unconfigured_message
+from app.services.speech_quota import assert_audio_limits, max_tts_chars, reserve
 from app.services.speech_service import (
-    SpeechService,
     get_speech_service,
     TTSError,
     ASRError,
@@ -47,7 +45,25 @@ _MESSAGES = {
     "asr_failed": ("没有听清，请再说一遍", "Sorry, I didn't catch that. Please say it again."),
     "tts_failed": ("语音播报暂时不可用，请稍后再试", "Voice playback is unavailable right now. Please try again later."),
     "voice_failed": ("语音对话暂时不可用，请稍后再试", "Voice chat is unavailable right now. Please try again later."),
+    "too_long_text": ("这段文字太长，请缩短后再朗读", "That text is too long to read aloud. Please shorten it."),
 }
+
+
+def _speakable(text: str) -> str:
+    """朗读前去掉 Markdown 记号，只留下能读出声的文字。"""
+    cleaned = text or ""
+    cleaned = re.sub(r"```[\s\S]*?```", " ", cleaned)
+    cleaned = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", cleaned)
+    cleaned = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", cleaned)
+    cleaned = re.sub(r"^#{1,6}\s*", "", cleaned, flags=re.M)
+    cleaned = re.sub(r"^>\s?", "", cleaned, flags=re.M)
+    cleaned = re.sub(r"^\s*[-*+]\s+", "", cleaned, flags=re.M)
+    cleaned = re.sub(r"[*_`#~]+", "", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _speech_user(request: Request, user_id: str = Depends(current_user)) -> str:
+    return getattr(request.state, "user_id", None) or user_id
 
 
 def _msg(locale: RequestLocale, key: str) -> str:
@@ -101,7 +117,12 @@ class VoicesResponse(BaseModel):
 # ==================== 端点 ====================
 
 @router.post("/tts", summary="文字转语音")
-async def text_to_speech(request: TTSRequest, locale: RequestLocale = Depends(request_locale)):
+async def text_to_speech(
+    request: TTSRequest,
+    locale: RequestLocale = Depends(request_locale),
+    user_id: str = Depends(_speech_user),
+    settings: Settings = Depends(get_settings),
+):
     """
     将文字转换为语音
     
@@ -112,10 +133,21 @@ async def text_to_speech(request: TTSRequest, locale: RequestLocale = Depends(re
     
     返回音频文件 (mp3/wav 格式)
     """
+    lang = "en" if locale.is_global else "zh"
+    spoken = _speakable(request.text)
+    if not spoken:
+        raise HTTPException(status_code=400, detail="没有可以朗读的文字" if lang == "zh" else "There is nothing to read aloud.")
+    if len(spoken) > max_tts_chars():
+        raise HTTPException(status_code=400, detail=_msg(locale, "too_long_text"))
+    if not locale.is_global:
+        if settings.redis_url:
+            await reserve(settings.redis_url, user_id, "tts")
+        elif settings.env == "production":
+            raise HTTPException(status_code=503, detail=catalog_text("speech_quota_unavailable", lang))
     try:
         service = get_speech_service()
         result = await service.text_to_speech(
-            text=request.text,
+            text=spoken,
             model=request.model,
             voice=request.voice,
             response_format=request.response_format,
@@ -143,15 +175,15 @@ async def text_to_speech(request: TTSRequest, locale: RequestLocale = Depends(re
         )
         
     except TTSError as e:
-        lang = "en" if locale.is_global else "zh"
         raw = str(e)
         # 没配好朗读服务时，不把密钥名返回去，也不写成「请求内容有误」。
-        if "未配置" in raw or "API_KEY" in raw or "not configured" in raw.lower():
+        if "未配置" in raw or "尚未" in raw or "API_KEY" in raw or "not configured" in raw.lower():
             raise HTTPException(status_code=503, detail=catalog_text("speech_unconfigured", lang))
         raise HTTPException(status_code=503, detail=catalog_text("service_unavailable", lang))
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error("[Speech API] TTS 错误: %s", type(e).__name__)
-        lang = "en" if locale.is_global else "zh"
         raise HTTPException(status_code=503, detail=catalog_text("service_unavailable", lang))
 
 
@@ -161,24 +193,32 @@ async def speech_to_text(
     model: str = Form(default="sensevoice", description="ASR 模型 (sensevoice, telespeech)"),
     language: Optional[str] = Form(default=None, description="指定语言 (zh, en, ja, ko, yue)"),
     locale: RequestLocale = Depends(request_locale),
+    user_id: str = Depends(_speech_user),
+    settings: Settings = Depends(get_settings),
 ):
     """
     语音识别 (ASR)
     
     支持的模型:
+    - glm-asr-2512: 国内优先（配置 GLM_API_KEY 后启用）
     - sensevoice: 多语言识别 (中/英/日/韩/粤)
     - telespeech: 中文识别
     
     支持的音频格式: wav, mp3, m4a, flac, ogg
-    最大文件: 25MB
+    单次最长约 30 秒，文件不超过 8MB。须登录。
     """
+    lang = "en" if locale.is_global else "zh"
     try:
-        # 读取音频数据
         audio_data = await file.read()
-        
         if not audio_data:
             raise HTTPException(status_code=400, detail=_msg(locale, "empty_audio"))
-        
+        if not locale.is_global:
+            assert_audio_limits(audio_data, file.filename or "audio.wav")
+            if settings.redis_url:
+                await reserve(settings.redis_url, user_id, "asr")
+            elif settings.env == "production":
+                raise HTTPException(status_code=503, detail=catalog_text("speech_quota_unavailable", lang))
+
         service = get_speech_service()
         result = await service.speech_to_text(
             audio_data=audio_data,
@@ -186,20 +226,23 @@ async def speech_to_text(
             filename=file.filename or "audio.wav",
             language=language or _asr_language(locale),
         )
-        
+
         return ASRResponse(
             text=result.text,
             model=result.model,
             latency_ms=result.latency_ms,
         )
-        
+
     except ASRError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+        raw = str(e)
+        if "尚未" in raw or "未配置" in raw or "API_KEY" in raw:
+            raise HTTPException(status_code=503, detail=asr_unconfigured_message() if lang == "zh" else catalog_text("speech_asr_unconfigured", lang))
+        raise HTTPException(status_code=400, detail=_msg(locale, "asr_failed"))
     except HTTPException:
         raise
     except Exception as e:
-        logger.error(f"[Speech API] ASR 错误: {e}")
-        raise HTTPException(status_code=500, detail=f"ASR 服务异常: {e}")
+        logger.error("[Speech API] ASR 错误: %s", type(e).__name__)
+        raise HTTPException(status_code=500, detail=_msg(locale, "asr_failed"))
 
 
 @router.get("/models", summary="获取可用语音模型")
@@ -252,6 +295,12 @@ async def chat_voice(
     try:
         # Step 1: ASR
         audio_data = await file.read()
+        if not locale.is_global:
+            assert_audio_limits(audio_data, file.filename or "audio.wav")
+            if settings.redis_url:
+                await reserve(settings.redis_url, user_id, "asr")
+            elif settings.env == "production":
+                raise HTTPException(status_code=503, detail=catalog_text("speech_quota_unavailable", "zh"))
         service = get_speech_service()
         
         asr_result = await service.speech_to_text(
@@ -275,8 +324,13 @@ async def chat_voice(
         reply_text = result["content"]
 
         # Step 3: TTS
+        if not locale.is_global:
+            if settings.redis_url:
+                await reserve(settings.redis_url, user_id, "tts")
+            elif settings.env == "production":
+                raise HTTPException(status_code=503, detail=catalog_text("speech_quota_unavailable", "zh"))
         tts_result = await service.text_to_speech(
-            text=reply_text[:500],  # 限制长度
+            text=_speakable(reply_text)[: max_tts_chars()],
             model=tts_model,
             voice=voice,
         )

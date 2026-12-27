@@ -37,8 +37,8 @@ class SpeechToggle {
   }
 }
 
-/// On-device speech first (system voice / browser speechSynthesis), then the
-/// existing `POST /api/v1/speech/tts` endpoint. No API key is embedded here.
+/// 云端国内高质量中文朗读优先（`POST /api/v1/speech/tts`），失败后再降级到
+/// 设备 / 浏览器原生中文语音。客户端不持有任何语音密钥。
 class TtsPlayerService extends SpeechPlayback {
   static final TtsPlayerService _instance = TtsPlayerService._();
   factory TtsPlayerService() => _instance;
@@ -110,19 +110,20 @@ class TtsPlayerService extends SpeechPlayback {
   }
 
   Future<void> _run(int generation, String spoken) async {
-    if (_checkDeviceVoices && await _hasChineseVoice() == false) {
-      if (generation != _generation) return;
-      // 只提示，不改走服务器朗读（那条路要不要在网页端开、费用怎么算，留给主人定）。
-      isSpeaking = false;
-      activeKey = null;
-      errorMsg = noVoiceMessage;
-      notifyListeners();
-      return;
+    if (generation != _generation) return;
+    var ok = await _speakServer(generation, spoken);
+    if (generation != _generation) return;
+    if (!ok) {
+      if (_checkDeviceVoices && await _hasChineseVoice() == false) {
+        if (generation != _generation) return;
+        isSpeaking = false;
+        activeKey = null;
+        errorMsg = noVoiceMessage;
+        notifyListeners();
+        return;
+      }
+      ok = await _speakDevice(generation, spoken);
     }
-    if (generation != _generation) return;
-    var ok = await _speakDevice(generation, spoken);
-    if (generation != _generation) return;
-    if (!ok) ok = await _speakServer(generation, spoken);
     if (generation != _generation) return;
     isSpeaking = false;
     activeKey = null;
