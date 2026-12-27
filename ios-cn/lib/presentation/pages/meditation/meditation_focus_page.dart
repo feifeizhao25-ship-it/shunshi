@@ -10,6 +10,7 @@ library;
 
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../design_system/theme.dart';
 import '../../../design_system/app_colors.dart';
 
@@ -98,9 +99,10 @@ class _MeditationFocusPageState extends State<MeditationFocusPage>
                     )),
                   ]),
                   IconButton(
+                    tooltip: '设置',
                     icon: const Icon(Icons.settings_outlined, size: 22),
                     color: AppColors.textSecondary(context),
-                    onPressed: () {},
+                    onPressed: () => context.push('/settings'),
                   ),
                 ],
               ),
