@@ -390,6 +390,9 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
   }
 
   Future<void> _fetchDashboard() async {
+    try {
+      await ensureSessionToken(_dio);
+    } catch (_) {}
     // Try offline cache first
     try {
       final cached = await OfflineCache.getCachedDashboard();

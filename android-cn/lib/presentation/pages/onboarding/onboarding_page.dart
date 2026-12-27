@@ -1,7 +1,10 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../core/config/app_config.dart';
 import '../../../core/theme/theme.dart';
+import '../../../data/network/session.dart';
 import '../../widgets/components/components.dart';
 
 /// 重新设计的 Onboarding 页面 — 3张核心价值展示
@@ -58,6 +61,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }
 
   Future<void> _finishOnboarding() async {
+    final dio = Dio(BaseOptions(baseUrl: normalizeApiBaseUrl(AppConfig.apiBaseUrl)));
+    await ensureSessionToken(dio);
     await OnboardingPage.markCompleted();
     if (mounted) context.go('/home');
   }
