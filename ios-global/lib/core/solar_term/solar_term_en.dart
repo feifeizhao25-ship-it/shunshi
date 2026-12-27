@@ -35,6 +35,43 @@ const Map<String, (String, String)> kSolarTermEn = {
   return zh == null ? null : kSolarTermEn[zh];
 }
 
+const Map<String, String> _northSeasonEn = {
+  '小寒': 'Late Winter',
+  '大寒': 'Late Winter',
+  '立春': 'Early Spring',
+  '雨水': 'Early Spring',
+  '惊蛰': 'Mid Spring',
+  '春分': 'Mid Spring',
+  '清明': 'Late Spring',
+  '谷雨': 'Late Spring',
+  '立夏': 'Early Summer',
+  '小满': 'Early Summer',
+  '芒种': 'Mid Summer',
+  '夏至': 'Mid Summer',
+  '小暑': 'Late Summer',
+  '大暑': 'Late Summer',
+  '立秋': 'Early Autumn',
+  '处暑': 'Early Autumn',
+  '白露': 'Mid Autumn',
+  '秋分': 'Mid Autumn',
+  '寒露': 'Late Autumn',
+  '霜降': 'Late Autumn',
+  '立冬': 'Early Winter',
+  '小雪': 'Early Winter',
+  '大雪': 'Mid Winter',
+  '冬至': 'Mid Winter',
+};
+
+/// Banner label from the solar table. Outside the table, do not invent a term.
+(String, String) termAndNorthSeasonOn(DateTime day) {
+  final zh = solarTermNameOn(DateTime(day.year, day.month, day.day));
+  if (zh == null) return ('Season data is not available yet', 'Today');
+  final name = kSolarTermEn[zh]?.$1 ?? 'Season data is not available yet';
+  return (name, _northSeasonEn[zh] ?? 'Today');
+}
+
+(String, String) currentTermAndNorthSeason() => termAndNorthSeasonOn(beijingNow());
+
 bool _hasCjk(String s) => RegExp(r'[\u3400-\u9fff]').hasMatch(s);
 
 /// English display name of a solar term from an API map (`name`, `name_en`).

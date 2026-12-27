@@ -20,6 +20,7 @@ import '../../widgets/personal_home_section.dart';
 import '../../../data/services/offline_cache.dart';
 import '../../../core/theme/app_localizations.dart';
 import '../../../core/network/api_singleton.dart';
+import '../../../core/solar_term/solar_term_en.dart';
 import '../../../data/en_content.dart';
 import '../../../data/network/session.dart';
 
@@ -27,34 +28,7 @@ import '../../../data/network/session.dart';
 // Solar Term Mapping (approximate by month)
 // ═══════════════════════════════════════════════════════════════
 
-(String, String) _currentTermAndNorthSeason() {
-  final now = DateTime.now();
-  final month = now.month;
-  final day = now.day;
-  // Approximate mapping
-  const terms = [
-    (1, 6, 'Minor Cold', 'Late Winter'), (1, 20, 'Major Cold', 'Late Winter'),
-    (2, 4, 'Start of Spring', 'Early Spring'), (2, 19, 'Rain Water', 'Early Spring'),
-    (3, 6, 'Awakening', 'Mid Spring'), (3, 21, 'Spring Equinox', 'Mid Spring'),
-    (4, 5, 'Clear & Bright', 'Late Spring'), (4, 20, 'Grain Rain', 'Late Spring'),
-    (5, 6, 'Start of Summer', 'Early Summer'), (5, 21, 'Grain Buds', 'Early Summer'),
-    (6, 6, 'Grain in Ear', 'Mid Summer'), (6, 21, 'Summer Solstice', 'Mid Summer'),
-    (7, 7, 'Minor Heat', 'Late Summer'), (7, 23, 'Major Heat', 'Late Summer'),
-    (8, 7, 'Start of Autumn', 'Early Autumn'), (8, 23, 'End of Heat', 'Early Autumn'),
-    (9, 8, 'White Dew', 'Mid Autumn'), (9, 23, 'Autumn Equinox', 'Mid Autumn'),
-    (10, 8, 'Cold Dew', 'Late Autumn'), (10, 23, 'Frost Descent', 'Late Autumn'),
-    (11, 7, 'Start of Winter', 'Early Winter'), (11, 22, 'Minor Snow', 'Early Winter'),
-    (12, 7, 'Major Snow', 'Mid Winter'), (12, 22, 'Winter Solstice', 'Mid Winter'),
-  ];
-  String termName = 'Clear & Bright';
-  String season = 'Late Spring';
-  for (final t in terms) {
-    if (month < t.$1 || (month == t.$1 && day < t.$2)) break;
-    termName = t.$3;
-    season = t.$4;
-  }
-  return (termName, season);
-}
+(String, String) _currentTermAndNorthSeason() => currentTermAndNorthSeason();
 
 // ═══════════════════════════════════════════════════════════════
 // Home Page Widget
