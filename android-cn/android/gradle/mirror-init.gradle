@@ -1,5 +1,6 @@
-// Flutter's included gradle plugin build does not inherit the app repositories.
-// google() stays first; Aliyun is only a fallback when Maven Central answers 429.
+// Only adjust pluginManagement for included Flutter Gradle builds.
+// Do not inject allprojects/buildscript repositories: Flutter prefers settings
+// repositories, and project-level Google/Maven Central declarations then fail.
 beforeSettings { settings ->
     settings.pluginManagement.repositories {
         google()
@@ -9,26 +10,5 @@ beforeSettings { settings ->
         maven { url 'https://maven.aliyun.com/repository/central' }
         mavenCentral()
         gradlePluginPortal()
-    }
-}
-
-allprojects {
-    repositories {
-        google()
-        maven { url 'https://maven.aliyun.com/repository/google' }
-        maven { url 'https://maven.aliyun.com/repository/public' }
-        maven { url 'https://maven.aliyun.com/repository/central' }
-        mavenCentral()
-    }
-    buildscript {
-        repositories {
-            google()
-            maven { url 'https://maven.aliyun.com/repository/google' }
-            maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
-            maven { url 'https://maven.aliyun.com/repository/public' }
-            maven { url 'https://maven.aliyun.com/repository/central' }
-            mavenCentral()
-            gradlePluginPortal()
-        }
     }
 }

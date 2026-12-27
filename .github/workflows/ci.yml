@@ -222,10 +222,6 @@ jobs:
           key: gradle-android-global-${{ runner.os }}-${{ hashFiles('android-global/android/**/*.gradle*', 'android-global/android/gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: |
             gradle-android-global-${{ runner.os }}-
-      - name: Install Gradle repository fallbacks
-        run: |
-          mkdir -p "$HOME/.gradle"
-          cp android/gradle/mirror-init.gradle "$HOME/.gradle/init.gradle"
       # Same Maven Central 429 window as flutter-cn. See that job.
       - name: Build APK (debug)
         run: |
