@@ -175,7 +175,7 @@ class _RecordsPageV2State extends State<RecordsPageV2> {
               const IllustratedEmptyState(
                 title: '还没有睡眠与心情记录',
                 message: '写一篇养生日记或记录睡眠后，这里会出现你的变化趋势。',
-                asset: 'assets/images/wellness/ss_empty_records.webp',
+                asset: ShunshiArt.emptyState,
               ),
               const SizedBox(height: 16),
             ],

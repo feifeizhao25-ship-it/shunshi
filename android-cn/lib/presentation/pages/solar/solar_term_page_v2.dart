@@ -252,6 +252,19 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
         children: [
           const SizedBox(height: 24),
           Text('节气', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: ShunShiColors.textPrimary)),
+          if (!_failed)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(18),
+                child: Image.asset(
+                  'assets/images/wellness/shunshi_hero_banner.jpg',
+                  height: 160,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
           Expanded(
             child: ErrorView(
               icon: _failed ? Icons.cloud_off_rounded : Icons.eco_outlined,
@@ -376,9 +389,9 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
           // ── Background image ──
           Positioned.fill(
             child: Image.asset(
-              solarCoverAsset(_term['name']?.toString(), fallback: 'assets/images/solar_term_hero.jpg'),
+              solarCoverAsset(_term['name']?.toString(), fallback: 'assets/images/wellness/shunshi_hero_banner.jpg'),
               fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => Image.asset('assets/images/solar_term_hero.jpg', fit: BoxFit.cover),
+              errorBuilder: (_, __, ___) => Image.asset('assets/images/wellness/shunshi_hero_banner.jpg', fit: BoxFit.cover),
             ),
           ),
           // ── Gradient overlay ──

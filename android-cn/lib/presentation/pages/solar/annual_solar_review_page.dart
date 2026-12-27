@@ -107,7 +107,7 @@ class _AnnualSolarReviewPageState extends State<AnnualSolarReviewPage> {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(16),
               child: Image.asset(
-                'assets/images/wellness/ss_empty_records.webp',
+                'assets/images/wellness/shunshi_empty_state.jpg',
                 width: 220,
                 height: 165,
                 fit: BoxFit.cover,

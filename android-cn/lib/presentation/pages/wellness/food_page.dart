@@ -6,6 +6,7 @@ import '../../../data/network/api_client.dart';
 import '../../widgets/food_card.dart';
 import '../../widgets/skeleton_loading.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../widgets/illustrated_widgets.dart';
 
 /// 食疗推荐页面
 class FoodPage extends StatefulWidget {
@@ -143,7 +144,7 @@ class _FoodPageState extends State<FoodPage> {
                 height: 120,
                 width: double.infinity,
                 child: Image.asset(
-                  'assets/images/food_therapy.jpg',
+                  ShunshiArt.dietCard,
                   fit: BoxFit.cover,
                 ),
               ),
@@ -226,7 +227,10 @@ class _FoodPageState extends State<FoodPage> {
     final filtered = _filteredFoods;
     if (filtered.isEmpty) {
       return const Center(
-          child: Text('暂无内容', style: TextStyle(color: Colors.grey)));
+          child: IllustratedEmptyState(
+            title: '暂无食疗内容',
+            message: '换一个季节或体质看看，内容会随时令更新。',
+          ));
     }
     return RefreshIndicator(
       onRefresh: _loadData,

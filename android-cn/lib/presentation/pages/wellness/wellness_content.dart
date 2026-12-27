@@ -56,7 +56,10 @@ const Map<String, List<WellnessEntry>> kWellnessEntries = {
 };
 
 /// 分类封面插画
-String wellnessCoverAsset(String type) => '${_w}cover_$type.webp';
+String wellnessCoverAsset(String type) {
+  if (type == 'food_therapy' || type == 'tea') return '${_w}shunshi_diet_card.jpg';
+  return '${_w}cover_$type.webp';
+}
 
 /// 按名称查找条目插画（API 返回的条目没有图片时使用）。
 String? wellnessImageForName(String name) {

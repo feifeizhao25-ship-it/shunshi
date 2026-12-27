@@ -3,7 +3,6 @@
 /// 结构: TopBar → 时辰大标题 → Hero养生图 → Bento行动建议 → AI助手 → CTA
 library;
 
-import 'dart:math';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,6 +22,7 @@ import '../../../design_system/style_theming.dart';
 import '../../../data/network/session.dart';
 import '../../../core/time/domestic_clock.dart';
 import 'elder_home_text.dart';
+import '../../widgets/illustrated_widgets.dart';
 import 'home_clock.dart';
 import '../../widgets/personal_home_strings_zh.dart';
 
@@ -662,108 +662,12 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
 
   // ─── Hero 水墨意境区 ───
   Widget _buildHeroImage(ShiChenData sc) {
-    final bg = Theme.of(context).brightness == Brightness.dark ? ShunShiColors.darkBackground : AppColors.background(context);
-    return Container(
-      height: 280,
-      width: double.infinity,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            const Color(0xFF2A2A2A).withValues(alpha: 0.85),
-            const Color(0xFF1A1A1A).withValues(alpha: 0.95),
-            const Color(0xFF3D3D3D).withValues(alpha: 0.80),
-          ],
-        ),
-      ),
-      child: Stack(
-        children: [
-          // Decorative ink strokes (elongated ellipses)
-          ...List.generate(6, (i) {
-            final rng = Random(i * 37 + sc.name.hashCode);
-            return Positioned(
-              left: rng.nextDouble() * 260,
-              top: rng.nextDouble() * 220,
-              child: Transform.rotate(
-                angle: (rng.nextDouble() - 0.5) * 1.2,
-                child: Container(
-                  width: 60 + rng.nextDouble() * 100,
-                  height: 12 + rng.nextDouble() * 24,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(99),
-                    color: Colors.white.withValues(alpha: 0.03 + rng.nextDouble() * 0.05),
-                  ),
-                ),
-              ),
-            );
-          }),
-          // Bottom gradient overlay
-          Positioned(
-            left: 0, right: 0, bottom: 0,
-            child: Container(
-              height: 140,
-              decoration: BoxDecoration(
-                borderRadius: const BorderRadius.only(
-                  bottomLeft: Radius.circular(20),
-                  bottomRight: Radius.circular(20),
-                ),
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    const Color(0xFF1A1A1A).withValues(alpha: 0),
-                    const Color(0xFF1A1A1A).withValues(alpha: 0.90),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          // Wellness principle card — 养生精要
-          Positioned(
-            left: 16, right: 16, bottom: 20,
-            child: Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: bg.withValues(alpha: 0.92),
-                borderRadius: BorderRadius.circular(14),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.08),
-                    blurRadius: 20,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    kHomeWellnessHeading,
-                    style: ShunShiTypography.caption.copyWith(
-                      color: AppColors.secondary(context),
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    sc.wellnessPrinciple,
-                    style: ShunShiTypography.serifTitle.copyWith(
-                      fontSize: 18,
-                      color: AppColors.primary(context),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
+    return HomeHeroBanner(
+      heading: kHomeWellnessHeading,
+      principle: sc.wellnessPrinciple,
     );
   }
 
-  // ─── Bento 行动建议 (垂直列表) ───
   Widget _buildBentoGrid(ShiChenData sc) {
     return Column(
       children: sc.actions.map((action) => _buildBentoCard(action)).toList()

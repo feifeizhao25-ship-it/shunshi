@@ -363,20 +363,27 @@ class SpeechService:
             AsrQuotaOrBusyError,
             asr_quota_or_busy_message,
             asr_upstream_quota_or_busy,
-            transcribe_glm,
+            transcribe_domestic,
         )
 
-        glm_quota_or_busy = False
-        try:
-            glm_text = await transcribe_glm(audio_data, filename)
-        except AsrQuotaOrBusyError:
-            glm_quota_or_busy = True
-            glm_text = None
-        if glm_text:
-            return ASRResult(text=glm_text, model="glm-asr-2512", language=language or "zh")
+        domestic_quota_or_busy = False
+        # 国际版 language=en，继续走原有硅基流动识别，不改 SEASONS 链路。
+        if language != "en":
+            try:
+                domestic_hit = await transcribe_domestic(audio_data, filename, language=language)
+            except AsrQuotaOrBusyError:
+                domestic_quota_or_busy = True
+                domestic_hit = None
+            if domestic_hit:
+                return ASRResult(
+                    text=domestic_hit.text,
+                    model=domestic_hit.model,
+                    language=language or "zh",
+                    duration_ms=domestic_hit.duration_ms,
+                )
 
         if not self.api_key:
-            if glm_quota_or_busy:
+            if domestic_quota_or_busy:
                 raise ASRError(asr_quota_or_busy_message())
             raise ASRError("语音识别服务尚未开通")
         
@@ -452,7 +459,7 @@ class SpeechService:
                         except Exception:  # noqa: BLE001
                             payload = None
                         logger.error("[SpeechService] ASR API status=%s", response.status)
-                        if asr_upstream_quota_or_busy(response.status, payload) or glm_quota_or_busy:
+                        if asr_upstream_quota_or_busy(response.status, payload) or domestic_quota_or_busy:
                             raise ASRError(asr_quota_or_busy_message())
                         raise ASRError(f"识别服务暂不可用（状态码{response.status}）")
                         

@@ -200,7 +200,8 @@ async def speech_to_text(
     语音识别 (ASR)
     
     支持的模型:
-    - glm-asr-2512: 国内优先（配置 GLM_API_KEY 后启用）
+    - asr-1.0: 国内默认（配置 MINIMAX_CN_API_KEY 后启用，可用 SHUNSHI_ASR_PROVIDER 切换）
+    - glm-asr-2512: 国内备选（配置 GLM_API_KEY 后作为降级）
     - sensevoice: 多语言识别 (中/英/日/韩/粤)
     - telespeech: 中文识别
     

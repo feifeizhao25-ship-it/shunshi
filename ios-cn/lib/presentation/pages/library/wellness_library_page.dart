@@ -189,6 +189,34 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
                   SliverToBoxAdapter(
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(20),
+                            child: Image.asset(
+                              ShunshiArt.libraryCover,
+                              height: 148,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          Text('权威养生资料', style: TextStyle(
+                            fontFamily: ShunShiTypography.serifFamily,
+                            fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context),
+                          )),
+                          const SizedBox(height: 4),
+                          Text('按睡眠、饮食、运动、节气慢慢查阅', style: TextStyle(
+                            fontSize: 14, height: 1.4, color: AppColors.textSecondary(context),
+                          )),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         decoration: BoxDecoration(

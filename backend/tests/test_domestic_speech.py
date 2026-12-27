@@ -69,6 +69,10 @@ def test_asr_unconfigured_gives_chinese_guidance(monkeypatch):
     monkeypatch.delenv("ZHIPU_API_KEY", raising=False)
     monkeypatch.delenv("SILICONFLOW_API_KEY", raising=False)
     monkeypatch.delenv("SHUNSHI_SILICONFLOW_API_KEY", raising=False)
+    monkeypatch.delenv("MINIMAX_CN_API_KEY", raising=False)
+    monkeypatch.delenv("SHUNSHI_MINIMAX_CN_API_KEY", raising=False)
+    monkeypatch.delenv("MINIMAX_API_KEY", raising=False)
+    monkeypatch.delenv("SHUNSHI_MINIMAX_API_KEY", raising=False)
     client = SignedInClient(app)
     files = {"file": ("voice.wav", _wav_bytes(), "audio/wav")}
     response = client.post("/api/v1/speech/asr", files=files)
@@ -113,7 +117,9 @@ def test_domestic_helpers_do_not_log_keys(caplog, monkeypatch):
     monkeypatch.setenv("GLM_API_KEY", "super-secret-glm-key")
     monkeypatch.setenv("MINIMAX_CN_API_KEY", "super-secret-minimax-key")
     assert domestic_speech.glm_asr_configured()
+    assert domestic_speech.minimax_asr_configured()
     assert domestic_speech.minimax_tts_configured()
+    assert domestic_speech.asr_provider() == "minimax"
     joined = " ".join(r.getMessage() for r in caplog.records)
     assert "super-secret-glm-key" not in joined
     assert "super-secret-minimax-key" not in joined

@@ -113,6 +113,19 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
           ),
           const SizedBox(height: 8),
           Text('节气', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.textPrimary(context))),
+          if (!_failed)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(18),
+                child: Image.asset(
+                  'assets/images/wellness/shunshi_hero_banner.jpg',
+                  height: 160,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
           Expanded(
             child: ErrorView(
               icon: _failed ? Icons.cloud_off_rounded : Icons.eco_outlined,
@@ -212,9 +225,9 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
                       child: AspectRatio(
                         aspectRatio: 4 / 3,
                         child: Image.asset(
-                          solarCoverAsset(_term['name']?.toString()),
+                          solarCoverAsset(_term['name']?.toString(), fallback: 'assets/images/wellness/shunshi_hero_banner.jpg'),
                           fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                          errorBuilder: (_, __, ___) => Image.asset('assets/images/wellness/shunshi_hero_banner.jpg', fit: BoxFit.cover),
                         ),
                       ),
                     ),

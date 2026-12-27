@@ -3,7 +3,6 @@
 /// 结构: TopBar → 时辰大标题 → Hero养生图 → Bento行动建议 → AI助手 → 今日推荐 → CTA
 library;
 
-import 'dart:math';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,6 +23,7 @@ import 'home_clock.dart';
 import 'home_recommend.dart';
 import '../../widgets/personal_home_strings_zh.dart';
 import '../../widgets/status_bar_area.dart';
+import '../../widgets/illustrated_widgets.dart';
 
 // ═══════════════════════════════════════════════════════════════
 // 十二时辰数据模型（本地计算）
@@ -476,7 +476,6 @@ class _UltimateHomePageState extends State<UltimateHomePage>
   // ── Animation controllers ──
   late AnimationController _breathController;  // 节气胶囊呼吸
   late AnimationController _pulseController;   // AI 脉冲光点
-  late AnimationController _shimmerController; // 经络图 shimmer
   late List<AnimationController> _staggerControllers; // 各区块入场
 
   @override
@@ -497,11 +496,6 @@ class _UltimateHomePageState extends State<UltimateHomePage>
       vsync: this, duration: const Duration(milliseconds: 1500),
     )..repeat(reverse: true);
 
-    // Shimmer 效果
-    _shimmerController = AnimationController(
-      vsync: this, duration: const Duration(milliseconds: 2000),
-    )..repeat();
-
     // Staggered 入场 (7 sections)
     _staggerControllers = List.generate(7, (i) {
       final c = AnimationController(
@@ -521,7 +515,6 @@ class _UltimateHomePageState extends State<UltimateHomePage>
   void dispose() {
     _breathController.dispose();
     _pulseController.dispose();
-    _shimmerController.dispose();
     for (final c in _staggerControllers) {
       c.dispose();
     }
@@ -912,223 +905,9 @@ class _UltimateHomePageState extends State<UltimateHomePage>
 
   // ─── Hero 经络意境区 (渐变色块+图标+shimmer) ───
   Widget _buildHeroImage(ShiChenData sc) {
-    final bg = isDark ? ShunShiColors.darkBackground : ShunShiColors.background;
-
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
-      child: Container(
-        height: 280,
-        width: double.infinity,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(20),
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: isDark
-                ? [
-                    const Color(0xFF1A2E1F).withValues(alpha: 0.95),
-                    const Color(0xFF0F1A12).withValues(alpha: 0.98),
-                    const Color(0xFF2A3D2E).withValues(alpha: 0.90),
-                  ]
-                : [
-                    const Color(0xFF2A3D2E).withValues(alpha: 0.88),
-                    const Color(0xFF1A2E1F).withValues(alpha: 0.95),
-                    const Color(0xFF3D5A42).withValues(alpha: 0.82),
-                  ],
-          ),
-        ),
-        child: Stack(
-          children: [
-            // ── 经络意境: 渐变色块 + 图标 ──
-            // Top-left meridian icon cluster
-            Positioned(
-              left: 24, top: 28,
-              child: _buildMeridianNode(
-                icon: Icons.auto_awesome,
-                label: sc.principleShort,
-                color: ShunShiColors.goldLight.withValues(alpha: 0.7),
-                size: 40,
-              ),
-            ),
-            // Center-right flowing gradient block
-            Positioned(
-              right: 20, top: 40,
-              child: Container(
-                width: 100, height: 60,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      ShunShiColors.apricot.withValues(alpha: 0.15),
-                      ShunShiColors.warm.withValues(alpha: 0.08),
-                    ],
-                  ),
-                ),
-                child: Icon(Icons.spa, size: 28, color: ShunShiColors.apricot.withValues(alpha: 0.5)),
-              ),
-            ),
-            // Bottom-left flowing element
-            Positioned(
-              left: 30, top: 100,
-              child: Container(
-                width: 70, height: 50,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(14),
-                  gradient: LinearGradient(
-                    colors: [
-                      ShunShiColors.primaryLight.withValues(alpha: 0.12),
-                      ShunShiColors.calm.withValues(alpha: 0.08),
-                    ],
-                  ),
-                ),
-                child: Icon(Icons.water_drop, size: 22, color: ShunShiColors.calm.withValues(alpha: 0.4)),
-              ),
-            ),
-            // Subtle meridian lines (decorative)
-            ...List.generate(4, (i) {
-              final rng = Random(i * 37 + sc.name.hashCode);
-              return Positioned(
-                left: rng.nextDouble() * 200 + 20,
-                top: rng.nextDouble() * 180 + 20,
-                child: Transform.rotate(
-                  angle: (rng.nextDouble() - 0.5) * 0.8,
-                  child: Container(
-                    width: 50 + rng.nextDouble() * 80,
-                    height: 2,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(2),
-                      gradient: LinearGradient(
-                        colors: [
-                          Colors.white.withValues(alpha: 0.0),
-                          Colors.white.withValues(alpha: 0.06 + rng.nextDouble() * 0.04),
-                          Colors.white.withValues(alpha: 0.0),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              );
-            }),
-
-            // ── Shimmer overlay ──
-            AnimatedBuilder(
-              animation: _shimmerController,
-              builder: (context, child) {
-                final dx = _shimmerController.value * 1.5 - 0.25;
-                return Positioned.fill(
-                  child: ShaderMask(
-                    blendMode: BlendMode.srcOver,
-                    shaderCallback: (bounds) => LinearGradient(
-                      begin: Alignment(dx, -0.5),
-                      end: Alignment(dx + 0.3, 0.5),
-                      colors: [
-                        Colors.white.withValues(alpha: 0.0),
-                        Colors.white.withValues(alpha: 0.04),
-                        Colors.white.withValues(alpha: 0.0),
-                      ],
-                      stops: const [0.0, 0.5, 1.0],
-                    ).createShader(bounds),
-                    child: Container(color: Colors.white),
-                  ),
-                );
-              },
-            ),
-
-            // Bottom gradient overlay
-            Positioned(
-              left: 0, right: 0, bottom: 0,
-              child: Container(
-                height: 150,
-                decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.only(
-                    bottomLeft: Radius.circular(20),
-                    bottomRight: Radius.circular(20),
-                  ),
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [
-                      Colors.black.withValues(alpha: 0),
-                      Colors.black.withValues(alpha: 0.85),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            // Wellness principle card
-            Positioned(
-              left: 16, right: 16, bottom: 20,
-              child: Container(
-                padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(
-                  color: bg.withValues(alpha: 0.92),
-                  borderRadius: BorderRadius.circular(14),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.08),
-                      blurRadius: 20,
-                      offset: const Offset(0, 8),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      kHomeWellnessHeading,
-                      style: ShunShiTypography.caption.copyWith(
-                        color: ShunShiColors.secondary,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      sc.wellnessPrinciple,
-                      style: ShunShiTypography.serifTitle.copyWith(
-                        fontSize: 18,
-                        color: ShunShiColors.primary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildMeridianNode({
-    required IconData icon,
-    required String label,
-    required Color color,
-    double size = 36,
-  }) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: size + 16, height: size + 16,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: color.withValues(alpha: 0.12),
-            border: Border.all(color: color.withValues(alpha: 0.25), width: 1),
-          ),
-          child: Icon(icon, size: size * 0.55, color: color),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          label,
-          style: ShunShiTypography.caption.copyWith(
-            color: color.withValues(alpha: 0.8),
-            fontSize: 10,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-      ],
+    return HomeHeroBanner(
+      heading: kHomeWellnessHeading,
+      principle: sc.wellnessPrinciple,
     );
   }
 

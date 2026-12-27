@@ -94,6 +94,11 @@ async def test_glm_quota_errors_raise_busy_not_unconfigured(monkeypatch, status,
 
 def test_asr_route_maps_glm_quota_to_retry_copy(monkeypatch):
     monkeypatch.setenv("GLM_API_KEY", "super-secret-glm-key")
+    monkeypatch.setenv("SHUNSHI_ASR_PROVIDER", "glm")
+    monkeypatch.delenv("MINIMAX_CN_API_KEY", raising=False)
+    monkeypatch.delenv("SHUNSHI_MINIMAX_CN_API_KEY", raising=False)
+    monkeypatch.delenv("MINIMAX_API_KEY", raising=False)
+    monkeypatch.delenv("SHUNSHI_MINIMAX_API_KEY", raising=False)
     monkeypatch.delenv("SILICONFLOW_API_KEY", raising=False)
     monkeypatch.delenv("SHUNSHI_SILICONFLOW_API_KEY", raising=False)
 
@@ -120,6 +125,10 @@ def test_asr_route_keeps_unconfigured_when_no_keys(monkeypatch):
     monkeypatch.delenv("ZHIPU_API_KEY", raising=False)
     monkeypatch.delenv("SILICONFLOW_API_KEY", raising=False)
     monkeypatch.delenv("SHUNSHI_SILICONFLOW_API_KEY", raising=False)
+    monkeypatch.delenv("MINIMAX_CN_API_KEY", raising=False)
+    monkeypatch.delenv("SHUNSHI_MINIMAX_CN_API_KEY", raising=False)
+    monkeypatch.delenv("MINIMAX_API_KEY", raising=False)
+    monkeypatch.delenv("SHUNSHI_MINIMAX_API_KEY", raising=False)
     client = SignedInClient(app)
     response = client.post(
         "/api/v1/speech/asr",
@@ -136,6 +145,10 @@ def test_international_quota_copy_has_no_chinese(monkeypatch):
     monkeypatch.setenv("GLM_API_KEY", "super-secret-glm-key")
     monkeypatch.delenv("SILICONFLOW_API_KEY", raising=False)
     monkeypatch.delenv("SHUNSHI_SILICONFLOW_API_KEY", raising=False)
+    monkeypatch.delenv("MINIMAX_CN_API_KEY", raising=False)
+    monkeypatch.delenv("SHUNSHI_MINIMAX_CN_API_KEY", raising=False)
+    monkeypatch.delenv("MINIMAX_API_KEY", raising=False)
+    monkeypatch.delenv("SHUNSHI_MINIMAX_API_KEY", raising=False)
 
     async def boom(*_a, **_k):
         raise domestic_speech.AsrQuotaOrBusyError(domestic_speech.asr_quota_or_busy_message())
@@ -153,3 +166,28 @@ def test_international_quota_copy_has_no_chinese(monkeypatch):
     elif response.status_code == 429:
         detail = str(response.json().get("detail", ""))
         assert UNCONFIGURED_ZH not in detail
+
+
+def test_asr_route_maps_minimax_quota_to_retry_copy(monkeypatch):
+    monkeypatch.setenv("MINIMAX_CN_API_KEY", "super-secret-minimax-key")
+    monkeypatch.delenv("GLM_API_KEY", raising=False)
+    monkeypatch.delenv("SHUNSHI_GLM_API_KEY", raising=False)
+    monkeypatch.delenv("ZHIPU_API_KEY", raising=False)
+    monkeypatch.delenv("SILICONFLOW_API_KEY", raising=False)
+    monkeypatch.delenv("SHUNSHI_SILICONFLOW_API_KEY", raising=False)
+
+    async def boom(*_a, **_k):
+        raise domestic_speech.AsrQuotaOrBusyError(domestic_speech.asr_quota_or_busy_message())
+
+    monkeypatch.setattr("app.services.domestic_speech.transcribe_minimax", boom)
+    client = SignedInClient(app)
+    response = client.post(
+        "/api/v1/speech/asr",
+        files={"file": ("voice.wav", _wav_bytes(), "audio/wav")},
+    )
+    assert response.status_code == 429, response.text
+    detail = str(response.json().get("detail", ""))
+    assert detail == QUOTA_ZH
+    assert UNCONFIGURED_ZH not in detail
+    assert "super-secret-minimax-key" not in response.text
+    assert "MINIMAX_CN_API_KEY" not in response.text
