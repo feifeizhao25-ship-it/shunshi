@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import '../../../design_system/theme.dart';
 import 'package:go_router/go_router.dart';
 import 'widgets/home_skeleton.dart';
+import 'intl_day_order.dart';
 import 'widgets/today_voice_bar.dart';
 import '../../../core/culture/device_hints.dart';
 import '../../../core/culture/opening_greeting.dart';
@@ -407,6 +408,8 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
           label: _solarTermInfo,
           color: ShunShiColors.secondary,
         ),
+        const SizedBox(height: 12),
+        const IntlDayOrder(),
         const SizedBox(height: 12),
         TodayVoiceBar(
           spokenText: '$timeDisplay. ${sc.name}. ${sc.focus}. $_solarTermInfo. ${sc.wellnessPrinciple}',
