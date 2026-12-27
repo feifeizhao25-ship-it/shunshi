@@ -91,7 +91,6 @@ class SubscriptionPlan {
     // Support both price (yuan) and price_cents (fen)
     int priceCents;
     if (json.containsKey('price_cents')) {
-      // 0S3 付费档只卖年付：月价为空时用年价，避免把付费档显示成「免费」
       priceCents = json['price_cents'] ?? json['price_yearly_cents'] ?? 0;
     } else if (json['price'] is num) {
       priceCents = ((json['price'] as num) * 100).round();
@@ -104,8 +103,8 @@ class SubscriptionPlan {
     final level = json['level'] as int? ?? 0;
     final descMap = {
       0: '基础功能',
-      1: '年付内容订阅',
-      2: '年付会员',
+      1: '养心版',
+      2: '颐养版',
     };
     final featMap = {
       0: {'basic_chat': true},
@@ -130,20 +129,21 @@ class SubscriptionPlan {
       priceYearlyCents: json['price_yearly_cents'],
       period:
           json['period'] ??
+          json['billing'] ??
           ((json['duration_days'] is num && (json['duration_days'] as num) >= 365)
               ? 'year'
               : (json['duration_days'] != null
-                  ? 'day'
+                  ? 'month'
                   : 'year')),
       periodName:
           json['period_name'] ??
           ((json['duration_days'] is num && (json['duration_days'] as num) >= 365)
               ? '年'
               : (json['duration_days'] != null
-                  ? '${json['duration_days']}天'
+                  ? '月'
                   : '年')),
       description: json['description'] ??
-          (priceCents > 0 ? '年付，次数以订单页说明为准' : (descMap[level] ?? '')),
+          (priceCents > 0 ? '次数以订单页说明为准' : (descMap[level] ?? '')),
       features: Map<String, bool>.from(
         json['features'] ?? featMap[level] ?? {},
       ),

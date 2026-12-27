@@ -6,20 +6,21 @@ def test_seats_from_registry_only():
     assert get_registry()["tiers"]["family"]["collaboration"]["family_members"] == 3
     assert family_seats_for_plan("jiahe") == 2
     assert SUBSCRIPTION_PLANS["jiahe"]["family_seats"] == 2
-    # 在售年付档 (内容订阅/会员) 无家庭权益
+    # 养心 / 颐养无家庭权益；家和在售且有 2 个家人席位
     assert family_seats_for_plan("yangxin") == 0
     assert family_seats_for_plan("yiyang") == 0
-    assert SUBSCRIPTION_PLANS["jiahe"]["on_sale"] is False
-    assert SUBSCRIPTION_PLANS["yangxin"]["price_yearly"] == 399
-    assert SUBSCRIPTION_PLANS["yiyang"]["price_yearly"] == 888
+    assert SUBSCRIPTION_PLANS["jiahe"]["on_sale"] is True
+    assert SUBSCRIPTION_PLANS["yangxin"]["price_yearly"] == 280
+    assert SUBSCRIPTION_PLANS["yiyang"]["price_yearly"] == 680
 
 
 def test_registry_is_annual_only_and_has_no_enterprise_or_withdrawn_features():
-    """X1：年付唯一；在售映射不含月付 SKU，月付只在 legacy 映射；无 enterprise；趋势/CSV 已撤下不再宣称。"""
+    """月付与年付 SKU 都在售映射中；无 enterprise；趋势/CSV 已撤下不再宣称。"""
     reg = get_registry()
     assert "enterprise" not in reg["tiers"]
-    assert not [k for k in reg["product_tier_map"] if k.endswith("_monthly")]
-    assert reg["legacy_product_tier_map"] and all(k.endswith("_monthly") for k in reg["legacy_product_tier_map"])
+    assert "yangxin_monthly" in reg["product_tier_map"]
+    assert "jiahe_yearly" in reg["product_tier_map"]
+    assert "content_yearly" in reg["product_tier_map"]
     for name, tier in reg["tiers"].items():
         assert tier["knowledge"]["long_term_trends"] is False, name
         assert tier["export"]["formats"] == ["json"], name

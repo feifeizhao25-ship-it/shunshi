@@ -145,12 +145,13 @@ for required in ("WechatPayClient.pay", "QrImageView", "pollOrderStatus", "statu
         errors.append(f"android-cn/lib/presentation/pages/subscription/subscription_page_v2.dart: real payment flow is missing {required!r}")
 
 ios_payment_ui = (ROOT / "ios-cn/lib/presentation/pages/subscription/subscription_page_v2.dart").read_text(encoding="utf-8")
-# 0S3 定价后在售商品只有 content_yearly / member_yearly；旧的 yiyang_* 已停售，不得再作为购买入口。
-for required in ("StoreService", "'content_yearly'", "'member_yearly'", "服务端核验结果"):
+# 主人 2026-12-27 拍板后，在售商品为养心 / 颐养 / 家和的月付与年付。
+for required in ("StoreService", "'yangxin_yearly'", "'yiyang_yearly'", "'jiahe_yearly'", "按月付", "按年付", "服务端核验结果"):
     if required not in ios_payment_ui:
         errors.append(f"ios-cn/lib/presentation/pages/subscription/subscription_page_v2.dart: App Store flow is missing {required!r}")
-if "yiyang_" in ios_payment_ui:
-    errors.append("ios-cn/lib/presentation/pages/subscription/subscription_page_v2.dart: retired yiyang_* product id must not be purchasable")
+for retired in ("'content_yearly'", "'member_yearly'", "¥399", "¥888"):
+    if retired in ios_payment_ui:
+        errors.append(f"ios-cn/lib/presentation/pages/subscription/subscription_page_v2.dart: retired 0S3 price or SKU must not be a purchase entry: {retired}")
 
 for relative in (
     "android-cn/lib/data/services/store_service.dart",

@@ -63,7 +63,7 @@ void main() {
         'success': true,
         'data': {'is_premium': true, 'subscription_plan': 'yangxin'},
       })?.planName,
-      '内容订阅',
+      '养心版',
     );
     expect(parseAuthMeMembership({'success': true, 'data': {}}), isNull);
   });

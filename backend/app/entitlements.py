@@ -51,8 +51,6 @@ def validate_registry(data: Any) -> dict:
     for product_id, tier in product_tier_map.items():
         if tier not in tiers:
             raise RegistryError(f"product_tier_map[{product_id}] 指向不存在的 tier: {tier}")
-        if product_id.endswith("_monthly"):
-            raise RegistryError(f"product_tier_map[{product_id}] 是月付 SKU：年付唯一，月付只能放 legacy_product_tier_map")
     legacy_map = data.get("legacy_product_tier_map", {})
     if not isinstance(legacy_map, dict):
         raise RegistryError("legacy_product_tier_map 必须是对象")
@@ -74,7 +72,7 @@ def get_registry() -> dict:
 def tier_for_product(product_id: str) -> str:
     """商品 id → tier；未登记的商品按 free 处理，绝不拔高权益。"""
     reg = get_registry()
-    # 在售（年付）映射优先；停售的月付 SKU 只为已购用户保留权益（legacy_product_tier_map）。
+    # 在售月付 / 年付映射优先；更早停售 SKU 只为已购用户保留权益。
     return str(reg.get("product_tier_map", {}).get(product_id)
                or reg.get("legacy_product_tier_map", {}).get(product_id, "free"))
 
@@ -87,7 +85,10 @@ def registry_tier_for_plan(plan_id: str) -> str:
     """国内档位 id（free/yangxin/yiyang/jiahe）→ 注册表 tier。"""
     if plan_id == "free":
         return "free"
-    return tier_for_product(f"{plan_id}_yearly")  # 年付唯一
+    monthly = tier_for_product(f"{plan_id}_monthly")
+    if monthly != "free":
+        return monthly
+    return tier_for_product(f"{plan_id}_yearly")
 
 
 def daily_chat_limit_for_plan(plan_id: str) -> int:

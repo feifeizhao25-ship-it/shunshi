@@ -1,6 +1,6 @@
 {
   "product": "shunshi",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "tiers": {
     "free": {
       "quotas": {
@@ -132,13 +132,34 @@
     }
   },
   "product_tier_map": {
+    "shunshi_yangxin_monthly": "plus",
     "shunshi_yangxin_yearly": "plus",
+    "shunshi_yiyang_monthly": "pro",
     "shunshi_yiyang_yearly": "pro",
+    "shunshi_family_monthly": "family",
     "shunshi_family_yearly": "family",
+    "yangxin_monthly": "plus",
     "yangxin_yearly": "plus",
+    "yangxin_apple_monthly": "plus",
+    "yangxin_apple_yearly": "plus",
+    "yiyang_monthly": "pro",
     "yiyang_yearly": "pro",
+    "yiyang_apple_monthly": "pro",
+    "yiyang_apple_yearly": "pro",
+    "family_monthly": "family",
     "family_yearly": "family",
+    "jiahe_monthly": "family",
     "jiahe_yearly": "family",
+    "jiahe_apple_monthly": "family",
+    "jiahe_apple_yearly": "family",
+    "com.shunshi.yangxin.monthly": "plus",
+    "com.shunshi.yangxin.yearly": "plus",
+    "com.shunshi.yiyang.monthly": "pro",
+    "com.shunshi.yiyang.yearly": "pro",
+    "com.shunshi.jiahe.monthly": "family",
+    "com.shunshi.jiahe.yearly": "family",
+    "com.shunshi.family.monthly": "family",
+    "com.shunshi.family.yearly": "family",
     "shunshi_content_yearly": "plus",
     "content_yearly": "plus",
     "content_apple_yearly": "plus",
@@ -149,17 +170,10 @@
     "com.shunshi.member.yearly": "pro"
   },
   "legacy_product_tier_map": {
-    "shunshi_yangxin_monthly": "plus",
-    "shunshi_healing_monthly": "plus",
-    "shunshi_yiyang_monthly": "pro",
-    "shunshi_family_monthly": "family",
-    "yangxin_monthly": "plus",
-    "yiyang_monthly": "pro",
-    "family_monthly": "family",
-    "jiahe_monthly": "family"
+    "shunshi_healing_monthly": "plus"
   },
   "_notes": {
-    "sku_policy": "annual-only (0S3). product_tier_map = SKUs on sale or purchasable (yearly only). legacy_product_tier_map = monthly SKUs NOT on sale; kept only so existing purchasers keep their entitlement. Do not add new monthly SKUs.",
+    "sku_policy": "Owner approved 2026-12-27: yangxin / yiyang / jiahe monthly and yearly SKUs are on sale. Legacy 0S3 yearly SKUs (content_yearly / member_yearly) stay mapped so existing purchasers keep entitlements.",
     "family_members": "Seats count the purchaser: family_members=3 means the purchaser + 2 bound relatives (D4 20261015: family sharing up to 3 people). Single definition for registry, subscription API, family router and clients.",
     "withdrawn": "long_term_trends and CSV export are withdrawn (D4 SS-6-1); flags are false / json-only until delivered.",
     "tiers_removed": "enterprise tier removed (not on sale; same legal entity rules, D4 SS-6-1)."

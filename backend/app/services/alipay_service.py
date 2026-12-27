@@ -46,109 +46,54 @@ from app.entitlements import family_seats_for_plan as _family_seats_for_plan
 
 _FAMILY_SEATS = _family_seats_for_plan("jiahe")
 
+def _alipay_sku(product_id: str, name: str, tier: str, price: str, duration_days: int, *, on_sale: bool, seats: int = 0) -> dict:
+    return {
+        "product_id": product_id,
+        "name": name,
+        "tier": tier,
+        "price": Decimal(price),
+        "currency": "CNY",
+        "duration_days": duration_days,
+        "max_family_seats": seats,
+        "on_sale": on_sale,
+        "available_for_purchase": on_sale,
+        "sale_status": "在售" if on_sale else "已停售",
+    }
+
+
+# 主人 2026-12-27 拍板价。jiahe_* 与 family_* 同价，下单入口会把家和 SKU 映射到 family_*。
 ALIPAY_PRODUCTS: dict[str, dict] = {
-    # 0S3 在售（年付唯一）
-    "content_yearly": {
-        "product_id": "shunshi_content_yearly",
-        "name": "内容订阅·年付",
-        "tier": "yangxin",
-        "price": Decimal("399.00"),
-        "currency": "CNY",
-        "duration_days": 365,
-        "max_family_seats": 0,
-        "on_sale": False,  # 草稿，待主人定
-        "available_for_purchase": False,
-        "sale_status": "草稿，待主人定",
-    },
-    "member_yearly": {
-        "product_id": "shunshi_member_yearly",
-        "name": "会员·年付",
-        "tier": "yiyang",
-        "price": Decimal("888.00"),
-        "currency": "CNY",
-        "duration_days": 365,
-        "max_family_seats": 0,
-        "on_sale": False,  # 草稿，待主人定
-        "available_for_purchase": False,
-        "sale_status": "草稿，待主人定",
-    },
-    # 以下为停售旧 SKU：订阅接口已拒绝下单，仅保留以便旧订单回调 / 对账识别金额
-    "yangxin_monthly": {
-        "product_id": "shunshi_yangxin_monthly",
-        "name": "养心·月付",
-        "tier": "yangxin",
-        "price": Decimal("29.00"),
-        "currency": "CNY",
-        "duration_days": 30,
-        "max_family_seats": 0,
-        "on_sale": False,
-    },
-    "yangxin_yearly": {
-        "product_id": "shunshi_yangxin_yearly",
-        "name": "养心·年付",
-        "tier": "yangxin",
-        "price": Decimal("199.00"),
-        "currency": "CNY",
-        "duration_days": 365,
-        "max_family_seats": 0,
-        "on_sale": False,
-    },
-    "yiyang_monthly": {
-        "product_id": "shunshi_yiyang_monthly",
-        "name": "颐养·月付",
-        "tier": "yiyang",
-        "price": Decimal("59.00"),
-        "currency": "CNY",
-        "duration_days": 30,
-        "max_family_seats": 0,
-        "on_sale": False,
-    },
-    "yiyang_yearly": {
-        "product_id": "shunshi_yiyang_yearly",
-        "name": "颐养·年付",
-        "tier": "yiyang",
-        "price": Decimal("399.00"),
-        "currency": "CNY",
-        "duration_days": 365,
-        "max_family_seats": 0,
-        "on_sale": False,
-    },
-    "family_monthly": {
-        "product_id": "shunshi_family_monthly",
-        "name": "家和·月付",
-        "tier": "jiahe",
-        "price": Decimal("99.00"),
-        "currency": "CNY",
-        "duration_days": 30,
-        "max_family_seats": _FAMILY_SEATS,  # 唯一口径：注册表 family tier（含购买人 3 人 → 2 位家人）
-        "on_sale": False,
-    },
-    "family_yearly": {
-        "product_id": "shunshi_family_yearly",
-        "name": "家和·年付",
-        "tier": "jiahe",
-        "price": Decimal("699.00"),
-        "currency": "CNY",
-        "duration_days": 365,
-        "max_family_seats": _FAMILY_SEATS,  # 唯一口径：注册表 family tier（含购买人 3 人 → 2 位家人）
-        "on_sale": False,
-    },
+    "yangxin_monthly": _alipay_sku("shunshi_yangxin_monthly", "养心版·月付", "yangxin", "28.00", 30, on_sale=True),
+    "yangxin_yearly": _alipay_sku("shunshi_yangxin_yearly", "养心版·年付", "yangxin", "280.00", 365, on_sale=True),
+    "yiyang_monthly": _alipay_sku("shunshi_yiyang_monthly", "颐养版·月付", "yiyang", "68.00", 30, on_sale=True),
+    "yiyang_yearly": _alipay_sku("shunshi_yiyang_yearly", "颐养版·年付", "yiyang", "680.00", 365, on_sale=True),
+    "jiahe_monthly": _alipay_sku("shunshi_family_monthly", "家和版·月付", "jiahe", "128.00", 30, on_sale=True, seats=_FAMILY_SEATS),
+    "jiahe_yearly": _alipay_sku("shunshi_family_yearly", "家和版·年付", "jiahe", "1280.00", 365, on_sale=True, seats=_FAMILY_SEATS),
+    "family_monthly": _alipay_sku("shunshi_family_monthly", "家和版·月付", "jiahe", "128.00", 30, on_sale=True, seats=_FAMILY_SEATS),
+    "family_yearly": _alipay_sku("shunshi_family_yearly", "家和版·年付", "jiahe", "1280.00", 365, on_sale=True, seats=_FAMILY_SEATS),
+    # 0S3 停售年付：旧订单回调 / 对账仍按原价识别
+    "content_yearly": _alipay_sku("shunshi_content_yearly", "内容订阅·年付", "yangxin", "399.00", 365, on_sale=False),
+    "member_yearly": _alipay_sku("shunshi_member_yearly", "会员·年付", "yiyang", "888.00", 365, on_sale=False),
 }
+
+ON_SALE_ALIPAY_SKUS = (
+    "yangxin_monthly", "yangxin_yearly",
+    "yiyang_monthly", "yiyang_yearly",
+    "jiahe_monthly", "jiahe_yearly",
+)
 
 
 def purchasable_alipay_product(product_sku: str) -> dict:
-    """新订单只能使用已获主人审批的在售年付。停售 SKU 仍留在目录里给旧回调对账。"""
+    """新订单只能使用主人已拍板的在售月付 / 年付。停售 SKU 仍留在目录里给旧回调对账。"""
     from app.services.pricing_approval import draft_purchase_blocked_message, paid_plan_purchasable
 
     product = ALIPAY_PRODUCTS.get(product_sku)
     if not product:
-        raise ValueError("该商品已停售，请选择内容订阅或会员年付")
-    if product_sku in {"content_yearly", "member_yearly"}:
-        if not paid_plan_purchasable(product["tier"]):
-            raise ValueError(draft_purchase_blocked_message())
-        return product
+        raise ValueError("该商品已停售，请选择养心版、颐养版或家和版的月付或年付")
     if not product.get("on_sale"):
-        raise ValueError("该商品已停售，请选择内容订阅或会员年付")
+        raise ValueError("该商品已停售，请选择养心版、颐养版或家和版的月付或年付")
+    if not paid_plan_purchasable(product["tier"]):
+        raise ValueError(draft_purchase_blocked_message())
     return product
 
 

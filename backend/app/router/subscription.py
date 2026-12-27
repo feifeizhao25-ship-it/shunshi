@@ -115,16 +115,16 @@ SUBSCRIPTION_PLANS = {
     },
     "yangxin": {
         "id": "yangxin",
-        "name": "内容订阅",
-        "price": None,         # 0S3：只卖年付，无月付
-        "price_yearly": 399,   # 年付价格（CNY）
-        "price_cents": None,
-        "price_yearly_cents": 39900,
-        "period": "year",
-        "period_name": "年",
-        "on_sale": False,      # 草稿，待主人定：未经最终审批不得标为在售
-        "available_for_purchase": False,
-        "sale_status": "草稿，待主人定",
+        "name": "养心版",
+        "price": 28,            # 月付（CNY），主人 2026-12-27 拍板
+        "price_yearly": 280,    # 年付（CNY），相当于 10 个月
+        "price_cents": 2800,
+        "price_yearly_cents": 28000,
+        "period": "month",
+        "period_name": "月",
+        "on_sale": True,
+        "available_for_purchase": True,
+        "sale_status": "在售",
         "features": {
             "basic_chat": True,
             "solar_terms": True,
@@ -137,16 +137,16 @@ SUBSCRIPTION_PLANS = {
     },
     "yiyang": {
         "id": "yiyang",
-        "name": "会员",
-        "price": None,
-        "price_yearly": 888,
-        "price_cents": None,
-        "price_yearly_cents": 88800,
-        "period": "year",
-        "period_name": "年",
-        "on_sale": False,      # 草稿，待主人定：未经最终审批不得标为在售
-        "available_for_purchase": False,
-        "sale_status": "草稿，待主人定",
+        "name": "颐养版",
+        "price": 68,
+        "price_yearly": 680,
+        "price_cents": 6800,
+        "price_yearly_cents": 68000,
+        "period": "month",
+        "period_name": "月",
+        "on_sale": True,
+        "available_for_purchase": True,
+        "sale_status": "在售",
         "features": {
             "basic_chat": True,
             "solar_terms": True,
@@ -159,12 +159,14 @@ SUBSCRIPTION_PLANS = {
     },
     "jiahe": {
         "id": "jiahe",
-        "name": "家和版（已停售）",
-        "on_sale": False,      # 0S3 不再售卖；只为已购用户保留权益
-        "price": 99,
-        "price_yearly": 699,
-        "price_cents": 9900,
-        "price_yearly_cents": 69900,
+        "name": "家和版",
+        "on_sale": True,
+        "available_for_purchase": True,
+        "sale_status": "在售",
+        "price": 128,
+        "price_yearly": 1280,
+        "price_cents": 12800,
+        "price_yearly_cents": 128000,
         "period": "month",
         "period_name": "月",
         "family_seats": 2,  # 实际值在下方按权益注册表覆盖（family_members=3 含购买人 → 可绑定 2 位）
@@ -195,175 +197,81 @@ for _plan_id, _plan in SUBSCRIPTION_PLANS.items():
 
 # ============ 产品 SKU（金额用分存储） ============
 
-SUBSCRIPTION_PRODUCTS = [
-    # ----- 养心版 -----
-    {
-        "product_id": "yangxin_monthly",
-        "name": "养心版·月付",
-        "tier": "yangxin",
-        "price_cents": 2900,
+def _sku(product_id: str, name: str, tier: str, price_cents: int, duration_days: int, platform: str) -> dict:
+    item = {
+        "product_id": product_id,
+        "name": name,
+        "tier": tier,
+        "price_cents": price_cents,
         "currency": "CNY",
-        "duration_days": 30,
-        "platform": "alipay",
-        "features": SUBSCRIPTION_PLANS["yangxin"]["features"],
+        "duration_days": duration_days,
+        "platform": platform,
+        "features": SUBSCRIPTION_PLANS[tier]["features"],
         "status": "active",
-    },
-    {
-        "product_id": "yangxin_yearly",
-        "name": "养心版·年付",
-        "tier": "yangxin",
-        "price_cents": 19900,
-        "currency": "CNY",
-        "duration_days": 365,
-        "platform": "alipay",
-        "features": SUBSCRIPTION_PLANS["yangxin"]["features"],
-        "status": "active",
-    },
-    {
-        "product_id": "yangxin_apple_monthly",
-        "name": "养心版·月付",
-        "tier": "yangxin",
-        "price_cents": 2900,
-        "currency": "CNY",
-        "duration_days": 30,
-        "platform": "apple",
-        "features": SUBSCRIPTION_PLANS["yangxin"]["features"],
-        "status": "active",
-    },
-    {
-        "product_id": "yangxin_apple_yearly",
-        "name": "养心版·年付",
-        "tier": "yangxin",
-        "price_cents": 19900,
-        "currency": "CNY",
-        "duration_days": 365,
-        "platform": "apple",
-        "features": SUBSCRIPTION_PLANS["yangxin"]["features"],
-        "status": "active",
-    },
-    # ----- 颐养版 -----
-    {
-        "product_id": "yiyang_monthly",
-        "name": "颐养版·月付",
-        "tier": "yiyang",
-        "price_cents": 5900,
-        "currency": "CNY",
-        "duration_days": 30,
-        "platform": "alipay",
-        "features": SUBSCRIPTION_PLANS["yiyang"]["features"],
-        "status": "active",
-    },
-    {
-        "product_id": "yiyang_yearly",
-        "name": "颐养版·年付",
-        "tier": "yiyang",
-        "price_cents": 39900,
-        "currency": "CNY",
-        "duration_days": 365,
-        "platform": "alipay",
-        "features": SUBSCRIPTION_PLANS["yiyang"]["features"],
-        "status": "active",
-    },
-    {
-        "product_id": "yiyang_apple_monthly",
-        "name": "颐养版·月付",
-        "tier": "yiyang",
-        "price_cents": 5900,
-        "currency": "CNY",
-        "duration_days": 30,
-        "platform": "apple",
-        "features": SUBSCRIPTION_PLANS["yiyang"]["features"],
-        "status": "active",
-    },
-    {
-        "product_id": "yiyang_apple_yearly",
-        "name": "颐养版·年付",
-        "tier": "yiyang",
-        "price_cents": 39900,
-        "currency": "CNY",
-        "duration_days": 365,
-        "platform": "apple",
-        "features": SUBSCRIPTION_PLANS["yiyang"]["features"],
-        "status": "active",
-    },
-    # ----- 家和版 -----
-    {
-        "product_id": "jiahe_monthly",
-        "name": "家和版·月付",
-        "tier": "jiahe",
-        "price_cents": 9900,
-        "currency": "CNY",
-        "duration_days": 30,
-        "platform": "alipay",
-        "family_seats": SUBSCRIPTION_PLANS["jiahe"]["family_seats"],
-        "features": SUBSCRIPTION_PLANS["jiahe"]["features"],
-        "status": "active",
-    },
-    {
-        "product_id": "jiahe_yearly",
-        "name": "家和版·年付",
-        "tier": "jiahe",
-        "price_cents": 69900,
-        "currency": "CNY",
-        "duration_days": 365,
-        "platform": "alipay",
-        "family_seats": SUBSCRIPTION_PLANS["jiahe"]["family_seats"],
-        "features": SUBSCRIPTION_PLANS["jiahe"]["features"],
-        "status": "active",
-    },
-    {
-        "product_id": "jiahe_apple_monthly",
-        "name": "家和版·月付",
-        "tier": "jiahe",
-        "price_cents": 9900,
-        "currency": "CNY",
-        "duration_days": 30,
-        "platform": "apple",
-        "family_seats": SUBSCRIPTION_PLANS["jiahe"]["family_seats"],
-        "features": SUBSCRIPTION_PLANS["jiahe"]["features"],
-        "status": "active",
-    },
-    {
-        "product_id": "jiahe_apple_yearly",
-        "name": "家和版·年付",
-        "tier": "jiahe",
-        "price_cents": 69900,
-        "currency": "CNY",
-        "duration_days": 365,
-        "platform": "apple",
-        "family_seats": SUBSCRIPTION_PLANS["jiahe"]["family_seats"],
-        "features": SUBSCRIPTION_PLANS["jiahe"]["features"],
-        "status": "active",
-    },
-]
+    }
+    if tier == "jiahe":
+        item["family_seats"] = SUBSCRIPTION_PLANS["jiahe"]["family_seats"]
+    return item
 
-# 0S3 定价（2026-10-15）：只卖年付「内容订阅 ¥399」「会员 ¥888」；陪伴档不在售。
-# 上面的养心 / 颐养 / 家和旧 SKU 全部停售（status=legacy）：不再列出、不能下单，
-# 但已购用户的权益映射（注册表 product_tier_map、_product_id_to_plan）保留不变。
-for _legacy in SUBSCRIPTION_PRODUCTS:
-    _legacy["status"] = "legacy"
 
+# 主人 2026-12-27 拍板：养心 / 颐养 / 家和均售月付与年付。年付价 = 月付 × 10。
+SUBSCRIPTION_PRODUCTS = []
+for _tier, _label, _monthly, _yearly in (
+    ("yangxin", "养心版", 2800, 28000),
+    ("yiyang", "颐养版", 6800, 68000),
+    ("jiahe", "家和版", 12800, 128000),
+):
+    for _platform, _monthly_id, _yearly_id in (
+        ("alipay", f"{_tier}_monthly", f"{_tier}_yearly"),
+        ("apple", f"{_tier}_apple_monthly", f"{_tier}_apple_yearly"),
+    ):
+        SUBSCRIPTION_PRODUCTS.append(_sku(_monthly_id, f"{_label}·月付", _tier, _monthly, 30, _platform))
+        SUBSCRIPTION_PRODUCTS.append(_sku(_yearly_id, f"{_label}·年付", _tier, _yearly, 365, _platform))
+
+# 0S3 年付 SKU（¥399 / ¥888）停售，仅供旧订单对账与已购用户恢复权益。
 for _pid, _tier, _name, _cents in (
     ("content_yearly", "yangxin", "内容订阅·年付", 39900),
     ("member_yearly", "yiyang", "会员·年付", 88800),
 ):
     for _platform, _id in (("alipay", _pid), ("apple", _pid.replace("_yearly", "_apple_yearly"))):
-        SUBSCRIPTION_PRODUCTS.append({
-            "product_id": _id,
-            "name": _name,
-            "tier": _tier,
-            "price_cents": _cents,
-            "currency": "CNY",
-            "duration_days": 365,
-            "platform": _platform,
-            "features": SUBSCRIPTION_PLANS[_tier]["features"],
-            "status": "active",
-        })
+        _legacy = _sku(_id, _name, _tier, _cents, 365, _platform)
+        _legacy["status"] = "legacy"
+        SUBSCRIPTION_PRODUCTS.append(_legacy)
 
 SUBSCRIPTION_PRODUCTS.extend(
     [{**product, "platform": "wechat"} for product in list(SUBSCRIPTION_PRODUCTS)
      if product["platform"] == "alipay"]
 )
+
+
+def resolve_order_product_id(
+    *,
+    product_id: str | None,
+    plan: str | None,
+    billing: str | None,
+    duration_months: int | None,
+    platform: str,
+) -> str:
+    """Resolve a checkout SKU from product_id or plan + month/year."""
+    if product_id:
+        return product_id
+    if not plan or plan == "free" or plan not in SUBSCRIPTION_PLANS:
+        raise HTTPException(status_code=400, detail="请选择养心版、颐养版或家和版")
+    period = (billing or "").strip().lower()
+    if duration_months == 1:
+        period = period or "month"
+    elif duration_months == 12:
+        period = period or "year"
+    if period in {"month", "monthly", "1"}:
+        suffix = "monthly"
+    elif period in {"year", "yearly", "annual", "12"}:
+        suffix = "yearly"
+    else:
+        raise HTTPException(status_code=400, detail="请选择按月付或按年付")
+    if platform == "apple":
+        return f"{plan}_apple_{suffix}"
+    return f"{plan}_{suffix}"
+
 
 
 # ============ In-memory storage (生产环境用数据库) ============
@@ -406,6 +314,8 @@ class SubscriptionPlan(BaseModel):
 class AlipayOrderRequest(BaseModel):
     plan: str
     user_id: str
+    billing: Optional[str] = Field(None, description="计费周期: month 或 year")
+    duration_months: Optional[int] = Field(None, description="1（月付）或 12（年付）")
 
 
 class PaymentVerifyRequest(BaseModel):
@@ -462,8 +372,11 @@ class ReceiptVerifyBody(BaseModel):
 
 
 class CreateOrderRequest(BaseModel):
-    """创建订单请求"""
-    product_id: str = Field(..., description="产品 SKU ID")
+    """创建订单请求。可传 product_id，或 plan + billing/duration_months。"""
+    product_id: Optional[str] = Field(None, description="产品 SKU ID")
+    plan: Optional[str] = Field(None, description="档位: yangxin/yiyang/jiahe")
+    billing: Optional[str] = Field(None, description="计费周期: month 或 year")
+    duration_months: Optional[int] = Field(None, description="1（月付）或 12（年付）")
     platform: str = Field("alipay", description="支付平台: alipay/apple/wechat")
     payment_scene: str = Field("native", description="微信支付场景: native 或 app")
 
@@ -1188,8 +1101,10 @@ async def get_products(
             "name": p["name"],
             "tier": p["tier"],
             "tier_name": SUBSCRIPTION_PLANS[p["tier"]]["name"],
-            "period": "year" if yearly else "day",
-            "period_name": "年" if yearly else f"{p.get('duration_days', 0)}天",
+            "period": "year" if yearly else "month",
+            "period_name": "年" if yearly else "月",
+            "billing": "year" if yearly else "month",
+            "duration_months": 12 if yearly else 1,
             "description": _get_plan_description(p["tier"]),
             **_plan_sale_fields(p["tier"]),
             "price_cents": p["price_cents"],
@@ -1207,7 +1122,7 @@ async def get_products(
         "success": True,
         "data": {
             "current_tier": current_sub.plan,
-            "tiers": [plan_id for plan_id in SUBSCRIPTION_PLANS if plan_id != "jiahe"],
+            "tiers": list(SUBSCRIPTION_PLANS),
             "products": products,
         }
     }
@@ -1231,13 +1146,20 @@ async def create_order(
     from app.services.pricing_approval import draft_purchase_blocked_message, paid_plan_purchasable
     if not paid_checkout_open(license_granted_from_env()):
         raise HTTPException(status_code=403, detail="经营许可未取得，收费入口关闭")
+    product_id = resolve_order_product_id(
+        product_id=request.product_id,
+        plan=request.plan,
+        billing=request.billing,
+        duration_months=request.duration_months,
+        platform=request.platform,
+    )
     matching_products = [
         product
         for product in SUBSCRIPTION_PRODUCTS
-        if product["product_id"] == request.product_id
+        if product["product_id"] == product_id
     ]
     if not matching_products:
-        raise HTTPException(status_code=400, detail=f"产品不存在: {request.product_id}")
+        raise HTTPException(status_code=400, detail=f"产品不存在: {product_id}")
 
     product = next(
         (
@@ -1250,7 +1172,7 @@ async def create_order(
     if product is None:
         raise HTTPException(status_code=400, detail="商品与支付平台不匹配")
     if product.get("status") != "active":
-        raise HTTPException(status_code=410, detail="该商品已停售，请选择内容订阅或会员年付")
+        raise HTTPException(status_code=410, detail="该商品已停售，请选择养心版、颐养版或家和版的月付或年付")
     if not paid_plan_purchasable(product["tier"]):
         raise HTTPException(status_code=403, detail=draft_purchase_blocked_message())
 
@@ -1919,7 +1841,7 @@ def _get_plan_description(plan_id: str) -> str:
         "free": f"基础功能，{chats('free')}，满足日常养生需求",
         "yangxin": f"{chats('yangxin')}+今日计划，适合养生爱好者",
         "yiyang": f"{chats('yiyang')}+今日计划，对话次数是养心版的两倍",
-        "jiahe": f"家庭共享（{SUBSCRIPTION_PLANS['jiahe']['family_seats']} 个家人席位），适合全家使用",
+        "jiahe": f"家庭共享（最多 3 人，含你自己），适合全家使用",
     }
     return descriptions.get(plan_id, "")
 
@@ -2087,7 +2009,9 @@ async def alipay_create_order(
         raise HTTPException(status_code=400, detail="免费方案无需创建支付订单")
     return await create_order(
         CreateOrderRequest(
-            product_id={"yangxin": "content_yearly", "yiyang": "member_yearly"}.get(request.plan, f"{request.plan}_yearly"),
+            plan=request.plan,
+            billing=request.billing or ("year" if request.duration_months is None else None),
+            duration_months=request.duration_months,
             platform="alipay",
         ),
         user_id,

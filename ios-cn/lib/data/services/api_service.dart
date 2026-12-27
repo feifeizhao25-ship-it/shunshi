@@ -810,11 +810,13 @@ class SubscriptionService {
   List<Map<String, dynamic>> _fallbackPlans() => [
     {'id': 'free', 'name': '免费版', 'price': 0, 'daily_ai_limit': 5,
      'features': ['AI 对话', '基础养生', '每日建议']},
-    // 0S3：只卖年付；额度以后端权益注册表为准，这里只是离线兜底展示
-    {'id': 'yangxin', 'name': '内容订阅', 'price': 399, 'period': 'year', 'daily_ai_limit': 100,
+    // 主人 2026-12-27 拍板；额度以后端权益注册表为准，这里只是离线兜底展示
+    {'id': 'yangxin', 'name': '养心版', 'price': 28, 'price_yearly': 280, 'period': 'month', 'daily_ai_limit': 100,
      'features': ['AI 对话', '全部养生内容']},
-    {'id': 'yiyang', 'name': '会员', 'price': 888, 'period': 'year', 'daily_ai_limit': 200,
+    {'id': 'yiyang', 'name': '颐养版', 'price': 68, 'price_yearly': 680, 'period': 'month', 'daily_ai_limit': 200,
      'features': ['AI 对话', '全部养生内容', '今日计划']},
+    {'id': 'jiahe', 'name': '家和版', 'price': 128, 'price_yearly': 1280, 'period': 'month', 'daily_ai_limit': 200,
+     'features': ['AI 对话', '全部养生内容', '今日计划', '家庭共享']},
   ];
 
   /// 订阅

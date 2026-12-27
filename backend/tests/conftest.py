@@ -10,8 +10,8 @@ os.environ.setdefault("APP_ENV", "testing")
 # Production compose leaves BUSINESS_LICENSE_GRANTED unset, so paid checkout stays closed.
 # Tests that place an order need the flag. The closed-checkout test deletes it.
 os.environ.setdefault("BUSINESS_LICENSE_GRANTED", "1")
-# Production leaves SHUNSHI_PRICING_OWNER_APPROVED unset, so ¥399/¥888 stay draft.
-# Tests that place an order need the flag. Draft-sale tests delete it.
+# Owner approved domestic prices on 2026-12-27. Unset keeps sale open.
+# Kill-switch tests set SHUNSHI_PRICING_OWNER_APPROVED=0.
 os.environ.setdefault("SHUNSHI_PRICING_OWNER_APPROVED", "1")
 os.environ.setdefault("DATABASE_URL", "sqlite:////tmp/shunshi-pytest-product.db")
 os.environ.setdefault("REDIS_URL", "redis://localhost")

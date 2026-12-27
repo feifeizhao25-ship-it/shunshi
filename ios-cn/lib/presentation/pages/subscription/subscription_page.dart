@@ -25,7 +25,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> with SingleTickerPr
   final _dio = withSessionAuth(Dio(BaseOptions(baseUrl: _baseUrl)));
 
   static const _plans = [
-    _Plan('年度会员', '¥888', '/年'),
+    _Plan('颐养版年付', '¥680', '/年'),
   ];
 
   static const _coreValues = [

@@ -119,6 +119,8 @@ class SubscriptionService {
           'product_id': planId,
           'platform': platform,
           'payment_scene': paymentScene,
+          'billing': period >= 12 ? 'year' : 'month',
+          'duration_months': period >= 12 ? 12 : 1,
         },
         options: Options(headers: _authHeaders()),
       );
