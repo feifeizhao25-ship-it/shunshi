@@ -138,6 +138,10 @@ jobs:
           key: gradle-android-cn-${{ runner.os }}-${{ hashFiles('android-cn/android/**/*.gradle*', 'android-cn/android/gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: |
             gradle-android-cn-${{ runner.os }}-
+      - name: Install Gradle repository fallbacks
+        run: |
+          mkdir -p "$HOME/.gradle"
+          cp android/gradle/mirror-init.gradle "$HOME/.gradle/init.gradle"
       # Maven Central sometimes answers 429. Flutter retries once after 100ms,
       # which is too short for that limit, so wait and rebuild.
       - name: Build APK (debug)
@@ -218,6 +222,10 @@ jobs:
           key: gradle-android-global-${{ runner.os }}-${{ hashFiles('android-global/android/**/*.gradle*', 'android-global/android/gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: |
             gradle-android-global-${{ runner.os }}-
+      - name: Install Gradle repository fallbacks
+        run: |
+          mkdir -p "$HOME/.gradle"
+          cp android/gradle/mirror-init.gradle "$HOME/.gradle/init.gradle"
       # Same Maven Central 429 window as flutter-cn. See that job.
       - name: Build APK (debug)
         run: |
