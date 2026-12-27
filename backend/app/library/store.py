@@ -78,11 +78,19 @@ def annotated(today: date, lang: str = "zh", *, document: Optional[dict] = None,
     doc = document if document is not None else load_document()
     st = state if state is not None else load_state()
     preview = show_pending() if preview is None else preview
+    from app.library.content_expiry import classify_expiry
+
     out = []
     for e in doc["entries"]:
+        expiry_state = classify_expiry(str(e.get("valid_until") or ""), today)
+        if expiry_state == "已失效" and not include_hidden:
+            continue
         d = decide(e, st.get("entries", {}).get(e["id"]), today, lang, ttl_default=TTL_DEFAULT, ttl_by_category=TTL_BY_CATEGORY, preview=preview)
         if d.visible or include_hidden:
-            out.append({**e, "display": d.to_dict()})
+            row = {**e, "display": d.to_dict()}
+            if e.get("valid_until"):
+                row["expiry_state"] = expiry_state
+            out.append(row)
     return out
 
 
