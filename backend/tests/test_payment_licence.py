@@ -28,7 +28,7 @@ def test_create_order_refuses_when_the_licence_flag_is_unset(client, auth_header
     response = client.post(
         "/api/v1/subscription/create-order",
         headers=auth_headers,
-        json={"product_id": "content_yearly", "platform": "alipay"},
+        json={"product_id": "yangxin_yearly", "platform": "alipay"},
     )
     assert response.status_code == 403
     assert response.json()["detail"] == "经营许可未取得，收费入口关闭"

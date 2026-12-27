@@ -14,7 +14,7 @@ from app.services.payment_activation import activate_verified_domestic_payment
 from app.simple_models import Entitlement
 
 
-def order_for(client, headers, product="content_yearly"):
+def order_for(client, headers, product="yangxin_yearly"):
     response = client.post('/api/v1/subscription/create-order', headers=headers,
         json={"product_id": product, "platform": "alipay"})
     assert response.status_code == 200, response.text

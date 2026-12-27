@@ -158,12 +158,12 @@ def test_callback_rejects_catalog_price_mismatch(settings):
     price = next(
         int(product["price_cents"])
         for product in SUBSCRIPTION_PRODUCTS
-        if product["product_id"] == "content_yearly" and product.get("price_cents")
+        if product["product_id"] == "yangxin_yearly" and product.get("price_cents")
     )
     settings.payment_callback_secret = "callback-secret"
     body = {
         **CALLBACK_BODY,
-        "product_id": "content_yearly",
+        "product_id": "yangxin_yearly",
         "order_no": "order-catalog",
         "amount_cents": price - 1,
         "original_transaction_id": "txn-catalog",

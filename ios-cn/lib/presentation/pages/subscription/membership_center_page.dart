@@ -363,7 +363,7 @@ class MembershipCenterPage extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('只卖年付', style: TextStyle(
+                      const Text('按年付', style: TextStyle(
                         fontSize: 18, fontFamily: ShunShiTypography.serifFamily,
                         color: ShunShiColors.primary,
                       )),
@@ -372,7 +372,7 @@ class MembershipCenterPage extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: const [
                           Text('¥', style: TextStyle(fontSize: 13, color: ShunShiColors.primary)),
-                          Text('888', style: TextStyle(
+                          Text('680', style: TextStyle(
                             fontSize: 24, fontFamily: ShunShiTypography.serifFamily,
                             fontWeight: FontWeight.w700,
                             color: ShunShiColors.primary,
@@ -380,7 +380,7 @@ class MembershipCenterPage extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 8),
-                      Text('只按年开通', style: TextStyle(
+                      Text('年付相当于 10 个月', style: TextStyle(
                         fontSize: 9, color: ShunShiColors.secondary,
                       )),
                     ],

@@ -619,19 +619,26 @@ class SubscriptionService {
       'daily_ai_limit': 5,
       'features': ['AI 对话', '基础养生', '每日建议'],
     },
-    'content_yearly': {
-      'name': '内容订阅',
-      'price': 399,
+    'yangxin_yearly': {
+      'name': '养心版',
+      'price': 280,
       'period': 'year',
       'daily_ai_limit': 100,
       'features': ['AI 对话', '今日计划'],
     },
-    'member_yearly': {
-      'name': '会员',
-      'price': 888,
+    'yiyang_yearly': {
+      'name': '颐养版',
+      'price': 680,
       'period': 'year',
       'daily_ai_limit': 200,
       'features': ['AI 对话', '今日计划'],
+    },
+    'jiahe_yearly': {
+      'name': '家和版',
+      'price': 1280,
+      'period': 'year',
+      'daily_ai_limit': 200,
+      'features': ['AI 对话', '今日计划', '家庭共享'],
     },
   };
   

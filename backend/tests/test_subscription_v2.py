@@ -83,34 +83,38 @@ class TestProductList4Tiers:
         assert TIER_ORDER["yiyang"] < TIER_ORDER["jiahe"]
 
     def test_plans_have_correct_prices(self):
-        """0S3 定价：免费 / 内容订阅 ¥399 / 会员 ¥888，只卖年付；家和停售保留旧价供已购用户"""
+        """主人 2026-12-27：免费 / 养心 28·280 / 颐养 68·680 / 家和 128·1280，月付与年付均在售"""
         assert SUBSCRIPTION_PLANS["free"]["price"] == 0
-        assert SUBSCRIPTION_PLANS["yangxin"]["price"] is None
-        assert SUBSCRIPTION_PLANS["yangxin"]["price_yearly"] == 399
-        assert SUBSCRIPTION_PLANS["yiyang"]["price"] is None
-        assert SUBSCRIPTION_PLANS["yiyang"]["price_yearly"] == 888
-        assert SUBSCRIPTION_PLANS["jiahe"]["on_sale"] is False
+        assert SUBSCRIPTION_PLANS["yangxin"]["price"] == 28
+        assert SUBSCRIPTION_PLANS["yangxin"]["price_yearly"] == 280
+        assert SUBSCRIPTION_PLANS["yiyang"]["price"] == 68
+        assert SUBSCRIPTION_PLANS["yiyang"]["price_yearly"] == 680
+        assert SUBSCRIPTION_PLANS["jiahe"]["price"] == 128
+        assert SUBSCRIPTION_PLANS["jiahe"]["price_yearly"] == 1280
+        assert SUBSCRIPTION_PLANS["jiahe"]["on_sale"] is True
 
     def test_prices_stored_in_cents(self):
         """价格用分存储"""
-        assert SUBSCRIPTION_PLANS["yangxin"]["price_yearly_cents"] == 39900
-        assert SUBSCRIPTION_PLANS["yiyang"]["price_yearly_cents"] == 88800
+        assert SUBSCRIPTION_PLANS["yangxin"]["price_yearly_cents"] == 28000
+        assert SUBSCRIPTION_PLANS["yiyang"]["price_yearly_cents"] == 68000
 
     def test_products_cover_all_tiers(self):
-        """在售商品只覆盖内容订阅与会员；旧 SKU（含家和）全部停售"""
+        """在售商品覆盖养心、颐养、家和"""
         on_sale = {p["tier"] for p in SUBSCRIPTION_PRODUCTS if p["status"] == "active"}
-        assert on_sale == {"yangxin", "yiyang"}
+        assert on_sale == {"yangxin", "yiyang", "jiahe"}
         assert {p["tier"] for p in SUBSCRIPTION_PRODUCTS} == {"yangxin", "yiyang", "jiahe"}
 
     def test_products_have_monthly_and_yearly(self):
-        """0S3：在售商品只有年付"""
-        for p in SUBSCRIPTION_PRODUCTS:
-            if p["status"] == "active":
-                assert p["duration_days"] == 365, p["product_id"]
+        """在售商品同时有月付与年付"""
+        active = [p for p in SUBSCRIPTION_PRODUCTS if p["status"] == "active"]
+        assert {p["duration_days"] for p in active} == {30, 365}
+        for tier in ("yangxin", "yiyang", "jiahe"):
+            days = {p["duration_days"] for p in active if p["tier"] == tier}
+            assert days == {30, 365}, tier
 
     def test_products_have_alipay_and_apple(self):
         """在售档位都有 alipay、wechat 和 apple 三个平台"""
-        for tier in ["yangxin", "yiyang"]:
+        for tier in ["yangxin", "yiyang", "jiahe"]:
             for platform in ["alipay", "wechat", "apple"]:
                 assert any(
                     p["tier"] == tier and p["platform"] == platform and p["status"] == "active"
@@ -271,10 +275,10 @@ class TestVerifyPayment:
             "id": order_id,
             "order_no": "SHUNSHI-20260318-TEST001",
             "user_id": "user-test",
-            "product_id": "content_yearly",
+            "product_id": "yangxin_yearly",
             "tier": "yangxin",
             "platform": "alipay",
-            "amount_cents": 19900,
+            "amount_cents": 28000,
             "currency": "CNY",
             "status": "pending",
             "created_at": datetime.now(timezone.utc).isoformat(),
@@ -320,10 +324,10 @@ class TestVerifyPayment:
             "id": "order-hist-001",
             "order_no": "SHUNSHI-20260318-HIST001",
             "user_id": user_id,
-            "product_id": "member_yearly",
+            "product_id": "yiyang_yearly",
             "tier": "yiyang",
             "platform": "alipay",
-            "amount_cents": 39900,
+            "amount_cents": 28000,
             "currency": "CNY",
             "status": "pending",
             "created_at": datetime.now(timezone.utc).isoformat(),
@@ -343,7 +347,7 @@ class TestVerifyPayment:
             purchase_history[user_id] = []
         purchase_history[user_id].append({
             "plan": "yiyang",
-            "price_cents": 39900,
+            "price_cents": 28000,
             "platform": "alipay",
             "order_id": "order-hist-001",
             "order_no": "SHUNSHI-20260318-HIST001",
@@ -355,7 +359,7 @@ class TestVerifyPayment:
         history = purchase_history.get(user_id, [])
         assert len(history) == 1
         assert history[0]["plan"] == "yiyang"
-        assert history[0]["price_cents"] == 39900
+        assert history[0]["price_cents"] == 28000
         assert history[0]["trade_no"] == "TXN_HIST_001"
 
     def test_verify_payment_initializes_family_seats_for_jiahe(self):
@@ -378,10 +382,10 @@ class TestVerifyPayment:
             "id": order_id,
             "order_no": "SHUNSHI-20260318-DUP001",
             "user_id": "user-dup",
-            "product_id": "content_yearly",
+            "product_id": "yangxin_yearly",
             "tier": "yangxin",
             "platform": "alipay",
-            "amount_cents": 19900,
+            "amount_cents": 28000,
             "currency": "CNY",
             "status": "paid",  # 已经是 paid 状态
             "created_at": datetime.now(timezone.utc).isoformat(),

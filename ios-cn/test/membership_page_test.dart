@@ -12,8 +12,12 @@ UserSubscriptionStatus status({bool paid = false}) => UserSubscriptionStatus(
   features: {},
 );
 const prices = {
-  'content_yearly': '¥399.00',
-  'member_yearly': '¥888.00',
+  'yangxin_yearly': '¥280.00',
+  'yiyang_yearly': '¥680.00',
+  'jiahe_yearly': '¥1280.00',
+  'yangxin_monthly': '¥28.00',
+  'yiyang_monthly': '¥68.00',
+  'jiahe_monthly': '¥128.00',
 };
 
 void main() {
@@ -36,8 +40,10 @@ void main() {
         loadPrices: () async => prices,
       ),
     );
-    expect(find.text('家和版'), findsOneWidget);
-    expect(find.text('¥888.00'), findsOneWidget);
+    expect(find.text('家和版'), findsWidgets);
+    expect(find.text('¥680.00'), findsOneWidget);
+    expect(find.text('按月付'), findsOneWidget);
+    expect(find.text('按年付（享 10 个月优惠）'), findsOneWidget);
     expect(find.text('SVIP 尊享'), findsNothing);
     expect(find.text('RECOMMENDED'), findsNothing);
     expect(tester.takeException(), isNull);
@@ -57,11 +63,11 @@ void main() {
       ),
     );
     expect(find.text('暂时无法查询'), findsOneWidget);
-    expect(find.text('免费版'), findsNothing);
+    expect(find.text('家和版'), findsNothing);
     fail = false;
     await tester.tap(find.text('重新查询'));
     await tester.pumpAndSettle();
-    expect(find.text('家和版'), findsOneWidget);
+    expect(find.text('家和版'), findsWidgets);
   });
   testWidgets(
     'selected SKU is sent; submitted purchase does not grant membership',
@@ -78,15 +84,39 @@ void main() {
           },
         ),
       );
-      await tester.tap(find.text('内容订阅·年付'));
+      await tester.tap(find.text('养心版·年付'));
       await tester.pump();
       await tester.scrollUntilVisible(find.text('前往商店确认购买'), 300);
       await tester.tap(find.text('前往商店确认购买'));
       await tester.pumpAndSettle();
-      expect(selected, 'content_yearly');
-      await tester.scrollUntilVisible(find.text('免费版'), -300);
-      expect(find.text('免费版'), findsOneWidget);
-      expect(find.text('家和版'), findsNothing);
+      expect(selected, 'yangxin_yearly');
+      await tester.scrollUntilVisible(find.text('当前会员状态'), -300);
+      expect(find.text('免费版'), findsWidgets);
+    },
+  );
+  testWidgets(
+    'monthly toggle sends monthly SKU',
+    (tester) async {
+      String? selected;
+      await show(
+        tester,
+        SubscriptionPageV2(
+          loadStatus: () async => status(),
+          loadPrices: () async => prices,
+          purchase: (sku) async {
+            selected = sku;
+            return true;
+          },
+        ),
+      );
+      await tester.tap(find.text('按月付'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('家和版·月付'));
+      await tester.pump();
+      await tester.scrollUntilVisible(find.text('前往商店确认购买'), 300);
+      await tester.tap(find.text('前往商店确认购买'));
+      await tester.pumpAndSettle();
+      expect(selected, 'jiahe_monthly');
     },
   );
   testWidgets(
@@ -98,14 +128,19 @@ void main() {
           loadStatus: () async => status(),
           loadPrices: () async => {},
           loadFallbackPrices: () async => {
-            'content_yearly': '¥399/年',
-            'member_yearly': '¥888/年',
+            'yangxin_yearly': '¥280/年',
+            'yiyang_yearly': '¥680/年',
+            'jiahe_yearly': '¥1280/年',
           },
         ),
       );
       expect(find.text('商店价格暂不可用'), findsNothing);
-      expect(find.text('¥399/年'), findsOneWidget);
-      expect(find.text('¥888/年'), findsOneWidget);
+      expect(find.text('¥280/年'), findsOneWidget);
+      expect(find.text('¥680/年'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.textContaining('最终以 App Store 结算价为准'),
+        300,
+      );
       expect(find.textContaining('最终以 App Store 结算价为准'), findsOneWidget);
       await tester.scrollUntilVisible(find.widgetWithText(FilledButton, '前往商店确认购买'), 300);
       expect(
@@ -133,7 +168,7 @@ void main() {
     await tester.tap(find.text('恢复购买'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.text('家和版'), -300);
-    expect(find.text('家和版'), findsOneWidget);
+    expect(find.text('家和版'), findsWidgets);
   });
   testWidgets('large text on narrow screen does not overflow', (tester) async {
     tester.view.physicalSize = const Size(320, 640);
@@ -185,8 +220,8 @@ void main() {
           .onPressed,
       isNotNull,
     );
-    await tester.scrollUntilVisible(find.text('免费版'), -300);
-    expect(find.text('免费版'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('当前会员状态'), -300);
+    expect(find.text('免费版'), findsWidgets);
     expect(find.text('家和版'), findsNothing);
   });
 }

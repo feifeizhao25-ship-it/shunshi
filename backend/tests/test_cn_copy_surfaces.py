@@ -2,7 +2,7 @@
 
 Profile streak matches the achievement wording, both CN login pages use the
 specified slogan, constitution result pages do not present a diagnosis, and
-the family skill guide does not sell jiahe while it is off sale.
+the family skill guide describes jiahe as on sale after the 2026-12-27 pricing.
 """
 from pathlib import Path
 
@@ -136,17 +136,21 @@ def test_privacy_date_follows_the_latest_body_edit():
         assert "节气生活习惯自测结果" in text, rel
 
 
-def test_family_guide_says_jiahe_is_not_on_sale():
+def test_family_guide_says_jiahe_is_on_sale():
     sub = (ROOT / "backend/app/router/subscription.py").read_text(encoding="utf-8")
     marker = '"id": "jiahe"'
     start = sub.index(marker)
     block = sub[start:start + 400]
-    assert '"on_sale": False' in block
+    assert '"on_sale": True' in block
+    assert '"price": 128' in block
+    assert '"price_yearly": 1280' in block
     for rel in (
         "android-cn/docs/SKILLS_USER_GUIDE.md",
         "ios-cn/docs/SKILLS_USER_GUIDE.md",
     ):
         text = (ROOT / rel).read_text(encoding="utf-8")
-        assert "尚未开售" in text, rel
-        assert '需要订阅"家庭计划"' not in text, rel
+        assert "尚未开售" not in text, rel
+        assert "家和版" in text, rel
+        assert "¥128/月" in text, rel
+        assert "¥1280/年" in text, rel
         assert "3 人（含购买人）" in text, rel

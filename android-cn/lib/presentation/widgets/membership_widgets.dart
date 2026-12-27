@@ -82,7 +82,7 @@ class _MembershipCardState extends State<MembershipCard> {
           ...[
             ('💬', '更多每日对话次数'),
             ('📅', '今日计划'),
-            ('🌿', '年付：内容订阅 ¥399 / 会员 ¥888'),
+            ('🌿', '养心版 ¥28/月 · 颐养版 ¥68/月 · 家和版 ¥128/月'),
           ].map((item) => Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Row(

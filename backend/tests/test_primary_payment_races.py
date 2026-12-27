@@ -26,7 +26,7 @@ def test_stale_order_read_cannot_grant_entitlements(client, tmp_path, monkeypatc
     for identifier in ("target", "competitor"):
         writer.execute("""INSERT INTO payment_orders
             (id,order_no,user_id,product_id,tier,platform,amount_cents,created_at,expires_at)
-            VALUES (?,?,?,'yangxin_monthly','yangxin','alipay',2900,'2026-09-09','2026-09-10')
+            VALUES (?,?,?,'yangxin_monthly','yangxin','alipay',2800,'2026-09-09','2026-09-10')
         """, (identifier, identifier, identifier))
     writer.commit()
     competitor = sqlite3.connect(path)
@@ -61,7 +61,7 @@ def test_stale_order_read_cannot_grant_entitlements(client, tmp_path, monkeypatc
     try:
         with pytest.raises(HTTPException) as error:
             activate_verified_domestic_payment(SimpleNamespace(app=client.app),
-                order_no="target", transaction_id="shared-trade", amount_cents=2900, provider="alipay")
+                order_no="target", transaction_id="shared-trade", amount_cents=2800, provider="alipay")
         assert error.value.status_code == 409
         assert connection.fired
         expected = "cancelled" if competing_write == "cancel" else "pending"

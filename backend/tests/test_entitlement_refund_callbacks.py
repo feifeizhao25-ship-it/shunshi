@@ -21,7 +21,7 @@ from app.services.alipay_service import AlipayNotifyData
 from app.simple_models import Entitlement
 
 NOTIFY = "/api/v1/payments/alipay/notify"
-PRODUCT = "content_yearly"
+PRODUCT = "yangxin_yearly"
 
 
 def _yuan(cents):

@@ -106,14 +106,14 @@ def test_expired_paid_entitlement_keeps_date_without_paid_access(client, account
     assert state['data']['membership_state'] == 'expired'
     assert state['data']['expires_at'] == past
     assert state['data']['previous_plan'] == 'yiyang'
-    assert state['data']['previous_plan_name'] == '会员'
+    assert state['data']['previous_plan_name'] == '颐养版'
     assert state['data']['is_active'] is False
     assert 'family' not in state['data']['features']
     usage = client.get('/api/v1/subscription/plan-usage', headers=headers).json()
     assert usage['plan'] == 'free' and usage['active'] is False
     assert usage['membership_state'] == 'expired'
     assert usage['expires_at'] == past
-    assert usage['previous_plan_name'] == '会员'
+    assert usage['previous_plan_name'] == '颐养版'
 
 
 def test_every_registered_product_has_exact_domestic_plan():

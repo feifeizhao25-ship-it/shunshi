@@ -19,8 +19,8 @@ bool parseChatMembership(dynamic body) {
 
 const _planNames = <String, String>{
   'free': '免费版',
-  'yangxin': '内容订阅',
-  'yiyang': '会员',
+  'yangxin': '养心版',
+  'yiyang': '颐养版',
   'jiahe': '家和版',
 };
 

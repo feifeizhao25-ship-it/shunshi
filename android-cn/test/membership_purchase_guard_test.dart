@@ -48,7 +48,7 @@ void main() {
       ]),
     );
     expect(plans[0].tier, 'yiyang');
-    expect(plans[0].periodName, '30天');
+    expect(plans[0].periodName, '月');
     expect(plans[0].priceCents, 5888);
     expect(plans[0].priceDisplay, '¥58.88');
     expect(plans[1].priceCents, 68899);

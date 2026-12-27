@@ -20,7 +20,7 @@ from .membership_status import membership_status
 
 SH = ZoneInfo("Asia/Shanghai")
 PLAN_NAMES = {
-    "free": ("免费版", "Free"), "yangxin": ("内容订阅", "Content plan"), "yiyang": ("会员", "Member"), "jiahe": ("家和版", "Family"),
+    "free": ("免费版", "Free"), "yangxin": ("养心版", "Yangxin"), "yiyang": ("颐养版", "Yiyang"), "jiahe": ("家和版", "Family"),
 }
 
 

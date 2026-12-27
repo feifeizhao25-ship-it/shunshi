@@ -84,13 +84,13 @@ def _plan_sale(plan_id: str) -> dict:
 
 
 def _plan_on_sale(plan_id: str) -> bool:
-    """免费档可展示。年付内容订阅 / 会员须主人审批后才算在售。家和保留给已购用户查询。"""
+    """免费档可展示。养心 / 颐养 / 家和按主人 2026-12-27 拍板价在售。"""
     return bool(_plan_sale(plan_id)["on_sale"])
 
 
 def _public_tiers() -> dict:
-    """公开档位含免费与草稿年付；家和不进入可购买目录。"""
-    return {key: value for key, value in MEMBERSHIP_TIERS.items() if key != "jiahe"}
+    """公开档位含免费版、养心版、颐养版、家和版。"""
+    return dict(MEMBERSHIP_TIERS)
 
 
 def _get_default_free_membership() -> dict:
@@ -230,13 +230,13 @@ async def activate_membership(request: MembershipActivateRequest, db: Session = 
         )
 
     tier_data = MEMBERSHIP_TIERS[request.tier]
-    # 0S3：付费档只卖年付；本接口仅开发 / 测试环境可用，非 12 个月按年价折算
-    base_price = tier_data["price_monthly"] if tier_data["price_monthly"] is not None else round(tier_data["price_yearly"] / 12, 2)
+    # 本接口仅开发 / 测试环境可用。月付按月价，年付按年价（相当于 10 个月）。
+    base_price = tier_data["price_monthly"] if tier_data["price_monthly"] is not None else 0
     if request.duration_months == 12 and tier_data.get("price_yearly") is not None:
         total_price = tier_data["price_yearly"]
     else:
         total_price = base_price * request.duration_months
-    full_price = total_price if tier_data["price_monthly"] is None else base_price * request.duration_months
+    full_price = base_price * request.duration_months
     discount = (total_price / full_price) if full_price else 1.0
 
     now = datetime.now()
@@ -323,7 +323,7 @@ async def get_tier_benefits(tier: str):
         "data": {
             "tier": tier,
             "name": tier_data["name"],
-            "price_monthly": tier_data["price_monthly"] if _plan_on_sale(tier) else None,
+            "price_monthly": tier_data["price_monthly"],
             "price_yearly": tier_data["price_yearly"],
             **_plan_sale(tier),
             "description": tier_data["description"],
@@ -364,8 +364,7 @@ async def compare_tiers():
             "family_members": f"{features['family_members']}人",
             "price": (
                 "免费" if not tier_data["price_yearly"] and not tier_data["price_monthly"]
-                else f"¥{tier_data['price_yearly']} 元/年" if tier_data.get("price_yearly")
-                else "免费"
+                else f"¥{tier_data['price_monthly']}/月 · ¥{tier_data['price_yearly']}/年"
             ),
             **_plan_sale(tier_key),
         })

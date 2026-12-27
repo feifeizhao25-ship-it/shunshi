@@ -53,8 +53,9 @@ void main() {
                 );
               },
               loadPrices: () async => {
-                'content_yearly': '¥399.00',
-                'member_yearly': '¥888.00',
+                'yangxin_yearly': '¥280.00',
+                'yiyang_yearly': '¥680.00',
+                'jiahe_yearly': '¥1280.00',
               },
             ),
           ),

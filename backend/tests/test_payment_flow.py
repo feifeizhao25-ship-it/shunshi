@@ -258,8 +258,8 @@ class TestProductQuery:
         body = resp.json()
         assert body["success"] is True
         products = body["data"]["products"]
-        # 0S3 在售 6 个 SKU：内容订阅 / 会员 × 年付 × 支付宝/微信/Apple
-        assert len(products) == 6
+        # 在售 18 个 SKU：养心 / 颐养 / 家和 × 月付/年付 × 支付宝/微信/Apple
+        assert len(products) == 18
 
     @pytest.mark.asyncio
     async def test_products_have_valid_pricing(self, client):
@@ -278,14 +278,14 @@ class TestProductQuery:
         # 仅 alipay
         resp = await client.get(f"{API_BASE}/products", params={"platform": "alipay"})
         products = resp.json()["data"]["products"]
-        assert len(products) == 2  # 内容订阅 / 会员 年付
+        assert len(products) == 6  # 三档 × 月付/年付
         for p in products:
             assert p["platform"] == "alipay"
 
         # 仅 apple
         resp = await client.get(f"{API_BASE}/products", params={"platform": "apple"})
         products = resp.json()["data"]["products"]
-        assert len(products) == 2
+        assert len(products) == 6
         for p in products:
             assert p["platform"] == "apple"
 
@@ -293,11 +293,9 @@ class TestProductQuery:
     async def test_tier_structure(self, client):
         resp = await client.get(f"{API_BASE}/products")
         data = resp.json()["data"]
-        # 购买目录只列在售档。家和已停售，仍在 /plans 里以 on_sale=false 保留给老用户。
-        assert data["tiers"] == ["free", "yangxin", "yiyang"]
-        # 在售商品只覆盖内容订阅与会员（家和 0S3 停售）
+        assert data["tiers"] == ["free", "yangxin", "yiyang", "jiahe"]
         tiers_in_products = {p["tier"] for p in data["products"]}
-        assert tiers_in_products == {"yangxin", "yiyang"}
+        assert tiers_in_products == {"yangxin", "yiyang", "jiahe"}
         # 所有产品都应有 features
         for p in data["products"]:
             assert "features" in p
@@ -316,14 +314,14 @@ class TestOrderCreation:
     async def test_create_order_success(self, client):
         resp = await client.post(
             f"{API_BASE}/create-order",
-            json={"product_id": "content_yearly", "platform": "alipay"},
+            json={"product_id": "yangxin_yearly", "platform": "alipay"},
             params={"user_id": "user-create-001"},
         )
         assert resp.status_code == 200
         data = resp.json()["data"]
         assert data["status"] == "pending"
-        assert data["amount_cents"] == 39900
-        assert data["amount_display"] == "¥399.00"
+        assert data["amount_cents"] == 28000
+        assert data["amount_display"] == "¥280.00"
         assert data["currency"] == "CNY"
         assert data["expires_in"] == 1800
 
@@ -340,7 +338,7 @@ class TestOrderCreation:
     async def test_create_order_generates_order_id(self, client):
         resp = await client.post(
             f"{API_BASE}/create-order",
-            json={"product_id": "member_apple_yearly", "platform": "apple"},
+            json={"product_id": "yiyang_apple_yearly", "platform": "apple"},
             params={"user_id": "user-order-id-001"},
         )
         data = resp.json()["data"]
@@ -351,7 +349,7 @@ class TestOrderCreation:
 
     @pytest.mark.asyncio
     @pytest.mark.parametrize("platform,product_id", [
-        ("alipay", "content_yearly"), ("apple", "content_apple_yearly"),
+        ("alipay", "yangxin_yearly"), ("apple", "yangxin_apple_yearly"),
     ])
     async def test_create_duplicate_order_same_product(self, client, monkeypatch, platform, product_id):
         """国内同档可创建待付款续费订单，应用商店保留原购买规则。"""
@@ -390,7 +388,7 @@ class TestPaymentVerification:
     @pytest.mark.asyncio
     async def test_verify_payment_activates_subscription(self, client, monkeypatch):
         user_id = "user-verify-001"
-        _, resp = await _create_and_pay_order(client, user_id, "content_yearly")
+        _, resp = await _create_and_pay_order(client, user_id, "yangxin_yearly")
         assert resp["success"] is True
         assert resp["data"]["status"] == "paid"
         assert resp["data"]["plan"] == "yangxin"
@@ -415,7 +413,7 @@ class TestPaymentVerification:
     async def test_verify_payment_rejects_missing_signature(self, client):
         create = await client.post(
             f"{API_BASE}/create-order",
-            json={"product_id": "content_yearly", "platform": "alipay"},
+            json={"product_id": "yangxin_yearly", "platform": "alipay"},
             params={"user_id": "user-missing-signature"},
         )
         order_id = create.json()["data"]["order_id"]
@@ -430,7 +428,7 @@ class TestPaymentVerification:
     async def test_verify_payment_rejects_tampered_transaction(self, client):
         create = await client.post(
             f"{API_BASE}/create-order",
-            json={"product_id": "content_yearly", "platform": "alipay"},
+            json={"product_id": "yangxin_yearly", "platform": "alipay"},
             params={"user_id": "user-tampered-signature"},
         )
         order_id = create.json()["data"]["order_id"]
@@ -452,7 +450,7 @@ class TestPaymentVerification:
         # 创建订单后，模拟已支付状态再验证（非pending不能支付）
         resp_create = await client.post(
             f"{API_BASE}/create-order",
-            json={"product_id": "content_yearly", "platform": "alipay"},
+            json={"product_id": "yangxin_yearly", "platform": "alipay"},
         )
         order_id = resp_create.json()["data"]["order_id"]
 
@@ -473,7 +471,7 @@ class TestPaymentVerification:
     async def test_verify_duplicate_payment(self, client):
         """重复支付同一订单返回 already_paid"""
         user_id = "user-dup-pay-001"
-        order_id, resp = await _create_and_pay_order(client, user_id, "member_yearly")
+        order_id, resp = await _create_and_pay_order(client, user_id, "yiyang_yearly")
         assert resp["data"]["status"] == "paid"
 
         # 再次支付同一订单
@@ -490,7 +488,7 @@ class TestPaymentVerification:
         from app.router import subscription as sub_mod
         assert len(sub_mod.audit_log) == 0
 
-        await _create_and_pay_order(client, user_id, "content_yearly")
+        await _create_and_pay_order(client, user_id, "yangxin_yearly")
 
         # 应该有创建订单和支付验证两条审计日志
         actions = [e["action"] for e in sub_mod.audit_log]
@@ -519,7 +517,7 @@ class TestSubscriptionStatus:
     @pytest.mark.asyncio
     async def test_paid_user_status(self, client):
         user_id = "user-paid-status"
-        await _create_and_pay_order(client, user_id, "member_yearly")
+        await _create_and_pay_order(client, user_id, "yiyang_yearly")
 
         resp = await client.get(f"{API_BASE}/status", params={"user_id": user_id})
         data = resp.json()["data"]
@@ -534,11 +532,11 @@ class TestSubscriptionStatus:
     async def test_subscription_end_date(self, client):
         user_id = "user-end-date"
         # 月付 → 30天
-        order_id, resp = await _create_and_pay_order(client, user_id, "content_yearly")
+        order_id, resp = await _create_and_pay_order(client, user_id, "yangxin_yearly")
         expires_at_str = resp["data"]["subscription"]["expires_at"]
         expires_at = datetime.fromisoformat(expires_at_str)
 
-        # 0S3 只卖年付：过期时间应在约365天后 (±1s 容差)
+        # 年付：过期时间应在约365天后 (±1s 容差)
         expected = datetime.now(timezone.utc) + timedelta(days=365)
         diff = abs((expires_at - expected).total_seconds())
         assert diff < 2, f"过期时间偏差: {diff}s"
@@ -552,7 +550,7 @@ class TestSubscriptionStatus:
 
         # Yangxin
         user_yx = "user-perm-yx"
-        await _create_and_pay_order(client, user_yx, "content_yearly")
+        await _create_and_pay_order(client, user_yx, "yangxin_yearly")
         resp_yx = await client.get(f"{API_BASE}/status", params={"user_id": user_yx})
         yx_features = resp_yx.json()["data"]["features"]
 
@@ -779,7 +777,7 @@ class TestTierPermissions:
     async def test_yangxin_can_access_basic_premium(self, client):
         """养心版有基础高级功能"""
         user_id = "user-yx-perm"
-        await _create_and_pay_order(client, user_id, "content_yearly")
+        await _create_and_pay_order(client, user_id, "yangxin_yearly")
 
         resp = await client.get(f"{API_BASE}/status", params={"user_id": user_id})
         features = resp.json()["data"]["features"]
@@ -796,7 +794,7 @@ class TestTierPermissions:
     async def test_yiyang_has_higher_limits(self, client):
         """颐养版有深度建议和周总结"""
         user_id = "user-yy-perm"
-        await _create_and_pay_order(client, user_id, "member_yearly")
+        await _create_and_pay_order(client, user_id, "yiyang_yearly")
 
         resp = await client.get(f"{API_BASE}/status", params={"user_id": user_id})
         features = resp.json()["data"]["features"]
@@ -877,7 +875,7 @@ class TestEndToEndFlow:
         # 2. 创建订单
         resp_order = await client.post(
             f"{API_BASE}/create-order",
-            json={"product_id": "content_yearly", "platform": "alipay"},
+            json={"product_id": "yangxin_yearly", "platform": "alipay"},
             params={"user_id": user_id},
         )
         assert resp_order.status_code == 200
@@ -930,7 +928,7 @@ class TestEndToEndFlow:
         user_id = "user-upgrade"
 
         # 1. 购买 yangxin
-        await _create_and_pay_order(client, user_id, "content_yearly")
+        await _create_and_pay_order(client, user_id, "yangxin_yearly")
         resp = await client.get(f"{API_BASE}/status", params={"user_id": user_id})
         assert resp.json()["data"]["plan"] == "yangxin"
 
@@ -939,7 +937,7 @@ class TestEndToEndFlow:
         # 当前代码: TIER_ORDER[yiyang] > TIER_ORDER[yangxin] 所以不会触发 "无需重复购买"
         resp_order = await client.post(
             f"{API_BASE}/create-order",
-            json={"product_id": "member_yearly", "platform": "alipay"},
+            json={"product_id": "yiyang_yearly", "platform": "alipay"},
             params={"user_id": user_id},
         )
         assert resp_order.status_code == 200  # 升级订单创建成功
@@ -961,7 +959,7 @@ class TestEndToEndFlow:
         # 1. 创建订单
         resp = await client.post(
             f"{API_BASE}/create-order",
-            json={"product_id": "content_yearly", "platform": "alipay"},
+            json={"product_id": "yangxin_yearly", "platform": "alipay"},
         )
         order_id = resp.json()["data"]["order_id"]
 
@@ -982,7 +980,7 @@ class TestEndToEndFlow:
         # pending → cancelled
         resp1 = await client.post(
             f"{API_BASE}/create-order",
-            json={"product_id": "member_yearly", "platform": "alipay"},
+            json={"product_id": "yiyang_yearly", "platform": "alipay"},
             params={"user_id": "user-trans-001"},
         )
         oid1 = resp1.json()["data"]["order_id"]
@@ -992,7 +990,7 @@ class TestEndToEndFlow:
         # pending → paid
         resp2 = await client.post(
             f"{API_BASE}/create-order",
-            json={"product_id": "member_yearly", "platform": "alipay"},
+            json={"product_id": "yiyang_yearly", "platform": "alipay"},
             params={"user_id": "user-trans-002"},
         )
         oid2 = resp2.json()["data"]["order_id"]
@@ -1055,7 +1053,7 @@ class TestBackwardCompatAPI:
             json={
                 "platform": "ios",
                 "receipt_data": "mock_ios_receipt_data_long_enough",
-                "product_id": "content_yearly",
+                "product_id": "yangxin_yearly",
                 "plan": "yangxin",
                 "user_id": "user-receipt-v2",
             },
@@ -1152,7 +1150,7 @@ class TestEdgeCases:
     async def test_cancel_paid_order(self, client):
         """已支付订单不能取消"""
         user_id = "user-cancel-paid"
-        order_id, _ = await _create_and_pay_order(client, user_id, "content_yearly")
+        order_id, _ = await _create_and_pay_order(client, user_id, "yangxin_yearly")
 
         resp = await client.post(
             f"{API_BASE}/cancel-order", headers=_order_auth(order_id), json={"order_id": order_id},
@@ -1212,8 +1210,8 @@ class TestEdgeCases:
     async def test_create_order_with_all_platforms(self, client):
         """所有平台都能创建订单"""
         products = [
-            ("content_apple_yearly", "apple"),
-            ("member_yearly", "alipay"),
+            ("yangxin_apple_yearly", "apple"),
+            ("yiyang_yearly", "alipay"),
         ]
         for product_id, platform in products:
             resp = await client.post(
@@ -1222,8 +1220,13 @@ class TestEdgeCases:
             )
             assert resp.status_code == 200, f"Failed for {product_id}: {resp.text}"
             assert resp.json()["data"]["status"] == "pending"
-        # 停售 SKU（家和、旧月付）不能再下单
-        for product_id in ("jiahe_yearly", "yangxin_monthly"):
+        # 家和与月付现已在售
+        for product_id, amount in (("jiahe_yearly", 128000), ("yangxin_monthly", 2800)):
+            resp = await client.post(f"{API_BASE}/create-order", json={"product_id": product_id, "platform": "alipay"})
+            assert resp.status_code == 200, resp.text
+            assert resp.json()["data"]["amount_cents"] == amount
+        # 0S3 停售年付不能再下单
+        for product_id in ("content_yearly", "member_yearly"):
             resp = await client.post(f"{API_BASE}/create-order", json={"product_id": product_id, "platform": "alipay"})
             assert resp.status_code == 410
 
@@ -1261,7 +1264,7 @@ if __name__ == "__main__":
     ("transaction_id", ""), ("platform", "google"),
 ])
 async def test_signed_invalid_transaction_cannot_mutate_order(client, field, value):
-    created = await client.post(f"{API_BASE}/create-order", json={"product_id": "content_yearly", "platform": "alipay"})
+    created = await client.post(f"{API_BASE}/create-order", json={"product_id": "yangxin_yearly", "platform": "alipay"})
     order_id = created.json()["data"]["order_id"]
     callback = _test_alipay_callback(order_id, "TXN_VALID")
     callback[field] = value
@@ -1280,7 +1283,7 @@ async def test_signed_invalid_transaction_cannot_mutate_order(client, field, val
 async def test_cancel_requires_owner_even_in_testing_environment(client):
     from app.config import Settings
     from app.security import issue_token
-    created = await client.post(f"{API_BASE}/create-order", params={"user_id": "owner-fixture"}, json={"product_id": "content_yearly", "platform": "alipay"})
+    created = await client.post(f"{API_BASE}/create-order", params={"user_id": "owner-fixture"}, json={"product_id": "yangxin_yearly", "platform": "alipay"})
     order_id = created.json()["data"]["order_id"]
     assert (await client.post(f"{API_BASE}/cancel-order", json={"order_id": order_id})).status_code == 401
     token = issue_token(Settings(env="test", jwt_secret="payment-fixture-secret-at-least-32-characters"), "another-user")
@@ -1303,7 +1306,7 @@ async def test_development_flag_and_long_google_token_are_not_payment_proof(monk
 
 @pytest.mark.asyncio
 async def test_paid_order_replay_still_requires_matching_signed_transaction(client):
-    order_id, _ = await _create_and_pay_order(client, "replay-fixture", "content_yearly")
+    order_id, _ = await _create_and_pay_order(client, "replay-fixture", "yangxin_yearly")
     assert (await client.post(f"{API_BASE}/verify-payment", json={"order_id": order_id})).status_code == 400
     assert (await client.post(f"{API_BASE}/verify-payment", json=_test_alipay_callback(order_id, "different-transaction"))).status_code == 409
     assert live_subscription.payment_orders[order_id]["status"] == "paid"
@@ -1311,9 +1314,9 @@ async def test_paid_order_replay_still_requires_matching_signed_transaction(clie
 
 @pytest.mark.asyncio
 async def test_transaction_reuse_cannot_pay_another_order(client):
-    first, _ = await _create_and_pay_order(client, "first-owner", "content_yearly")
+    first, _ = await _create_and_pay_order(client, "first-owner", "yangxin_yearly")
     transaction = live_subscription.payment_orders[first]["transaction_id"]
-    created = await client.post(f"{API_BASE}/create-order", json={"product_id": "content_yearly", "platform": "alipay"})
+    created = await client.post(f"{API_BASE}/create-order", json={"product_id": "yangxin_yearly", "platform": "alipay"})
     second = created.json()["data"]["order_id"]
     response = await client.post(f"{API_BASE}/verify-payment", json=_test_alipay_callback(second, transaction))
     assert response.status_code == 409
@@ -1322,7 +1325,7 @@ async def test_transaction_reuse_cannot_pay_another_order(client):
 
 @pytest.mark.asyncio
 async def test_stale_cache_cannot_cancel_paid_order(client, db):
-    created = await client.post(f"{API_BASE}/create-order", json={"product_id": "content_yearly", "platform": "alipay"})
+    created = await client.post(f"{API_BASE}/create-order", json={"product_id": "yangxin_yearly", "platform": "alipay"})
     order_id = created.json()["data"]["order_id"]
     db.execute("UPDATE payment_orders SET status='paid', transaction_id='external-paid' WHERE id=?", (order_id,))
     db.commit()

@@ -43,13 +43,13 @@ async def test_native_order_uses_server_price_and_valid_rsa_signature(monkeypatc
         async def post(self, url, **kwargs): captured.update(url=url, **kwargs); return Response()
     monkeypatch.setattr(wm.httpx, "AsyncClient", Client)
     result = await WeChatPayService().create_order(
-        product={"name": "颐养版·年付", "price_cents": 39900},
+        product={"name": "颐养版·年付", "price_cents": 28000},
         user_id="user-1", payment_scene="native")
     assert result.pay_url.startswith("weixin://")
     fields = dict(re.findall(r'(mchid|nonce_str|signature|timestamp|serial_no)="([^"]+)"',
                              captured["headers"]["Authorization"]))
     body = captured["content"].decode()
-    assert json.loads(body)["amount"] == {"total": 39900, "currency": "CNY"}
+    assert json.loads(body)["amount"] == {"total": 28000, "currency": "CNY"}
     merchant.public_key().verify(base64.b64decode(fields["signature"]),
         f"POST\n/v3/pay/transactions/native\n{fields['timestamp']}\n{fields['nonce_str']}\n{body}\n".encode(),
         padding.PKCS1v15(), hashes.SHA256())
@@ -79,14 +79,14 @@ def test_verified_callback_activates_and_is_idempotent(client, auth_headers, mon
         return WeChatOrderResult(order_no, "app", app_pay_params={"prepayid": "wx-prepay"})
     monkeypatch.setattr(wm.wechat_pay_service, "create_order", create_order)
     created = client.post("/api/v1/subscription/create-order",
-        json={"product_id": "member_yearly", "platform": "wechat", "payment_scene": "app"},
+        json={"product_id": "yiyang_yearly", "platform": "wechat", "payment_scene": "app"},
         headers=auth_headers)
     assert created.status_code == 200, created.text
     order = created.json()["data"]
-    assert order["amount_cents"] == 88800 and order["app_pay_params"]["prepayid"] == "wx-prepay"
+    assert order["amount_cents"] == 68000 and order["app_pay_params"]["prepayid"] == "wx-prepay"
     tx = {"mchid": values["WECHAT_PAY_MCH_ID"], "appid": values["WECHAT_PAY_APP_ID"],
           "out_trade_no": order_no, "transaction_id": f"TX{uuid.uuid4().hex}",
-          "trade_state": "SUCCESS", "amount": {"total": 88800, "currency": "CNY"}}
+          "trade_state": "SUCCESS", "amount": {"total": 68000, "currency": "CNY"}}
     raw, headers = _notify(platform, values, tx)
     assert client.post("/api/v1/payments/wechat/notify", content=raw, headers=headers).status_code == 200
     assert client.post("/api/v1/payments/wechat/notify", content=raw, headers=headers).status_code == 200

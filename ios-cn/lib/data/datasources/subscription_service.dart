@@ -148,11 +148,11 @@ class SubscriptionService {
     ),
     SubscriptionPlan(
       id: 'yangxin',
-      name: '内容订阅',
-      priceCents: 39900,
-      priceYearlyCents: 39900,
-      period: 'year',
-      periodName: '年',
+      name: '养心版',
+      priceCents: 2800,
+      priceYearlyCents: 28000,
+      period: 'month',
+      periodName: '月',
       description: '每天 100 次对话+今日计划，适合养生爱好者',
       features: {
         'basic_chat': true,
@@ -163,11 +163,11 @@ class SubscriptionService {
     ),
     SubscriptionPlan(
       id: 'yiyang',
-      name: '会员',
-      priceCents: 88800,
-      priceYearlyCents: 88800,
-      period: 'year',
-      periodName: '年',
+      name: '颐养版',
+      priceCents: 6800,
+      priceYearlyCents: 68000,
+      period: 'month',
+      periodName: '月',
       description: '每天 200 次对话+今日计划，适合养生达人',
       isRecommended: true,
       features: {
@@ -177,6 +177,21 @@ class SubscriptionService {
         'today_plan': true,
       },
     ),
-    // 家和版 0S3 停售，不再出现在兜底列表
+    SubscriptionPlan(
+      id: 'jiahe',
+      name: '家和版',
+      priceCents: 12800,
+      priceYearlyCents: 128000,
+      period: 'month',
+      periodName: '月',
+      description: '家庭共享（最多 3 人，含你自己）',
+      features: {
+        'basic_chat': true,
+        'solar_terms': true,
+        'unlimited_chat': false,
+        'today_plan': true,
+        'family': true,
+      },
+    ),
   ];
 }

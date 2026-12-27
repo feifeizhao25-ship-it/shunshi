@@ -25,22 +25,36 @@ class SubscriptionPageV2 extends StatefulWidget {
 
 class _SubscriptionPageV2State extends State<SubscriptionPageV2>
     with WidgetsBindingObserver {
-  static const _plans = {
-    'content_yearly': '内容订阅·年付',
-    'member_yearly': '会员·年付',
+  static const _monthlyPlans = {
+    'yangxin_monthly': '养心版·月付',
+    'yiyang_monthly': '颐养版·月付',
+    'jiahe_monthly': '家和版·月付',
+  };
+  static const _yearlyPlans = {
+    'yangxin_yearly': '养心版·年付',
+    'yiyang_yearly': '颐养版·年付',
+    'jiahe_yearly': '家和版·年付',
   };
   static const fallbackReferencePrices = {
-    'content_yearly': '¥399/年',
-    'member_yearly': '¥888/年',
+    'yangxin_monthly': '¥28/月',
+    'yangxin_yearly': '¥280/年',
+    'yiyang_monthly': '¥68/月',
+    'yiyang_yearly': '¥680/年',
+    'jiahe_monthly': '¥128/月',
+    'jiahe_yearly': '¥1280/年',
   };
   UserSubscriptionStatus? _status;
   Map<String, String> _prices = {};
   Map<String, String> _fallbackPrices = fallbackReferencePrices;
   bool _usingStorePrices = false;
   bool _loading = true, _busy = false;
+  bool _yearly = true;
   String? _error, _notice;
-  String _selected = 'member_yearly';
+  String _selected = 'yiyang_yearly';
   int _generation = 0;
+
+  Map<String, String> get _plans => _yearly ? _yearlyPlans : _monthlyPlans;
+
   @override
   void initState() {
     super.initState();
@@ -73,7 +87,7 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
     final store = StoreService();
     await store.refreshProducts();
     return {
-      for (final id in _plans.keys)
+      for (final id in {..._monthlyPlans.keys, ..._yearlyPlans.keys})
         if (store.getProductDetails(id) != null)
           id: store.getProductDetails(id)!.price,
     };
@@ -88,22 +102,20 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
       if (plans is List) {
         for (final raw in plans.whereType<Map>()) {
           final id = (raw['id'] ?? raw['plan_id'] ?? '').toString();
-          final yearly = raw['price_yearly'] ?? raw['price'];
-          if (id.contains('content') || id == 'yangxin' || id == 'content_yearly') {
-            if (yearly != null) out['content_yearly'] = '¥$yearly/年';
+          final monthly = raw['price'] ?? raw['price_monthly'];
+          final yearly = raw['price_yearly'];
+          if (id == 'yangxin' || id.contains('yangxin')) {
+            if (monthly != null) out['yangxin_monthly'] = '¥$monthly/月';
+            if (yearly != null) out['yangxin_yearly'] = '¥$yearly/年';
           }
-          if (id.contains('member') || id == 'yiyang' || id == 'member_yearly') {
-            if (yearly != null) out['member_yearly'] = '¥$yearly/年';
+          if (id == 'yiyang' || id.contains('yiyang')) {
+            if (monthly != null) out['yiyang_monthly'] = '¥$monthly/月';
+            if (yearly != null) out['yiyang_yearly'] = '¥$yearly/年';
           }
-        }
-      } else if (plans is Map) {
-        final content = plans['yangxin'] ?? plans['content_yearly'];
-        final member = plans['yiyang'] ?? plans['member_yearly'];
-        if (content is Map && content['price_yearly'] != null) {
-          out['content_yearly'] = '¥${content['price_yearly']}/年';
-        }
-        if (member is Map && member['price_yearly'] != null) {
-          out['member_yearly'] = '¥${member['price_yearly']}/年';
+          if (id == 'jiahe' || id.contains('jiahe')) {
+            if (monthly != null) out['jiahe_monthly'] = '¥$monthly/月';
+            if (yearly != null) out['jiahe_yearly'] = '¥$yearly/年';
+          }
         }
       }
       return out;
@@ -195,6 +207,39 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
     }
   }
 
+  Widget _billingChip(String label, bool yearly) {
+    final selected = _yearly == yearly;
+    return Expanded(
+      child: GestureDetector(
+        onTap: _busy
+            ? null
+            : () => setState(() {
+                  _yearly = yearly;
+                  _selected = yearly ? 'yiyang_yearly' : 'yiyang_monthly';
+                }),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          decoration: BoxDecoration(
+            color: selected
+                ? AppColors.primaryContainerDeep(context)
+                : AppColors.background(context),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: AppColors.textSecondary(context)),
+          ),
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: selected ? Colors.white : AppColors.textSecondary(context),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final paid = _status?.isActive == true && _status?.planId != 'free';
@@ -270,7 +315,24 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
             '选择适合您的套餐',
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              _billingChip('按月付', false),
+              const SizedBox(width: 8),
+              _billingChip('按年付（享 10 个月优惠）', true),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Card(
+            child: ListTile(
+              title: const Text('免费版'),
+              subtitle: const Text('¥0 · 每天 20 次对话，基础养生内容'),
+              trailing: Icon(
+                !paid ? Icons.radio_button_checked : Icons.radio_button_off,
+              ),
+            ),
+          ),
           for (final plan in _plans.entries)
             Card(
               child: ListTile(
@@ -283,7 +345,7 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
                   _prices[plan.key] ??
                       _fallbackPrices[plan.key] ??
                       fallbackReferencePrices[plan.key] ??
-                      '¥--/年',
+                      '¥--',
                 ),
                 trailing: Icon(
                   _selected == plan.key
@@ -295,6 +357,13 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
                     : () => setState(() => _selected = plan.key),
               ),
             ),
+          const SizedBox(height: 8),
+          const Text('四档权益对比', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 8),
+          const Text('免费版 ¥0：每天 20 次对话，基础养生内容'),
+          const Text('养心版 ¥28/月 · ¥280/年：每天 100 次对话 + 今日计划'),
+          const Text('颐养版 ¥68/月 · ¥680/年：每天 200 次对话 + 今日计划'),
+          const Text('家和版 ¥128/月 · ¥1280/年：每天 200 次对话，最多 3 人（含你自己）'),
           if (!_loading && !_usingStorePrices) ...[
             const SizedBox(height: 8),
             Text(

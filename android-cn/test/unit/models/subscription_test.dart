@@ -74,7 +74,7 @@ void main() {
     test('TC-PAY-001g: family seats follow the server field', () {
       final plan = SubscriptionPlan.fromJson({
         'id': 'jiahe',
-        'name': '家和版（已停售）',
+        'name': '家和版',
         'price_cents': 69900,
         'level': 3,
         'family_seats': 2,
@@ -82,7 +82,7 @@ void main() {
       expect(plan.familySeats, 2);
       final missing = SubscriptionPlan.fromJson({
         'id': 'jiahe',
-        'name': '家和版（已停售）',
+        'name': '家和版',
         'level': 3,
       });
       expect(missing.familySeats, 0);

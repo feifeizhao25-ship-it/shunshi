@@ -51,12 +51,12 @@ def test_every_sku_price_matches_its_plan():
 def test_alipay_products_match_plans_and_registry():
     for key, product in ALIPAY_PRODUCTS.items():
         assert tier_for_product(product["product_id"]) == registry_tier_for_plan(product["tier"]), key
-        if key not in {"content_yearly", "member_yearly"}:
+        if not product.get("on_sale"):
             continue  # 停售旧 SKU：价格保留原样，仅供旧订单对账
         plan = SUBSCRIPTION_PLANS[product["tier"]]
         yearly = product["duration_days"] >= 365
         expected = plan["price_yearly"] if yearly else plan["price"]
-        assert product["price"] == expected, key
+        assert float(product["price"]) == float(expected), key
         assert product["max_family_seats"] == plan.get("family_seats", 0), key
         # 付款后按 product_id 查注册表得到的档位，必须就是这个价格对应的档位
         assert tier_for_product(product["product_id"]) == registry_tier_for_plan(product["tier"]), key

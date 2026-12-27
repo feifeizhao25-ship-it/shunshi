@@ -43,12 +43,12 @@ def _utc(moment: datetime) -> str:
     return moment.astimezone(timezone.utc).isoformat()
 
 
-def _order(db, n, user, paid_at, amount=39900, status="paid", platform="alipay", currency="CNY"):
+def _order(db, n, user, paid_at, amount=28000, status="paid", platform="alipay", currency="CNY"):
     db.execute(
         """INSERT INTO payment_orders (id,order_no,user_id,product_id,tier,platform,amount_cents,
         currency,status,created_at,expires_at,transaction_id,payment_method,paid_at)
         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-        (f"id{n}", f"ORDER{n}", user, "content_yearly", "yearly", platform, amount, currency,
+        (f"id{n}", f"ORDER{n}", user, "yangxin_yearly", "yearly", platform, amount, currency,
          status, _utc(WEEK_A - timedelta(days=30)), _utc(WEEK_A + timedelta(days=60)),
          f"trade{n}" if paid_at else None, platform if paid_at else None,
          _utc(paid_at) if paid_at else None),
@@ -85,7 +85,7 @@ def records(tmp_path):
     _order(db, 7, "u6", SUN_FIRST_SECOND_B, status="cancelled")
     _order(db, 8, "u7", SUN_FIRST_SECOND_B, platform="wechat", amount=1990)
     # 退款：只计 settled；A 周最后一秒那笔在 A，B 周第一秒那笔在 B。
-    _refund(db, 3, 39900, SUN_FIRST_SECOND_B)
+    _refund(db, 3, 28000, SUN_FIRST_SECOND_B)
     _refund(db, 9, 1000, SAT_LAST_SECOND_A)
     _refund(db, 10, 500, SUN_FIRST_SECOND_B, outcome="deferred")
     _refund(db, 11, 700, SUN_FIRST_SECOND_B, outcome="rejected")
@@ -181,12 +181,12 @@ def test_each_field_counts_the_right_rows(growth_session, records):
     assert week_b["renewals"] == 1
 
     # 订单金额（分）：只算 CNY + 支付宝/微信 + paid/refunded。
-    assert week_a["order_amount_cents"] == 39900
-    assert week_b["order_amount_cents"] == 39900 + 39900 + 1990
+    assert week_a["order_amount_cents"] == 28000
+    assert week_b["order_amount_cents"] == 28000 + 28000 + 1990
 
     # 退款金额（分）：只算 settled。
     assert week_a["refund_amount_cents"] == 1000
-    assert week_b["refund_amount_cents"] == 39900
+    assert week_b["refund_amount_cents"] == 28000
 
     # 到期：每人最晚一条 active 国内会员到期且已过去。
     assert week_a["expirations"] == 1
@@ -277,7 +277,7 @@ def test_readonly_token_reads_weekly_summary_without_user_level_data(wired):
     assert data["money_unit"] == "分"
     assert [w["week_start"] for w in data["weeks"]] == [
         "2026-11-01T00:00:00+08:00", "2026-11-08T00:00:00+08:00"]
-    assert data["weeks"][1]["order_amount_cents"] == 39900 + 39900 + 1990
+    assert data["weeks"][1]["order_amount_cents"] == 28000 + 28000 + 1990
     keys = set(_walk_keys(response.json()))
     assert not keys & FORBIDDEN_KEYS
     for marker in ("u1", "u2", "s-a", "s-b", "138000", "ORDER", "trade"):

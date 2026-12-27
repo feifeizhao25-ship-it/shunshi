@@ -41,15 +41,13 @@ def test_list_tiers_returns_all_tiers():
     response = client.get("/api/v1/membership/tiers")
     assert response.status_code == 200
     data = response.json()["data"]
-    assert len(data["tiers"]) == 3
+    assert len(data["tiers"]) == 4
     tier_names = [t["tier"] for t in data["tiers"]]
     assert "free" in tier_names
-    # 在售目录只含免费 / 内容订阅 / 会员。家和已停售，不出现在可购买列表。
     assert "yangxin" in tier_names
     assert "yiyang" in tier_names
-    assert "jiahe" not in tier_names
-    # 测试进程默认打开主人审批开关，便于其余下单用例；草稿态由 test_pricing_draft 覆盖。
-    paid = [t for t in data["tiers"] if t["tier"] in {"yangxin", "yiyang"}]
+    assert "jiahe" in tier_names
+    paid = [t for t in data["tiers"] if t["tier"] in {"yangxin", "yiyang", "jiahe"}]
     assert paid and all(t["on_sale"] is True and t["available_for_purchase"] is True for t in paid)
 
 
@@ -74,9 +72,6 @@ def test_tier_pricing():
     # 价格只有一份：SUBSCRIPTION_PLANS（支付宝/微信/Apple 实际收费）。以前这里是 18/38/58，与收费的 29/59/99 矛盾
     from app.router.subscription import SUBSCRIPTION_PLANS
     for plan_id, plan in SUBSCRIPTION_PLANS.items():
-        if plan_id == "jiahe" or plan.get("sale_status") == "已停售":
-            assert plan_id not in tier_dict
-            continue
         assert tier_dict[plan_id]["price_monthly"] == plan["price"]
         assert tier_dict[plan_id]["price_yearly"] == plan.get("price_yearly")
 
@@ -106,11 +101,12 @@ def test_paid_tier_features_follow_registry():
 
 
 def test_family_tier_3_members():
-    """已停售家和按 3 人（含购买人）说明，口径与注册表一致，但不作为在售月付报价"""
+    """家和按 3 人（含购买人）说明，口径与注册表一致，并给出月付报价"""
     response = client.get("/api/v1/membership/benefits/jiahe")
     data = response.json()["data"]
-    assert data["on_sale"] is False
-    assert data["price_monthly"] is None
+    assert data["on_sale"] is True
+    assert data["price_monthly"] == 128
+    assert data["price_yearly"] == 1280
     assert data["features"]["family_members"] == 3
 
 
@@ -179,7 +175,7 @@ def test_activate_basic_tier_1_month():
     data = response.json()["data"]
     assert data["tier"] == "yangxin"
     assert data["duration_months"] == 1
-    assert data["total_price"] == 33.25  # 0S3 只卖年付：内容订阅 399/12 折算（仅开发环境接口）
+    assert data["total_price"] == 28
 
 
 def test_activate_rejects_3_months():
@@ -209,7 +205,7 @@ def test_activate_rejects_6_months():
 
 
 def test_activate_12_months_uses_yearly_price():
-    """年付按年付 SKU 价格（家和 699 元）"""
+    """年付按年付 SKU 价格（家和 1280 元）"""
     response = client.post(
         "/api/v1/membership/activate",
         json={
@@ -219,8 +215,8 @@ def test_activate_12_months_uses_yearly_price():
         },
     )
     data = response.json()["data"]
-    assert data["total_price"] == 699
-    assert data["discount_applied"] == round((1 - 699 / (99 * 12)) * 100)
+    assert data["total_price"] == 1280
+    assert data["discount_applied"] == round((1 - 1280 / (128 * 12)) * 100)
 
 
 def test_activate_sets_expiration():
@@ -372,7 +368,8 @@ def test_get_benefits_basic_tier():
     assert response.status_code == 200
     data = response.json()["data"]
     assert data["tier"] == "yangxin"
-    assert data["price_monthly"] is None  # 0S3 只卖年付
+    assert data["price_monthly"] == 28
+    assert data["price_yearly"] == 280
 
 
 def test_get_benefits_premium_tier():
@@ -415,10 +412,11 @@ def test_compare_returns_all_tiers():
     response = client.get("/api/v1/membership/compare")
     assert response.status_code == 200
     data = response.json()["data"]
-    assert len(data["tiers"]) == 3
-    assert all("元/月" not in t["price"] for t in data["tiers"])
+    assert len(data["tiers"]) == 4
     yangxin = next(t for t in data["tiers"] if t["tier"] == "yangxin")
-    assert yangxin["price"] == "¥399 元/年"
+    assert yangxin["price"] == "¥28/月 · ¥280/年"
+    jiahe = next(t for t in data["tiers"] if t["tier"] == "jiahe")
+    assert jiahe["price"] == "¥128/月 · ¥1280/年"
 
 
 def test_compare_has_feature_categories():
@@ -663,7 +661,7 @@ def test_unicode_user_id():
 
 
 def test_pricing_calculations_accuracy():
-    """价格与收费 SKU 一致：0S3 内容订阅只卖年付 399"""
+    """价格与收费 SKU 一致：养心版月付 28、年付 280"""
     monthly = client.post(
         "/api/v1/membership/activate",
         json={"user_id": "user1", "tier": "yangxin", "duration_months": 1},
@@ -672,8 +670,8 @@ def test_pricing_calculations_accuracy():
         "/api/v1/membership/activate",
         json={"user_id": "user2", "tier": "yangxin", "duration_months": 12},
     ).json()["data"]
-    assert monthly["total_price"] == 33.25
-    assert yearly["total_price"] == 399
+    assert monthly["total_price"] == 28
+    assert yearly["total_price"] == 280
 
 
 def test_all_duration_options_supported():

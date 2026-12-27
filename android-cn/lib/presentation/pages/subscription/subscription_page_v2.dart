@@ -35,6 +35,7 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
   String? _orderMessage;
   String? _loadError;
   int _loadGeneration = 0;
+  bool _yearly = true;
 
   @override
   void initState() {
@@ -90,6 +91,7 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
           ? await widget.createOrder!(plan.id, paymentMethod)
           : await SubscriptionService.createOrder(
               plan.id,
+              period: _yearly ? 12 : 1,
               platform: paymentMethod,
               paymentScene: paymentMethod == 'wechat' && !kIsWeb
                   ? 'app'
@@ -485,13 +487,127 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
     }
   }
 
+  bool _matchesBilling(SubscriptionPlan plan) {
+    final period = (plan.period ?? '').toLowerCase();
+    if (period.isEmpty) return true;
+    if (_yearly) return period == 'year' || period == 'yearly';
+    return period == 'month' || period == 'monthly' || period == 'day';
+  }
+
+  Widget _buildBillingToggle() {
+    Widget chip(String label, bool yearly) {
+      final selected = _yearly == yearly;
+      return Expanded(
+        child: GestureDetector(
+          onTap: () => setState(() => _yearly = yearly),
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            decoration: BoxDecoration(
+              color: selected ? ShunShiColors.primary : ShunShiColors.surface,
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(
+                color: selected ? ShunShiColors.primary : ShunShiColors.borderGhost,
+              ),
+            ),
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: selected ? Colors.white : ShunShiColors.textPrimary,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Row(
+      children: [
+        chip('按月付', false),
+        const SizedBox(width: 8),
+        chip('按年付（享 10 个月优惠）', true),
+      ],
+    );
+  }
+
+  Widget _buildFreeTierCard() {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: ShunShiColors.surface,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: ShunShiColors.borderGhost),
+      ),
+      child: const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('免费版', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+          SizedBox(height: 4),
+          Text('¥0', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+          SizedBox(height: 4),
+          Text('每天 20 次对话，基础养生内容', style: TextStyle(fontSize: 12.5, height: 1.4)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCompareTable() {
+    const rows = [
+      ['档位', '免费版', '养心版', '颐养版', '家和版'],
+      ['月付', '¥0', '¥28', '¥68', '¥128'],
+      ['年付', '¥0', '¥280', '¥680', '¥1280'],
+      ['对话', '每天20次', '每天100次', '每天200次', '每天200次'],
+      ['今日计划', '—', '有', '有', '有'],
+      ['家庭共享', '—', '—', '—', '最多3人'],
+    ];
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: 8, bottom: 8),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: ShunShiColors.surface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: ShunShiColors.borderGhost),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('四档权益对比', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 8),
+          for (final row in rows)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(
+                children: [
+                  for (final cell in row)
+                    Expanded(
+                      child: Text(
+                        cell,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: row.first == '档位' ? FontWeight.w600 : FontWeight.w400,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildPlans() {
-    final plans = _plans.where((p) => p.id != 'free').toList();
+    final plans = _plans.where((p) => p.id != 'free' && _matchesBilling(p)).toList();
     if (plans.isEmpty) {
       return const Text('暂无可购买套餐，请稍后刷新');
     }
     final recommended = plans.firstWhere(
-      (p) => p.isRecommended,
+      (p) => p.isRecommended || (p.tier ?? p.id).contains('yiyang'),
       orElse: () => plans.first,
     );
 
@@ -506,6 +622,11 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
             color: AppColors.textPrimary(context),
           ),
         ),
+        const SizedBox(height: 12),
+        _buildBillingToggle(),
+        const SizedBox(height: 12),
+        _buildFreeTierCard(),
+        _buildCompareTable(),
         const SizedBox(height: 12),
 
         // Recommended 年度 plan

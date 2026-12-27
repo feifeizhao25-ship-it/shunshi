@@ -17,8 +17,8 @@ class _MembershipCenterPageState extends State<MembershipCenterPage> {
   int _selectedTier = 0; // 0=annual, 1=family
 
   static const _tiers = [
-    _Tier('年度会员', '¥888', null, '年付', '年度'),
-    _Tier('家庭年付', '¥888', null, '3人（含你自己）', '家庭'),
+    _Tier('颐养版年付', '¥680', null, '年付', '年度'),
+    _Tier('家和版年付', '¥1280', null, '3人（含你自己）', '家庭'),
   ];
 
   @override
@@ -447,7 +447,7 @@ class _MembershipCenterPageState extends State<MembershipCenterPage> {
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: const [
                           Text('¥', style: TextStyle(fontSize: 13, color: ShunShiColors.primary)),
-                          Text('888', style: TextStyle(
+                          Text('680', style: TextStyle(
                             fontSize: 24, fontFamily: ShunShiTypography.serifFamily,
                             fontWeight: FontWeight.w700,
                             color: ShunShiColors.primary,
@@ -455,7 +455,7 @@ class _MembershipCenterPageState extends State<MembershipCenterPage> {
                         ],
                       ),
                       const SizedBox(height: 8),
-                      Text('只卖年付', style: TextStyle(fontSize: 9, color: ShunShiColors.secondary)),
+                      Text('按年付', style: TextStyle(fontSize: 9, color: ShunShiColors.secondary)),
                     ],
                   ),
                 ),
