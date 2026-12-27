@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:go_router/go_router.dart';
 import '../../../design_system/theme.dart';
 import '../../../design_system/theme_helper.dart';
@@ -7,6 +8,14 @@ import '../../widgets/bold_text.dart';
 import '../../widgets/chat_sources.dart';
 import 'chat_models.dart';
 import 'voice_chrome.dart';
+
+/// 回复里带 Markdown 标记时用 flutter_markdown_plus。普通正文仍走原来的加粗片段，避免整段被拆开。
+Widget aiReplyBody(BuildContext context, String text) {
+  final style = TextStyle(fontSize: 15, color: AppColors.textPrimary(context), height: 1.6);
+  final marked = text.contains('**') || text.contains('\n- ') || text.contains('\n* ') || text.contains('\n1. ');
+  if (!marked) return Text.rich(boldSpans(text, style));
+  return MarkdownBody(data: text, selectable: true);
+}
 
 // ── AI 头像：墨绿渐变 + eco 图标 ──
 
@@ -72,11 +81,7 @@ class AIBubble extends StatelessWidget {
                     border: Border.all(color: borderColor),
                     boxShadow: isDark ? [] : ShunShiShadows.sm,
                   ),
-                  child: Text.rich(boldSpans(message.text,
-                      TextStyle(
-                          fontSize: 15,
-                          color: AppColors.textPrimary(context),
-                          height: 1.6))),
+                  child: aiReplyBody(context, message.text),
                 ),
                 if (message.cards != null)
                   ...message.cards!.map((c) => Padding(
