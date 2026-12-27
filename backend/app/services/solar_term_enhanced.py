@@ -56,11 +56,12 @@ class SolarTermEnhancedService:
     def __init__(self):
         pass
 
-    def get_current_term(self) -> Dict[str, Any]:
-        """获取当前节气（含倒计时）；日期查天文计算的节气表（北京时间），不再写死 2026 年。"""
+    def get_current_term(self, today: Optional[date] = None) -> Dict[str, Any]:
+        """获取当前节气（含倒计时）；日期查天文计算的节气表（北京时间），不再写死 2026 年。
+        today 只给测试时钟用（诊断报告 P2-05a）；不传就是北京时间的今天。"""
         from app.utils import solar_term_calendar
 
-        today = solar_term_calendar.beijing_today()
+        today = today or solar_term_calendar.beijing_today()
         current = _TERM_BY_NAME[solar_term_calendar.term_on(today)]
         start = solar_term_calendar.term_start(today)
         next_name, next_date = solar_term_calendar.next_term(today)
