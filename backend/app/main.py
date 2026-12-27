@@ -180,6 +180,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app.add_middleware(LanguageGuardMiddleware)
     app.add_middleware(UserConcurrencyMiddleware)
+    from .domestic_alias import DomesticPathAliasMiddleware
+
+    app.add_middleware(DomesticPathAliasMiddleware)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list() or ["http://localhost:3000"],

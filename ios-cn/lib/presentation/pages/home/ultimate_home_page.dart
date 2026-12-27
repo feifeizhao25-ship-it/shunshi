@@ -401,7 +401,7 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
 
     try {
       final results = await Future.wait([
-        _dio.get('/api/v1/seasons/home/dashboard?locale=zh-CN'),
+        _dio.get('/api/v1/shunshi/home/dashboard?locale=zh-CN'),
         _dio.get('/api/v1/solar-terms/current'),
         _dueFollowups(),
       ]);

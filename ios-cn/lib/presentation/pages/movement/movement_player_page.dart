@@ -68,7 +68,7 @@ class _MovementPlayerPageState extends State<MovementPlayerPage> {
                   onPressed: () => Navigator.pop(context),
                 ),
                 const Spacer(),
-                Text('SEASONS', style: TextStyle(
+                Text('顺时', style: TextStyle(
                   fontSize: 16, fontWeight: FontWeight.w700,
                   color: ShunShiColors.primary, fontFamily: ShunShiTypography.serifFamily,
                 )),

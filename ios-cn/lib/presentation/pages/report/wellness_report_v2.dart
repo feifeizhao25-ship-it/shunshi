@@ -21,7 +21,7 @@ class WellnessReportV2 extends StatelessWidget {
               child: Row(children: [
                 IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => Navigator.pop(context)),
                 const Spacer(),
-                Text('SEASONS', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 18, fontWeight: FontWeight.w600, color: Color(0xFF533afd))),
+                Text('顺时', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 18, fontWeight: FontWeight.w600, color: Color(0xFF533afd))),
                 const Spacer(),
                 const SizedBox(width: 24),
               ]),

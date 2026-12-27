@@ -27,7 +27,7 @@ class _MeditationFocusV2State extends State<MeditationFocusV2> {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
               child: Row(children: [
-                Text('SEASONS', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 16, fontWeight: FontWeight.w600, color: Color(0xFF7c5cfc))),
+                Text('顺时', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 16, fontWeight: FontWeight.w600, color: Color(0xFF7c5cfc))),
                 const Spacer(),
                 Icon(Icons.settings, color: Colors.white54, size: 20),
               ]),

@@ -17,7 +17,7 @@ class PersonalHomeBinding {
         load: () async {
           try {
             final res = await ApiClient().get(
-              '/api/v1/seasons/home/dashboard',
+              '/api/v1/shunshi/home/dashboard',
               headers: testClockHeaders(),
             );
             final data = res.data;
@@ -29,7 +29,7 @@ class PersonalHomeBinding {
         },
         setEnabled: saveEnabled,
         dismiss: (cardId) async {
-          await ApiClient().post('/api/v1/seasons/home/not-recommend', data: {'card_id': cardId});
+          await ApiClient().post('/api/v1/shunshi/home/not-recommend', data: {'card_id': cardId});
         },
         complete: complete,
       );
@@ -49,14 +49,14 @@ class PersonalHomeBinding {
   }
 
   static Future<bool> loadEnabled() async {
-    final res = await ApiClient().get('/api/v1/seasons/profile/preferences');
+    final res = await ApiClient().get('/api/v1/shunshi/profile/preferences');
     final data = res.data;
     if (data is Map && data['personalization_enabled'] is bool) return data['personalization_enabled'] as bool;
     return true;
   }
 
   static Future<void> saveEnabled(bool enabled) async {
-    await ApiClient().post('/api/v1/seasons/profile/preferences', data: {'personalization_enabled': enabled});
+    await ApiClient().post('/api/v1/shunshi/profile/preferences', data: {'personalization_enabled': enabled});
   }
 
   /// 首页卡片带站内路径（目前只有资料库那张：/reference-library）时跳转；只接受 app 内路径，不接受外链。
