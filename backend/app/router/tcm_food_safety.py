@@ -458,8 +458,10 @@ async def get_food_detail(food_id: str):
 @router.get("/incompatible-pairs", summary="食物相克组合列表")
 async def list_incompatible_pairs(limit: int = Query(10, ge=1, le=20)):
     """兼容旧路径，返回已辟谣的民间搭配说法及权威依据。"""
+    from app.food_homology import public_conflict
+
     myths = [
-        {**pair, "is_myth": True, "compatible": True, "correction": FOOD_PAIRING_EVIDENCE["conclusion"]}
+        {**public_conflict(pair), "is_myth": True, "compatible": True, "correction": FOOD_PAIRING_EVIDENCE["conclusion"]}
         for pair in INCOMPATIBLE_PAIRS[:limit]
     ]
     return {

@@ -15,7 +15,10 @@ Sources (quoted, not extended):
 
 麦冬 is recommended for 阴虚 (constitution tea, recommendation tags) but none of
 these sources name it as unsuitable in pregnancy or breastfeeding. It is not
-added here.
+added to the cited lists above.
+
+哺乳期页面另外不展示麦冬、地黄、熟地黄。这是产品展示规则，不是新写的医学禁忌，
+也不写成已核验。
 """
 
 from __future__ import annotations
@@ -58,6 +61,13 @@ _BREASTFEEDING = (
     "人参",
 )
 
+# 展示规则，不附医学理由。熟地黄要写在地黄前面，过滤时先匹配更长的名字。
+_BREASTFEEDING_HIDDEN = (
+    "熟地黄",
+    "地黄",
+    "麦冬",
+)
+
 _PREGNANCY_MARKERS = ("怀孕", "孕妇", "孕期", "孕早", "孕中", "孕晚", "pregnant", "pregnancy")
 _BREASTFEEDING_MARKERS = ("哺乳", "母乳", "breastfeed", "breastfeeding", "lactation")
 
@@ -68,6 +78,7 @@ def names_for(flags: frozenset[str]) -> tuple[str, ...]:
         names.extend(_PREGNANCY)
     if "breastfeeding" in flags:
         names.extend(_BREASTFEEDING)
+        names.extend(_BREASTFEEDING_HIDDEN)
     # Longest first so 藏红花 is seen before 红花, and 干姜 is not confused with 姜.
     return tuple(sorted(set(names), key=len, reverse=True))
 
