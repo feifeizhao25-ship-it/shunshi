@@ -415,9 +415,11 @@ async def delete_notification(
     user_id: str = Query(..., description="用户ID；不传由服务端按令牌补上本人")
 ):
     """删除通知"""
-    if user_id in notifications:
-        notifications[user_id] = [n for n in notifications[user_id] if n["id"] != notification_id]
-    
+    before = list(notifications.get(user_id, []))
+    kept = [n for n in before if n["id"] != notification_id]
+    if len(kept) == len(before):
+        raise HTTPException(status_code=404, detail="通知不存在")
+    notifications[user_id] = kept
     return {"success": True, "message": "删除成功"}
 
 @router.post("/schedule", response_model=dict)
