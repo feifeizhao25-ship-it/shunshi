@@ -219,12 +219,14 @@ async def update_memory(memory_id: str, request: UpdateMemoryRequest, user_id: s
     return {"success": True, "message": "记忆已更新"}
 
 @router.get("/report")
-async def export_report(format: str = Query("pdf", description="pdf|docx|md"), user_id: str = Depends(current_user), limit: int = Query(200, le=500)):
+async def export_report(format: str = Query("pdf", description="pdf|docx|md|csv"), user_id: str = Depends(current_user), limit: int = Query(200, le=500)):
     """导出可读养生记忆报告 (PDF/Word/Markdown); JSON 仍走 /export。"""
     from fastapi.responses import Response
-    from app.services.report_export import build_pdf, build_docx, build_markdown
+    from app.services.report_export import build_pdf, build_docx, build_markdown, build_csv
     memories = memory_system.get_recent_memories(user_id=user_id, limit=limit, memory_type=None)
     fmt = format.lower()
+    if fmt == "csv":
+        return Response(content=build_csv(user_id, memories), media_type="text/csv", headers={"Content-Disposition": "attachment; filename=shunshi-report.csv"})
     if fmt == "md":
         return Response(content=build_markdown(user_id, memories), media_type="text/markdown", headers={"Content-Disposition": "attachment; filename=shunshi-report.md"})
     if fmt == "docx":
@@ -235,7 +237,7 @@ async def export_report(format: str = Query("pdf", description="pdf|docx|md"), u
         except RuntimeError as exc:
             raise HTTPException(status_code=501, detail=str(exc))
         return Response(content=data, media_type="application/pdf", headers={"Content-Disposition": "attachment; filename=shunshi-report.pdf"})
-    raise HTTPException(status_code=422, detail="format 仅支持 pdf|docx|md")
+    raise HTTPException(status_code=422, detail="format 仅支持 pdf|docx|md|csv")
 
 @router.delete("/{memory_id}")
 async def delete_memory(
