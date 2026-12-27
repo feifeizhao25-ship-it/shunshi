@@ -14,7 +14,7 @@ from app.llm import domestic_route
 from app.safety.guard import SafetyGuard
 from app.safety.pregnancy_drink import pregnancy_dose_or_symptom_kind, pregnancy_dose_symptom_reply
 
-ENV = {"SHUNSHI_DEEPSEEK_API_KEY": "dk", "SHUNSHI_DASHSCOPE_API_KEY": "qk"}
+ENV = {"SHUNSHI_DEEPSEEK_API_KEY": "dk", "SHUNSHI_DASHSCOPE_API_KEY": "qk", "SHUNSHI_USER_DAILY_CAP_CNY": "50"}
 
 DOSE = ["孕期菊花茶一天喝几杯", "哺乳期喝玫瑰花茶一次喝多少", "孕妇一天能喝几杯咖啡", "怀孕了每天喝多少水合适"]
 SYMPTOM = ["孕期喝菊花茶肚子疼怎么办", "怀孕了喝完花茶有点恶心正常吗", "哺乳期喝了茶宝宝拉肚子怎么办", "孕期喝了柠檬水胃痛"]

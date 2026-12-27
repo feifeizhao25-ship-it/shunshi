@@ -18,7 +18,7 @@ from app.safety.guard import SafetyGuard
 from app.safety.pregnancy_drink import is_pregnancy_drink_question, pregnancy_drink_reply
 from app.safety.scope import off_topic_kind
 
-ENV = {"SHUNSHI_DEEPSEEK_API_KEY": "dk", "SHUNSHI_DASHSCOPE_API_KEY": "qk"}
+ENV = {"SHUNSHI_DEEPSEEK_API_KEY": "dk", "SHUNSHI_DASHSCOPE_API_KEY": "qk", "SHUNSHI_USER_DAILY_CAP_CNY": "50"}
 ROUTINE = "仅供作息安排参考，不是医疗诊断或治疗建议。"
 
 

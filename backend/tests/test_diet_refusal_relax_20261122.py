@@ -43,7 +43,7 @@ def _ok(text, model="qwen3.5-plus"):
     })
 
 
-ENV = {"SHUNSHI_DEEPSEEK_API_KEY": "dk", "SHUNSHI_DASHSCOPE_API_KEY": "qk"}
+ENV = {"SHUNSHI_DEEPSEEK_API_KEY": "dk", "SHUNSHI_DASHSCOPE_API_KEY": "qk", "SHUNSHI_USER_DAILY_CAP_CNY": "50"}
 
 
 def test_dataset_shape():
