@@ -43,6 +43,7 @@ CATALOG: dict[str, Entry] = {
     ),
     "speech_unconfigured": Entry(503, "朗读服务尚未配置，暂时用不了", "Voice playback is not set up yet."),
     "speech_asr_unconfigured": Entry(503, "语音识别服务尚未开通。请先改用文字输入；开通后即可把录音转成文字。", "Speech recognition is not set up yet. Please type instead."),
+    "speech_asr_quota_or_busy": Entry(429, "云端语音额度不足/服务繁忙，请稍后重试或改用文字输入", "Cloud speech quota is insufficient or the service is busy. Please try again later or type instead."),
     "speech_quota_unavailable": Entry(503, "语音额度服务暂不可用，请稍后重试", "The voice quota service is temporarily unavailable. Please try again shortly."),
     "sms_unconfigured": Entry(503, "短信服务尚未配置", "Text messaging is not set up yet."),
     "compliance_blocked": Entry(

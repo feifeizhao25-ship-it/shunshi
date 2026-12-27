@@ -77,13 +77,20 @@ def _build_tiers() -> dict:
 MEMBERSHIP_TIERS = _build_tiers()
 
 
+def _plan_sale(plan_id: str) -> dict:
+    from app.services.pricing_approval import plan_sale_fields
+
+    return plan_sale_fields(plan_id)
+
+
 def _plan_on_sale(plan_id: str) -> bool:
-    """在售目录只包含免费档和年付内容订阅 / 会员。家和保留给已购用户查询。"""
-    return bool(SUBSCRIPTION_PLANS[plan_id].get("on_sale", True))
+    """免费档可展示。年付内容订阅 / 会员须主人审批后才算在售。家和保留给已购用户查询。"""
+    return bool(_plan_sale(plan_id)["on_sale"])
 
 
 def _public_tiers() -> dict:
-    return {key: value for key, value in MEMBERSHIP_TIERS.items() if _plan_on_sale(key)}
+    """公开档位含免费与草稿年付；家和不进入可购买目录。"""
+    return {key: value for key, value in MEMBERSHIP_TIERS.items() if key != "jiahe"}
 
 
 def _get_default_free_membership() -> dict:
@@ -145,7 +152,7 @@ async def list_tiers():
             "name": tier_data["name"],
             "price_monthly": tier_data["price_monthly"],
             "price_yearly": tier_data["price_yearly"],
-            "on_sale": True,
+            **_plan_sale(tier_key),
             "description": tier_data["description"],
             "features": tier_data["features"],
         })
@@ -318,7 +325,7 @@ async def get_tier_benefits(tier: str):
             "name": tier_data["name"],
             "price_monthly": tier_data["price_monthly"] if _plan_on_sale(tier) else None,
             "price_yearly": tier_data["price_yearly"],
-            "on_sale": _plan_on_sale(tier),
+            **_plan_sale(tier),
             "description": tier_data["description"],
             "benefits": benefits,
             "features": tier_data["features"],
@@ -360,6 +367,7 @@ async def compare_tiers():
                 else f"¥{tier_data['price_yearly']} 元/年" if tier_data.get("price_yearly")
                 else "免费"
             ),
+            **_plan_sale(tier_key),
         })
 
     return {

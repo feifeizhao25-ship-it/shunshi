@@ -58,7 +58,7 @@ for forbidden in ('recognized_name = "枸杞"', "模拟识别结果"):
 # 国内版只用境内视觉模型（MiniMax 开放平台）：OpenRouter 等境外供应商已停用，出现即报错；
 # 视觉调用必须经过日费用上限和阿里云内容安全审核，且审核不可用时不放行。
 for required in (
-    "SHUNSHI_VISION_MODEL", "SHUNSHI_MINIMAX_API_KEY", "MINIMAX_API_KEY", "https://api.minimax.cn/v1/chat/completions",
+    "SHUNSHI_VISION_MODEL", "MINIMAX_CN_API_KEY", "SHUNSHI_MINIMAX_API_KEY", "MINIMAX_API_KEY", "https://api.minimax.cn/v1/chat/completions",
     "host_allowed", '"type": "image_url"', "confidence < 0.6",
     "cost_cap.would_exceed", "moderate_image", "moderate_text", "status_code=429", "status_code=422",
 ):

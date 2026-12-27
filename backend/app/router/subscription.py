@@ -21,6 +21,12 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1/subscription", tags=["订阅"])
 
+
+def _plan_sale_fields(plan_id: str) -> dict:
+    from app.services.pricing_approval import plan_sale_fields
+
+    return plan_sale_fields(plan_id)
+
 # ============ Bearer Scheme ============
 
 _bearer_scheme = HTTPBearer(auto_error=False)
@@ -116,7 +122,9 @@ SUBSCRIPTION_PLANS = {
         "price_yearly_cents": 39900,
         "period": "year",
         "period_name": "年",
-        "on_sale": True,
+        "on_sale": False,      # 草稿，待主人定：未经最终审批不得标为在售
+        "available_for_purchase": False,
+        "sale_status": "草稿，待主人定",
         "features": {
             "basic_chat": True,
             "solar_terms": True,
@@ -136,7 +144,9 @@ SUBSCRIPTION_PLANS = {
         "price_yearly_cents": 88800,
         "period": "year",
         "period_name": "年",
-        "on_sale": True,
+        "on_sale": False,      # 草稿，待主人定：未经最终审批不得标为在售
+        "available_for_purchase": False,
+        "sale_status": "草稿，待主人定",
         "features": {
             "basic_chat": True,
             "solar_terms": True,
@@ -1181,7 +1191,7 @@ async def get_products(
             "period": "year" if yearly else "day",
             "period_name": "年" if yearly else f"{p.get('duration_days', 0)}天",
             "description": _get_plan_description(p["tier"]),
-            "on_sale": True,
+            **_plan_sale_fields(p["tier"]),
             "price_cents": p["price_cents"],
             "price_display": f"¥{p['price_cents'] / 100:.2f}",
             "currency": p["currency"],
@@ -1197,7 +1207,7 @@ async def get_products(
         "success": True,
         "data": {
             "current_tier": current_sub.plan,
-            "tiers": [plan_id for plan_id, plan in SUBSCRIPTION_PLANS.items() if plan.get("on_sale", plan_id == "free")],
+            "tiers": [plan_id for plan_id in SUBSCRIPTION_PLANS if plan_id != "jiahe"],
             "products": products,
         }
     }
@@ -1218,6 +1228,7 @@ async def create_order(
     4. 返回支付参数
     """
     from app.services.payment_licence import paid_checkout_open, license_granted_from_env
+    from app.services.pricing_approval import draft_purchase_blocked_message, paid_plan_purchasable
     if not paid_checkout_open(license_granted_from_env()):
         raise HTTPException(status_code=403, detail="经营许可未取得，收费入口关闭")
     matching_products = [
@@ -1240,6 +1251,8 @@ async def create_order(
         raise HTTPException(status_code=400, detail="商品与支付平台不匹配")
     if product.get("status") != "active":
         raise HTTPException(status_code=410, detail="该商品已停售，请选择内容订阅或会员年付")
+    if not paid_plan_purchasable(product["tier"]):
+        raise HTTPException(status_code=403, detail=draft_purchase_blocked_message())
 
     current_sub = get_user_subscription(user_id)
     new_tier = product["tier"]
@@ -1891,7 +1904,7 @@ async def get_plans(
             "is_current": plan["id"] == current_sub.plan,
             "description": _get_plan_description(plan["id"]),
             "family_seats": plan.get("family_seats", 0),
-            "on_sale": plan.get("on_sale", plan["id"] == "free"),
+            **_plan_sale_fields(plan["id"]),
         })
 
     return {"success": True, "data": plans}

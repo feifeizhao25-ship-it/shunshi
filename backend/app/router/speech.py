@@ -27,7 +27,7 @@ from app.config import Settings
 from app.deps import current_user, get_session, get_settings
 from app.error_catalog import text as catalog_text
 from app.locale_context import RequestLocale, request_locale
-from app.services.domestic_speech import asr_unconfigured_message
+from app.services.domestic_speech import asr_quota_or_busy_message, asr_unconfigured_message
 from app.services.speech_quota import assert_audio_limits, max_tts_chars, reserve
 from app.services.speech_service import (
     get_speech_service,
@@ -235,6 +235,11 @@ async def speech_to_text(
 
     except ASRError as e:
         raw = str(e)
+        if "额度不足" in raw or "服务繁忙" in raw:
+            raise HTTPException(
+                status_code=429,
+                detail=asr_quota_or_busy_message() if lang == "zh" else catalog_text("speech_asr_quota_or_busy", lang),
+            )
         if "尚未" in raw or "未配置" in raw or "API_KEY" in raw:
             raise HTTPException(status_code=503, detail=asr_unconfigured_message() if lang == "zh" else catalog_text("speech_asr_unconfigured", lang))
         raise HTTPException(status_code=400, detail=_msg(locale, "asr_failed"))
@@ -355,7 +360,16 @@ async def chat_voice(
     except HTTPException:
         raise
     except ASRError as e:
-        logger.warning("[Speech API] chat-voice 识别失败: %s", e)
+        raw = str(e)
+        logger.warning("[Speech API] chat-voice 识别失败: %s", type(e).__name__)
+        lang = "en" if locale.is_global else "zh"
+        if "额度不足" in raw or "服务繁忙" in raw:
+            raise HTTPException(
+                status_code=429,
+                detail=asr_quota_or_busy_message() if lang == "zh" else catalog_text("speech_asr_quota_or_busy", lang),
+            )
+        if "尚未" in raw or "未配置" in raw or "API_KEY" in raw:
+            raise HTTPException(status_code=503, detail=asr_unconfigured_message() if lang == "zh" else catalog_text("speech_asr_unconfigured", lang))
         raise HTTPException(status_code=400, detail=_msg(locale, "asr_failed"))
     except TTSError as e:
         logger.warning("[Speech API] chat-voice 合成失败: %s", e)

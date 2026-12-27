@@ -19,6 +19,10 @@ def test_only_two_yearly_paid_products_on_sale():
 def test_plan_names_and_no_companion_tier():
     assert SUBSCRIPTION_PLANS["yangxin"]["name"] == "内容订阅"
     assert SUBSCRIPTION_PLANS["yiyang"]["name"] == "会员"
+    assert SUBSCRIPTION_PLANS["yangxin"]["on_sale"] is False
+    assert SUBSCRIPTION_PLANS["yiyang"]["on_sale"] is False
+    assert SUBSCRIPTION_PLANS["yangxin"]["sale_status"] == "草稿，待主人定"
+    assert SUBSCRIPTION_PLANS["yiyang"]["sale_status"] == "草稿，待主人定"
     assert SUBSCRIPTION_PLANS["jiahe"]["on_sale"] is False
     assert not any("陪伴" in p["name"] for p in SUBSCRIPTION_PRODUCTS)
     assert not any("1988" in str(p["price_cents"]) or p["price_cents"] == 198800 for p in SUBSCRIPTION_PRODUCTS)

@@ -38,11 +38,33 @@ class TestIngredientScan:
     def test_scan_by_image_fails_without_ai_configuration(self, client, monkeypatch):
         monkeypatch.delenv("SHUNSHI_MINIMAX_API_KEY", raising=False)
         monkeypatch.delenv("MINIMAX_API_KEY", raising=False)
+        monkeypatch.delenv("MINIMAX_CN_API_KEY", raising=False)
+        monkeypatch.delenv("SHUNSHI_MINIMAX_CN_API_KEY", raising=False)
         response = client.post(
             "/api/v1/ingredient-scan/scan",
             json={"image_url": "https://example.com/ingredient.jpg"},
         )
         assert response.status_code == 503
+        assert "MINIMAX" not in response.text
+        assert "API_KEY" not in response.text
+
+    def test_scan_by_image_reads_minimax_cn_key_then_still_requires_moderation(self, client, monkeypatch):
+        monkeypatch.delenv("SHUNSHI_MINIMAX_API_KEY", raising=False)
+        monkeypatch.delenv("MINIMAX_API_KEY", raising=False)
+        monkeypatch.delenv("SHUNSHI_MINIMAX_CN_API_KEY", raising=False)
+        monkeypatch.setenv("MINIMAX_CN_API_KEY", "cn-http-key-not-real")
+        monkeypatch.delenv("SHUNSHI_GUARDRAIL_AK_ID", raising=False)
+        monkeypatch.delenv("SHUNSHI_GUARDRAIL_AK_SECRET", raising=False)
+        response = client.post(
+            "/api/v1/ingredient-scan/scan",
+            json={"image_url": "https://example.com/ingredient.jpg"},
+        )
+        assert response.status_code == 503
+        detail = str(response.json().get("detail", ""))
+        assert "暂未配置" not in detail
+        assert "审核" in detail
+        assert "cn-http-key-not-real" not in response.text
+        assert "MINIMAX_CN_API_KEY" not in response.text
 
     def test_scan_low_confidence_image_is_unknown_not_guessed(self, client, monkeypatch):
         from app.router import ai_ingredient_scan
@@ -201,6 +223,37 @@ class TestDomesticVisionRecognition:
         client = self._client(self._reply(self.GOOD))
         assert self._run(client=client, env=env)[0] == "枸杞"
 
+    def test_minimax_cn_api_key_is_accepted(self):
+        env = {k: v for k, v in self.ENV.items() if k != "SHUNSHI_MINIMAX_API_KEY"}
+        env["MINIMAX_CN_API_KEY"] = "cn-test-key-not-real"
+        seen = []
+        client = self._client(self._reply(self.GOOD), seen=seen)
+        assert self._run(client=client, env=env)[0] == "枸杞"
+        request = self._model_calls(seen)[0]
+        assert request.headers["authorization"] == "Bearer cn-test-key-not-real"
+
+    def test_cn_key_takes_priority_over_legacy_names(self):
+        env = {
+            **self.ENV,
+            "MINIMAX_CN_API_KEY": "cn-priority-key-not-real",
+            "MINIMAX_API_KEY": "legacy-key-not-real",
+        }
+        seen = []
+        self._run(client=self._client(self._reply(self.GOOD), seen=seen), env=env)
+        assert self._model_calls(seen)[0].headers["authorization"] == "Bearer cn-priority-key-not-real"
+
+    def test_missing_all_vision_keys_is_503_and_does_not_leak_names_as_values(self):
+        from fastapi import HTTPException
+
+        seen = []
+        with pytest.raises(HTTPException) as exc:
+            self._run(client=self._client({}, seen=seen), env={})
+        assert exc.value.status_code == 503
+        assert seen == []
+        detail = str(exc.value.detail)
+        assert "MINIMAX" not in detail
+        assert "API_KEY" not in detail
+
     def test_low_confidence_becomes_unknown(self):
         client = self._client(self._reply('{"ingredient_name_cn":"枸杞","confidence":0.59}'))
         assert self._run(client=client, env=self.ENV)[0] == "未知"
@@ -280,11 +333,12 @@ class TestDomesticVisionRecognition:
             assert exc.value.status_code == 503
         # 没配审核密钥同样不放行，也不调用模型
         seen = []
-        env = {"SHUNSHI_MINIMAX_API_KEY": "test-key-not-real"}
+        env = {"MINIMAX_CN_API_KEY": "cn-test-key-not-real"}
         with pytest.raises(HTTPException) as exc:
             self._run(client=self._client(self._reply(self.GOOD), seen=seen), env=env)
         assert exc.value.status_code == 503
         assert self._model_calls(seen) == []
+        assert "cn-test-key-not-real" not in str(exc.value.detail)
 
     def test_model_called_only_after_moderation_pass(self):
         seen = []
@@ -315,6 +369,22 @@ class TestDomesticVisionRecognition:
         assert exc.value.status_code == 429
         assert "上限" in exc.value.detail
         assert seen == []
+
+    def test_cn_key_still_enforces_daily_cap_and_hides_secret(self):
+        from fastapi import HTTPException
+
+        seen = []
+        env = {
+            "MINIMAX_CN_API_KEY": "cn-secret-must-not-leak",
+            "SHUNSHI_GUARDRAIL_AK_ID": "akid",
+            "SHUNSHI_GUARDRAIL_AK_SECRET": "test-secret-not-real",
+            "SHUNSHI_VISION_USER_DAILY_CAP_CNY": "0.0001",
+        }
+        with pytest.raises(HTTPException) as exc:
+            self._run(client=self._client(self._reply(self.GOOD), seen=seen), env=env, user_id="u-cn-cap")
+        assert exc.value.status_code == 429
+        assert seen == []
+        assert "cn-secret-must-not-leak" not in str(exc.value.detail)
 
     def test_cost_is_recorded_and_cap_applies_per_user(self):
         from fastapi import HTTPException

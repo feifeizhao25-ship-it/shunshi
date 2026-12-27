@@ -51,6 +51,8 @@ def test_chronic_pairing_keeps_caution(client):
 def test_image_scan_still_fail_closed_without_moderation(client, monkeypatch):
     monkeypatch.delenv("SHUNSHI_MINIMAX_API_KEY", raising=False)
     monkeypatch.delenv("MINIMAX_API_KEY", raising=False)
+    monkeypatch.delenv("MINIMAX_CN_API_KEY", raising=False)
+    monkeypatch.delenv("SHUNSHI_MINIMAX_CN_API_KEY", raising=False)
     response = client.post(
         "/api/v1/ingredient-scan/scan",
         json={"image_url": "https://example.com/ingredient.jpg"},

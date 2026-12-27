@@ -56,7 +56,9 @@ ALIPAY_PRODUCTS: dict[str, dict] = {
         "currency": "CNY",
         "duration_days": 365,
         "max_family_seats": 0,
-        "on_sale": True,
+        "on_sale": False,  # 草稿，待主人定
+        "available_for_purchase": False,
+        "sale_status": "草稿，待主人定",
     },
     "member_yearly": {
         "product_id": "shunshi_member_yearly",
@@ -66,7 +68,9 @@ ALIPAY_PRODUCTS: dict[str, dict] = {
         "currency": "CNY",
         "duration_days": 365,
         "max_family_seats": 0,
-        "on_sale": True,
+        "on_sale": False,  # 草稿，待主人定
+        "available_for_purchase": False,
+        "sale_status": "草稿，待主人定",
     },
     # 以下为停售旧 SKU：订阅接口已拒绝下单，仅保留以便旧订单回调 / 对账识别金额
     "yangxin_monthly": {
@@ -133,9 +137,17 @@ ALIPAY_PRODUCTS: dict[str, dict] = {
 
 
 def purchasable_alipay_product(product_sku: str) -> dict:
-    """新订单只能使用在售年付。停售 SKU 仍留在目录里给旧回调对账。"""
+    """新订单只能使用已获主人审批的在售年付。停售 SKU 仍留在目录里给旧回调对账。"""
+    from app.services.pricing_approval import draft_purchase_blocked_message, paid_plan_purchasable
+
     product = ALIPAY_PRODUCTS.get(product_sku)
-    if not product or not product.get("on_sale"):
+    if not product:
+        raise ValueError("该商品已停售，请选择内容订阅或会员年付")
+    if product_sku in {"content_yearly", "member_yearly"}:
+        if not paid_plan_purchasable(product["tier"]):
+            raise ValueError(draft_purchase_blocked_message())
+        return product
+    if not product.get("on_sale"):
         raise ValueError("该商品已停售，请选择内容订阅或会员年付")
     return product
 

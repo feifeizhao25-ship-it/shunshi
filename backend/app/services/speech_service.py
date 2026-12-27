@@ -359,13 +359,25 @@ class SpeechService:
         Raises:
             ASRError: ASR 识别失败
         """
-        from app.services.domestic_speech import transcribe_glm
+        from app.services.domestic_speech import (
+            AsrQuotaOrBusyError,
+            asr_quota_or_busy_message,
+            asr_upstream_quota_or_busy,
+            transcribe_glm,
+        )
 
-        glm_text = await transcribe_glm(audio_data, filename)
+        glm_quota_or_busy = False
+        try:
+            glm_text = await transcribe_glm(audio_data, filename)
+        except AsrQuotaOrBusyError:
+            glm_quota_or_busy = True
+            glm_text = None
         if glm_text:
             return ASRResult(text=glm_text, model="glm-asr-2512", language=language or "zh")
 
         if not self.api_key:
+            if glm_quota_or_busy:
+                raise ASRError(asr_quota_or_busy_message())
             raise ASRError("语音识别服务尚未开通")
         
         model_config = ASR_MODELS.get(model)
@@ -434,7 +446,14 @@ class SpeechService:
                             latency_ms=latency,
                         )
                     else:
+                        payload = None
+                        try:
+                            payload = await response.json()
+                        except Exception:  # noqa: BLE001
+                            payload = None
                         logger.error("[SpeechService] ASR API status=%s", response.status)
+                        if asr_upstream_quota_or_busy(response.status, payload) or glm_quota_or_busy:
+                            raise ASRError(asr_quota_or_busy_message())
                         raise ASRError(f"识别服务暂不可用（状态码{response.status}）")
                         
         except asyncio.TimeoutError:
