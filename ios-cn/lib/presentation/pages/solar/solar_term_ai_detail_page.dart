@@ -4,6 +4,7 @@ library;
 
 import 'package:flutter/material.dart';
 import '../../../design_system/theme.dart';
+import 'solar_culture_cards.dart';
 
 class SolarTermAIDetailPage extends StatelessWidget {
   final String termName;
@@ -92,6 +93,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
                 _buildHeroSection(context, d),
                 // ── 节气内涵 ──
                 _buildInsightSection(d),
+                _buildCultureCards(),
                 // ── 顺时生活方案 Bento Grid ──
                 _buildBentoSection(d),
                 // ── 冥想音频卡 ──
@@ -137,6 +139,37 @@ class SolarTermAIDetailPage extends StatelessWidget {
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCultureCards() {
+    final cards = publishSolarCultureCards(solarCultureCards(termName));
+    if (cards.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final card in cards)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(card.kind, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: ShunShiColors.textPrimary)),
+                  const SizedBox(height: 4),
+                  Text(card.body, style: const TextStyle(fontSize: 14, height: 1.6, color: ShunShiColors.textSecondary)),
+                  const SizedBox(height: 4),
+                  Text(
+                    '出处：${card.source} · ${card.reviewStatus}',
+                    key: Key('solar-culture-${card.kind}'),
+                    style: const TextStyle(fontSize: 12, height: 1.5, color: ShunShiColors.textTertiary),
+                  ),
+                ],
+              ),
+            ),
         ],
       ),
     );

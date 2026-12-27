@@ -5,6 +5,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../design_system/theme.dart';
+import 'solar_culture_cards.dart';
 
 class SolarTermAIDetailPage extends StatelessWidget {
   final String termName;
@@ -888,7 +889,21 @@ class SolarTermAIDetailPage extends StatelessWidget {
             ),
           ),
         ),
+        _cultureSource('物候'),
       ],
+    );
+  }
+
+  Widget _cultureSource(String kind, {bool inset = true}) {
+    final card = publishedCultureCard(termName, kind);
+    if (card == null) return const SizedBox.shrink();
+    return Padding(
+      padding: EdgeInsets.fromLTRB(inset ? 24 : 0, 8, inset ? 24 : 0, 0),
+      child: Text(
+        '出处：${card.source} · ${card.reviewStatus}',
+        key: Key('solar-culture-$kind'),
+        style: const TextStyle(fontSize: 12, height: 1.5, color: ShunShiColors.textTertiary),
+      ),
     );
   }
 
@@ -972,6 +987,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
             runSpacing: 8,
             children: [for (final t in d.foodTags) _foodTag(t)],
           ),
+          _cultureSource('食俗', inset: false),
         ],
       ),
     );
@@ -1008,7 +1024,13 @@ class SolarTermAIDetailPage extends StatelessWidget {
       color: ShunShiColors.blue,
       label: '起居',
       title: d.livingTitle,
-      body: Text(d.livingDesc, style: _bodyStyle),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(d.livingDesc, style: _bodyStyle),
+          _cultureSource('起居', inset: false),
+        ],
+      ),
     );
   }
 
@@ -1049,7 +1071,10 @@ class SolarTermAIDetailPage extends StatelessWidget {
             )),
             subtitle: const Text('静心提示 · 约 3 分钟', style: TextStyle(fontSize: 13, color: ShunShiColors.textTertiary)),
             expandedCrossAxisAlignment: CrossAxisAlignment.start,
-            children: [Text(d.meditationDesc, style: _bodyStyle)],
+            children: [
+              Text(d.meditationDesc, style: _bodyStyle),
+              _cultureSource('静心', inset: false),
+            ],
           ),
         ),
       ),
