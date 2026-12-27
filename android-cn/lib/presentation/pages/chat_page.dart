@@ -819,17 +819,20 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
     return Scaffold(
       backgroundColor: AppColors.background(context),
+      resizeToAvoidBottomInset: true,
       body: StatusBarArea(
         child: Column(
           children: [
             _buildTopBar(),
             Expanded(child: _buildList()),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+              padding: EdgeInsets.fromLTRB(12, keyboardOpen ? 6 : 4, 12, keyboardOpen ? 8 : 6),
               child: Text(
                 '内容由AI生成，仅供作息与节气安排参考，\n不构成医疗诊断或治疗建议。',
+                key: const Key('chat-ai-disclaimer'),
                 style: TextStyle(fontSize: 11, height: 1.35, color: AppColors.textTertiary(context)),
                 textAlign: TextAlign.center,
               ),
@@ -1130,8 +1133,9 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
     final hintC = isDark
         ? ShunShiColors.darkTextTertiary
         : ShunShiColors.textTertiary;
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
     return Container(
-      padding: const EdgeInsets.fromLTRB(0, 6, 0, 12),
+      padding: EdgeInsets.fromLTRB(0, 6, 0, keyboardOpen ? 8 : 12),
       decoration: BoxDecoration(
         color: isDark ? ShunShiColors.darkBackground : ShunShiColors.background,
         border: Border(top: BorderSide(color: borderC, width: 0.5)),

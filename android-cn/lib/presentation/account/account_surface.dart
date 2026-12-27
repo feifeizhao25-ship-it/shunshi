@@ -12,8 +12,10 @@ import '../../core/solar_term/solar_term_table.dart';
 ///
 /// Membership comes from `GET /api/v1/subscription/status`, which is
 /// `membership_status()` on the Entitlement row. The same parser as chat
-/// (`parseChatMembership`) turns that into 会员 / 免费版. Unreadable is
-/// 「状态待查询」. A local subscription blob or a hard-coded 「年付」 is not used.
+/// (`parseChatMembership`) turns that into 免费版 or the paid plan name.
+/// While the request is in flight the line is 「正在查询」. Unreadable after
+/// the request finishes is 「状态待查询」. A local subscription blob or a
+/// hard-coded 「年付」 is not used.
 ///
 /// Season comes from the generated solar-term table, the same dates as
 /// `backend/app/utils/solar_term_calendar.py`. The line is
@@ -62,10 +64,19 @@ String accountName({required bool loggedIn, String? nickname}) {
   return name.isEmpty ? '顺时用户' : name;
 }
 
-String membershipLabel({required bool loggedIn, bool? active}) {
+String membershipLabel({
+  required bool loggedIn,
+  bool? active,
+  String? planName,
+  bool pending = false,
+}) {
   if (!loggedIn) return '未登录';
+  if (pending) return '正在查询';
   if (active == null) return '状态待查询';
-  return active ? '会员' : '免费版';
+  if (!active) return '免费版';
+  final name = planName?.trim() ?? '';
+  if (name.isNotEmpty && name != '免费版') return name;
+  return '会员';
 }
 
 /// Account record first, then the name saved during profile setup.
@@ -93,11 +104,18 @@ AccountSurface accountSurface({
   required bool loggedIn,
   String? nickname,
   bool? membershipActive,
+  String? membershipPlanName,
+  bool membershipPending = false,
   DateTime? beijingDay,
 }) {
   return AccountSurface(
     name: accountName(loggedIn: loggedIn, nickname: nickname),
-    membership: membershipLabel(loggedIn: loggedIn, active: membershipActive),
+    membership: membershipLabel(
+      loggedIn: loggedIn,
+      active: membershipActive,
+      planName: membershipPlanName,
+      pending: membershipPending,
+    ),
     seasonText: solarTermSeasonLine(beijingDay),
   );
 }

@@ -54,17 +54,13 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
     });
     }
     try {
-      final local = await loadLocalSettingsAccount();
+      final local = await loadLocalSettingsAccount(membershipPending: true);
       if (mounted) setState(() => _account = local);
     } catch (_) {}
-    if (widget.loadPersonalization != null) {
-      try {
-        final on = await widget.loadPersonalization!();
-        if (mounted) setState(() => _personalization = on);
-      } catch (_) {}
-    }
+    final accountFuture = (widget.loadAccount ?? loadSettingsAccount)();
+    final personalizationFuture = widget.loadPersonalization?.call();
     try {
-      final account = await (widget.loadAccount ?? loadSettingsAccount)();
+      final account = await accountFuture;
       if (mounted) setState(() => _account = account);
     } catch (_) {
       if (!mounted) return;
@@ -76,6 +72,12 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
           setState(() => _account = accountSurface(loggedIn: false, beijingDay: DateTime.now()));
         }
       }
+    }
+    if (personalizationFuture != null) {
+      try {
+        final on = await personalizationFuture;
+        if (mounted) setState(() => _personalization = on);
+      } catch (_) {}
     }
   }
 

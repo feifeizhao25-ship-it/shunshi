@@ -48,6 +48,25 @@ void main() {
       }
     },
   );
+  test('settings display uses 免费版 and the paid plan name from the same payload', () {
+    expect(parseMembershipDisplay(membership('free', false)).planName, '免费版');
+    expect(parseMembershipDisplay(membership('jiahe', true)).planName, '测试套餐');
+    expect(
+      parseAuthMeMembership({
+        'success': true,
+        'data': {'is_premium': false, 'subscription_plan': 'free'},
+      })?.planName,
+      '免费版',
+    );
+    expect(
+      parseAuthMeMembership({
+        'success': true,
+        'data': {'is_premium': true, 'subscription_plan': 'yangxin'},
+      })?.planName,
+      '内容订阅',
+    );
+    expect(parseAuthMeMembership({'success': true, 'data': {}}), isNull);
+  });
   test('missing, unknown and contradictory fields never grant membership', () {
     for (final value in [
       null,

@@ -22,6 +22,7 @@ import 'chat/voice_chrome.dart';
 import '../../core/solar_term/solar_term_table.dart';
 import '../../core/config/app_config.dart';
 import '../../core/network/domestic_headers.dart';
+import '../widgets/status_bar_area.dart';
 
 final _baseUrl = normalizeApiBaseUrl(AppConfig.apiBaseUrl);
 
@@ -789,18 +790,21 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
     return Scaffold(
       backgroundColor: AppColors.background(context),
-      body: SafeArea(
+      resizeToAvoidBottomInset: true,
+      body: StatusBarArea(
         child: Column(
           children: [
             _buildTopBar(),
             Expanded(child: _buildList()),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+              padding: EdgeInsets.fromLTRB(16, keyboardOpen ? 6 : 4, 16, keyboardOpen ? 8 : 6),
               child: Text(
-                '内容由AI生成，仅供作息与节气安排参考，不构成医疗诊断或治疗建议。',
-                style: TextStyle(fontSize: 11, color: AppColors.textTertiary(context)),
+                '内容由AI生成，仅供作息与节气安排参考，\n不构成医疗诊断或治疗建议。',
+                key: const Key('chat-ai-disclaimer'),
+                style: TextStyle(fontSize: 11, height: 1.35, color: AppColors.textTertiary(context)),
                 textAlign: TextAlign.center,
               ),
             ),
@@ -1095,8 +1099,9 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
     final muted = AppColors.textTertiary(context);
     final sendBg = isDark ? ShunShiColors.darkPrimary : AppColors.primary(context);
     final sendFg = isDark ? const Color(0xFF121212) : Colors.white;
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+      padding: EdgeInsets.fromLTRB(16, 8, 16, keyboardOpen ? 8 : 12),
       decoration: BoxDecoration(
         color: bar,
         border: Border(
