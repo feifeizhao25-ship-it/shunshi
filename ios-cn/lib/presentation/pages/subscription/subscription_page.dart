@@ -74,18 +74,15 @@ class _SubscriptionPageState extends State<SubscriptionPage> with SingleTickerPr
         'user_id': userId,
         'payment_method': 'alipay',
       });
-      if (res.statusCode == 200 && mounted) {
-        await prefs.setBool('is_subscribed', true);
-        await prefs.setString('subscription_plan', 'yearly');
-        setState(() { _isLoading = false; _isSubscribed = true; });
-        _showSuccessDialog();
-      }
+      if (!mounted) return;
+      setState(() { _isLoading = false; });
+      if (res.statusCode == 200) _showOrderPendingDialog();
     } catch (e) {
       if (mounted) setState(() { _isLoading = false; _hasError = true; });
     }
   }
 
-  void _showSuccessDialog() {
+  void _showOrderPendingDialog() {
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -96,22 +93,22 @@ class _SubscriptionPageState extends State<SubscriptionPage> with SingleTickerPr
           Container(
             width: 64, height: 64,
             decoration: BoxDecoration(color: ShunShiColors.primary.withValues(alpha: 0.1), shape: BoxShape.circle),
-            child: const Icon(Icons.check_circle, size: 36, color: ShunShiColors.primary),
+            child: const Icon(Icons.info_outline, size: 36, color: ShunShiColors.primary),
           ),
           const SizedBox(height: 16),
-          const Text('订阅成功！', style: TextStyle(
+          const Text('订单已记下', style: TextStyle(
             fontFamily: ShunShiTypography.serifFamily, fontSize: 22, fontWeight: FontWeight.w700, color: ShunShiColors.textPrimary)),
           const SizedBox(height: 8),
-          const Text('畅享全部养生智慧', textAlign: TextAlign.center, style: TextStyle(
+          const Text('付款还没有确认，现在还不是会员。', textAlign: TextAlign.center, style: TextStyle(
             fontSize: 14, color: ShunShiColors.textSecondary, height: 1.5)),
         ]),
         actions: [
           SizedBox(width: double.infinity, child: ElevatedButton(
-            onPressed: () { Navigator.pop(ctx); if (mounted) safePop(context); },
+            onPressed: () => Navigator.pop(ctx),
             style: ElevatedButton.styleFrom(
               backgroundColor: ShunShiColors.primary, foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
-            child: const Text('开始体验'),
+            child: const Text('知道了'),
           )),
         ],
       ),

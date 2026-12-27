@@ -3,7 +3,6 @@ import '../../../design_system/app_colors.dart';
 import '../../widgets/seasons_visual.dart';
 import '../../../core/theme/app_localizations.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import '../../../design_system/theme.dart';
 import '../../../data/datasources/subscription_service.dart';
 import '../../../data/models/subscription.dart';
@@ -101,31 +100,17 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
         return;
       }
 
-      // 扫码支付场景：展示支付信息
       if (mounted) {
         setState(() {
           _purchasingPlanId = null;
           _orderMessage = 'Order created.\nPlease complete payment and refresh';
         });
-        // 模拟支付成功（开发模式）
-        await _simulatePaymentSuccess(plan);
       }
     } catch (e) {
       if (mounted) {
         setState(() => _purchasingPlanId = null);
         _showToast('Purchase failed. Please try again.');
       }
-    }
-  }
-
-  Future<void> _simulatePaymentSuccess(SubscriptionPlan plan) async {
-    // 开发模式：直接将本地Subscription状态设为已购买
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('subscription_plan', plan.id);
-    await prefs.setBool('is_subscribed', true);
-    if (mounted) {
-      await _loadData();
-      _showToast('Welcome to${plan.name}');
     }
   }
 
