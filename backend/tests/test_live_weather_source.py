@@ -28,3 +28,19 @@ def test_city_change_uses_the_new_coordinates(monkeypatch):
     assert seen[0] != seen[1]
     assert first["summary"] != second["summary"]
     assert first["updated_at"] != second["updated_at"]
+
+
+def test_unknown_city_does_not_borrow_beijing(monkeypatch):
+    def fetch(lat, lon):
+        raise AssertionError((lat, lon))
+
+    monkeypatch.setattr(weather, "fetch_open_meteo", fetch)
+    data = weather.live_snapshot("成都")
+    assert data["source"] == "未记录"
+    assert data["temperature_c"] is None
+    assert data["summary"] == "成都天气未记录"
+    assert "北京" not in data["summary"]
+
+    english = weather.live_snapshot("Chengdu", lang="en")
+    assert english["source"] == "Not recorded"
+    assert english["summary"] == "Chengdu weather is not recorded"

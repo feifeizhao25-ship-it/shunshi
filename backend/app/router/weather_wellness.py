@@ -205,8 +205,20 @@ def fetch_open_meteo(lat: float, lon: float) -> dict:
     return {"temperature_c": current["temperature_2m"], "updated_at": current["time"]}
 
 
-def live_snapshot(city: str, fetch: Callable[[float, float], dict] | None = None) -> dict:
-    lat, lon = CITY_COORDS.get(city, CITY_COORDS["北京"])
+def live_snapshot(city: str, fetch: Callable[[float, float], dict] | None = None, *, lang: str = "zh") -> dict:
+    coords = CITY_COORDS.get(city)
+    if coords is None:
+        english = lang == "en"
+        return {
+            "city": city,
+            "latitude": None,
+            "longitude": None,
+            "source": "Not recorded" if english else "未记录",
+            "updated_at": "",
+            "temperature_c": None,
+            "summary": f"{city} weather is not recorded" if english else f"{city}天气未记录",
+        }
+    lat, lon = coords
     obs = (fetch or fetch_open_meteo)(lat, lon)
     return {
         "city": city,
@@ -220,5 +232,5 @@ def live_snapshot(city: str, fetch: Callable[[float, float], dict] | None = None
 
 
 @router.get("/live", summary="当前城市的天气来源和时间")
-async def live_weather(city: str = Query("北京")):
-    return {"success": True, "data": live_snapshot(city)}
+async def live_weather(city: str = Query("北京"), lang: str = Query("zh")):
+    return {"success": True, "data": live_snapshot(city, lang="en" if lang == "en" else "zh")}

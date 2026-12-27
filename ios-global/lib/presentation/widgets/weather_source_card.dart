@@ -4,7 +4,7 @@ import '../../core/config/app_config.dart';
 
 Future<WeatherSnapshot> fetchLiveWeather(String city) async {
   final dio = Dio(BaseOptions(baseUrl: AppConfig.apiBaseUrl));
-  final res = await dio.get('/api/v1/weather-wellness/live', queryParameters: {'city': city});
+  final res = await dio.get('/api/v1/weather-wellness/live', queryParameters: {'city': city, 'lang': 'en'});
   final data = Map<String, dynamic>.from(res.data['data'] as Map);
   return WeatherSnapshot(
     city: '${data['city']}',
