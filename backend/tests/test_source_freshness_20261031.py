@@ -33,7 +33,7 @@ def test_labels_downgrade_only_when_review_is_due():
     due = evidence._details([(_Chunk("2026-11-30"), 0.5)], "x", t)[0]
     ok = evidence._details([(_Chunk("2027-04-30"), 0.5)], "x", t)[0]
     assert "Review due soon" in evidence._label_en(due) and "Review due soon" not in evidence._label_en(ok)
-    assert "即将到期" in evidence._label_cn(due) and "官方资料已核验" in evidence._label_cn(due)
+    assert "即将到期" in evidence._label_cn(due) and "已核验" not in evidence._label_cn(due)
     assert "即将到期" not in evidence._label_cn(ok)
 
 

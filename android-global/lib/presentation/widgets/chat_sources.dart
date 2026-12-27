@@ -14,6 +14,7 @@ class ChatSource {
     this.citationDepth = 'basic',
     this.excerpt,
     this.reviewStatus,
+    this.reviewerNamed,
   });
 
   final String title;
@@ -33,8 +34,13 @@ class ChatSource {
   final String? excerpt;
   final String? reviewStatus;
 
+  /// Backend `reviewer_named`: true only when the source has a named review record.
+  /// false means no reviewer on record, so the chip must not read as verified (diagnosis P1-03 / P1-09).
+  final bool? reviewerNamed;
+
   bool get fullCitation => citationDepth == 'full';
   bool get pendingReview {
+    if (reviewerNamed == false) return true;
     final status = (reviewStatus ?? '').trim().toLowerCase();
     if (status.isEmpty) return false;
     return status != 'verified' && status != 'approved' && status != 'in_force';
@@ -58,6 +64,7 @@ class ChatSource {
         if (citationDepth != 'basic') 'citation_depth': citationDepth,
         if (excerpt != null) 'excerpt': excerpt,
         if (reviewStatus != null) 'review_status': reviewStatus,
+        if (reviewerNamed != null) 'reviewer_named': reviewerNamed,
       };
 
   static String? _s(dynamic v) => v is String && v.trim().isNotEmpty ? v.trim() : null;
@@ -81,6 +88,7 @@ class ChatSource {
         citationDepth: d['citation_depth'] == 'full' ? 'full' : 'basic',
         excerpt: _s(d['excerpt']),
         reviewStatus: _s(d['review_status']),
+        reviewerNamed: d['reviewer_named'] is bool ? d['reviewer_named'] as bool : null,
       ));
     }
     return out;
@@ -92,6 +100,7 @@ class _S {
   static const heading = 'Sources';
   static const official = 'Official health source';
   static String verified(String d) => 'Last verified $d';
+  static String compiled(String d) => 'Compiled $d';
   static String validUntil(String d) => 'Valid until $d';
   static const reviewDueShort = 'Review due soon';
   static const reviewDue = 'This source is close to its expiry date and is due for review. Check the official page for the latest guidance.';
@@ -99,6 +108,7 @@ class _S {
   static const noDate = 'No verification date provided';
   static const close = 'Close';
   static String knowledgeVersion(String v) => 'Knowledge version $v';
+  static String dateLine(ChatSource s) => s.reviewerNamed == false ? compiled(s.lastVerifiedAt!) : verified(s.lastVerifiedAt!);
   static const pending = 'Pending review. This cannot be the only basis for a claim.';
 }
 
@@ -126,7 +136,7 @@ class ChatSourcesBar extends StatelessWidget {
         for (var i = 0; i < sources.length; i++)
           Semantics(
             button: true,
-            label: '${sources[i].title}. ${sources[i].lastVerifiedAt == null ? _S.noDate : _S.verified(sources[i].lastVerifiedAt!)}${sources[i].reviewDue ? '. ${_S.reviewDueShort}' : ''}',
+            label: '${sources[i].title}. ${sources[i].lastVerifiedAt == null ? _S.noDate : _S.dateLine(sources[i])}${sources[i].reviewDue ? '. ${_S.reviewDueShort}' : ''}',
             excludeSemantics: true,
             child: InkWell(
               key: Key('chat-source-$i'),
@@ -147,7 +157,7 @@ class ChatSourcesBar extends StatelessWidget {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                       Text(sources[i].title, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.labelMedium?.copyWith(fontWeight: FontWeight.w600)),
                       if (sources[i].lastVerifiedAt != null)
-                        Text(_S.verified(sources[i].lastVerifiedAt!), key: Key('chat-source-verified-$i'), style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
+                        Text(_S.dateLine(sources[i]), key: Key('chat-source-verified-$i'), style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
                       if (sources[i].knowledgeVersion != null)
                         Text(_S.knowledgeVersion(sources[i].knowledgeVersion!), key: Key('chat-source-version-$i'), style: text.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
                       if (sources[i].pendingReview)
@@ -182,7 +192,7 @@ class ChatSourcesBar extends StatelessWidget {
               Row(children: [
                 Icon(Icons.event_available_outlined, size: 18, color: scheme.primary),
                 const SizedBox(width: 8),
-                Text(s.lastVerifiedAt == null ? _S.noDate : _S.verified(s.lastVerifiedAt!), key: const Key('chat-source-detail-verified')),
+                Text(s.lastVerifiedAt == null ? _S.noDate : _S.dateLine(s), key: const Key('chat-source-detail-verified')),
               ]),
               if (s.knowledgeVersion != null) ...[
                 const SizedBox(height: 6),
