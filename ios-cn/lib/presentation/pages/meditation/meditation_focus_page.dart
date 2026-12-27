@@ -10,6 +10,7 @@ library;
 
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../design_system/theme.dart';
 import '../../../design_system/app_colors.dart';
 
@@ -217,9 +218,9 @@ class _MeditationFocusPageState extends State<MeditationFocusPage>
                 width: double.infinity,
                 height: 48,
                 child: OutlinedButton.icon(
-                  onPressed: () {},
+                  onPressed: () => context.push('/daily-checkin'),
                   icon: const Icon(Icons.self_improvement, size: 18),
-                  label: Text('Check-in', style: TextStyle(
+                  label: Text('打卡', style: TextStyle(
                     fontSize: 15, fontWeight: FontWeight.w600, fontFamily: ShunShiTypography.sansFamily,
                   )),
                   style: OutlinedButton.styleFrom(
