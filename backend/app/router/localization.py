@@ -6,6 +6,33 @@
 from fastapi import APIRouter, Query, HTTPException
 from typing import Optional, List
 from datetime import datetime
+import re
+
+_CJK = re.compile(r"[\u4e00-\u9fff]")
+
+
+def term_for_language(term: dict, lang: str) -> dict:
+    """国际版英文卡片不带汉字。中文请求才返回中文词。"""
+    if str(lang).lower().startswith("zh"):
+        return {
+            "term_id": term["term_id"],
+            "chinese": term["chinese"],
+            "pinyin": term["pinyin"],
+            "translation": term["chinese"],
+            "definition": term.get("definition_en") or "",
+            "review_status": "待审核",
+        }
+    card = {
+        "term_id": term["term_id"],
+        "pinyin": term.get("pinyin") or "",
+        "translation": term.get("english") or "",
+        "definition": term.get("definition_en") or "",
+        "review_status": "Pending review",
+    }
+    if any(_CJK.search(str(value)) for value in card.values()):
+        card = {key: "" if _CJK.search(str(value)) else value for key, value in card.items()}
+        card["review_status"] = "Pending review"
+    return card
 
 router = APIRouter(prefix="/api/v1/localization", tags=["localization"])
 
@@ -451,13 +478,12 @@ async def get_terms(
 
         target_lang_key = lang_key_map.get(lang, "english")
 
-        results.append({
-            "term_id": term_data["term_id"],
-            "chinese": term_data["chinese"],
-            "pinyin": term_data["pinyin"],
-            "translation": term_data.get(target_lang_key, term_data["english"]),
-            "definition_en": term_data["definition_en"],
-        })
+        card = term_for_language(term_data, lang)
+        if not str(lang).lower().startswith("zh"):
+            card["translation"] = term_data.get(target_lang_key, term_data["english"])
+            if _CJK.search(str(card["translation"])):
+                card["translation"] = term_data.get("english") or ""
+        results.append(card)
 
     return {
         "success": True,
@@ -470,15 +496,15 @@ async def get_terms(
 
 
 @router.get("/terms/{term_id}", summary="术语完整详情")
-async def get_term_detail(term_id: str):
-    """返回某个术语的完整多语言详情。"""
+async def get_term_detail(term_id: str, lang: str = Query("en")):
+    """返回某个术语的详情。英文请求不带汉字。"""
     if term_id not in TCM_TERMS:
-        raise HTTPException(status_code=404, detail="术语不存在")
+        missing = "术语不存在" if str(lang).lower().startswith("zh") else "Term not found"
+        raise HTTPException(status_code=404, detail=missing)
 
-    term = TCM_TERMS[term_id]
     return {
         "success": True,
-        "data": term,
+        "data": term_for_language(TCM_TERMS[term_id], lang),
     }
 
 
