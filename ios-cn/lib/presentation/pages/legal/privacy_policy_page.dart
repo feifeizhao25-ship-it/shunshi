@@ -30,8 +30,7 @@ class PrivacyPolicyPage extends StatelessWidget {
         children: [
           _sectionTitle(context, '顺时隐私政策'),
           _body(
-            '最后更新日期：2026年11月10日\n'
-            '运营者：北京艾瑞见时科技有限公司。个人信息存放在中国境内。',
+                    '最后更新日期：2026年12月28日\n'
             textColor,
           ),
           const SizedBox(height: 12),
@@ -45,6 +44,7 @@ class PrivacyPolicyPage extends StatelessWidget {
             '• 节气生活习惯自测结果（中医几种生活习惯分类）\n'
             '• 养生偏好（节气调养、饮食、运动）\n'
             '• 每日打卡数据（睡眠、运动、饮食记录）\n'
+            '• 健康应用数据（经你授权后读取）：当日步数与昨夜睡眠时长，仅保存在本机，不上传服务器；可在个人页断开授权并清除本机缓存\n'
             '• AI 对话记录（养生咨询内容）\n\n'
             '1.3 设备与技术信息\n'
             '• 设备型号、操作系统版本\n'
