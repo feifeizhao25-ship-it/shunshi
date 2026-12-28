@@ -86,6 +86,7 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
     if (jieqiResult.message != null) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(jieqiResult.message!)));
   }
+  }
 
   @override
   Widget build(BuildContext context) {
