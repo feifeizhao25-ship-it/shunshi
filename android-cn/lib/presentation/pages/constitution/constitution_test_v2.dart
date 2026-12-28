@@ -2,6 +2,7 @@
 /// GET /api/v1/constitution/questions → 问卷, POST /assess → 结果
 library;
 
+import 'dart:convert';
 import 'package:dio/dio.dart';
 import '../../../core/config/app_config.dart';
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import '../../../design_system/theme.dart';
 import '../../../data/network/session.dart';
 import 'constitution_questions.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/network/domestic_headers.dart';
 
 class ConstitutionTestV2 extends StatefulWidget {
@@ -99,6 +101,23 @@ class _ConstitutionTestV2State extends State<ConstitutionTestV2> {
     } catch (e) {
       // Fallback: calculate locally from answers
       _result = _calculateLocal();
+    }
+    // 复测保存：把新结果写回本地，与体质页（constitution_page.dart）同一口径；
+    // 个人页与首页读 constitution_type 展示，复测后不再显示旧结果。
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final primaryType = _result?['primary_type']?.toString() ?? '';
+      if (primaryType.isNotEmpty) {
+        await prefs.setString('constitution_type', primaryType);
+        await prefs.setString('constitution_name', _result?['primary_name']?.toString() ?? primaryType);
+        final secondary = _result?['secondary_types'];
+        await prefs.setString('constitution_secondary', jsonEncode(secondary is List ? secondary : const []));
+        await prefs.setString('constitution_scores', jsonEncode(_result?['scores'] ?? const {}));
+        await prefs.setString('constitution_test_date', DateTime.now().toIso8601String());
+        await prefs.setString('constitution_result_id', _result?['result_id']?.toString() ?? '');
+      }
+    } catch (_) {
+      // 本地保存失败不影响结果展示。
     }
 
     setState(() => _submitting = false);
