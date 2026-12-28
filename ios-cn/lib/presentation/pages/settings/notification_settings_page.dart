@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../design_system/theme.dart';
 import '../../../data/services/notification_service.dart';
+import '.../.../data/services/solar_term_reminder_service.dart';
 import '../../../data/services/today_plan_reminder.dart';
 import '../../../design_system/app_colors.dart';
 
@@ -62,7 +63,6 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
 
   Future<void> _save() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('notify_jieqi', _jieqiReminder);
     await prefs.setBool('notify_daily_checkin', _dailyCheckin);
     await prefs.setBool('notify_exercise', _exerciseReminder);
     await prefs.setBool('notify_sleep', _sleepReminder);
@@ -72,15 +72,19 @@ class _NotificationSettingsPageState extends State<NotificationSettingsPage> {
     await prefs.setInt('notify_sleep_hour', _sleepReminderTime.hour);
     await prefs.setInt('notify_sleep_minute', _sleepReminderTime.minute);
     if (_jieqiReminder || _dailyCheckin || _exerciseReminder || _sleepReminder) NotificationService().askForPermissionInContext();
+    final jieqiResult = await SolarTermReminderService().save(enabled: _jieqiReminder);
     final result = await TodayPlanReminder().save(enabled: _todayPlan, time: _todayPlanTime);
     if (!mounted) return;
     setState(() {
+      _jieqiReminder = jieqiResult.enabled;
       _todayPlan = result.enabled;
       _todayPlanTime = result.time;
     });
     if (result.message != null) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(result.message!)));
     }
+    if (jieqiResult.message != null) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(jieqiResult.message!)));
   }
 
   @override
