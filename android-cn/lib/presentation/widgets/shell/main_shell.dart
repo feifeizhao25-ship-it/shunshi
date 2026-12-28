@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'desktop_shell.dart';
 import '../../../design_system/theme.dart';
 import '../../pages/home/elder_home_text.dart';
+import '../status_bar_area.dart';
 
 /// 底部 Tab 是否对应当前路由。`/home` 视为今日；子路由保持父 Tab 高亮。
 bool shellTabIsActive(String currentPath, String tabPath) {
@@ -111,7 +112,7 @@ class _MainShellState extends State<MainShell> {
       canPop: false,
       child: Scaffold(
         backgroundColor: isDark ? ShunShiColors.darkBackground : ShunShiColors.background,
-        body: widget.child,
+        body: StatusBarArea(child: widget.child),
         bottomNavigationBar: Container(
           decoration: BoxDecoration(
             color: navBg,

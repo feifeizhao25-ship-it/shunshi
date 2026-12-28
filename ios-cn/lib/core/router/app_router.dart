@@ -50,6 +50,7 @@ import '../../presentation/pages/family/family_member_detail_page.dart';
 import '../../presentation/pages/diary/diary_page_v2.dart';
 import '../../presentation/pages/diary/diary_report_page.dart';
 import '../../presentation/pages/diary/sleep_report_page.dart';
+import '../../presentation/pages/sleep/sleep_sanctuary_page.dart';
 import '../../presentation/pages/about/about_page.dart';
 import '../../presentation/pages/library/wellness_library_page.dart';
 import '../../presentation/pages/growth/growth_milestones_page.dart';
@@ -135,6 +136,7 @@ class AppRouter {
       GoRoute(path: '/diary', builder: (context, state) => const DiaryPageV2()),
       GoRoute(path: '/diary-report', builder: (context, state) => const DiaryReportPage()),
       GoRoute(path: '/sleep-report', builder: (context, state) => const SleepReportPage()),
+      GoRoute(path: '/sleep-sanctuary', builder: (context, state) => const SleepSanctuaryPage()),
       GoRoute(path: '/family-home', redirect: (context, state) => '/family'),
       GoRoute(path: '/family-invite', builder: (context, state) => const FamilyInvitePage()),
       GoRoute(path: '/family-member/:id', builder: (context, state) {

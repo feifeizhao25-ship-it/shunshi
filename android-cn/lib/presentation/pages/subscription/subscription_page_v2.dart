@@ -549,7 +549,7 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
           SizedBox(height: 4),
           Text('¥0', style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
           SizedBox(height: 4),
-          Text('每天 20 次对话，基础养生内容', style: TextStyle(fontSize: 12.5, height: 1.4)),
+          Text('每天 20 次对话，基础养生内容', style: TextStyle(fontSize: 12.5, height: 1.55, letterSpacing: 0.2)),
         ],
       ),
     );
@@ -576,8 +576,8 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('四档权益对比', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
-          const SizedBox(height: 8),
+          const Text('四档权益对比', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, height: 1.45)),
+          const SizedBox(height: 10),
           for (final row in rows)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),

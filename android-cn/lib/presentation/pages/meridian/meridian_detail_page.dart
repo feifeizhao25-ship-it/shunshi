@@ -7,6 +7,7 @@ import '../../../design_system/theme.dart';
 import '../../../data/network/api_client.dart';
 import '../../widgets/state_view.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../widgets/cn_readable.dart';
 
 class MeridianDetailPage extends StatefulWidget {
   final String meridianId;
@@ -99,16 +100,12 @@ class _MeridianDetailPageState extends State<MeridianDetailPage> {
                     const SizedBox(height: 20),
 
                     // Description
-                    Text('经络概述', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: ShunShiColors.textPrimary)),
-                    const SizedBox(height: 8),
-                    Text(_data?['description'] ?? '', style: TextStyle(fontSize: 14, color: ShunShiColors.textSecondary, height: 1.8)),
-                    const SizedBox(height: 20),
+                    if (CnReadable.hasText(_data?['description']))
+                      CnSectionCard(title: '经络概述', child: CnBodyText(_data!['description'].toString())),
 
                     // Steps
-                    Text('按揉步骤', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: ShunShiColors.textPrimary)),
-                    const SizedBox(height: 8),
-                    _buildSteps(),
-                    const SizedBox(height: 20),
+                    if (CnReadable.hasText(_data?['steps']))
+                      CnSectionCard(title: '按揉步骤', child: CnNumberedSteps(steps: CnReadable.stringList(_data?['steps']))),
 
                     // Caution
                     if (_data?['caution'] != null && _data!['caution'].toString().isNotEmpty) ...[
@@ -171,34 +168,6 @@ class _MeridianDetailPageState extends State<MeridianDetailPage> {
     );
   }
 
-  Widget _buildSteps() {
-    final steps = _data?['steps'];
-    if (steps == null) return const SizedBox.shrink();
-    List<String> stepList;
-    if (steps is List) {
-      stepList = steps.map((s) => s.toString()).toList();
-    } else if (steps is String) {
-      stepList = [steps];
-    } else {
-      return const SizedBox.shrink();
-    }
-    return Column(children: stepList.asMap().entries.map((e) {
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Container(
-            width: 28, height: 28,
-            decoration: BoxDecoration(color: ShunShiColors.primary.withOpacity(0.1), borderRadius: BorderRadius.circular(8)),
-            child: Center(child: Text('${e.key + 1}',
-              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: ShunShiColors.primary))),
-          ),
-          const SizedBox(width: 12),
-          Expanded(child: Text(e.value,
-            style: TextStyle(fontSize: 14, color: ShunShiColors.textSecondary, height: 1.6))),
-        ]),
-      );
-    }).toList());
-  }
 }
 
 /// 没有指定经络时的空状态：说清楚怎么看到内容，并给一个去列表的入口。

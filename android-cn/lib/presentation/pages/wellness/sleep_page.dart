@@ -133,6 +133,15 @@ class _SleepPageState extends State<SleepPage> {
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 12),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    onPressed: () => context.push('/sleep-sanctuary'),
+                    icon: const Icon(Icons.nightlight_round),
+                    label: const Text('打开助眠音频'),
+                  ),
+                ),
+                const SizedBox(height: 8),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
@@ -321,7 +330,7 @@ class _SleepPageState extends State<SleepPage> {
               if (tip['description'] != null)
                 Text(
                   tip['description'],
-                  style: const TextStyle(fontSize: 15, height: 1.6),
+                  style: const TextStyle(fontSize: 15, height: 1.6, letterSpacing: 0.25),
                 ),
               if (steps.isNotEmpty) ...[
                 const SizedBox(height: 20),
@@ -352,7 +361,7 @@ class _SleepPageState extends State<SleepPage> {
                         Expanded(
                           child: Text(
                             steps[i].toString(),
-                            style: const TextStyle(fontSize: 14, height: 1.4),
+                            style: const TextStyle(fontSize: 14, height: 1.6, letterSpacing: 0.25),
                           ),
                         ),
                       ],

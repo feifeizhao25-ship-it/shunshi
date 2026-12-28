@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'desktop_shell.dart';
 import '../../../design_system/theme.dart';
 import '../../pages/home/elder_home_text.dart';
+import '../status_bar_area.dart';
 import '../../../design_system/app_colors.dart';
 
 /// MainShell — 5 Tab 底部导航
@@ -75,7 +76,7 @@ class MainShell extends StatelessWidget {
       canPop: false,
       child: Scaffold(
         backgroundColor: background,
-        body: child,
+        body: StatusBarArea(child: child),
         bottomNavigationBar: Container(
           decoration: BoxDecoration(
             color: background.withValues(alpha: 0.92),

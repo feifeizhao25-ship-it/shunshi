@@ -75,7 +75,7 @@ class WellnessCategoryPage extends StatelessWidget {
       backgroundColor: AppColors.surface(context),
       title: Text(item.name, style: TextStyle(fontFamily: ShunShiTypography.serifFamily, color: AppColors.textPrimary(context))),
       content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(item.desc, style: TextStyle(fontSize: 14, color: AppColors.textSecondary(context), height: 1.6)),
+        Text(item.desc, style: TextStyle(fontSize: 14, color: AppColors.textSecondary(context), height: 1.6, letterSpacing: 0.25)),
         const SizedBox(height: 12),
         Container(padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: AppColors.primary(context).withValues(alpha: 0.06), borderRadius: BorderRadius.circular(10)),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [

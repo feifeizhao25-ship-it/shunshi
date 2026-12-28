@@ -243,15 +243,17 @@ class ShunShiTypography {
     fontSize: 18,
     fontWeight: FontWeight.w500,
     color: ShunShiColors.textPrimary,
-    height: 1.4,
+    height: 1.45,
+    letterSpacing: 0.2,
     fontFamily: sansFamily,
   );
   
   static const TextStyle titleMedium = TextStyle(
     fontSize: 16,
-    fontWeight: FontWeight.w500,
+    fontWeight: FontWeight.w600,
     color: ShunShiColors.textPrimary,
-    height: 1.4,
+    height: 1.45,
+    letterSpacing: 0.2,
     fontFamily: sansFamily,
   );
   
@@ -261,6 +263,7 @@ class ShunShiTypography {
     fontWeight: FontWeight.w400,
     color: ShunShiColors.textPrimary,
     height: 1.6,
+    letterSpacing: 0.25,
     fontFamily: sansFamily,
   );
   
@@ -269,6 +272,7 @@ class ShunShiTypography {
     fontWeight: FontWeight.w400,
     color: ShunShiColors.textPrimary,
     height: 1.6,
+    letterSpacing: 0.25,
     fontFamily: sansFamily,
   );
   
@@ -276,7 +280,8 @@ class ShunShiTypography {
     fontSize: 12,
     fontWeight: FontWeight.w400,
     color: ShunShiColors.textSecondary,
-    height: 1.5,
+    height: 1.55,
+    letterSpacing: 0.2,
     fontFamily: sansFamily,
   );
   
@@ -425,6 +430,21 @@ class ShunShiTheme {
         outlineVariant: Color(0xFFC1C9C0),
       ),
       scaffoldBackgroundColor: ShunShiColors.background,
+      textTheme: const TextTheme(
+        displayLarge: ShunShiTypography.displayLarge,
+        displayMedium: ShunShiTypography.displayMedium,
+        headlineLarge: ShunShiTypography.headlineLarge,
+        headlineMedium: ShunShiTypography.headlineMedium,
+        headlineSmall: ShunShiTypography.headlineSmall,
+        titleLarge: ShunShiTypography.titleLarge,
+        titleMedium: ShunShiTypography.titleMedium,
+        bodyLarge: ShunShiTypography.bodyLarge,
+        bodyMedium: ShunShiTypography.bodyMedium,
+        bodySmall: ShunShiTypography.bodySmall,
+        labelLarge: ShunShiTypography.labelLarge,
+        labelMedium: ShunShiTypography.labelMedium,
+        labelSmall: ShunShiTypography.caption,
+      ),
       appBarTheme: AppBarTheme(
         backgroundColor: ShunShiColors.background,
         foregroundColor: ShunShiColors.textPrimary,
@@ -547,6 +567,21 @@ class ShunShiTheme {
         outlineVariant: ShunShiColors.darkBorder,
       ),
       scaffoldBackgroundColor: ShunShiColors.darkBackground,
+      textTheme: TextTheme(
+        displayLarge: ShunShiTypography.displayLarge.copyWith(color: ShunShiColors.darkTextPrimary),
+        displayMedium: ShunShiTypography.displayMedium.copyWith(color: ShunShiColors.darkTextPrimary),
+        headlineLarge: ShunShiTypography.headlineLarge.copyWith(color: ShunShiColors.darkTextPrimary),
+        headlineMedium: ShunShiTypography.headlineMedium.copyWith(color: ShunShiColors.darkTextPrimary),
+        headlineSmall: ShunShiTypography.headlineSmall.copyWith(color: ShunShiColors.darkTextPrimary),
+        titleLarge: ShunShiTypography.titleLarge.copyWith(color: ShunShiColors.darkTextPrimary),
+        titleMedium: ShunShiTypography.titleMedium.copyWith(color: ShunShiColors.darkTextPrimary),
+        bodyLarge: ShunShiTypography.bodyLarge.copyWith(color: ShunShiColors.darkTextPrimary),
+        bodyMedium: ShunShiTypography.bodyMedium.copyWith(color: ShunShiColors.darkTextPrimary),
+        bodySmall: ShunShiTypography.bodySmall.copyWith(color: ShunShiColors.darkTextSecondary),
+        labelLarge: ShunShiTypography.labelLarge.copyWith(color: ShunShiColors.darkTextPrimary),
+        labelMedium: ShunShiTypography.labelMedium.copyWith(color: ShunShiColors.darkTextSecondary),
+        labelSmall: ShunShiTypography.caption.copyWith(color: ShunShiColors.darkTextTertiary),
+      ),
       appBarTheme: const AppBarTheme(
         backgroundColor: ShunShiColors.darkBackground,
         foregroundColor: ShunShiColors.darkTextPrimary,

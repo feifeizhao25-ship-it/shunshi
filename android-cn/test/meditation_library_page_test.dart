@@ -74,4 +74,42 @@ void main() {
     expect(find.text('3 分 16 秒'), findsOneWidget);
     expect(find.textContaining('不是医疗服务'), findsOneWidget);
   });
+
+  testWidgets('冥想音频库：待审核条目不会展示给普通用户', (tester) async {
+    final dio = _dio(200, {
+      'data': {
+        'items': [
+          {
+            'id': 'pending-1',
+            'title': '未审核音频',
+            'subtitle': '不应出现',
+            'category': 'sleep',
+            'category_label': '助眠',
+            'duration_seconds': 120,
+            'audio_url': '/static/audio/meditation/pending-1.mp3',
+            'review_status': '待审核',
+          },
+          {
+            'id': 'ok-1',
+            'title': '已审核音频',
+            'subtitle': '可以听',
+            'category': 'sleep',
+            'category_label': '助眠',
+            'duration_seconds': 120,
+            'audio_url': '/static/audio/meditation/ok-1.mp3',
+            'review_status': '已审核',
+          }
+        ],
+        'categories': [
+          {'id': 'sleep', 'label': '助眠'}
+        ],
+        'ai_label': 'AI 合成语音',
+        'disclaimer': '仅供放松参考，不是医疗服务。',
+      }
+    });
+    await tester.pumpWidget(MaterialApp(home: MeditationLibraryPage(dio: dio)));
+    await tester.pumpAndSettle();
+    expect(find.text('未审核音频'), findsNothing);
+    expect(find.text('已审核音频'), findsOneWidget);
+  });
 }

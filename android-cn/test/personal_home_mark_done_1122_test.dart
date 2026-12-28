@@ -38,6 +38,7 @@ void main() {
     expect(find.text('做完了'), findsNWidgets(2));
     expect(find.byKey(const Key('personal-home-week')), findsNothing);
 
+    await t.ensureVisible(find.byKey(const Key('personal-home-done-sleep_warm_feet')));
     await t.tap(find.byKey(const Key('personal-home-done-sleep_warm_feet')));
     await t.pumpAndSettle();
     expect(completed.single.id, 'sleep_warm_feet');
@@ -65,6 +66,7 @@ void main() {
       api: PersonalHomeApi(load: () async => home(), setEnabled: (_) async {}, complete: (_) async => throw Exception('500')),
     )));
     await t.pumpAndSettle();
+    await t.ensureVisible(find.byKey(const Key('personal-home-done-breath_box')));
     await t.tap(find.byKey(const Key('personal-home-done-breath_box')));
     await t.pumpAndSettle();
     expect(find.text(kPersonalHomeStringsZh.saveFailed), findsOneWidget);

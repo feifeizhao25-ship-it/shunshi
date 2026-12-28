@@ -233,6 +233,107 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
     }
   }
 
+  Widget _softBlock(BuildContext context, {required Widget child}) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceContainerLow(context),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: child,
+    );
+  }
+
+  List<Widget> _planItemCards(Map<String, dynamic> today) {
+    final labeled = [
+      {'key': 'rest', 'label': '作息', 'text': today['rest']},
+      {'key': 'diet', 'label': '饮食', 'text': today['diet']},
+      {'key': 'movement', 'label': '动作', 'text': today['movement']},
+      {'key': 'mood', 'label': '心情', 'text': today['mood']},
+    ];
+    final hasLabeled = labeled.any((row) => (row['text']?.toString() ?? '').trim().isNotEmpty);
+    final rows = hasLabeled ? labeled : _todayActions();
+    return [
+      for (var i = 0; i < rows.length; i++)
+        if ((rows[i]['text']?.toString() ?? '').trim().isNotEmpty)
+          Padding(
+            padding: EdgeInsets.only(bottom: i == rows.length - 1 ? 0 : 11),
+            child: _planItemCard(
+              keyName: rows[i]['key']?.toString() ?? 'item-$i',
+              label: rows[i]['label']?.toString() ?? '',
+              text: _plainPlanText(rows[i]['text']?.toString() ?? '', rows[i]['label']?.toString() ?? ''),
+            ),
+          ),
+    ];
+  }
+
+  String _plainPlanText(String raw, String label) {
+    var text = raw.trim();
+    final prefixes = [
+      if (label.isNotEmpty) '$label：',
+      if (label.isNotEmpty) '$label:',
+      RegExp(r'^第\d+天' + (label.isEmpty ? '' : label) + r'[：:]'),
+    ];
+    for (final prefix in prefixes) {
+      if (prefix is String && text.startsWith(prefix)) {
+        text = text.substring(prefix.length).trim();
+      } else if (prefix is RegExp) {
+        text = text.replaceFirst(prefix, '').trim();
+      }
+    }
+    return text.isEmpty ? raw.trim() : text;
+  }
+
+  Widget _planItemCard({required String keyName, required String label, required String text}) {
+    final icon = switch (keyName) {
+      'rest' => Icons.bedtime_outlined,
+      'diet' => Icons.restaurant_outlined,
+      'movement' => Icons.directions_walk_rounded,
+      'mood' => Icons.sentiment_satisfied_alt_rounded,
+      _ => Icons.spa_outlined,
+    };
+    return Container(
+      key: Key('companion-plan-$keyName'),
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceContainerLow(context),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(color: AppColors.primary(context).withValues(alpha: 0.12), shape: BoxShape.circle),
+            child: Icon(icon, size: 18, color: AppColors.primary(context)),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (label.isNotEmpty)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary(context).withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, height: 1.3, color: AppColors.primary(context))),
+                  ),
+                if (label.isNotEmpty) const SizedBox(height: 6),
+                Text(text, style: TextStyle(fontSize: 14, height: 1.58, letterSpacing: 0.2, color: AppColors.textPrimary(context))),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _statusBlock(Map<String, dynamic> review) {
     if (review['status_empty'] == true) {
       return Padding(
@@ -304,7 +405,7 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
     final reasons = (plan['recommend_reasons'] as List?)?.map((e) => e.toString()).where((e) => e.trim().isNotEmpty).toList() ?? [];
     final notes = (plan['audience_notes'] as List?)?.map((e) => e.toString()).where((e) => e.trim().isNotEmpty).toList() ?? [];
     final highlights = (_review?['highlights'] as List?)?.map((e) => e.toString()).toList() ?? [];
-    return Padding(
+    final card = Padding(
       padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
       child: Container(
         key: const Key('solar-companion-card'),
@@ -314,11 +415,12 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('跟着节气过日子', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textPrimary(context))),
-            const SizedBox(height: 6),
-            Text(plan['positioning']?.toString() ?? '跟着节气过日子的自我管理陪伴', style: TextStyle(fontSize: 13, color: AppColors.textSecondary(context))),
+            Text('跟着节气过日子', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, height: 1.4, color: AppColors.textPrimary(context))),
+            const SizedBox(height: 8),
+            Text(plan['positioning']?.toString() ?? '跟着节气过日子的自我管理陪伴', style: TextStyle(fontSize: 13, height: 1.55, letterSpacing: 0.2, color: AppColors.textSecondary(context))),
             const SizedBox(height: 12),
             Row(children: [
               Expanded(child: Text('${plan['term'] ?? ''}七日小计划', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context)))),
@@ -330,30 +432,33 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
               ),
             ]),
             const SizedBox(height: 8),
-            if (today.isNotEmpty) ...[
-              Text(today['rest']?.toString() ?? '', style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary(context))),
-              Text(today['diet']?.toString() ?? '', style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary(context))),
-              Text(today['movement']?.toString() ?? '', style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary(context))),
-              Text(today['mood']?.toString() ?? '', style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary(context))),
-            ],
+            if (today.isNotEmpty) ..._planItemCards(today),
             if ((today['recommend_reason'] ?? plan['recommend_reason']) != null) ...[
-              const SizedBox(height: 8),
-              Text('为什么这样安排', key: const Key('companion-reason-title'), style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context))),
-              const SizedBox(height: 4),
-              Text((today['recommend_reason'] ?? plan['recommend_reason']).toString(), key: const Key('companion-reason'), style: TextStyle(fontSize: 12, height: 1.5, color: AppColors.textSecondary(context))),
-              ...reasons.skip(1).take(2).map((reason) => Padding(
-                    padding: const EdgeInsets.only(top: 2),
-                    child: Text(reason, style: TextStyle(fontSize: 12, height: 1.5, color: AppColors.textTertiary(context))),
-                  )),
+              const SizedBox(height: 12),
+              _softBlock(
+                context,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('为什么这样安排', key: const Key('companion-reason-title'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, height: 1.45, color: AppColors.textPrimary(context))),
+                    const SizedBox(height: 8),
+                    Text((today['recommend_reason'] ?? plan['recommend_reason']).toString(), key: const Key('companion-reason'), style: TextStyle(fontSize: 13, height: 1.6, letterSpacing: 0.2, color: AppColors.textSecondary(context))),
+                    ...reasons.skip(1).take(2).map((reason) => Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(reason, style: TextStyle(fontSize: 13, height: 1.6, letterSpacing: 0.2, color: AppColors.textTertiary(context))),
+                        )),
+                  ],
+                ),
+              ),
             ],
             ...notes.map((note) => Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Text(note, style: TextStyle(fontSize: 12, height: 1.4, color: AppColors.textTertiary(context))),
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Text(note, style: TextStyle(fontSize: 12, height: 1.55, letterSpacing: 0.2, color: AppColors.textTertiary(context))),
                 )),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
             ...days.skip(1).take(2).map((day) => Padding(
-                  padding: const EdgeInsets.only(bottom: 4),
-                  child: Text('第${day['day']}天 · ${day['focus']}', style: TextStyle(fontSize: 12, color: AppColors.textTertiary(context))),
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Text('第${day['day']}天 · ${day['focus']}', style: TextStyle(fontSize: 12, height: 1.5, color: AppColors.textTertiary(context))),
                 )),
             const SizedBox(height: 12),
             SizedBox(
@@ -366,29 +471,50 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
             ),
             if (_review != null) ...[
               const SizedBox(height: 16),
-              Text(_review!['title']?.toString() ?? '这一节气我做到了什么', key: const Key('companion-review-title'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context))),
-              const SizedBox(height: 6),
-              Text(_review!['summary']?.toString() ?? '', style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary(context))),
-              ...highlights.map((line) => Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: Text(line, style: TextStyle(fontSize: 12, color: AppColors.textSecondary(context))),
-                  )),
-              _statusBlock(_review!),
+              _softBlock(
+                context,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(_review!['title']?.toString() ?? '这一节气我做到了什么', key: const Key('companion-review-title'), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, height: 1.45, color: AppColors.textPrimary(context))),
+                    const SizedBox(height: 8),
+                    Text(_review!['summary']?.toString() ?? '', style: TextStyle(fontSize: 13, height: 1.6, letterSpacing: 0.2, color: AppColors.textSecondary(context))),
+                    ...highlights.map((line) => Padding(
+                          padding: const EdgeInsets.only(top: 8),
+                          child: Text(line, style: TextStyle(fontSize: 13, height: 1.55, color: AppColors.textSecondary(context))),
+                        )),
+                    _statusBlock(_review!),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              Row(children: [
+                Expanded(child: OutlinedButton(key: const Key('companion-speak'), onPressed: () => _speak(), child: const Text('语音播报'))),
+                const SizedBox(width: 8),
+                Expanded(child: OutlinedButton(key: const Key('companion-share'), onPressed: _share, child: const Text('分享给家人'))),
+              ]),
               const SizedBox(height: 8),
-              Wrap(spacing: 8, runSpacing: 8, children: [
-                OutlinedButton(key: const Key('companion-speak'), onPressed: () => _speak(), child: const Text('语音播报')),
-                OutlinedButton(key: const Key('companion-share'), onPressed: _share, child: const Text('分享给家人')),
-                TextButton(onPressed: () => context.push('/wellness-report'), child: const Text('查看回看卡')),
-                TextButton(key: const Key('companion-annual'), onPressed: () => context.push('/solar-annual-review'), child: const Text('年度节气回顾')),
+              Row(children: [
+                Expanded(child: TextButton(onPressed: () => context.push('/wellness-report'), child: const Text('查看回看卡'))),
+                const SizedBox(width: 8),
+                Expanded(child: TextButton(key: const Key('companion-annual'), onPressed: () => context.push('/solar-annual-review'), child: const Text('年度节气回顾'))),
               ]),
             ],
             const SizedBox(height: 8),
-            Text(plan['disclaimer']?.toString() ?? '以上内容仅供日常生活参考，不构成医疗诊断。', style: TextStyle(fontSize: 12, color: AppColors.textTertiary(context))),
+            Text(plan['disclaimer']?.toString() ?? '以上内容仅供日常生活参考，不构成医疗诊断。', style: TextStyle(fontSize: 12, height: 1.5, color: AppColors.textTertiary(context))),
             if (plan['ai_generated'] == true)
               const Text('【本内容由 AI 生成】', key: Key('companion-ai-label'), style: TextStyle(fontSize: 12)),
           ],
         ),
       ),
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxHeight.isFinite) {
+          return SingleChildScrollView(child: card);
+        }
+        return card;
+      },
     );
   }
 }

@@ -220,7 +220,7 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
                           )),
                           const SizedBox(height: 4),
                           Text('按睡眠、饮食、运动、节气慢慢查阅', style: TextStyle(
-                            fontSize: 14, height: 1.4, color: AppColors.textSecondary(context),
+                            fontSize: 14, height: 1.6, letterSpacing: 0.25, color: AppColors.textSecondary(context),
                           )),
                         ],
                       ),

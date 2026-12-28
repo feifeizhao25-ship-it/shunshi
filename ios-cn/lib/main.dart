@@ -8,6 +8,7 @@ import 'data/services/home_widget_bridge.dart';
 import 'data/services/notification_service.dart';
 import 'data/services/store_service.dart';
 import 'data/services/today_plan_reminder.dart';
+import 'design_system/cn_text_scale.dart';
 import 'design_system/theme.dart';
 import 'presentation/widgets/error_boundary.dart';
 import 'presentation/widgets/responsive_frame.dart';
@@ -63,10 +64,13 @@ class _ShunshiAppState extends State<ShunshiApp> {
           theme: ShunShiTheme.lightTheme,
           darkTheme: ShunShiTheme.darkTheme,
           themeMode: _themeNotifier.mode,
-          builder: (context, child) => ResponsiveFrame(
-            routeListenable: AppRouter.router.routerDelegate,
-            currentPath: () => AppRouter.router.routerDelegate.currentConfiguration.uri.path,
-            child: child ?? const SizedBox.shrink(),
+          builder: (context, child) => CnTextScale.wrap(
+            context: context,
+            child: ResponsiveFrame(
+              routeListenable: AppRouter.router.routerDelegate,
+              currentPath: () => AppRouter.router.routerDelegate.currentConfiguration.uri.path,
+              child: child ?? const SizedBox.shrink(),
+            ),
           ),
         );
       },

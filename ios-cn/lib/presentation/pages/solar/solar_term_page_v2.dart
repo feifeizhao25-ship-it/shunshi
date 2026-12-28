@@ -13,6 +13,7 @@ import '../../../design_system/app_colors.dart';
 import 'solar_companion_section.dart';
 import '../home/elder_home_text.dart';
 import '../../../core/network/domestic_headers.dart';
+import '../../widgets/status_bar_area.dart';
 
 /// 节气页没有数据 / 加载失败时的中文提示。
 const String solarEmptyText = '暂时没有节气内容，请稍后再来看看。';
@@ -155,13 +156,13 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
           ? const LoadingSkeleton()
           : (!_failed && _term.isEmpty) || (_failed && _term.isEmpty)
           ? _buildEmptyState()
-          : CustomScrollView(
+          : StatusBarArea(
+              child: CustomScrollView(
               physics: const BouncingScrollPhysics(),
               slivers: [
                 // App Bar
                 SliverToBoxAdapter(
-                  child: SafeArea(
-                    child: Padding(
+                  child: Padding(
                       padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                       child: Row(children: [
                         if (canPop)
@@ -187,7 +188,6 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
                         const SizedBox(width: 40),
                       ]),
                     ),
-                  ),
                 ),
 
                 // 节气标题
@@ -309,6 +309,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
 
                 const SliverToBoxAdapter(child: SizedBox(height: 40)),
               ],
+            ),
             ),
     ),
     );

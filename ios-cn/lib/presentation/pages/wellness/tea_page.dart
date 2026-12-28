@@ -308,8 +308,7 @@ class _TeaCard extends StatelessWidget {
             if (steps.isNotEmpty) ...[
               const SizedBox(height: 6),
               Text('冲泡：$steps',
-                  style: TextStyle(fontSize: 13, color: Colors.grey[600]),
-                  maxLines: 2, overflow: TextOverflow.ellipsis),
+                  style: TextStyle(fontSize: 13, height: 1.55, letterSpacing: 0.2, color: Colors.grey[600])),
             ],
             if (tea['description'] != null && tea['description'].toString().isNotEmpty) ...[
               const SizedBox(height: 8),
@@ -325,8 +324,7 @@ class _TeaCard extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(tea['description'],
-                          style: const TextStyle(fontSize: 12),
-                          maxLines: 2, overflow: TextOverflow.ellipsis),
+                          style: const TextStyle(fontSize: 13, height: 1.55, letterSpacing: 0.2)),
                     ),
                   ],
                 ),
