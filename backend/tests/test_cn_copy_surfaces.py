@@ -123,15 +123,14 @@ def test_result_pages_are_habit_tendency_not_diagnosis():
                         hits.append(f"{path.relative_to(ROOT)}:{n}: {token}")
     assert hits == [], "\n".join(hits)
 
-
 def test_privacy_date_follows_the_latest_body_edit():
-    # Body last changed in 427160db (2026-11-10): 体质测试结果 → 节气生活习惯自测结果.
+    # Body last changed on 2026-12-28: 新增健康应用数据同步条目。
     for rel in (
         "android-cn/lib/presentation/pages/legal/privacy_policy_page.dart",
         "ios-cn/lib/presentation/pages/legal/privacy_policy_page.dart",
     ):
         text = (ROOT / rel).read_text(encoding="utf-8")
-        assert "最后更新日期：2026年11月10日" in text, rel
+        assert "最后更新日期：2026年12月28日" in text, rel
         assert "2026年10月23日" not in text, rel
         assert "节气生活习惯自测结果" in text, rel
 
