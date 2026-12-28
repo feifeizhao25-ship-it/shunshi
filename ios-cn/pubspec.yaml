@@ -17,7 +17,7 @@ dependencies:
   
   # Navigation
   go_router: ^14.8.1
-  health: 13.3.2
+  health: 13.3.1
   
   # Network
   dio: ^5.8.0+1
