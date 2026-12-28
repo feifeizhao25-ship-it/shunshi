@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../design_system/theme.dart';
 import '../../../data/services/notification_service.dart';
-import '.../.../data/services/solar_term_reminder_service.dart';
+import '../../../data/services/solar_term_reminder_service.dart';
 import '../../../data/services/today_plan_reminder.dart';
 import '../../../design_system/app_colors.dart';
 
