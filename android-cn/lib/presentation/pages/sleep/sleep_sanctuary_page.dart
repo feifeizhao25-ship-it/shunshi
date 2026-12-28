@@ -25,15 +25,15 @@ class _SleepSanctuaryPageState extends State<SleepSanctuaryPage> {
   final double _progress = 0.645; // 12:45 / 20:00
 
   static const _layers = [
-    _Layer('Rain', Icons.water_drop),
-    _Layer('Forest', Icons.forest),
-    _Layer('Waves', Icons.tsunami),
+    _Layer('雨声', Icons.water_drop),
+    _Layer('森林', Icons.forest),
+    _Layer('海浪', Icons.tsunami),
   ];
 
   static const _tales = [
-    _Tale('The Moonlit Garden', '24m', Icons.nights_stay),
-    _Tale('Whispers of the Wind', '18m', Icons.air),
-    _Tale('The Quiet River', '32m', Icons.water),
+    _Tale('月下花园', '24 分钟', Icons.nights_stay),
+    _Tale('风的低语', '18 分钟', Icons.air),
+    _Tale('安静的河', '32 分钟', Icons.water),
   ];
 
   @override
@@ -145,7 +145,7 @@ class _SleepSanctuaryPageState extends State<SleepSanctuaryPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("Nature's Layer", style: TextStyle(
+                  Text('自然声景', style: TextStyle(
                     fontSize: 13, fontWeight: FontWeight.w600,
                     color: Colors.white70, fontFamily: ShunShiTypography.sansFamily,
                   )),

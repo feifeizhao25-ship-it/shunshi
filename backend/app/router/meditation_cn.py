@@ -18,11 +18,13 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from ..locale_context import RequestLocale, request_locale
 
 from ..aigc import AI_HEADERS
+from ..product_access import _is_admin
 from ..safety.config import CRISIS_HOTLINE
+from ..services.content_review import is_publicly_visible
 from ..services.home_recommend import season_on
 from ..utils import solar_term_calendar
 
@@ -68,6 +70,18 @@ def _available(track: dict) -> bool:
     return (AUDIO_DIR / f"{track['id']}.mp3").is_file()
 
 
+def _review_status_of(track: dict) -> str:
+    return str(track.get("review_status") or _catalog().get("review_status") or "待审核")
+
+
+def _visible_to_public(track: dict) -> bool:
+    return _available(track) and is_publicly_visible(_review_status_of(track))
+
+
+def _include_pending(request: Request | None) -> bool:
+    return bool(request is not None and _is_admin(request))
+
+
 def _public(track: dict, *, detail: bool = False, season: str | None = None) -> dict:
     item = {
         "id": track["id"],
@@ -85,7 +99,7 @@ def _public(track: dict, *, detail: bool = False, season: str | None = None) -> 
         "audio_url": _audio_url(track["id"]),
         "ai_generated": True,
         "ai_label": AI_AUDIO_LABEL,
-        "review_status": _catalog().get("review_status", "待审核"),
+        "review_status": _review_status_of(track),
         "recommended": bool(season and track.get("season") == season),
     }
     if detail:
@@ -96,6 +110,7 @@ def _public(track: dict, *, detail: bool = False, season: str | None = None) -> 
 
 @router.get("/library")
 async def meditation_library(
+    request: Request,
     response: Response,
     loc: RequestLocale = Depends(request_locale),
     category: Optional[str] = Query(None, description="breathing / sleep / solar_term / quick"),
@@ -109,7 +124,8 @@ async def meditation_library(
                          "available": False,
                          "message": "Guided meditation audio is not available in English yet.",
                          "disclaimer": "General wellness content, not medical advice."}}
-    tracks = [t for t in _catalog()["tracks"] if _available(t)]
+    pending_ok = _include_pending(request)
+    tracks = [t for t in _catalog()["tracks"] if (_available(t) if pending_ok else _visible_to_public(t))]
     if category:
         tracks = [t for t in tracks if t["category"] == category]
     if best_time:
@@ -130,17 +146,21 @@ async def meditation_library(
             "categories": [{"id": c, "label": labels.get(c, c)} for c in CATEGORY_ORDER],
             "ai_label": AI_AUDIO_LABEL,
             "disclaimer": DISCLAIMER,
-            "review_status": _catalog().get("review_status", "待审核"),
+            "review_status": _catalog().get("review_status", "待审核") if pending_ok else "已审核",
         }
     }
 
 
 @router.get("/library/{track_id}")
-async def meditation_track(track_id: str, response: Response, loc: RequestLocale = Depends(request_locale)):
+async def meditation_track(track_id: str, request: Request, response: Response, loc: RequestLocale = Depends(request_locale)):
     response.headers.update(AI_HEADERS)
     if loc.is_global:
         raise HTTPException(status_code=404, detail="This meditation is not available in English yet.")
+    pending_ok = _include_pending(request)
     for track in _catalog()["tracks"]:
-        if track["id"] == track_id and _available(track):
-            return {"data": _public(track, detail=True, season=_current_season())}
+        if track["id"] != track_id or not _available(track):
+            continue
+        if not pending_ok and not _visible_to_public(track):
+            break
+        return {"data": _public(track, detail=True, season=_current_season())}
     raise HTTPException(status_code=404, detail="没有找到这条冥想音频")

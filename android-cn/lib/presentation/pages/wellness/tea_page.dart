@@ -266,18 +266,18 @@ class _TeaPageState extends State<TeaPage> {
               ),
               const SizedBox(height: 12),
               if (tea['description'] != null)
-                Text(tea['description'], style: const TextStyle(fontSize: 15, height: 1.6)),
+                Text(tea['description'], style: const TextStyle(fontSize: 15, height: 1.6, letterSpacing: 0.25)),
               if (ingredients.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 const Text('材料', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
-                Text(ingredients, style: const TextStyle(fontSize: 14)),
+                Text(ingredients, style: const TextStyle(fontSize: 14, height: 1.6, letterSpacing: 0.25)),
               ],
               if (steps.isNotEmpty) ...[
                 const SizedBox(height: 16),
                 const Text('冲泡方法', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
-                Text(steps, style: const TextStyle(fontSize: 14, height: 1.5)),
+                Text(steps, style: const TextStyle(fontSize: 14, height: 1.6, letterSpacing: 0.25)),
               ],
               const SizedBox(height: 20),
               SizedBox(

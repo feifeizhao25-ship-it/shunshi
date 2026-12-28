@@ -1,5 +1,4 @@
-/// Sleep Sanctuary — 参考 sleep_sanctuary
-/// Dark player for sleep sounds
+/// 助眠页 — 深色播放界面
 library;
 
 import 'package:flutter/material.dart';
@@ -22,67 +21,61 @@ class _SleepSanctuaryV2State extends State<SleepSanctuaryV2> {
       body: SafeArea(
         child: Column(
           children: [
-            // Back
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
               child: Row(children: [
-                Icon(Icons.arrow_back, color: Colors.white54),
+                IconButton(
+                  tooltip: '返回',
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  icon: const Icon(Icons.arrow_back, color: Colors.white54),
+                ),
                 const Spacer(),
-                Text('睡眠圣殿', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white70)),
+                const Text('助眠安睡', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white70)),
                 const Spacer(),
-                const SizedBox(width: 24),
+                const SizedBox(width: 48),
               ]),
             ),
             const Spacer(flex: 2),
-
-            // Moon icon
             Container(
               width: 120, height: 120,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                gradient: LinearGradient(colors: [Color(0xFF1a1a3e), Color(0xFF2d2d5e)], begin: Alignment.topLeft, end: Alignment.bottomRight),
-                boxShadow: [BoxShadow(color: Color(0xFF533afd).withOpacity(0.3), blurRadius: 40)],
+                gradient: const LinearGradient(colors: [Color(0xFF1a1a3e), Color(0xFF2d2d5e)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                boxShadow: [BoxShadow(color: const Color(0xFF533afd).withValues(alpha: 0.3), blurRadius: 40)],
               ),
-              child: Icon(Icons.bedtime, color: Color(0xFF7c5cfc), size: 48),
+              child: const Icon(Icons.bedtime, color: Color(0xFF7c5cfc), size: 48),
             ),
             const SizedBox(height: 24),
-
-            Text('夜幕静心', style: TextStyle(
+            const Text('夜幕静心', style: TextStyle(
               fontFamily: ShunShiTypography.serifFamily,
-              fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white,
+              fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white, height: 1.4,
             )),
             const SizedBox(height: 4),
-            Text('30 Min · Deep Sleep', style: TextStyle(fontSize: 14, color: Colors.white38)),
-
+            const Text('30 分钟 · 深度安睡', style: TextStyle(fontSize: 14, color: Colors.white38, height: 1.5)),
             const Spacer(),
-
-            // Controls
             Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              IconButton(tooltip: '后退 10 秒', onPressed: () {}, icon: Icon(Icons.replay_10, color: Colors.white38, size: 28)),
+              IconButton(tooltip: '后退 10 秒', onPressed: () {}, icon: const Icon(Icons.replay_10, color: Colors.white38, size: 28)),
               const SizedBox(width: 24),
               GestureDetector(
                 onTap: () => setState(() => _isPlaying = !_isPlaying),
                 child: Container(
                   width: 72, height: 72,
-                  decoration: BoxDecoration(color: Color(0xFF533afd), shape: BoxShape.circle),
+                  decoration: const BoxDecoration(color: Color(0xFF533afd), shape: BoxShape.circle),
                   child: Icon(_isPlaying ? Icons.pause : Icons.play_arrow, color: Colors.white, size: 36),
                 ),
               ),
               const SizedBox(width: 24),
-              IconButton(tooltip: '前进 10 秒', onPressed: () {}, icon: Icon(Icons.forward_10, color: Colors.white38, size: 28)),
+              IconButton(tooltip: '前进 10 秒', onPressed: () {}, icon: const Icon(Icons.forward_10, color: Colors.white38, size: 28)),
             ]),
-
             const Spacer(),
-
-            // Story list
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('助眠故事', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white70)),
+                const Text('助眠故事', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white70)),
                 const SizedBox(height: 10),
-                _buildStory('Rain on Leaves', '25 min'),
-                _buildStory('午夜花园', '20 min'),
-                _buildStory('山间溪流', '30 min'),
+                _buildStory('雨打树叶', '25 分钟'),
+                _buildStory('午夜花园', '20 分钟'),
+                _buildStory('山间溪流', '30 分钟'),
               ]),
             ),
             const SizedBox(height: 40),
@@ -97,12 +90,12 @@ class _SleepSanctuaryV2State extends State<SleepSanctuaryV2> {
       padding: const EdgeInsets.only(bottom: 8),
       child: Container(
         padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(color: Colors.white.withOpacity(0.05), borderRadius: BorderRadius.circular(12)),
+        decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.05), borderRadius: BorderRadius.circular(12)),
         child: Row(children: [
-          Icon(Icons.bedtime, color: Color(0xFF7c5cfc), size: 18),
+          const Icon(Icons.bedtime, color: Color(0xFF7c5cfc), size: 18),
           const SizedBox(width: 12),
-          Expanded(child: Text(title, style: TextStyle(fontSize: 14, color: Colors.white70))),
-          Text(duration, style: TextStyle(fontSize: 12, color: Colors.white38)),
+          Expanded(child: Text(title, style: const TextStyle(fontSize: 14, color: Colors.white70, height: 1.5))),
+          Text(duration, style: const TextStyle(fontSize: 12, color: Colors.white38)),
         ]),
       ),
     );

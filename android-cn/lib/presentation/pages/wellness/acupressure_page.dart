@@ -251,7 +251,7 @@ class _AcupressurePageState extends State<AcupressurePage> {
                                           bottom: 4),
                                       child: Text('• $s',
                                           style: const TextStyle(
-                                              height: 1.5)),
+                                              height: 1.6, letterSpacing: 0.25)),
                                     )),
                           ],
                         ],

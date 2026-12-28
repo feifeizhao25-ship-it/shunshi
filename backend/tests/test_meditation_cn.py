@@ -53,7 +53,22 @@ def test_scripts_are_chinese_and_make_no_medical_claims():
         assert not ENGLISH_WORD.search(visible), t["id"]
 
 
-def test_library_lists_tracks_with_ai_label(client):
+def test_ordinary_users_do_not_receive_pending_meditation_tracks(client):
+    r = client.get("/api/v1/meditation/library")
+    assert r.status_code == 200
+    data = r.json()["data"]
+    assert data["items"] == []
+    assert data["total"] == 0
+    assert all(item.get("review_status") != "待审核" for item in data["items"])
+    assert client.get("/api/v1/meditation/library/med_cn_sleep_01").status_code == 404
+
+
+def _approve_catalog(monkeypatch):
+    monkeypatch.setattr(med, "_review_status_of", lambda track: "已审核")
+
+
+def test_library_lists_tracks_with_ai_label(client, monkeypatch):
+    _approve_catalog(monkeypatch)
     r = client.get("/api/v1/meditation/library")
     assert r.status_code == 200
     assert r.headers["X-AI-Generated"] == "true"
@@ -64,9 +79,11 @@ def test_library_lists_tracks_with_ai_label(client):
     for item in data["items"]:
         assert item["ai_generated"] is True and item["ai_label"] == "AI 合成语音"
         assert item["audio_url"].endswith(f"{item['id']}.mp3")
+        assert item["review_status"] == "已审核"
 
 
-def test_library_filters_and_season_order(client):
+def test_library_filters_and_season_order(client, monkeypatch):
+    _approve_catalog(monkeypatch)
     r = client.get("/api/v1/meditation/library?category=solar_term&season=autumn").json()["data"]
     assert [i["term"] for i in r["items"]] == ["霜降"]
     assert r["items"][0]["recommended"] is True
@@ -74,7 +91,8 @@ def test_library_filters_and_season_order(client):
     assert sleep and all(i["category"] == "sleep" for i in sleep)
 
 
-def test_track_detail_has_transcript_without_pause_markers(client):
+def test_track_detail_has_transcript_without_pause_markers(client, monkeypatch):
+    _approve_catalog(monkeypatch)
     r = client.get("/api/v1/meditation/library/med_cn_sleep_01")
     assert r.status_code == 200
     d = r.json()["data"]
@@ -84,6 +102,7 @@ def test_track_detail_has_transcript_without_pause_markers(client):
 
 
 def test_cdn_base_url_override(client, monkeypatch):
+    _approve_catalog(monkeypatch)
     monkeypatch.setenv("SHUNSHI_MEDITATION_AUDIO_BASE_URL", "https://cdn.example.cn/med/")
     item = client.get("/api/v1/meditation/library").json()["data"]["items"][0]
     assert item["audio_url"] == f"https://cdn.example.cn/med/{item['id']}.mp3"

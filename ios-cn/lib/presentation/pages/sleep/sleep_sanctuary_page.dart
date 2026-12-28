@@ -24,15 +24,15 @@ class _SleepSanctuaryPageState extends State<SleepSanctuaryPage> {
   final double _progress = 0.645; // 12:45 / 20:00
 
   static const _layers = [
-    _Layer('Rain', Icons.water_drop),
-    _Layer('Forest', Icons.forest),
-    _Layer('Waves', Icons.tsunami),
+    _Layer('雨声', Icons.water_drop),
+    _Layer('森林', Icons.forest),
+    _Layer('海浪', Icons.tsunami),
   ];
 
   static const _tales = [
-    _Tale('The Moonlit Garden', '24m', Icons.nights_stay),
-    _Tale('Whispers of the Wind', '18m', Icons.air),
-    _Tale('The Quiet River', '32m', Icons.water),
+    _Tale('月下花园', '24 分钟', Icons.nights_stay),
+    _Tale('风的低语', '18 分钟', Icons.air),
+    _Tale('安静的河', '32 分钟', Icons.water),
   ];
 
   @override
@@ -52,7 +52,7 @@ class _SleepSanctuaryPageState extends State<SleepSanctuaryPage> {
                     icon: const Icon(Icons.menu, color: Colors.white70),
                     onPressed: () {},
                   ),
-                  Text('Digital Sanctuary', style: TextStyle(
+                  Text('数字净心', style: TextStyle(
                     fontSize: 16, fontWeight: FontWeight.w600,
                     color: Colors.white.withValues(alpha: 0.9),
                     fontFamily: ShunShiTypography.sansFamily,
@@ -64,12 +64,12 @@ class _SleepSanctuaryPageState extends State<SleepSanctuaryPage> {
             const Spacer(flex: 2),
 
             // ── Now Playing ──
-            Text('Currently Playing', style: TextStyle(
+            Text('正在播放', style: TextStyle(
               fontSize: 13, color: Colors.white54,
               fontFamily: ShunShiTypography.sansFamily, letterSpacing: 1,
             )),
             const SizedBox(height: 16),
-            Text('Midnight Rainfall', style: const TextStyle(
+            Text('午夜雨声', style: const TextStyle(
               fontSize: 28, fontWeight: FontWeight.w700,
               color: Colors.white, fontFamily: ShunShiTypography.serifFamily,
             )),
@@ -142,7 +142,7 @@ class _SleepSanctuaryPageState extends State<SleepSanctuaryPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("Nature's Layer", style: TextStyle(
+                  Text('自然声景', style: TextStyle(
                     fontSize: 13, fontWeight: FontWeight.w600,
                     color: Colors.white70, fontFamily: ShunShiTypography.sansFamily,
                   )),
@@ -194,18 +194,18 @@ class _SleepSanctuaryPageState extends State<SleepSanctuaryPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Bedtime Tales', style: TextStyle(
+                  Text('睡前故事', style: TextStyle(
                     fontSize: 18, fontWeight: FontWeight.w700,
                     color: Colors.white, fontFamily: ShunShiTypography.serifFamily,
                   )),
                   const SizedBox(height: 4),
-                  Text('Gently drift into the world of dreams.', style: TextStyle(
+                  Text('温柔地进入梦乡。', style: TextStyle(
                     fontSize: 13, color: Colors.white54, fontFamily: ShunShiTypography.sansFamily,
                   )),
                   const SizedBox(height: 4),
                   GestureDetector(
                     onTap: () {},
-                    child: Text('View All', style: TextStyle(
+                    child: Text('查看全部', style: TextStyle(
                       fontSize: 13, color: const Color(0xFF8B5CF6), fontFamily: ShunShiTypography.sansFamily,
                     )),
                   ),

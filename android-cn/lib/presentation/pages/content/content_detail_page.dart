@@ -11,6 +11,7 @@ import '../../widgets/acupoint_timer_sheet.dart';
 import '../../../data/network/session.dart';
 import '../../widgets/cn_back_button.dart';
 import '../../../data/content/dedicated_image_map.dart';
+import '../../widgets/cn_readable.dart';
 
 class ContentDetailPage extends StatefulWidget {
   final String contentId;
@@ -158,18 +159,11 @@ class _ContentDetailPageState extends State<ContentDetailPage> {
               const SizedBox(height: 20),
 
               // Description
-              if (data['description'] != null) ...[
-                _sectionTitle('概述'),
-                const SizedBox(height: 8),
-                Text(
-                  data['description'].toString(),
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: ShunShiColors.textSecondary,
-                    height: 1.8,
-                  ),
+              if (CnReadable.hasText(data['description'])) ...[
+                CnSectionCard(
+                  title: '概述',
+                  child: CnBodyText(data['description'].toString()),
                 ),
-                const SizedBox(height: 20),
               ],
 
               // Location (for acupoints)
@@ -208,27 +202,19 @@ class _ContentDetailPageState extends State<ContentDetailPage> {
               ],
 
               // Method
-              if (data['method'] != null &&
-                  data['method'].toString().isNotEmpty) ...[
-                _sectionTitle('方法'),
-                const SizedBox(height: 8),
-                Text(
-                  data['method'].toString(),
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: ShunShiColors.textSecondary,
-                    height: 1.8,
-                  ),
+              if (CnReadable.hasText(data['method'])) ...[
+                CnSectionCard(
+                  title: '方法',
+                  child: CnBodyText(data['method'].toString()),
                 ),
-                const SizedBox(height: 20),
               ],
 
               // Steps
-              if (data['steps'] != null) ...[
-                _sectionTitle('步骤'),
-                const SizedBox(height: 8),
-                _buildSteps(data['steps']),
-                const SizedBox(height: 20),
+              if (CnReadable.hasText(data['steps'])) ...[
+                CnSectionCard(
+                  title: '步骤',
+                  child: CnNumberedSteps(steps: CnReadable.stringList(data['steps'])),
+                ),
               ],
 
               // Timer button for acupoints
@@ -255,19 +241,11 @@ class _ContentDetailPageState extends State<ContentDetailPage> {
               ],
 
               // Content (for items with long text content)
-              if (data['content'] != null &&
-                  data['content'].toString().isNotEmpty) ...[
-                _sectionTitle('详细内容'),
-                const SizedBox(height: 8),
-                Text(
-                  data['content'].toString(),
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: ShunShiColors.textSecondary,
-                    height: 1.8,
-                  ),
+              if (CnReadable.hasText(data['content'])) ...[
+                CnSectionCard(
+                  title: '详细内容',
+                  child: CnBodyText(data['content'].toString()),
                 ),
-                const SizedBox(height: 20),
               ],
 
               // Caution
@@ -509,58 +487,6 @@ class _ContentDetailPageState extends State<ContentDetailPage> {
         fontWeight: FontWeight.w600,
         color: ShunShiColors.textPrimary,
       ),
-    );
-  }
-
-  Widget _buildSteps(dynamic steps) {
-    List<String> stepList;
-    if (steps is List) {
-      stepList = steps.map((s) => s.toString()).toList();
-    } else if (steps is String) {
-      stepList = [steps];
-    } else {
-      return const SizedBox.shrink();
-    }
-    return Column(
-      children: stepList.asMap().entries.map((e) {
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 28,
-                height: 28,
-                decoration: BoxDecoration(
-                  color: ShunShiColors.primary.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Center(
-                  child: Text(
-                    '${e.key + 1}',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: ShunShiColors.primary,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text(
-                  e.value,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: ShunShiColors.textSecondary,
-                    height: 1.6,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        );
-      }).toList(),
     );
   }
 

@@ -391,7 +391,7 @@ class _PersonalHomeSectionState extends State<PersonalHomeSection> {
     return Container(
       key: const Key('personal-home'),
       margin: widget.margin,
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 8),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
       decoration: BoxDecoration(
         color: scheme.surfaceContainerLow,
         borderRadius: BorderRadius.circular(24),
@@ -465,16 +465,29 @@ class _PersonalHomeSectionState extends State<PersonalHomeSection> {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(_t.heading, style: text.labelMedium?.copyWith(fontFamily: 'NotoSansSC', color: scheme.primary, letterSpacing: _t.letterSpacing, fontWeight: FontWeight.w600)),
+        Text(_t.heading, style: text.labelMedium?.copyWith(fontFamily: 'NotoSansSC', color: scheme.primary, letterSpacing: _t.letterSpacing, fontWeight: FontWeight.w600, height: 1.45)),
         if (!d.enabled) ...[
-          const SizedBox(height: 6),
-          Text(_t.offSame, key: const Key('personal-home-off-note'), style: text.bodyMedium?.copyWith(fontFamily: 'NotoSansSC', color: scheme.onSurfaceVariant, height: 1.35)),
+          const SizedBox(height: 8),
+          Text(_t.offSame, key: const Key('personal-home-off-note'), style: text.bodyMedium?.copyWith(fontFamily: 'NotoSansSC', color: scheme.onSurfaceVariant, height: 1.55, letterSpacing: 0.2)),
         ],
-        const SizedBox(height: 6),
-        if (d.greeting.isNotEmpty) Text(d.greeting, key: const Key('personal-home-greeting'), style: text.titleMedium?.copyWith(fontFamily: 'NotoSansSC', fontWeight: FontWeight.w700, color: scheme.onSurface)),
+        const SizedBox(height: 8),
+        if (d.greeting.isNotEmpty)
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+            decoration: BoxDecoration(
+              color: scheme.primary.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Text(
+              d.greeting,
+              key: const Key('personal-home-greeting'),
+              style: text.titleMedium?.copyWith(fontFamily: 'NotoSansSC', fontWeight: FontWeight.w600, color: scheme.onSurface, height: 1.55, letterSpacing: 0.2),
+            ),
+          ),
         if (d.headline.isNotEmpty) ...[
-          const SizedBox(height: 4),
-          Text(d.headline, key: const Key('personal-home-headline'), style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant)),
+          const SizedBox(height: 8),
+          Text(d.headline, key: const Key('personal-home-headline'), style: text.bodyMedium?.copyWith(color: scheme.onSurfaceVariant, height: 1.55, letterSpacing: 0.2)),
         ],
         if (d.recallText.isNotEmpty && !_recallDismissed) ...[
           const SizedBox(height: 10),
@@ -501,7 +514,7 @@ class _PersonalHomeSectionState extends State<PersonalHomeSection> {
             onDismiss: d.enabled ? () => _hideCard(d.cards[i].id) : null,
             onDone: widget.api.complete == null || _t.markDone.isEmpty || _saving ? null : () => _completeCard(d.cards[i]),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: i == d.cards.length - 1 ? 4 : 14),
         ],
         const Divider(height: 16),
         if (d.note.isNotEmpty)
@@ -681,84 +694,86 @@ class _CardTile extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final tile = Container(
       key: Key('personal-home-card-${card.id}'),
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
       decoration: BoxDecoration(
         color: featured ? scheme.primaryContainer.withValues(alpha: 0.55) : scheme.surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(18),
         border: featured ? null : Border.all(color: scheme.outlineVariant.withValues(alpha: 0.5)),
       ),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Container(
-          width: 36,
-          height: 36,
-          decoration: BoxDecoration(color: scheme.primary.withValues(alpha: 0.12), shape: BoxShape.circle),
-          child: Icon(_iconFor(card.kind), size: 20, color: scheme.primary),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(card.title, maxLines: 3, overflow: TextOverflow.ellipsis, style: text.bodyLarge?.copyWith(fontFamily: 'NotoSansSC', fontWeight: FontWeight.w600, height: 1.3, color: scheme.onSurface)),
-            if (card.body.isNotEmpty) ...[
-              const SizedBox(height: 3),
-              Text(card.body, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
-            ],
-            if (card.minutes != null) ...[
-              const SizedBox(height: 6),
-              Text(strings.minutes(card.minutes!), style: text.labelSmall?.copyWith(fontFamily: 'NotoSansSC', color: scheme.primary, fontWeight: FontWeight.w600)),
-            ],
-            if (card.reason.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Icon(Icons.info_outline_rounded, size: 13, color: scheme.onSurfaceVariant),
-                const SizedBox(width: 5),
-                Expanded(
-                  child: Text.rich(
-                    TextSpan(children: [
-                      TextSpan(text: '${strings.why}  ', style: const TextStyle(fontWeight: FontWeight.w600)),
-                      TextSpan(text: card.reason),
-                    ]),
-                    key: Key('personal-home-why-${card.id}'),
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: text.bodySmall?.copyWith(fontFamily: 'NotoSansSC', color: scheme.onSurfaceVariant, fontSize: 12, height: 1.3),
-                  ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(color: scheme.primary.withValues(alpha: 0.12), shape: BoxShape.circle),
+            child: Icon(_iconFor(card.kind), size: 18, color: scheme.primary),
+          ),
+          const SizedBox(width: 10),
+          if (card.minutes != null)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: scheme.primary.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Text(strings.minutes(card.minutes!), style: text.labelSmall?.copyWith(fontFamily: 'NotoSansSC', color: scheme.primary, fontWeight: FontWeight.w600, height: 1.3)),
+            ),
+          const Spacer(),
+          if (onTap != null) Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
+        ]),
+        const SizedBox(height: 8),
+        Text(card.title, style: text.bodyLarge?.copyWith(fontFamily: 'NotoSansSC', fontWeight: FontWeight.w600, fontSize: 16.5, height: 1.45, letterSpacing: 0.2, color: scheme.onSurface)),
+        if (card.body.isNotEmpty) ...[
+          const SizedBox(height: 6),
+          Text(card.body, style: text.bodySmall?.copyWith(color: scheme.onSurfaceVariant, height: 1.55, letterSpacing: 0.2)),
+        ],
+        if (card.reason.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Divider(height: 1, color: scheme.outlineVariant.withValues(alpha: 0.55)),
+          const SizedBox(height: 8),
+          Text(strings.why, style: text.labelSmall?.copyWith(fontFamily: 'NotoSansSC', color: scheme.onSurfaceVariant, fontWeight: FontWeight.w600, letterSpacing: 0.3, height: 1.4)),
+          const SizedBox(height: 4),
+          Text(
+            card.reason,
+            key: Key('personal-home-why-${card.id}'),
+            style: text.bodySmall?.copyWith(fontFamily: 'NotoSansSC', color: scheme.onSurfaceVariant, fontSize: 12.5, height: 1.55, letterSpacing: 0.2),
+          ),
+        ],
+        if (onDone != null || onDismiss != null) ...[
+          const SizedBox(height: 10),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            if (onDone != null)
+              FilledButton.tonalIcon(
+                key: Key('personal-home-done-${card.id}'),
+                onPressed: onDone,
+                icon: const Icon(Icons.check_circle_outline_rounded, size: 16),
+                style: FilledButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  textStyle: const TextStyle(fontFamily: 'NotoSansSC', fontSize: 13, fontWeight: FontWeight.w600, height: 1.3),
                 ),
-              ]),
-            ],
+                label: Text(strings.markDone),
+              ),
+            if (onDismiss != null)
+              OutlinedButton(
+                key: Key('personal-home-not-recommend-${card.id}'),
+                onPressed: onDismiss,
+                style: OutlinedButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  side: BorderSide(color: scheme.outlineVariant),
+                  textStyle: const TextStyle(fontFamily: 'NotoSansSC', fontSize: 13, fontWeight: FontWeight.w500, height: 1.3),
+                ),
+                child: Text(strings.notRecommend),
+              ),
           ]),
-        ),
-        if (onTap != null) Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
+        ],
       ]),
     );
-    final body = onTap == null
-        ? tile
-        : Material(
-            color: Colors.transparent,
-            child: InkWell(borderRadius: BorderRadius.circular(16), onTap: onTap, child: tile),
-          );
-    if (onDismiss == null && onDone == null) return body;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        body,
-        Wrap(spacing: 4, children: [
-          if (onDone != null)
-            TextButton.icon(
-              key: Key('personal-home-done-${card.id}'),
-              onPressed: onDone,
-              icon: const Icon(Icons.check_circle_outline_rounded, size: 18),
-              style: TextButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 8)),
-              label: Text(strings.markDone),
-            ),
-          if (onDismiss != null)
-            TextButton(
-              key: Key('personal-home-not-recommend-${card.id}'),
-              onPressed: onDismiss,
-              style: TextButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 8)),
-              child: Text(strings.notRecommend),
-            ),
-        ]),
-      ],
+    if (onTap == null) return tile;
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(borderRadius: BorderRadius.circular(18), onTap: onTap, child: tile),
     );
   }
 }

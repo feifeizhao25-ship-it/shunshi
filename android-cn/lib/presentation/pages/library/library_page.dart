@@ -363,12 +363,14 @@ class _CategoryCard extends StatelessWidget {
                         color: AppColors.textPrimary(context),
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 6),
                     Text(
                       category.subtitle,
                       style: TextStyle(
                         fontFamily: ShunShiTypography.sansFamily,
                         fontSize: 12,
+                        height: 1.5,
+                        letterSpacing: 0.2,
                         color: AppColors.textTertiary(context),
                       ),
                     ),

@@ -248,9 +248,11 @@ class _WellnessHubPageState extends State<WellnessHubPage> {
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.textPrimary(context),
                                 )),
-                                const SizedBox(height: 3),
+                                const SizedBox(height: 6),
                                 Text(p.subtitle, style: TextStyle(
                                   fontSize: 13,
+                                  height: 1.55,
+                                  letterSpacing: 0.2,
                                   color: AppColors.textTertiary(context),
                                 )),
                               ],

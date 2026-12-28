@@ -2,8 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/config/app_config.dart';
-import '../../../design_system/app_colors.dart';
 import '../../../core/network/domestic_headers.dart';
+import '../../widgets/cn_readable.dart';
 
 class RecipeDetailPage extends StatefulWidget {
   const RecipeDetailPage({super.key, required this.recipeId, this.client});
@@ -63,18 +63,26 @@ class _RecipeDetailPageState extends State<RecipeDetailPage> {
               : ListView(
                   padding: const EdgeInsets.all(20),
                   children: [
-                    Text(recipe!['name']?.toString() ?? '', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 12),
-                    Text('食材', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context))),
-                    ...((recipe['ingredients'] as List?) ?? []).whereType<Map>().map((item) => Text('${item['name'] ?? ''} ${item['amount'] ?? ''}')),
-                    const SizedBox(height: 12),
-                    Text('做法', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context))),
-                    ...((recipe['method'] as List?) ?? []).map((step) => Padding(
-                          padding: const EdgeInsets.only(bottom: 6),
-                          child: Text(step.toString()),
-                        )),
+                    Text(recipe!['name']?.toString() ?? '', style: CnReadable.title(context, fontSize: 22)),
                     const SizedBox(height: 16),
-                    const Text('家常做法仅供日常生活参考，不构成医疗诊断。', style: TextStyle(fontSize: 12)),
+                    if (CnReadable.hasText(recipe['ingredients']))
+                      CnSectionCard(
+                        title: '食材',
+                        child: CnBulletList(
+                          items: ((recipe['ingredients'] as List?) ?? [])
+                              .whereType<Map>()
+                              .map((item) => '${item['name'] ?? ''} ${item['amount'] ?? ''}'.trim())
+                              .where((line) => line.isNotEmpty)
+                              .toList(),
+                        ),
+                      ),
+                    if (CnReadable.hasText(recipe['method']))
+                      CnSectionCard(
+                        title: '做法',
+                        child: CnNumberedSteps(steps: CnReadable.stringList(recipe['method'])),
+                      ),
+                    const SizedBox(height: 8),
+                    Text('家常做法仅供日常生活参考，不构成医疗诊断。', style: CnReadable.body(context, fontSize: 12)),
                   ],
                 ),
     );

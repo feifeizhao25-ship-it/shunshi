@@ -161,7 +161,7 @@ class _WellnessCategoryPageState extends State<WellnessCategoryPage> {
       backgroundColor: ShunShiColors.surface,
       title: Text(item.name, style: const TextStyle(fontFamily: ShunShiTypography.serifFamily, color: ShunShiColors.textPrimary)),
       content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(item.desc, style: const TextStyle(fontSize: 14, color: ShunShiColors.textSecondary, height: 1.6)),
+        Text(item.desc, style: const TextStyle(fontSize: 14, color: ShunShiColors.textSecondary, height: 1.6, letterSpacing: 0.25)),
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.all(12),

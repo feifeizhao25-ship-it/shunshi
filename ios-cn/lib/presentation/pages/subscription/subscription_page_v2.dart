@@ -360,10 +360,13 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
           const SizedBox(height: 8),
           const Text('四档权益对比', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
-          const Text('免费版 ¥0：每天 20 次对话，基础养生内容'),
-          const Text('养心版 ¥28/月 · ¥280/年：每天 100 次对话 + 今日计划'),
-          const Text('颐养版 ¥68/月 · ¥680/年：每天 200 次对话 + 今日计划'),
-          const Text('家和版 ¥128/月 · ¥1280/年：每天 200 次对话，最多 3 人（含你自己）'),
+          const Text('免费版 ¥0：每天 20 次对话，基础养生内容', style: TextStyle(height: 1.55, letterSpacing: 0.2)),
+          const SizedBox(height: 6),
+          const Text('养心版 ¥28/月 · ¥280/年：每天 100 次对话 + 今日计划', style: TextStyle(height: 1.55, letterSpacing: 0.2)),
+          const SizedBox(height: 6),
+          const Text('颐养版 ¥68/月 · ¥680/年：每天 200 次对话 + 今日计划', style: TextStyle(height: 1.55, letterSpacing: 0.2)),
+          const SizedBox(height: 6),
+          const Text('家和版 ¥128/月 · ¥1280/年：每天 200 次对话，最多 3 人（含你自己）', style: TextStyle(height: 1.55, letterSpacing: 0.2)),
           if (!_loading && !_usingStorePrices) ...[
             const SizedBox(height: 8),
             Text(

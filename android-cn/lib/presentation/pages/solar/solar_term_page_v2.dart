@@ -326,7 +326,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
         backgroundColor: Colors.transparent,
       ),
       backgroundColor: bg,
-      extendBodyBehindAppBar: true,
+      extendBodyBehindAppBar: false,
       body: _loading && _showLoading
           ? const LoadingSkeleton()
           : !_loading && _term.isEmpty

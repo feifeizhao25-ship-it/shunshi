@@ -64,6 +64,10 @@ class _MeditationLibraryPageState extends State<MeditationLibraryPage> {
       final items = ((data['items'] as List?) ?? const [])
           .whereType<Map>()
           .map((e) => Map<String, dynamic>.from(e))
+          .where((e) {
+            final status = '${e['review_status'] ?? '已审核'}'.trim();
+            return status.isEmpty || status == '已审核' || status == 'reviewed';
+          })
           .toList();
       final cats = ((data['categories'] as List?) ?? const [])
           .whereType<Map>()
