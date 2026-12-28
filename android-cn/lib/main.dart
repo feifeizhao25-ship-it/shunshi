@@ -6,6 +6,7 @@ import 'core/router/app_router.dart';
 import 'data/storage/storage_manager.dart';
 import 'data/services/home_widget_bridge.dart';
 import 'data/services/notification_service.dart';
+import 'data/services/solar_term_reminder_service.dart';
 import 'data/services/today_plan_reminder.dart';
 import 'data/services/wechat_pay_client.dart';
 import 'design_system/cn_text_scale.dart';
@@ -22,7 +23,10 @@ void main() async {
 
   await StorageManager.init();
   Future.wait([
-    NotificationService().init().then((_) => TodayPlanReminder().restoreIfEnabled()),
+    NotificationService().init().then((_) async {
+      await TodayPlanReminder().restoreIfEnabled();
+      await SolarTermReminderService().restoreIfEnabled();
+    }),
     WechatPayClient.initialize(),
     HomeWidgetBridge().syncFromApp(),
   ]).catchError((Object e) {
