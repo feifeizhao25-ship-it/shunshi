@@ -32,6 +32,7 @@ import '../../../data/storage/storage_manager.dart';
 import '../../../design_system/app_colors.dart';
 import '../../account/account_surface.dart';
 import '../../widgets/status_bar_area.dart';
+import 'health_sync_section.dart';
 
 class ProfilePageV2 extends StatefulWidget {
   const ProfilePageV2({super.key});
@@ -273,6 +274,12 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
               ),
             ),
           ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 0),
+              child: const HealthSyncSection(),
+              ),
+            ),
 
           // 功能入口
           SliverToBoxAdapter(
