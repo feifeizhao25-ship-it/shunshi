@@ -45,6 +45,15 @@
                 <data android:scheme="shunshi" android:host="open"/>
             </intent-filter>
         </activity>
+        <!-- Health Connect 权限说明页（系统跳转用） -->
+        <activity-alias
+            android:name="ViewPermissionUsageActivity"
+            android:exported="true"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+            </intent-filter>
+        </activity-alias>
         <receiver
             android:name=".ShunshiHomeWidgetProvider"
             android:exported="true"
@@ -92,6 +101,7 @@
 
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
+        <package android:name="com.google.android.apps.healthdata" />
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
