@@ -46,6 +46,8 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
   /// null 表示**没取到**，与 0 不是一回事：0 会显示成「0」，null 显示成「—」。
   int? _favoriteCount;
   int? _points;
+  /// 连续天数（服务端 streakDays），null 表示尚未取到。
+  int? _checkinDays;
   String? _userName;
   String? _subscriptionTier;
 
@@ -87,6 +89,7 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
     try {
       final p = UserProgress.fromBody((await ApiClient().get('/api/v1/gamification/me')).data);
       if (p != null && mounted) setState(() => _points = p.points);
+      if (p != null && mounted) setState(() => _checkinDays = p.streakDays);
     } catch (_) {
       // 取不到积分就显示「—」，不显示假数字。
     }
@@ -222,6 +225,16 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
                         : const SizedBox.shrink(),
                   ),
                   // 订阅徽章：**只有真的读到付费档位时才用金色**。
+                  // 已记下天数：取服务端连续天数，未取到不显示。
+                  if (_loggedIn && _checkinDays != null)
+                    Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+                      decoration: BoxDecoration(
+                          color: ShunShiColors.apricotLight.withValues(alpha: 0.3),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text('🔥 已记下 $_checkinDays 天', style: const TextStyle(fontSize: 11, color: ShunShiColors.secondary, fontWeight: FontWeight.w500)),
+                    ),
                   // 原来 `_subscriptionTier` 是一个写死的常量「免费用户」，
                   // 却被放进金色渐变里——既不反映真实档位，样式还在暗示身份。
                   if (_loggedIn && (_subscriptionTier?.isNotEmpty ?? false))
