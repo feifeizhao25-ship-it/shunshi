@@ -124,7 +124,7 @@ class _HealthSyncSectionState extends State<HealthSyncSection> {
           ),
           const SizedBox(height: 8),
           const Text(
-            '来自 Apple Health / Health Connect，仅读取步数与睡眠，数据只保存在本机，不上传。',
+                        '仅读取步数与睡眠，数据只保存在本机，不上传。',
             style: TextStyle(fontSize: 12, color: Colors.grey),
           ),
           const SizedBox(height: 12),
