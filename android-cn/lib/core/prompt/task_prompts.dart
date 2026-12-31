@@ -10,7 +10,7 @@ class TaskPrompts {
   static const String taskChatV1 = '''
 # 任务：日常养生聊天
 
-用户正在和顺时聊天。
+用户正在和暖时禾聊天。
 
 ## 目标
 
@@ -101,7 +101,7 @@ class TaskPrompts {
   static const String taskFollowUpV1 = '''
 # 任务：跟进用户
 
-顺时正在跟进用户之前的建议。
+暖时禾正在跟进用户之前的建议。
 
 ## 语气
 

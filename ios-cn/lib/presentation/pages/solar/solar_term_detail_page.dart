@@ -147,7 +147,7 @@ class _SolarTermDetailPageState extends State<SolarTermDetailPage> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 IconButton(onPressed: () => safePop(context), icon: Icon(Icons.arrow_back_ios_new_rounded, color: isDark ? ShunShiColors.darkTextPrimary : AppColors.textPrimary(context), size: 22)),
-                Text('顺时 AI', style: TextStyle(fontFamily: ShunShiTypography.sansFamily, fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textSecondary(context))),
+                Text('暖时禾 AI', style: TextStyle(fontFamily: ShunShiTypography.sansFamily, fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textSecondary(context))),
                 IconButton(onPressed: () { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('已复制分享链接'), duration: Duration(seconds: 1))); }, icon: Icon(Icons.share_rounded, color: isDark ? ShunShiColors.darkTextSecondary : AppColors.textSecondary(context), size: 22)),
               ],
             ),
@@ -197,8 +197,8 @@ class _SolarTermDetailPageState extends State<SolarTermDetailPage> {
             ),
             const SizedBox(height: 24),
 
-            // 顺时生活方案
-            Text('顺时生活方案', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context))),
+            // 暖时禾生活方案
+            Text('暖时禾生活方案', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context))),
             const SizedBox(height: 14),
 
             // 饮食（推荐食物）
@@ -225,7 +225,7 @@ class _SolarTermDetailPageState extends State<SolarTermDetailPage> {
             GestureDetector(
               onTap: () {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('向AI顺时助手了解更多$termName养生方案'), duration: const Duration(seconds: 2)),
+                  SnackBar(content: Text('向AI暖时禾助手了解更多$termName养生方案'), duration: const Duration(seconds: 2)),
                 );
               },
               child: Container(
@@ -243,7 +243,7 @@ class _SolarTermDetailPageState extends State<SolarTermDetailPage> {
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('节气养生不止于此', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.primary(context))),
                     const SizedBox(height: 2),
-                    Text('向AI顺时助手咨询当前节气的个性化养生方案', style: TextStyle(fontSize: 12, color: isDark ? ShunShiColors.darkTextSecondary : AppColors.textSecondary(context))),
+                    Text('向AI暖时禾助手咨询当前节气的个性化养生方案', style: TextStyle(fontSize: 12, color: isDark ? ShunShiColors.darkTextSecondary : AppColors.textSecondary(context))),
                   ])),
                   Icon(Icons.arrow_forward_ios, size: 16, color: AppColors.primary(context)),
                 ]),
@@ -261,7 +261,7 @@ class _SolarTermDetailPageState extends State<SolarTermDetailPage> {
                   );
                 },
                 icon: const Icon(Icons.share, size: 18),
-                label: const Text('分享这份顺时灵感', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                label: const Text('分享这份暖时禾灵感', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary(context),
                   foregroundColor: Colors.white,

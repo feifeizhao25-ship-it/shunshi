@@ -1,5 +1,5 @@
 """
-顺时 12 核心 Skills API 路由
+暖时禾 12 核心 Skills API 路由
 Core Skills API - 统一 Schema 输出
 
 端点:

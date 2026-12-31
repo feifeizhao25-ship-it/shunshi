@@ -1,5 +1,5 @@
 """
-顺时 SQLite 数据库层
+暖时禾 SQLite 数据库层
 使用同步 sqlite3，通过 FastAPI 线程池运行
 """
 import sqlite3

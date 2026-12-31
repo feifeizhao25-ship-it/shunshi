@@ -11,7 +11,7 @@
         android:id="@+id/widget_brand"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="顺时"
+        android:text="暖时禾"
         android:textColor="#2D5A3D"
         android:textSize="12sp"
         android:textStyle="bold" />
@@ -21,7 +21,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:text="顺时"
+        android:text="暖时禾"
         android:textColor="#1F2A24"
         android:textSize="22sp"
         android:textStyle="bold" />
@@ -42,7 +42,7 @@
         android:layout_marginTop="10dp"
         android:ellipsize="end"
         android:maxLines="2"
-        android:text="打开顺时，看看今天的一件小事。"
+        android:text="打开暖时禾，看看今天的一件小事。"
         android:textColor="#314038"
         android:textSize="14sp" />
 
@@ -53,7 +53,7 @@
         android:layout_marginTop="8dp"
         android:ellipsize="end"
         android:maxLines="2"
-        android:text="还没有连续记录。打开顺时，记下今天的一件小事。"
+        android:text="还没有连续记录。打开暖时禾，记下今天的一件小事。"
         android:textColor="#5C6B62"
         android:textSize="12sp" />
 </LinearLayout>

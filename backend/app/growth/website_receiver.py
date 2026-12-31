@@ -67,7 +67,7 @@ REASONS: dict[str, tuple[int, str]] = {
     "bad_request": (422, "请求体格式不对"),
     "kill_switch": (423, "全局急停已打开"),
     "outside_window": (403, "不在上海时间 08:00–21:30 之间"),
-    "aigc_missing": (422, "正文缺少人工智能生成标识或顺时免责声明"),
+    "aigc_missing": (422, "正文缺少人工智能生成标识或暖时禾免责声明"),
     "approval_missing": (409, "没有批准单"),
     "approval_not_approved": (409, "批准单状态不是 approved"),
     "approval_detail_not_checked": (409, "企业微信审批未确认看过详情"),
@@ -228,7 +228,7 @@ def receive(session: Session, payload: dict, *, now: datetime, kill_switch: bool
         "stored": True,
         "published": False,
         "duplicate": duplicate,
-        "note": "已存进顺时后台，未上线、未转发到任何外部平台",
+        "note": "已存进暖时禾后台，未上线、未转发到任何外部平台",
     })
 
 

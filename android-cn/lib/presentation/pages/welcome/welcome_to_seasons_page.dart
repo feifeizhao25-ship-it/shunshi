@@ -49,7 +49,7 @@ class _WelcomeToSeasonsPageState extends State<WelcomeToSeasonsPage> {
               ),
               const SizedBox(height: 28),
               Text(
-                '欢迎来到顺时。',
+                '欢迎来到暖时禾。',
                 style: TextStyle(
                   fontSize: 28, fontWeight: FontWeight.w700,
                   color: ShunShiColors.textPrimary,

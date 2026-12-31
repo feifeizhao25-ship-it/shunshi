@@ -1,5 +1,5 @@
 """
-顺时 图片上传 API
+暖时禾 图片上传 API
 /api/v1/upload
 
 作者: Claw

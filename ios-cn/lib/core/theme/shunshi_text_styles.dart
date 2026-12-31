@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'shunshi_colors.dart';
 
-/// 顺时字体系统 — 舒适、留白、不压迫
+/// 暖时禾字体系统 — 舒适、留白、不压迫
 ///
 /// 核心原则：
 /// - 字号偏大，让内容有呼吸空间

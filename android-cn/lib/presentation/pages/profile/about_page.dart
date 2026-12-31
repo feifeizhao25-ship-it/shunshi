@@ -21,7 +21,7 @@ class AboutPage extends StatelessWidget {
           onPressed: () => safePop(context),
         ),
         title: const Text(
-          '关于顺时',
+          '关于暖时禾',
           style: TextStyle(fontFamily: ShunShiTypography.serifFamily),
         ),
       ),
@@ -42,7 +42,7 @@ class AboutPage extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              '顺时',
+              '暖时禾',
               style: TextStyle(
                 fontFamily: ShunShiTypography.serifFamily,
                 fontSize: 24,
@@ -70,7 +70,7 @@ class AboutPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '顺时是一款基于中医时辰养生理念的智能健康App。结合二十四节气、十二时辰与个人体质，为你提供个性化的养生建议。',
+                    '暖时禾是一款基于中医时辰养生理念的智能健康App。结合二十四节气、十二时辰与个人体质，为你提供个性化的养生建议。',
                     style: TextStyle(
                       fontSize: 14,
                       color: ShunShiColors.textSecondary,
@@ -86,7 +86,7 @@ class AboutPage extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              '© 2024-2026 顺时',
+              '© 2024-2026 暖时禾',
               style: TextStyle(fontSize: 12, color: ShunShiColors.textTertiary),
             ),
           ],

@@ -1,4 +1,4 @@
-"""Personalised home for 顺时 / Seasons: one pure engine, two languages.
+"""Personalised home for 暖时禾 / Seasons: one pure engine, two languages.
 
 What it uses (only things the user entered or did in the app, nothing inferred about health):
   * profile  - goal, life stage, preferred support time, region/hemisphere, age group, optional self-chosen

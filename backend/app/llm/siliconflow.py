@@ -1,5 +1,5 @@
 """
-顺时 AI LLM 客户端 - 硅基流动 (SiliconFlow)
+暖时禾 AI LLM 客户端 - 硅基流动 (SiliconFlow)
 SiliconFlow API Client
 
 支持的模型:
@@ -406,7 +406,7 @@ async def demo():
     client = SiliconFlowClient()
     
     print("=" * 60)
-    print("顺时 AI - 硅基流动调用演示")
+    print("暖时禾 AI - 硅基流动调用演示")
     print("=" * 60)
     
     # 测试各个模型
@@ -418,7 +418,7 @@ async def demo():
         "minimax-m2",
     ]
     
-    system_prompt = "你是顺时，一个温暖贴心的 AI 养生健康陪伴助手。"
+    system_prompt = "你是暖时禾，一个温暖贴心的 AI 养生健康陪伴助手。"
     test_prompt = "春天养生需要注意什么？"
     
     for model in models:

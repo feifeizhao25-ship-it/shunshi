@@ -241,11 +241,11 @@ List<String> visibleHomeTimeOfDayCopy() {
   ];
 }
 
-const kHomeBrand = '顺时';
+const kHomeBrand = '暖时禾';
 const kHomeWellnessHeading = '养生精要';
-const kHomeAssistantTitle = '顺时 AI 助手';
+const kHomeAssistantTitle = '暖时禾 AI 助手';
 const kHomeInsightHeading = '今日洞察';
-const kHomeReminderHeading = '顺时提醒';
+const kHomeReminderHeading = '暖时禾提醒';
 const kHomeCtaLabel = '查看完整时辰养生表';
 
 const kHomeChromeCopy = <String>[
@@ -536,7 +536,7 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
               ),
             ],
 
-            // ═══════════════ 顺时提醒 (如有) ═══════════════
+            // ═══════════════ 暖时禾提醒 (如有) ═══════════════
             if (_hasFollowUp) ...[
               const SliverToBoxAdapter(child: SizedBox(height: 16)),
               SliverToBoxAdapter(
@@ -843,7 +843,7 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
     );
   }
 
-  // ─── 顺时提醒 ───
+  // ─── 暖时禾提醒 ───
   Widget _buildFollowUpCard() {
     return Container(
       padding: const EdgeInsets.all(16),

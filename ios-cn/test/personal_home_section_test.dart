@@ -73,7 +73,7 @@ Map<String, dynamic> defaultHomeJson() => {
 const strings = kPersonalHomeStringsZh;
 
 void main() {
-  test('parses the 顺时 shape: hero, suggestions, streak, note, switch', () {
+  test('parses the 暖时禾 shape: hero, suggestions, streak, note, switch', () {
     final d = PersonalHomeData.fromJson(shunshiJson(), strings);
     expect(d.enabled, isTrue);
     expect(d.cards.length, 3);

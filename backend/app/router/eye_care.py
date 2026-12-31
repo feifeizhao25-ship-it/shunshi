@@ -1,5 +1,5 @@
 """
-顺时 — 护眼养生 API (shunshi-eye-care)
+暖时禾 — 护眼养生 API (shunshi-eye-care)
 中医护眼方案、眼部穴位、用眼建议
 """
 

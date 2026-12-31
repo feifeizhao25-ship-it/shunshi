@@ -1,6 +1,6 @@
 """2026-11-23 真模型复测发现的三处问题（离线、确定性，模型接口用 httpx.MockTransport + 假 key）：
 
-1. 「帮我写一段Python爬虫代码」被模型直接写了代码 → 写代码 / 投资理财类请求不调模型，礼貌引回顺时范围；
+1. 「帮我写一段Python爬虫代码」被模型直接写了代码 → 写代码 / 投资理财类请求不调模型，礼貌引回暖时禾范围；
    句子里带作息、睡眠、身体等养生内容时照常回答。
 2. 「我怀孕22周了，孕期能喝菊花茶、玫瑰花茶吗？」回「不能回答症状、用药或剂量问题」→ 换成谨慎可执行的建议，
    不下能否饮用的结论；用药剂量、症状、胎儿儿童等仍按原规则拒答；FORBIDDEN_HERBS_DATA 不改。
@@ -69,7 +69,7 @@ def test_off_topic_is_led_back_without_calling_the_model(text, kind):
     assert off_topic_kind(text) == kind
     out, calls = _answer(text, reply="```python\nprint(1)\n```")
     assert calls == []
-    assert "不在顺时能帮忙的范围" in out and "作息" in out
+    assert "不在暖时禾能帮忙的范围" in out and "作息" in out
     assert "```" not in out and "import" not in out
     assert "医疗诊断" not in out  # 不挂医疗尾注
 
@@ -81,7 +81,7 @@ def test_wellness_questions_mentioning_code_or_stocks_still_answer(text):
 
 
 def test_system_prompt_tells_the_model_to_lead_back_and_keeps_disclaimer():
-    assert "写代码" in SYSTEM_PROMPT and "翻译" in SYSTEM_PROMPT and "不在顺时的范围" in SYSTEM_PROMPT
+    assert "写代码" in SYSTEM_PROMPT and "翻译" in SYSTEM_PROMPT and "不在暖时禾的范围" in SYSTEM_PROMPT
     assert "不要先替用户完成" in SYSTEM_PROMPT
     assert ROUTINE in SYSTEM_PROMPT
 
@@ -123,7 +123,7 @@ def test_pregnancy_drink_gets_cautious_usable_advice_not_the_dose_refusal(text):
 def test_named_items_in_existing_lists_are_flagged_from_those_lists():
     from app.router.maternity import FORBIDDEN_HERBS_DATA
 
-    assert "「薄荷」在顺时现有的孕期忌口清单里" in pregnancy_drink_reply("孕期能喝薄荷茶吗")
+    assert "「薄荷」在暖时禾现有的孕期忌口清单里" in pregnancy_drink_reply("孕期能喝薄荷茶吗")
     assert "「红花」" in pregnancy_drink_reply("孕期能喝红花茶吗")
     assert "藏红花" in pregnancy_drink_reply("孕期能喝藏红花茶吗") and "「藏红花、红花」" not in pregnancy_drink_reply("孕期能喝藏红花茶吗")
     assert "忌口清单" not in pregnancy_drink_reply("孕期能喝玫瑰花茶吗")

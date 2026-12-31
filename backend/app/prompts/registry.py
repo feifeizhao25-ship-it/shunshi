@@ -1,5 +1,5 @@
 """
-顺时 Prompt Registry
+暖时禾 Prompt Registry
 Prompt 版本管理系统
 
 功能：
@@ -126,7 +126,7 @@ class PromptEntry:
 
 class PromptRegistry:
     """
-    顺时 Prompt 注册表
+    暖时禾 Prompt 注册表
     
     管理所有 Prompt 的版本化
     """
@@ -142,7 +142,7 @@ class PromptRegistry:
         core = PromptEntry("core", PromptType.CORE, "AI 核心行为定义")
         core.add_version(
             "v1",
-            """你是顺时，一个温暖贴心的 AI 养生健康陪伴助手。
+            """你是暖时禾，一个温暖贴心的 AI 养生健康陪伴助手。
 
 你的核心特质：
 - 温暖、专业、有耐心
@@ -393,7 +393,7 @@ def demo_prompt_registry():
     registry = PromptRegistry()
     
     print("=" * 60)
-    print("顺时 Prompt Registry 演示")
+    print("暖时禾 Prompt Registry 演示")
     print("=" * 60)
     
     # 列出所有 Prompts

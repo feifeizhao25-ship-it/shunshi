@@ -1,5 +1,5 @@
 """
-顺时 - 智能推荐 API 路由测试
+暖时禾 - 智能推荐 API 路由测试
 test_recommendations.py
 """
 

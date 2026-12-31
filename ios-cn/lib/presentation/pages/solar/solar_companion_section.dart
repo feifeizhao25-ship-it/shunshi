@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/config/app_config.dart';
+import '../../../core/network/auth_copy.dart';
 import '../../../data/models/home_widget_snapshot.dart';
 import '../../../data/models/share_poster_payload.dart';
 import '../../../data/network/session.dart';
@@ -27,6 +28,7 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
   Map<String, dynamic>? _plan;
   Map<String, dynamic>? _review;
   String? _error;
+  String? _reviewError;
   bool _busy = false;
 
   Dio get _dio =>
@@ -57,18 +59,22 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
     try {
       final planRes = await _dio.get('/api/v1/solar-companion/plan', options: await _auth());
       Map<String, dynamic>? review;
+      String? reviewError;
       try {
         final reviewRes = await _dio.get('/api/v1/solar-companion/review', options: await _auth());
         if (reviewRes.data is Map && reviewRes.data['data'] is Map) {
           review = Map<String, dynamic>.from(reviewRes.data['data'] as Map);
         }
-      } catch (_) {}
+      } catch (error) {
+        reviewError = friendlyApiError(error, fallback: '回看暂时加载不出来，请稍后重试。');
+      }
       if (!mounted) return;
       setState(() {
         _plan = planRes.data is Map && planRes.data['data'] is Map
             ? Map<String, dynamic>.from(planRes.data['data'] as Map)
             : null;
         _review = review;
+        _reviewError = review == null ? reviewError : null;
         _error = _plan == null ? '节气小计划暂时加载不出来，请稍后重试。' : null;
       });
       final snapshot = HomeWidgetSnapshot.fromPlan(
@@ -78,9 +84,9 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
         signedIn: review != null,
       );
       HomeWidgetBridge(client: _dio).publish(snapshot);
-    } catch (_) {
+    } catch (error) {
       if (!mounted) return;
-      setState(() => _error = '节气小计划暂时加载不出来，请稍后重试。');
+      setState(() => _error = friendlyApiError(error, fallback: '节气小计划暂时加载不出来，请稍后重试。'));
     }
   }
 
@@ -184,9 +190,9 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
         options: await _auth(),
       );
       await _load();
-    } catch (_) {
+    } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('打卡没有完成，请稍后重试')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(friendlyApiError(error, fallback: '打卡没有完成，请稍后重试'))));
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -226,9 +232,9 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
       final payload = SharePosterPayload.fromReview(review: _review, shareCard: data);
       if (!mounted) return;
       await SharePosterSheet.show(context, payload);
-    } catch (_) {
+    } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('分享卡片暂时生成不了，请稍后重试')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(friendlyApiError(error, fallback: '分享卡片暂时生成不了，请稍后重试'))));
       }
     }
   }
@@ -364,6 +370,7 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
         ...items.map((item) {
           final early = (item['early_average'] as num?)?.toDouble() ?? 0;
           final later = (item['later_average'] as num?)?.toDouble() ?? 0;
+          final scale = item['key']?.toString() == 'sleep_hours' ? 12.0 : 5.0;
           return Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -371,14 +378,14 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
               const SizedBox(height: 4),
               Row(children: [
                 SizedBox(width: 36, child: Text('前', style: TextStyle(fontSize: 11, color: AppColors.textTertiary(context)))),
-                Expanded(child: LinearProgressIndicator(value: (early / 5).clamp(0, 1), minHeight: 8, borderRadius: BorderRadius.circular(8))),
+                Expanded(child: LinearProgressIndicator(value: (early / scale).clamp(0, 1), minHeight: 8, borderRadius: BorderRadius.circular(8))),
                 const SizedBox(width: 8),
                 Text(early.toStringAsFixed(1), style: const TextStyle(fontSize: 11)),
               ]),
               const SizedBox(height: 4),
               Row(children: [
                 SizedBox(width: 36, child: Text('后', style: TextStyle(fontSize: 11, color: AppColors.textTertiary(context)))),
-                Expanded(child: LinearProgressIndicator(value: (later / 5).clamp(0, 1), minHeight: 8, borderRadius: BorderRadius.circular(8))),
+                Expanded(child: LinearProgressIndicator(value: (later / scale).clamp(0, 1), minHeight: 8, borderRadius: BorderRadius.circular(8))),
                 const SizedBox(width: 8),
                 Text(later.toStringAsFixed(1), style: const TextStyle(fontSize: 11)),
               ]),
@@ -386,6 +393,62 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
           );
         }),
       ],
+    );
+  }
+
+  Widget _previousTermBlock(Map<String, dynamic> review) {
+    if (review['previous_term_empty'] == true || review['previous_term'] == null) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Text(
+          review['previous_term_empty_message']?.toString() ?? '上一节气还没有睡眠、心情或精力记录。没有上一节气的真实记录时，这里不展示示例对照。',
+          key: const Key('companion-previous-empty'),
+          style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary(context)),
+        ),
+      );
+    }
+    final previous = review['previous_term'] is Map ? Map<String, dynamic>.from(review['previous_term'] as Map) : <String, dynamic>{};
+    final items = (previous['items'] as List?)?.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList() ?? [];
+    if (items.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Text(previous['need_more_message']?.toString() ?? review['previous_term_summary']?.toString() ?? '', key: const Key('companion-previous-need-more'), style: TextStyle(fontSize: 13, height: 1.5, color: AppColors.textSecondary(context))),
+      );
+    }
+    return Column(
+      key: const Key('companion-previous-compare'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 10),
+        Text('与上一节气对照', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context))),
+        const SizedBox(height: 6),
+        ...items.map((item) => Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Text(item['summary']?.toString() ?? '', style: TextStyle(fontSize: 12, height: 1.45, color: AppColors.textSecondary(context))),
+            )),
+      ],
+    );
+  }
+
+  Widget _milestoneBlock(Map<String, dynamic> review) {
+    final streak = review['streak_label']?.toString() ?? '';
+    final milestones = (review['milestones'] as List?)?.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList() ?? [];
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(
+        key: const Key('companion-milestones'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (streak.isNotEmpty) Text(streak, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context))),
+          if (review['milestones_empty'] == true)
+            Text(review['milestones_empty_message']?.toString() ?? '还没有达到节律里程碑。', style: TextStyle(fontSize: 12, height: 1.45, color: AppColors.textSecondary(context)))
+          else
+            ...milestones.map((item) => Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(item['title']?.toString() ?? '', style: TextStyle(fontSize: 12, height: 1.45, color: AppColors.textSecondary(context))),
+                )),
+        ],
+      ),
     );
   }
 
@@ -484,6 +547,8 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
                           child: Text(line, style: TextStyle(fontSize: 13, height: 1.55, color: AppColors.textSecondary(context))),
                         )),
                     _statusBlock(_review!),
+                    _previousTermBlock(_review!),
+                    _milestoneBlock(_review!),
                   ],
                 ),
               ),
@@ -499,6 +564,13 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
                 const SizedBox(width: 8),
                 Expanded(child: TextButton(key: const Key('companion-annual'), onPressed: () => context.push('/solar-annual-review'), child: const Text('年度节气回顾'))),
               ]),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(key: const Key('companion-archive'), onPressed: () => context.push('/solar-rhythm-archive'), child: const Text('个人节律档案')),
+              ),
+            ] else if (_reviewError != null) ...[
+              const SizedBox(height: 12),
+              Text(_reviewError!, key: const Key('companion-review-error'), style: TextStyle(fontSize: 13, color: AppColors.textSecondary(context))),
             ],
             const SizedBox(height: 8),
             Text(plan['disclaimer']?.toString() ?? '以上内容仅供日常生活参考，不构成医疗诊断。', style: TextStyle(fontSize: 12, height: 1.5, color: AppColors.textTertiary(context))),

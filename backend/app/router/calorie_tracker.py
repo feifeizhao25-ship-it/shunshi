@@ -1,5 +1,5 @@
 """
-顺时 — 卡路里追踪 API (shunshi-calorie-tracker)
+暖时禾 — 卡路里追踪 API (shunshi-calorie-tracker)
 食物卡路里查询、每日摄入记录、营养分析 (PostgreSQL backed)
 """
 import uuid

@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
-// 0S3：顺时不是医疗/保健产品。国内界面文案不得出现功效化用语。
+// 0S3：暖时禾不是医疗/保健产品。国内界面文案不得出现功效化用语。
 const banned = ['排毒', '利尿', '消肿', '增强免疫'];
 
 void main() {

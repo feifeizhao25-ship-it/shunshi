@@ -1,5 +1,5 @@
 """
-顺时 — 新手引导 API (shunshi-onboarding)
+暖时禾 — 新手引导 API (shunshi-onboarding)
 新用户引导流程、体质测试、初始化设置
 """
 
@@ -15,8 +15,8 @@ router = APIRouter(prefix="/api/v1/onboarding", tags=["onboarding"])
 
 ONBOARDING_STEPS = [
     {
-        "step": 1, "id": "welcome", "title": "欢迎来到顺时",
-        "description": "顺时，顺应自然节律，科学养生的智慧助手",
+        "step": 1, "id": "welcome", "title": "欢迎来到暖时禾",
+        "description": "暖时禾，顺应自然节律，科学养生的智慧助手",
         "action": "view_intro",
         "skippable": False,
         "estimated_minutes": 1
@@ -51,7 +51,7 @@ ONBOARDING_STEPS = [
     },
     {
         "step": 6, "id": "explore_features", "title": "探索功能",
-        "description": "快速了解顺时的核心功能",
+        "description": "快速了解暖时禾的核心功能",
         "action": "view_tour",
         "skippable": True,
         "estimated_minutes": 2

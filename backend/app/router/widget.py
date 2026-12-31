@@ -1,5 +1,5 @@
 """
-顺时 — 桌面小组件 API (shunshi-widget)
+暖时禾 — 桌面小组件 API (shunshi-widget)
 iOS/Android桌面小组件数据接口
 """
 
@@ -118,7 +118,9 @@ async def get_today_companion_widget(request: Request):
     try:
         plan = _plan_for(request, None, None, user_id=user_id)
         if user_id:
-            checkins = _checkins(user_id, plan["term"])
+            from app.router.solar_companion import _all_checkins
+
+            checkins = _all_checkins(user_id)
     except Exception:
         plan = None
         checkins = []

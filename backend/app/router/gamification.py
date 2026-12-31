@@ -1,5 +1,5 @@
 """
-顺时 — 成就与激励系统 API (PostgreSQL backed)
+暖时禾 — 成就与激励系统 API (PostgreSQL backed)
 提供徽章库、积分等级、排行榜、每日打卡
 增加用户粘性和参与度
 """
@@ -68,7 +68,7 @@ LEVEL_SYSTEM = {
     "levels": [
         {"level": 1, "name": "初学者", "min_points": 0, "max_points": 100},
         {"level": 2, "name": "养生入门", "min_points": 101, "max_points": 300},
-        {"level": 3, "name": "顺时学者", "min_points": 301, "max_points": 600},
+        {"level": 3, "name": "暖时禾学者", "min_points": 301, "max_points": 600},
         {"level": 4, "name": "健康达人", "min_points": 601, "max_points": 1000},
         {"level": 5, "name": "养生大师", "min_points": 1001, "max_points": 999999},
     ]
@@ -181,6 +181,26 @@ def _best_streak(dates: set) -> int:
     return best
 
 
+def _solar_checkin_dates(user_id: str) -> set:
+    """节气小计划打卡日期。与节律档案、小组件使用同一批记录。"""
+    try:
+        from app.database.db import get_db as legacy_db
+
+        rows = legacy_db().execute(
+            "SELECT checkin_date FROM solar_companion_checkins WHERE user_id = ?",
+            (user_id,),
+        ).fetchall()
+        out = set()
+        for r in rows:
+            try:
+                out.add(date.fromisoformat(str(r["checkin_date"])[:10]))
+            except (ValueError, TypeError, KeyError):
+                continue
+        return out
+    except Exception:
+        return set()
+
+
 def _legacy_dates(user_id: str, table: str) -> set:
     """老的 sqlite 记录库（睡眠 / 情绪 / 养生状态）里这个用户有记录的日期。库不可用时当作没有。"""
     try:
@@ -203,6 +223,7 @@ def activity_days(db: Session, user_id: str) -> dict:
     from app.models.journal import JournalEntry
 
     checkin = {r[0] for r in db.query(CheckinRecord.checkin_date).filter(CheckinRecord.user_id == user_id).all()}
+    checkin |= _solar_checkin_dates(user_id)
     journal = set()
     for (d,) in db.query(JournalEntry.date).filter(JournalEntry.user_id == user_id).all():
         try:

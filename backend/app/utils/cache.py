@@ -1,5 +1,5 @@
 """
-顺时 ShunShi — Redis 缓存工具层
+暖时禾 ShunShi — Redis 缓存工具层
 提供统一的缓存接口，Redis 不可用时优雅降级。
 """
 import json

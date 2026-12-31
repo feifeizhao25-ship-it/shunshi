@@ -158,7 +158,7 @@ class _MoodPageState extends State<MoodPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('和顺时聊聊', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                            Text('和暖时禾聊聊', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                             Text('随时倾听，陪伴你', style: TextStyle(color: Colors.grey)),
                           ],
                         ),

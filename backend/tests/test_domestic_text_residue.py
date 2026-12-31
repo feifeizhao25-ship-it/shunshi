@@ -1,6 +1,6 @@
 """国内版对外文本里不得残留国际版品牌与境外域名/邮箱。
 
-2026-09 查出：医疗免责声明写着「顺时（ShunShi/SEASONS）」；礼品卡说明的客服邮箱是国际版域名 gift@seasons-tcm.com。
+2026-09 查出：医疗免责声明写着「暖时禾（ShunShi/SEASONS）」；礼品卡说明的客服邮箱是国际版域名 gift@seasons-tcm.com。
 扫描范围：已挂载的路由模块（排除国际版名单）与静态页面；注释行不算。
 """
 
@@ -29,7 +29,7 @@ def _lines(path):
 
 def test_scan_covers_files_and_can_fail():
     assert len(_files()) > 100
-    assert BRAND.search("顺时（ShunShi/SEASONS）") and BRAND.search("gift@seasons-tcm.com")
+    assert BRAND.search("暖时禾（ShunShi/SEASONS）") and BRAND.search("gift@seasons-tcm.com")
 
 
 def test_no_international_brand_or_domain_in_domestic_text():

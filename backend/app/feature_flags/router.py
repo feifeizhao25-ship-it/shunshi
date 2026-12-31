@@ -1,5 +1,5 @@
 """
-顺时 AI - Feature Flag 管理 API
+暖时禾 AI - Feature Flag 管理 API
 
 GET    /api/v1/flags              — 列出所有 flags
 GET    /api/v1/flags/{key}        — 获取 flag 详情

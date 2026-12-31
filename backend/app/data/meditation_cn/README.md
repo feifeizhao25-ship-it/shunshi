@@ -1,4 +1,4 @@
-# 顺时国内版 · 原创中文冥想音频库
+# 暖时禾国内版 · 原创中文冥想音频库
 
 本目录是国内版冥想音频的**目录与来源记录**。音频文件在 `app/static/audio/meditation/`，接口见 `app/router/meditation_cn.py`
 （`GET /api/v1/meditation/library`、`GET /api/v1/meditation/library/{id}`）。

@@ -42,7 +42,7 @@ class WellnessDashboardPage extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('早安，顺时小伙伴', style: ShunShiTypography.headlineSmall.copyWith(
+                          Text('早安，暖时禾小伙伴', style: ShunShiTypography.headlineSmall.copyWith(
                             fontSize: 20, fontWeight: FontWeight.w300, letterSpacing: -0.3,
                           )),
                           const SizedBox(height: 2),

@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - 统一通知网关
+暖时禾 ShunShi - 统一通知网关
 根据平台自动选择 FCM (Android) 或 APNs (iOS)
 提供统一 API: /api/v1/notifications/send
 
@@ -265,7 +265,7 @@ class NotificationGateway:
 
 # 通知类型配置 (导入复用)
 NOTIFICATION_TYPES = {
-    "daily_rhythm": {"topic": "daily_rhythm", "default_title": "顺时提醒"},
+    "daily_rhythm": {"topic": "daily_rhythm", "default_title": "暖时禾提醒"},
     "seasonal": {"topic": "seasonal", "default_title": "节气提醒"},
     "reflection": {"topic": "reflection", "default_title": "反思时刻"},
 }

@@ -3,6 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../design_system/theme.dart';
@@ -10,6 +11,7 @@ import '../../../data/network/api_client.dart';
 import '../../../data/storage/local_session.dart';
 import '../../../data/network/progress_api.dart';
 import '../../account/account_surface.dart';
+import '../../account/auth_session.dart';
 import '../../widgets/status_bar_area.dart';
 import 'health_sync_section.dart';
 
@@ -62,7 +64,7 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
         setState(() {
           _wellnessDays = p.totalCheckinDays;
           _points = p.points;
-          // 「已记下 N 天」取服务端的连续天数 streakDays（日记、首页「做完了」都算），不再读本机的 checkin_days。
+          // 「已记下 N 天」取服务端的连续天数 streakDays（日记、首页「做完了」、节气打卡都算），不再读本机的 checkin_days。
           _checkinDays = p.streakDays;
           _serverProgress = true;
         });
@@ -120,7 +122,7 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                 child: Row(
                   children: [
-                    Text('顺时',
+                    Text('暖时禾',
                         style: TextStyle(
                           fontFamily: ShunShiTypography.serifFamily,
                           fontSize: 18,
@@ -506,6 +508,7 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
                   onTap: () async {
                     await endLocalSession();
                     if (!context.mounted) return;
+                    ProviderScope.containerOf(context).read(authSessionProvider).markLoggedOut();
                     context.go('/login');
                   },
                 ),

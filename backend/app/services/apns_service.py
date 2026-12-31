@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - APNs 推送服务 (iOS)
+暖时禾 ShunShi - APNs 推送服务 (iOS)
 使用 apns2 库
 支持: 注册 Token / 发送通知 / 静默推送
 

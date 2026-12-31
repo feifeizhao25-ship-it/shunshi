@@ -36,10 +36,10 @@ struct ShunshiWidgetProvider: TimelineProvider {
         let route = defaults?.string(forKey: "deep_link") ?? "/solar"
         return ShunshiWidgetEntry(
             date: Date(),
-            term: term.isEmpty ? "顺时" : term,
+            term: term.isEmpty ? "暖时禾" : term,
             countdown: days > 0 ? "距下一节气 \(days) 天" : "跟着节气过日子",
-            oneThing: oneThing.isEmpty ? "打开顺时，看看今天的一件小事。" : oneThing,
-            streak: streak.isEmpty ? "还没有连续记录。打开顺时，记下今天的一件小事。" : streak,
+            oneThing: oneThing.isEmpty ? "打开暖时禾，看看今天的一件小事。" : oneThing,
+            streak: streak.isEmpty ? "还没有连续记录。打开暖时禾，记下今天的一件小事。" : streak,
             deepLink: URL(string: "shunshi://open\(route.hasPrefix("/") ? route : "/\(route)")") ?? URL(string: "shunshi://open/solar")!
         )
     }
@@ -50,7 +50,7 @@ struct ShunshiHomeWidgetView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("顺时")
+            Text("暖时禾")
                 .font(.caption)
                 .fontWeight(.semibold)
                 .foregroundColor(Color(red: 0.18, green: 0.35, blue: 0.24))
@@ -92,7 +92,7 @@ struct ShunshiHomeWidget: Widget {
                     .background(Color(red: 0.97, green: 0.95, blue: 0.90))
             }
         }
-        .configurationDisplayName("顺时今日")
+        .configurationDisplayName("暖时禾今日")
         .description("显示当前节气、今日一件事和连续记录天数")
         .supportedFamilies([.systemSmall, .systemMedium])
     }

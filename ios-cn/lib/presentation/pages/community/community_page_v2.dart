@@ -21,7 +21,7 @@ class CommunityPageV2 extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                 child: Row(children: [
-                  Text('顺时', style: TextStyle(
+                  Text('暖时禾', style: TextStyle(
                     fontFamily: ShunShiTypography.serifFamily,
                     fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.primary(context),
                   )),
@@ -104,7 +104,7 @@ class CommunityPageV2 extends StatelessWidget {
                   Row(children: [
                     Icon(Icons.auto_awesome, color: Color(0xFFE4C285), size: 18),
                     const SizedBox(width: 8),
-                    Text('顺时 AI 指导', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.white)),
+                    Text('暖时禾 AI 指导', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.white)),
                     const Spacer(),
                     Text('建议关注：春季疏肝', style: TextStyle(fontSize: 12, color: Color(0xFFE4C285))),
                   ]),

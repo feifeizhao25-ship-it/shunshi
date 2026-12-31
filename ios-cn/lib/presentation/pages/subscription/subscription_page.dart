@@ -133,7 +133,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> with SingleTickerPr
         backgroundColor: bg,
         appBar: AppBar(
           leading: IconButton(icon: const Icon(Icons.arrow_back_ios_new, size: 20), onPressed: () => safePop(context)),
-          title: Text('顺时会员', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, color: tp)),
+          title: Text('暖时禾会员', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, color: tp)),
           backgroundColor: bg, elevation: 0,
           actions: [IconButton(icon: Icon(Icons.close, color: tt), onPressed: () => safePop(context))],
         ),
@@ -162,7 +162,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> with SingleTickerPr
       backgroundColor: bg,
       appBar: AppBar(
         leading: IconButton(icon: const Icon(Icons.arrow_back_ios_new, size: 20), onPressed: () => safePop(context)),
-        title: Text('顺时会员', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, color: tp)),
+        title: Text('暖时禾会员', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, color: tp)),
         backgroundColor: bg, elevation: 0,
         actions: [IconButton(icon: Icon(Icons.close, color: tt), onPressed: () => safePop(context))],
       ),
@@ -184,7 +184,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> with SingleTickerPr
                 child: Column(children: [
                   const Icon(Icons.workspace_premium, size: 48, color: ShunShiColors.goldLight),
                   const SizedBox(height: 10),
-                  Text(_isSubscribed ? '顺时年付已开通' : '顺时年付', style: const TextStyle(
+                  Text(_isSubscribed ? '暖时禾年付已开通' : '暖时禾年付', style: const TextStyle(
                     fontSize: 26, fontWeight: FontWeight.w700, color: Colors.white, fontFamily: ShunShiTypography.serifFamily)),
                   const SizedBox(height: 6),
                   Text(_isSubscribed ? '享受全部养生智慧' : '解锁全部养生智慧 · 7天免费体验',
@@ -344,7 +344,7 @@ class _SubscriptionPageState extends State<SubscriptionPage> with SingleTickerPr
                 const Icon(Icons.workspace_premium, size: 36, color: ShunShiColors.goldLight),
                 const SizedBox(width: 12),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(_isSubscribed ? '顺时年付已开通' : '您当前为免费用户', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
+                  Text(_isSubscribed ? '暖时禾年付已开通' : '您当前为免费用户', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white)),
                   const SizedBox(height: 4),
                   Text(_isSubscribed ? '到期时间：当期结束前可续订' : '订阅解锁全部养生智慧', style: const TextStyle(fontSize: 12, color: Colors.white70)),
                 ])),
@@ -465,15 +465,15 @@ void _showLegalSheet(BuildContext context, String title) {
 }
 
 const _userAgreementText = '''
-顺时用户协议
+暖时禾用户协议
 
 更新时间：2026年1月1日
 生效时间：2026年1月1日
 
-欢迎使用顺时（以下简称"本应用"）。
+欢迎使用暖时禾（以下简称"本应用"）。
 
 一、服务说明
-顺时是一款结合传统养生智慧与AI技术的个性化健康建议应用，基于节气、体质、情绪等维度提供养生内容推荐。
+暖时禾是一款结合传统养生智慧与AI技术的个性化健康建议应用，基于节气、体质、情绪等维度提供养生内容推荐。
 
 二、使用规范
 1. 您确认在使用本应用时年满16周岁；16至17周岁的用户应在监护人知情同意下使用。
@@ -502,7 +502,7 @@ const _userAgreementText = '''
 ''';
 
 const _privacyPolicyText = '''
-顺时隐私政策
+暖时禾隐私政策
 
 更新时间：2026年1月1日
 

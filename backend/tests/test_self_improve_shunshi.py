@@ -1,4 +1,4 @@
-"""顺时接入层测试：评测集、棘轮基线、批准入库、端到端（假抓取）、拟人化保守处理。"""
+"""暖时禾接入层测试：评测集、棘轮基线、批准入库、端到端（假抓取）、拟人化保守处理。"""
 
 import json
 from datetime import date, datetime, timedelta, timezone

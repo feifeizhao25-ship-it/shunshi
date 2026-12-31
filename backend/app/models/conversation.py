@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - AI 对话相关模型
+暖时禾 ShunShi - AI 对话相关模型
 包含 3 张表: ConversationSession, ConversationMessage, CareStatus
 """
 from __future__ import annotations

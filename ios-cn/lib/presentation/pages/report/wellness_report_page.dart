@@ -6,6 +6,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/config/app_config.dart';
+import '../../../core/network/auth_copy.dart';
 import '../../../data/models/share_poster_payload.dart';
 import '../../../data/network/session.dart';
 import '../../../data/services/tts_player_service.dart';
@@ -27,6 +28,7 @@ class WellnessReportPage extends StatefulWidget {
 
 class _WellnessReportPageState extends State<WellnessReportPage> {
   Map<String, dynamic>? _review;
+  String? _error;
 
   Dio get _dio =>
       widget.client ??
@@ -55,7 +57,10 @@ class _WellnessReportPageState extends State<WellnessReportPage> {
       if (res.data is Map && res.data['data'] is Map) {
         setState(() => _review = Map<String, dynamic>.from(res.data['data'] as Map));
       }
-    } catch (_) {}
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _error = friendlyApiError(error, fallback: '回看卡暂时加载不出来，请稍后重试。'));
+    }
   }
 
   Future<void> _speak() async {
@@ -99,6 +104,11 @@ class _WellnessReportPageState extends State<WellnessReportPage> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
+          if (_error != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Text(_error!, key: const Key('report-error'), style: TextStyle(fontSize: 14, color: body)),
+            ),
           if (review != null) ...[
             Container(
               key: const Key('term-review-card'),

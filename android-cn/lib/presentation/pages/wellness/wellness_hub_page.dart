@@ -283,7 +283,7 @@ class _WellnessHubPageState extends State<WellnessHubPage> {
               child: GestureDetector(
                 onTap: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('向AI顺时助手了解更多个性化养生方案'), duration: Duration(seconds: 2)),
+                    SnackBar(content: Text('向AI暖时禾助手了解更多个性化养生方案'), duration: Duration(seconds: 2)),
                   );
                 },
                 child: Container(

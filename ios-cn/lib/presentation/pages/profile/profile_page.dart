@@ -125,7 +125,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   const Icon(Icons.diamond, color: Color(0xFFFFD700), size: 22),
                   const SizedBox(width: 8),
                   Text(
-                    '顺时年付',
+                    '暖时禾年付',
                     style: TextStyle(
                       fontFamily: ShunShiTypography.serifFamily,
                       color: Colors.white,

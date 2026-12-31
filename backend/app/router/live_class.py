@@ -1,5 +1,5 @@
 """
-顺时 — 直播课程 API (shunshi-live-class)
+暖时禾 — 直播课程 API (shunshi-live-class)
 养生直播课、录播课、课程预约 (PostgreSQL backed)
 """
 import uuid
@@ -60,7 +60,7 @@ _CLASSES = {
     "class_004": {
         "class_id": "class_004",
         "title": "八段锦完整教学（入门版）",
-        "instructor": "顺时养生团队",
+        "instructor": "暖时禾养生团队",
         "class_type": "recorded",
         "category": "exercise",
         "duration_minutes": 30,

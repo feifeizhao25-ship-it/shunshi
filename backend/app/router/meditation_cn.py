@@ -1,4 +1,4 @@
-"""顺时国内版 — 原创中文冥想音频库。
+"""暖时禾国内版 — 原创中文冥想音频库。
 
 - 目录来自 ``app/data/meditation_cn/tracks.json``（原创脚本 + 音频元数据），音频文件在
   ``app/static/audio/meditation/``，由 ``/static`` 对外提供；也可以用环境变量

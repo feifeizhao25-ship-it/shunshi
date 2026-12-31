@@ -1,5 +1,5 @@
 """
-顺时 — 收藏 API（Favorites）
+暖时禾 — 收藏 API（Favorites）
 用户收藏内容（文章、食谱等）的增删查。
 """
 

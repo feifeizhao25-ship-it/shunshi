@@ -1,5 +1,5 @@
 """
-顺时 — 天气养生 API (shunshi-weather-wellness)
+暖时禾 — 天气养生 API (shunshi-weather-wellness)
 根据天气条件提供个性化养生建议
 """
 

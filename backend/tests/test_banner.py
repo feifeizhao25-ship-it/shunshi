@@ -1,4 +1,4 @@
-"""顺时 - 横幅公告测试"""
+"""暖时禾 - 横幅公告测试"""
 import pytest
 
 pytestmark = pytest.mark.admin_signed_in

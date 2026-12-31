@@ -1,4 +1,4 @@
-/// 关于顺时页面
+/// 关于暖时禾页面
 library;
 
 import 'package:flutter/material.dart';
@@ -20,7 +20,7 @@ class AboutPage extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: bg,
         leading: CnBackButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
-        title: Text('关于顺时', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 18, fontWeight: FontWeight.w600)),
+        title: Text('关于暖时禾', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 18, fontWeight: FontWeight.w600)),
       ),
       body: ListView(
         padding: const EdgeInsets.all(20),
@@ -32,7 +32,7 @@ class AboutPage extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
             ), child: const Center(child: Text('🌿', style: TextStyle(fontSize: 36)))),
             const SizedBox(height: 16),
-            Text('顺时', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 24, fontWeight: FontWeight.bold, color: ShunShiColors.textPrimary)),
+            Text('暖时禾', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 24, fontWeight: FontWeight.bold, color: ShunShiColors.textPrimary)),
             const SizedBox(height: 4),
             Text('版本 1.0.0', style: TextStyle(fontSize: 14, color: ShunShiColors.textTertiary)),
           ])),
@@ -43,7 +43,7 @@ class AboutPage extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('按节气安排一天', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 18, fontWeight: FontWeight.w600, color: ShunShiColors.primary)),
               const SizedBox(height: 12),
-              Text('顺时陪你按二十四节气安排作息。对话由人工智能生成，不是真人，不提供医疗、诊断或治疗。', style: TextStyle(fontSize: 14, color: ShunShiColors.textSecondary, height: 1.8)),
+              Text('暖时禾陪你按二十四节气安排作息。对话由人工智能生成，不是真人，不提供医疗、诊断或治疗。', style: TextStyle(fontSize: 14, color: ShunShiColors.textSecondary, height: 1.8)),
             ]),
           ),
           const SizedBox(height: 16),

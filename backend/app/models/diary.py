@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - 日记与报告相关模型
+暖时禾 ShunShi - 日记与报告相关模型
 包含 3 张表: DiaryEntry, WeeklyReport, MonthlyReport
 """
 from __future__ import annotations

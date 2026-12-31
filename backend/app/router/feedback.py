@@ -1,5 +1,5 @@
 """
-顺时 — 用户反馈 API (shunshi-feedback)
+暖时禾 — 用户反馈 API (shunshi-feedback)
 用户反馈提交、问题上报、功能建议 (PostgreSQL backed)
 """
 import uuid

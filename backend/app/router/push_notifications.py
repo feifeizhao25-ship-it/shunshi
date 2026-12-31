@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - 推送通知 API
+暖时禾 ShunShi - 推送通知 API
 统一通知网关路由: /api/v1/notifications/send
 """
 import logging

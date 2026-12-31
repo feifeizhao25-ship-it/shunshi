@@ -14,7 +14,7 @@ void main() {
     await tester.pump();
 
     final copy = collectReadableSemanticsText();
-    expect(copy, contains('顺时'));
+    expect(copy, contains('暖时禾'));
     expect(copy, contains('顺应天时，养身心'));
     expect(copy, contains('开始使用'));
     expect(find.text('用语音说'), findsNothing);

@@ -1,5 +1,5 @@
 """
-顺时 — 习惯养成 API (shunshi-habit-builder)
+暖时禾 — 习惯养成 API (shunshi-habit-builder)
 建立健康养生习惯、追踪习惯打卡 (PostgreSQL backed)
 """
 import uuid

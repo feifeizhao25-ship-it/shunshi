@@ -73,7 +73,7 @@ def user_daily_cap_cny(env: dict | None = None) -> float:
 
 
 def product_daily_cap_cny(env: dict | None = None) -> float:
-    # 文档 12：启动期顺时月上限 500 元。按 30 天摊到日帽，仍可用环境变量整段覆盖。
+    # 文档 12：启动期暖时禾月上限 500 元。按 30 天摊到日帽，仍可用环境变量整段覆盖。
     monthly = _float_env(_env(env), "SHUNSHI_MONTHLY_BUDGET_CNY", 500.0)
     return _float_env(_env(env), "SHUNSHI_DAILY_BUDGET_CNY", round(monthly / 30, 4))
 

@@ -1,4 +1,4 @@
-// 通用组件库 - 顺时 Flutter 专用
+// 通用组件库 - 暖时禾 Flutter 专用
 
 import 'package:flutter/material.dart';
 import '../design_system/theme.dart';

@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - 体质相关模型
+暖时禾 ShunShi - 体质相关模型
 包含 3 张表: Constitution, ConstitutionQuestion, ConstitutionResult
 """
 from __future__ import annotations

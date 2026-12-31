@@ -1,5 +1,5 @@
 """
-顺时 AI - LLM 审计日志管理 API
+暖时禾 AI - LLM 审计日志管理 API
 Admin endpoints for viewing token usage, model stats, and budget checks.
 
 作者: Claw 🦅

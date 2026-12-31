@@ -1,5 +1,5 @@
 """
-顺时后端 API 服务
+暖时禾后端 API 服务
 包含所有业务接口
 
 作者: Claw 🦅
@@ -29,9 +29,9 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="顺时 API",
+    title="暖时禾 API",
     version="1.0.0",
-    description="顺时 AI 养生陪伴系统后端 API",
+    description="暖时禾 AI 养生陪伴系统后端 API",
     lifespan=lifespan
 )
 
@@ -78,4 +78,4 @@ async def health_check():
 
 @app.get("/")
 async def root():
-    return {"message": "欢迎使用顺时 API", "version": "1.0.0"}
+    return {"message": "欢迎使用暖时禾 API", "version": "1.0.0"}

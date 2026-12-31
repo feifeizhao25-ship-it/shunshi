@@ -1,11 +1,11 @@
-"""SEASONS（顺时国际版）订阅档位 —— 唯一定义。
+"""SEASONS（暖时禾国际版）订阅档位 —— 唯一定义。
 
-用户 2026-11-01 决定：SEASONS 与顺时同规则，只卖年付，档位为 Free + Premium + Family。
+用户 2026-11-01 决定：SEASONS 与暖时禾同规则，只卖年付，档位为 Free + Premium + Family。
 金额取开发文档里已有的美元年付价（D11 SEASONS 资料 / 代码原有：Serenity $79.99、Harmony $119.99、Family $159.99），
 合并两个旧付费档后：
 
 - Premium  = 原 Serenity 的权益与价格（$79.99/年；权益全部能自动交付）
-- Family   = $159.99/年；含购买人共 3 人（与顺时家庭席位同一口径，D4 20261015：最多 3 人）
+- Family   = $159.99/年；含购买人共 3 人（与暖时禾家庭席位同一口径，D4 20261015：最多 3 人）
 - 不再有月付、不再有 enterprise；旧 serenity / harmony 订阅者按 premium 处理（LEGACY_ALIASES），不丢权益。
 
 三处原先各写一份（seasons_subscription / stripe / stripe_service）互相矛盾（$9.99/$19.99/$29.99 月付 vs 年付），

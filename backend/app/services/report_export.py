@@ -12,12 +12,12 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 def _report_lines(user_id: str, memories: list) -> list:
-    lines = ["顺时 · 我的养生记忆报告", f"用户: {user_id}", f"导出时间: {datetime.now(timezone.utc).isoformat()}", f"共 {len(memories)} 条记录", ""]
+    lines = ["暖时禾 · 我的养生记忆报告", f"用户: {user_id}", f"导出时间: {datetime.now(timezone.utc).isoformat()}", f"共 {len(memories)} 条记录", ""]
     for m in memories:
         lines.append(f"[{m.get('type') or m.get('memory_type') or '记录'}] {m.get('content','')}")
         if m.get("created_at"):
             lines.append(f"  记录时间: {m['created_at']}")
-    lines += ["", "说明: 本报告仅汇总您在顺时中保存的生活记录, 不构成医疗诊断或用药建议。"]
+    lines += ["", "说明: 本报告仅汇总您在暖时禾中保存的生活记录, 不构成医疗诊断或用药建议。"]
     return lines
 
 def build_markdown(user_id: str, memories: list) -> bytes:

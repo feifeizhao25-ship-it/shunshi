@@ -1,5 +1,5 @@
 """
-顺时 Intent Classifier - 规则引擎意图分类器
+暖时禾 Intent Classifier - 规则引擎意图分类器
 基于关键词匹配 + 上下文推断的轻量级意图识别
 
 11 类意图分类：
@@ -565,7 +565,7 @@ def demo_classifier():
     ]
 
     print("=" * 60)
-    print("顺时 Intent Classifier 演示")
+    print("暖时禾 Intent Classifier 演示")
     print("=" * 60)
 
     for text in test_cases:

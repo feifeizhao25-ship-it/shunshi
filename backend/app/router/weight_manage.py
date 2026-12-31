@@ -1,5 +1,5 @@
 """
-顺时 — 体重管理 API (shunshi-weight-manage)
+暖时禾 — 体重管理 API (shunshi-weight-manage)
 中医体重管理、辨证减重方案 (PostgreSQL backed)
 """
 import uuid

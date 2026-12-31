@@ -1,6 +1,6 @@
 // lib/presentation/pages/login/login_page.dart
 //
-// 顺时登录页 — 手机号验证码 / 密码 / 微信 / 游客
+// 暖时禾登录页 — 手机号验证码 / 密码 / 微信 / 游客
 // 设计风格: ShunshiColors (鼠尾草绿, 米白), 大留白, 柔和输入框
 
 import 'package:flutter/material.dart';
@@ -331,7 +331,7 @@ class _LoginPageState extends State<LoginPage> {
                       ),
                     ),
                     const SizedBox(height: 16),
-                    Text('顺时', style: ShunshiTextStyles.greeting.copyWith(color: AppColors.textPrimary(context))),
+                    Text('暖时禾', style: ShunshiTextStyles.greeting.copyWith(color: AppColors.textPrimary(context))),
                     const SizedBox(height: 4),
                     Text('跟着节气，把日子过得舒服一点', style: ShunshiTextStyles.bodySecondary.copyWith(color: AppColors.textSecondary(context))),
                   ],

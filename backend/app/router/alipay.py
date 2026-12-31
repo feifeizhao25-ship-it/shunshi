@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - 支付宝支付 API (CN版)
+暖时禾 ShunShi - 支付宝支付 API (CN版)
 路由: /api/v1/payments/alipay/*
 """
 import logging

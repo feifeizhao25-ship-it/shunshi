@@ -1,5 +1,5 @@
 """
-顺时 AI - Prompt 版本管理系统
+暖时禾 AI - Prompt 版本管理系统
 
 功能：
 - DB 持久化的 Prompt 版本管理

@@ -1,5 +1,5 @@
 """
-顺时 - AI 响应解析器 (3级降级)
+暖时禾 - AI 响应解析器 (3级降级)
 
 Level 1: 完整 JSON Schema
 Level 2: Markdown 代码块中提取 JSON

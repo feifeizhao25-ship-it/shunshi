@@ -160,7 +160,7 @@ class _SplashPageState extends State<SplashPage>
 
                     // 品牌名
                     Text(
-                      '顺时',
+                      '暖时禾',
                       style: ShunshiTextStyles.greeting.copyWith(
                         color: textPrimary,
                         fontSize: 32,

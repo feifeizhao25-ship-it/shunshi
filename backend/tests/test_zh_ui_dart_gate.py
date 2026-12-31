@@ -42,7 +42,7 @@ def test_gate_catches_english_and_respects_markers(tmp_path):
     )
     (lib / "page.dart").write_text(
         "var a = Text('Hello World');\n"
-        "var b = Text('你好，顺时');\n"
+        "var b = Text('你好，暖时禾');\n"
         "var c = Text('Welcome back'); // zh-gate:allow 测试\n"
         "// zh-gate:allow-begin 测试\nconst k = ['heart attack'];\n// zh-gate:allow-end\n",
         encoding="utf-8",

@@ -102,7 +102,7 @@ class PersonalHomeApi {
   /// 「不再推荐」这张卡。没接后端时按钮仍会刷新列表。
   final Future<void> Function(String cardId)? dismiss;
 
-  /// 「做完了」：把这张卡记成今天完成的一件小事（顺时：/personalization/action/complete，同时算今天打卡）。
+  /// 「做完了」：把这张卡记成今天完成的一件小事（暖时禾：/personalization/action/complete，同时算今天打卡）。
   final Future<void> Function(PersonalHomeCard card)? complete;
 }
 

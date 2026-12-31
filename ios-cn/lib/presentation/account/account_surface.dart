@@ -61,7 +61,7 @@ String solarTermSeasonLine([DateTime? beijingDay]) {
 String accountName({required bool loggedIn, String? nickname}) {
   if (!loggedIn) return '未登录';
   final name = nickname?.trim() ?? '';
-  return name.isEmpty ? '顺时用户' : name;
+  return name.isEmpty ? '暖时禾用户' : name;
 }
 
 String membershipLabel({

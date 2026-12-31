@@ -1,5 +1,5 @@
 """
-顺时 AI MiniMax 视频生成模块
+暖时禾 AI MiniMax 视频生成模块
 MiniMax Video Generation API
 
 功能: 生成运动指导视频（八段锦、太极等）

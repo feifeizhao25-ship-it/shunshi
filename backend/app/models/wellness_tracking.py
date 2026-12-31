@@ -1,5 +1,5 @@
 """
-顺时 — 健康追踪模型
+暖时禾 — 健康追踪模型
 Covers: water_tracker, menstrual, habit_builder, calorie_tracker,
         gratitude, weight_manage, dream_log, smart_alarm,
         community, expert_qa, feedback, coupon, gifting

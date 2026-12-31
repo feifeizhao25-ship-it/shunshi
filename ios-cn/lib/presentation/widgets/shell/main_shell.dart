@@ -59,7 +59,7 @@ class MainShell extends StatelessWidget {
       return PopScope(
         canPop: false,
         child: DesktopShell(
-          title: '顺时',
+          title: '暖时禾',
           items: [for (final t in _tabs) DesktopNavItem(path: t.path, icon: t.icon, activeIcon: t.activeIcon, label: t.label)],
           currentPath: currentPath,
           onSelect: (path) => context.go(path),

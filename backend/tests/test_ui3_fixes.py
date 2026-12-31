@@ -1,4 +1,4 @@
-"""2026-11-04 全量 UI 测试发现的顺时 / SEASONS 问题：I-07（国际版漏中文）、I-08（今日计划乱跳）。"""
+"""2026-11-04 全量 UI 测试发现的暖时禾 / SEASONS 问题：I-07（国际版漏中文）、I-08（今日计划乱跳）。"""
 import re
 import uuid
 from datetime import datetime as real_datetime

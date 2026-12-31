@@ -1,5 +1,5 @@
 """
-顺时 Skill 注册表 - LOS (Life Operating System) 核心
+暖时禾 Skill 注册表 - LOS (Life Operating System) 核心
 Skill Registry - 300+ 个养生技能定义
 
 每个 Skill 包含：
@@ -1261,7 +1261,7 @@ def _build_reflection_skills() -> Dict[str, SkillDefinition]:
 
 class SkillRegistry:
     """
-    顺时 Skill 注册表
+    暖时禾 Skill 注册表
 
     统一管理所有 300+ 个 Skill 的注册、查询和筛选。
     每个分类通过独立的构建函数生成 Skill 字典，
@@ -1553,7 +1553,7 @@ def demo_registry():
     registry = SkillRegistry()
 
     print("=" * 60)
-    print("顺时 Skill 注册表演示")
+    print("暖时禾 Skill 注册表演示")
     print("=" * 60)
 
     # 基本统计

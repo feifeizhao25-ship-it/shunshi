@@ -1,5 +1,5 @@
 """
-顺时 AI 模型 Fallback 链
+暖时禾 AI 模型 Fallback 链
 ShunShi AI Model Fallback Chain
 
 当主模型失败时自动切换到备用模型，确保用户始终能得到回复。

@@ -1,5 +1,5 @@
 """
-顺时 — 成就与激励系统 API 测试
+暖时禾 — 成就与激励系统 API 测试
 至少35个测试，包含徽章分类过滤、新用户初始状态、颁发徽章、打卡连续天数、积分升级、排行榜匿名化
 """
 
@@ -411,7 +411,7 @@ def test_level_names_correct():
     response = client.get("/api/v1/gamification/levels")
     levels = response.json()["data"]["levels"]
 
-    expected_names = ["初学者", "养生入门", "顺时学者", "健康达人", "养生大师"]
+    expected_names = ["初学者", "养生入门", "暖时禾学者", "健康达人", "养生大师"]
     actual_names = [l["name"] for l in levels]
 
     assert actual_names == expected_names

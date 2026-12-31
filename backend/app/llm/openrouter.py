@@ -1,5 +1,5 @@
 """
-顺时 AI LLM 客户端 - OpenRouter
+暖时禾 AI LLM 客户端 - OpenRouter
 OpenRouter API Client
 
 支持的模型（通过OpenRouter路由）:

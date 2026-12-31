@@ -126,7 +126,7 @@ def test_privacy_policy_is_served(tmp_path):
 
 
 def test_legacy_shared_host_nginx_script_is_disabled():
-    """deploy-nginx.sh 会把顺时的 /api/v1/auth 等转给新能源后端（4001）：两条产品线账号混用。"""
+    """deploy-nginx.sh 会把暖时禾的 /api/v1/auth 等转给新能源后端（4001）：两条产品线账号混用。"""
     import subprocess
 
     script = REPO / "deploy-nginx.sh"

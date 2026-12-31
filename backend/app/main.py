@@ -1,4 +1,4 @@
-"""顺时后端骨架入口：单 FastAPI 应用，按模块分 router。"""
+"""暖时禾后端骨架入口：单 FastAPI 应用，按模块分 router。"""
 
 from contextlib import asynccontextmanager
 import asyncio
@@ -20,7 +20,7 @@ from .routers import chat, content, feedback, health, library, memory, reflectio
 # - stripe / seasons_subscription：境外支付与美元定价；
 # - audio_v2 / first_insight / localization / western_bridge / cultural_stories：国际版的英文内容。
 #   audio_v2 复用 seasons_audio 的英文音频库（标题英文、链接指向 audio.seasons.app）；first_insight 的
-#   "Welcome to SEASONS"；后三个自己的说明就写着「顺时国际版」，面向西方用户。
+#   "Welcome to SEASONS"；后三个自己的说明就写着「暖时禾国际版」，面向西方用户。
 # - seasons_chat：``POST /ai/chat`` 英文人设、不登录可用、user_id 由客户端自报（额度形同虚设）；
 # - seasons_api / seasons_home / seasons_family / seasons_audio：国际版的用户、家庭与内容接口，
 #   其中 ``/api/v1/seasons/user/{user_id}`` 的删除与导出不校验身份。
@@ -161,7 +161,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             engine.dispose()
 
     app = FastAPI(
-        title="顺时 API",
+        title="暖时禾 API",
         version="0.1.0",
         docs_url=None if settings.env == "production" else "/docs",
         lifespan=lifespan,

@@ -1,4 +1,4 @@
-"""2026-11-22 顺时实测（顺1 第1-7天）：首页连续天数 / 一周打卡条只认 /personalization/action/complete，
+"""2026-11-22 暖时禾实测（顺1 第1-7天）：首页连续天数 / 一周打卡条只认 /personalization/action/complete，
 两个客户端都没调它；日记打卡写的是 gamification。结果用户写了日记，「我的」页养生天数 1、首页仍是 0 天。
 
 现在两边是一套进度：

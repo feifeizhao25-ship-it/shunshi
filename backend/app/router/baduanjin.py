@@ -1,5 +1,5 @@
 """
-顺时 — 八段锦专项 API (shunshi-baduanjin)
+暖时禾 — 八段锦专项 API (shunshi-baduanjin)
 八段锦功法详解、练习指导、功效说明
 """
 

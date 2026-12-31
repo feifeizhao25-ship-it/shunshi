@@ -55,7 +55,7 @@ void main() {
     await _pump(tester, const Size(1032, 1376), ThemeMode.light);
     _expectTablet(tester);
     expect(_titleColor(tester), ShunShiColors.textPrimary);
-    final title = tester.widget<Text>(find.text('顺时'));
+    final title = tester.widget<Text>(find.text('暖时禾'));
     expect(title.style?.fontSize, 52);
     await _save(tester, 'ios-ipad-pro-13-onboarding-light');
 
@@ -172,7 +172,7 @@ void _expectTablet(WidgetTester tester) {
   expect(tester.takeException(), isNull);
 }
 
-Color? _titleColor(WidgetTester tester) => tester.widget<Text>(find.text('顺时')).style?.color;
+Color? _titleColor(WidgetTester tester) => tester.widget<Text>(find.text('暖时禾')).style?.color;
 
 Color? _scaffoldColor(WidgetTester tester) => tester.widget<Scaffold>(find.byType(Scaffold)).backgroundColor;
 

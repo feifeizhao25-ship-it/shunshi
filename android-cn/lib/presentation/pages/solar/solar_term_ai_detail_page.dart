@@ -914,7 +914,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
     final extra = f == null
         ? d.description
         : '太阳黄经${f.longitude}°，2026年${f.when}交节';
-    return '$termName · ${d.season}\n${d.quote}\n$extra\n—— 来自顺时';
+    return '$termName · ${d.season}\n${d.quote}\n$extra\n—— 来自暖时禾';
   }
 
   @override
@@ -936,7 +936,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
                 if (f != null) _buildFactChips(f),
                 _buildQuoteCard(d, f),
                 if (f != null) _buildHouTimeline(f, d),
-                _buildSectionTitle(Icons.spa_outlined, '顺时生活方案'),
+                _buildSectionTitle(Icons.spa_outlined, '暖时禾生活方案'),
                 _buildFoodCard(d),
                 _buildLivingCard(d),
                 _buildExerciseCard(d),
@@ -1572,7 +1572,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
             Icon(Icons.share, size: 20, color: Colors.white),
             SizedBox(width: 10),
             Text(
-              '分享这份顺时灵感',
+              '分享这份暖时禾灵感',
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,

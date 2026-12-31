@@ -9,8 +9,8 @@ from typing import Any
 
 from app.services.seasons_plans import DISCLAIMER, POSITIONING
 
-EMPTY_TODAY = "打开顺时，看看今天的一件小事。"
-EMPTY_STREAK = "还没有连续记录。打开顺时，记下今天的一件小事。"
+EMPTY_TODAY = "打开暖时禾，看看今天的一件小事。"
+EMPTY_STREAK = "还没有连续记录。打开暖时禾，记下今天的一件小事。"
 DEEP_LINK = "/solar"
 
 
@@ -71,7 +71,7 @@ def build_today_widget_snapshot(
     if not signed_in:
         streak_label = "登录后显示你自己的连续记录"
         empty = True
-        empty_hint = "登录并打开顺时后，小组件会显示你自己的节气陪伴，不会展示示例记录。"
+        empty_hint = "登录并打开暖时禾后，小组件会显示你自己的节气陪伴，不会展示示例记录。"
     elif streak <= 0:
         streak_label = EMPTY_STREAK
         empty = True

@@ -5,11 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/solar_term/solar_term_assets.dart';
 import '../../data/models/share_poster_payload.dart';
 import '../../design_system/theme.dart';
 import 'share_poster_share.dart';
 
-/// 中文图文海报：默认脱敏，带顺时与合规标识。
+/// 中文图文海报：默认脱敏，带暖时禾与合规标识。
 class SharePosterCard extends StatelessWidget {
   const SharePosterCard({super.key, required this.payload});
 
@@ -17,6 +18,7 @@ class SharePosterCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final illustration = solarTermIllustrationAsset(payload.illustrationKey.isNotEmpty ? payload.illustrationKey : payload.term);
     return Container(
       key: const Key('share-poster-card'),
       width: 320,
@@ -44,14 +46,32 @@ class SharePosterCard extends StatelessWidget {
                   color: const Color(0xFF2D5A3D),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Text('顺', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+                child: const Text('暖', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
               ),
               const SizedBox(width: 10),
-              Text(payload.brand, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Color(0xFF2D5A3D), fontFamily: ShunShiTypography.serifFamily)),
-              const Spacer(),
+              Expanded(
+                child: Text(payload.brand, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Color(0xFF2D5A3D), fontFamily: ShunShiTypography.serifFamily)),
+              ),
+              const SizedBox(width: 8),
               Text(payload.term, style: const TextStyle(fontSize: 14, color: Color(0xFF4A7C59), fontWeight: FontWeight.w600)),
             ],
           ),
+          if (illustration != null) ...[
+            const SizedBox(height: 16),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: AspectRatio(
+                aspectRatio: 16 / 9,
+                child: Image.asset(
+                  illustration,
+                  key: const Key('share-poster-illustration'),
+                  fit: BoxFit.cover,
+                  alignment: Alignment.center,
+                  errorBuilder: (_, __, ___) => const ColoredBox(color: Color(0xFFE7F0E4)),
+                ),
+              ),
+            ),
+          ],
           const SizedBox(height: 20),
           Text(payload.title, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: Color(0xFF1F2A24), fontFamily: ShunShiTypography.serifFamily, height: 1.3)),
           if (payload.subtitle.isNotEmpty) ...[

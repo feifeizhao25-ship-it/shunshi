@@ -1,5 +1,5 @@
 """
-顺时 ShunShi — 自定义数据库类型定义。
+暖时禾 ShunShi — 自定义数据库类型定义。
 独立于 database.py 避免循环导入。
 """
 from sqlalchemy import TypeDecorator, CHAR

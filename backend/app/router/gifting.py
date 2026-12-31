@@ -1,5 +1,5 @@
 """
-顺时 — 健康礼品 API (shunshi-gifting)
+暖时禾 — 健康礼品 API (shunshi-gifting)
 健康礼品套装、节气礼盒、礼品卡发送 (PostgreSQL backed)
 """
 import uuid
@@ -43,7 +43,7 @@ _PRODUCTS = {
     },
     "membership_gift": {
         "product_id": "membership_gift",
-        "name": "顺时会员礼品卡",
+        "name": "暖时禾会员礼品卡",
         "description": "3个月高级会员资格，享受全部TCM健康功能",
         "price": 99.0,
         "category": "membership",
@@ -52,7 +52,7 @@ _PRODUCTS = {
     "wellness_book": {
         "product_id": "wellness_book",
         "name": "中医养生精装书籍",
-        "description": "《顺时养生》精装版，涵盖节气、体质、食疗全知识",
+        "description": "《暖时禾养生》精装版，涵盖节气、体质、食疗全知识",
         "price": 68.0,
         "category": "book",
         "image_url": "/images/gifts/wellness_book.jpg",

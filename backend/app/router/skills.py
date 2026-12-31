@@ -1,5 +1,5 @@
 """
-顺时 Skills API 路由
+暖时禾 Skills API 路由
 提供 Skill 的查询、执行、分类、统计等接口
 
 端点:

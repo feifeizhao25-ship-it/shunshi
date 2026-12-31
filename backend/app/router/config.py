@@ -1,5 +1,5 @@
 """
-顺时 AI Router - 模型路由系统 v1
+暖时禾 AI Router - 模型路由系统 v1
 ShunShi AI Model Routing System
 
 核心功能：

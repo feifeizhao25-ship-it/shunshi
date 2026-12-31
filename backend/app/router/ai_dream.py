@@ -1,5 +1,5 @@
 """
-顺时 — AI解梦 API (shunshi-ai-dream)
+暖时禾 — AI解梦 API (shunshi-ai-dream)
 梦境记录与非诊断性回顾 (PostgreSQL backed)
 """
 import uuid

@@ -179,7 +179,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
                         else
                           const SizedBox(width: 40),
                         const Spacer(),
-                        Text('顺时', style: TextStyle(
+                        Text('暖时禾', style: TextStyle(
                           fontFamily: ShunShiTypography.serifFamily,
                           fontSize: 16, fontWeight: FontWeight.w600,
                           color: isDark ? ShunShiColors.darkPrimary : AppColors.primary(context),

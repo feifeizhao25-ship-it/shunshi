@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - 入职引导模型
+暖时禾 ShunShi - 入职引导模型
 Covers: onboarding progress, user preferences from onboarding
 """
 from __future__ import annotations

@@ -3,11 +3,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/storage/token_storage.dart';
+import '../models/home_widget_snapshot.dart';
 import '../network/session.dart';
+import '../services/health_sync_service.dart';
+import '../services/home_widget_bridge.dart';
 import 'storage_manager.dart';
 import '../../core/network/domestic_headers.dart';
 
-const _accountKeys = <String>[
+const accountScopedKeys = <String>[
   'profile_completed',
   'user_name',
   'user_gender',
@@ -17,8 +20,45 @@ const _accountKeys = <String>[
   'user_concerns',
   'user_phone',
   'constitution_type',
+  'constitution_name',
+  'constitution_secondary',
+  'constitution_scores',
+  'constitution_test_date',
+  'constitution_result_id',
   'checkin_days',
+  'checkin_streak',
+  'health_sync_authorized',
+  'health_sync_date',
+  'health_sync_steps',
+  'health_sync_sleep_minutes',
+  'health_sync_updated_at',
 ];
+
+const _accountKeyPrefixes = <String>[
+  'constitution_',
+  'health_sync_',
+  'chat_v2_',
+  'cache_',
+];
+
+/// 清掉当前账号留在本机和内存里的记录，避免下一个账号看到上一个人的数据。
+Future<void> clearAccountLocalCaches() async {
+  try {
+    await HealthSyncService().clearLocalCache();
+  } catch (_) {}
+  try {
+    await HomeWidgetBridge().publish(HomeWidgetSnapshot.unsigned());
+  } catch (_) {}
+  final prefs = await SharedPreferences.getInstance();
+  for (final key in accountScopedKeys) {
+    await prefs.remove(key);
+  }
+  for (final key in prefs.getKeys().toList()) {
+    if (_accountKeyPrefixes.any(key.startsWith)) {
+      await prefs.remove(key);
+    }
+  }
+}
 
 /// 退出登录时清掉这个账号留在本机的身份。
 ///
@@ -35,10 +75,7 @@ Future<void> endLocalSession({Dio? client}) async {
   try {
     await StorageManager.user.clear();
   } catch (_) {}
-  final prefs = await SharedPreferences.getInstance();
-  for (final key in _accountKeys) {
-    await prefs.remove(key);
-  }
+  await clearAccountLocalCaches();
 }
 
 /// 在清掉本机令牌之前，用仍有效的会话调用 POST /api/v1/auth/logout。

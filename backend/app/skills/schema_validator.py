@@ -1,5 +1,5 @@
 """
-顺时 Skill Schema Validator - 输出 Schema 校验与降级
+暖时禾 Skill Schema Validator - 输出 Schema 校验与降级
 对 LLM 输出进行结构化 JSON 校验，确保符合预期格式
 
 校验流程：
@@ -512,7 +512,7 @@ def demo_validator():
     validator = SchemaValidator()
 
     print("=" * 60)
-    print("顺时 Schema Validator 演示")
+    print("暖时禾 Schema Validator 演示")
     print("=" * 60)
 
     # 正常 JSON

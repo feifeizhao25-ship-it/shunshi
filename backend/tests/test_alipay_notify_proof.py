@@ -27,7 +27,7 @@ def merchant(monkeypatch):
         data = dict(app_id="test-application", seller_id="test-merchant",
                     out_trade_no="order-1", trade_no="transaction-1",
                     trade_status="TRADE_SUCCESS", total_amount="29.00",
-                    buyer_id="buyer", subject="顺时会员")
+                    buyer_id="buyer", subject="暖时禾会员")
         data.update(changes)
         message = "&".join(f"{key}={data[key]}" for key in sorted(data))
         data["sign"] = base64.b64encode(signer.sign(

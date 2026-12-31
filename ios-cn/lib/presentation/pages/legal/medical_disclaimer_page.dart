@@ -33,7 +33,7 @@ class MedicalDisclaimerPage extends StatelessWidget {
           const SizedBox(height: 16),
           _sectionTitle('一、服务性质说明'),
           _body(
-            '1.1 顺时是节气作息陪伴工具。内容由人工智能生成，不是真人，不提供医疗、诊断或治疗。\n\n'
+            '1.1 暖时禾是节气作息陪伴工具。内容由人工智能生成，不是真人，不提供医疗、诊断或治疗。\n\n'
             '1.2 本应用提供的所有内容，包括但不限于：\n'
             '• 节气养生建议\n'
             '• 体质辨识分析\n'

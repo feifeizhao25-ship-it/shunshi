@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - 可穿戴设备数据模型
+暖时禾 ShunShi - 可穿戴设备数据模型
 Covers: wearable sync records
 """
 from __future__ import annotations

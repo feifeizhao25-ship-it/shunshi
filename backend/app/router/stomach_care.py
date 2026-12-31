@@ -1,5 +1,5 @@
 """
-顺时 — 胃部养护 API (shunshi-stomach-care)
+暖时禾 — 胃部养护 API (shunshi-stomach-care)
 中医护胃方案、胃病调理、饮食建议
 """
 

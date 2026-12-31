@@ -179,6 +179,16 @@ class HealthSyncService {
     );
   }
 
+  /// 只清本机缓存，不撤销系统健康授权。退出登录或切换账号时调用。
+  Future<void> clearLocalCache() async {
+    final prefs = await _prefs();
+    await prefs.remove(_authorizedKey);
+    await prefs.remove(_dateKey);
+    await prefs.remove(_stepsKey);
+    await prefs.remove(_sleepKey);
+    await prefs.remove(_updatedAtKey);
+  }
+
   /// 断开授权并清除本机缓存（不删除健康应用中的原始数据）。
   Future<void> disconnect() async {
     try {

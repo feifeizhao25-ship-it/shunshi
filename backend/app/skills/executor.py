@@ -1,5 +1,5 @@
 """
-顺时 Skill 执行引擎
+暖时禾 Skill 执行引擎
 Skill Engine
 
 包含 10 个核心 Skill:
@@ -409,7 +409,7 @@ class SkillExecutor:
     async def _call_llm(self, model: str, prompt: str) -> str:
         """调用注入的 LLM 客户端，未注入时才使用默认 DeepSeek。"""
         system_prompt = (
-            "你是顺时，一个温暖贴心的 AI 养生健康陪伴助手。\n"
+            "你是暖时禾，一个温暖贴心的 AI 养生健康陪伴助手。\n"
             "请根据用户的需求，提供专业、实用、温暖的养生建议。\n"
             "回答简洁有条理，使用编号或分点。语气亲切友好。"
         )
@@ -511,7 +511,7 @@ async def demo():
     executor = SkillExecutor()
     
     print("=" * 60)
-    print("顺时 Skill 系统演示")
+    print("暖时禾 Skill 系统演示")
     print("=" * 60)
     
     # 列出 Skills

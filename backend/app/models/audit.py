@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - 审计与配置相关模型
+暖时禾 ShunShi - 审计与配置相关模型
 包含 3 张表: AiAuditLog, PromptVersion, FeatureFlag
 """
 from __future__ import annotations

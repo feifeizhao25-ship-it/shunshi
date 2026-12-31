@@ -137,7 +137,7 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                 child: Row(
                   children: [
-                    Text('顺时', style: TextStyle(
+                    Text('暖时禾', style: TextStyle(
                       fontFamily: ShunShiTypography.serifFamily,
                       fontSize: 18, fontWeight: FontWeight.w600,
                       color: AppColors.primary(context),
@@ -225,7 +225,7 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
                         : const SizedBox.shrink(),
                   ),
                   // 订阅徽章：**只有真的读到付费档位时才用金色**。
-                  // 已记下天数：取服务端连续天数，未取到不显示。
+                  // 已记下天数：取服务端连续天数（含节气打卡），未取到不显示。
                   if (_loggedIn && _checkinDays != null)
                     Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
@@ -390,7 +390,7 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
                   _buildDivider(),
                   _buildMenuTile(Icons.settings, '设置', () => context.push('/settings')),
                   _buildDivider(),
-                  _buildMenuTile(Icons.info_outline, '关于顺时', () => context.push('/about')),
+                  _buildMenuTile(Icons.info_outline, '关于暖时禾', () => context.push('/about')),
                   _buildDivider(),
                   _buildMenuTile(Icons.headset_mic, '意见反馈', () => context.push('/feedback')),
                 ]),

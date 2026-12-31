@@ -19,7 +19,7 @@ class TodayPlanReminder {
   static const defaultMinute = 0;
 
   static const title = '今日小计划';
-  static const body = '跟着节气过日子。今天可以先完成一件轻松的小事，打开顺时看看。';
+  static const body = '跟着节气过日子。今天可以先完成一件轻松的小事，打开暖时禾看看。';
 
   static TimeOfDay clampQuietHours(TimeOfDay time) {
     if (time.hour >= 22) return const TimeOfDay(hour: 21, minute: 30);

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/theme.dart';
 
-/// 温和按钮 — 顺时版
+/// 温和按钮 — 暖时禾版
 ///
 /// 轻柔的按压反馈，primary/secondary两种样式
 class GentleButton extends StatefulWidget {

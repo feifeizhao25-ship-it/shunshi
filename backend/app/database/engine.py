@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - 数据库连接管理
+暖时禾 ShunShi - 数据库连接管理
 支持开发环境 (SQLite) 和生产环境 (PostgreSQL)
 
 使用方法:

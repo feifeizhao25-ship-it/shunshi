@@ -1,20 +1,20 @@
-"""顺时国内版自己的模型出口：只连境内供应商，进程内直连。
+"""暖时禾国内版自己的模型出口：只连境内供应商，进程内直连。
 
 ## 为什么要有这个文件
 
 ``app/routers/chat.py`` 原来只会调一个外部「模型网关」
 （``SHUNSHI_MODEL_ROUTER_URL`` → ``POST /v1/scene/complete``），注释里写明契约以
-``svc-model-router/src/router.py`` 为准——那是**见己**的服务。顺时自己的 compose 里没有
+``svc-model-router/src/router.py`` 为准——那是**见己**的服务。暖时禾自己的 compose 里没有
 任何模型网关，于是：
 
-- 按顺时自己的部署文档上线，``/api/v1/chat`` 永远 503「模型网关未配置」；
+- 按暖时禾自己的部署文档上线，``/api/v1/chat`` 永远 503「模型网关未配置」；
 - 要让它能用，只能把 URL 指向见己的 svc-model-router——两条产品线共用一个模型出口、
   共用一份预算与日志，违反「四条产品线互不交叉」的约束。
 
-现在顺时在进程内直连境内供应商：DeepSeek Flash 跑量，豆包 lite 与千问 plus 作备选，
+现在暖时禾在进程内直连境内供应商：DeepSeek Flash 跑量，豆包 lite 与千问 plus 作备选，
 硅基流动仅在迁移完成前保留。都没配产品密钥时 503，并写明缺哪个变量。
 不会回落到境外供应商。
-``SHUNSHI_MODEL_ROUTER_URL`` 仍可用，但只应指向顺时自己的网关。
+``SHUNSHI_MODEL_ROUTER_URL`` 仍可用，但只应指向暖时禾自己的网关。
 """
 
 from __future__ import annotations
@@ -48,7 +48,7 @@ class Provider:
 # 只列境内供应商。缺省地址写死，不接受境外主机。
 # 跑量：DeepSeek V4.1 Flash。备选：豆包 2.0-lite → qwen-plus。
 # 硅基流动只在迁移到百炼完成前保留（文档 12）。
-# 优先读顺时产品变量；部分部署仍只配了不带 SHUNSHI_ 前缀的旧名，作为兼容回退。
+# 优先读暖时禾产品变量；部分部署仍只配了不带 SHUNSHI_ 前缀的旧名，作为兼容回退。
 # 绝不把密钥写进日志或错误正文。
 PROVIDERS: tuple[Provider, ...] = (
     Provider(
@@ -206,7 +206,7 @@ def _payload(provider: Provider, model: str, messages: list, tier: str) -> dict:
     # qwen3.5 默认开思考，文档 12 的价格按非思考档。
     # deepseek-flash 同样默认开思考（https://api-docs.deepseek.com/guides/thinking_mode ）：
     # 免费档 600 token 会先被推理过程吃光，正文只剩半句或干脆为空（2026-11-21 真实模型测试，
-    # 顺时国内 4/5 首答截断、SEASONS 4/10 次 502）。陪伴类短问答不需要推理，显式关掉。
+    # 暖时禾国内 4/5 首答截断、SEASONS 4/10 次 502）。陪伴类短问答不需要推理，显式关掉。
     if provider.name == "deepseek":
         payload["thinking"] = {"type": "disabled"}
     if provider.name == "dashscope":

@@ -3,7 +3,7 @@
 /// 后端是准绳：`mood` / `energy` / `sleep_quality` 都是必填的 1–5 整数，备注字段叫 `notes`，
 /// 日期叫 `date`（YYYY-MM-DD），标签是字符串列表。以前客户端发的是 `mood: '平和'`（字符串）、
 /// `note`，并且没有 `energy` / `sleep_quality`，后端一律 422，页面只弹「保存失败」，
-/// 用户写的日记根本没存下来（顺时 日记保存）。
+/// 用户写的日记根本没存下来（暖时禾 日记保存）。
 library;
 
 import 'session.dart';

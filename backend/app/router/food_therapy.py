@@ -1,5 +1,5 @@
 """
-顺时 — 食疗方案 API (shunshi-food-therapy)
+暖时禾 — 食疗方案 API (shunshi-food-therapy)
 基于中医理论的食疗配方、功效分类和个性化食疗推荐
 """
 

@@ -1,5 +1,5 @@
 """
-顺时 AI - 性能基准测试
+暖时禾 AI - 性能基准测试
 
 覆盖:
   1. 响应时间: health, content, auth, chat, safety guard, feature flag

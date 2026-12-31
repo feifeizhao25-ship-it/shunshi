@@ -83,7 +83,7 @@ def test_domestic_user_unchanged(gateway):
     client, headers, captured = gateway
     body = send(client, headers, "我昨晚没睡好").json()
     system = captured["payloads"][-1]["messages"][0]["content"]
-    assert system.startswith("你是顺时健康陪伴助手")
+    assert system.startswith("你是暖时禾健康陪伴助手")
     assert captured["payloads"][-1]["market"] == "cn"
     assert body["ai_label"] == "【本内容由 AI 生成】"
 

@@ -1,5 +1,5 @@
 """
-顺时 — 横幅/公告 API (shunshi-banner)
+暖时禾 — 横幅/公告 API (shunshi-banner)
 首页横幅、运营公告、节气活动推送
 """
 

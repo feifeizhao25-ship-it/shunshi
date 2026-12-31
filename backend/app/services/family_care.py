@@ -22,7 +22,7 @@ EMPTY_NO_PLAN = (
 EMPTY_NO_MEMBERS = (
     "还没有家庭成员。添加家人后，可以为每位成员单独记下饮食、作息和禁忌，并查看当季节气关怀建议。"
 )
-SOURCE_NOTE = "节气关怀来自顺时现有节气生活资料，并结合该成员自己保存的饮食、作息和禁忌备注。"
+SOURCE_NOTE = "节气关怀来自暖时禾现有节气生活资料，并结合该成员自己保存的饮食、作息和禁忌备注。"
 
 
 def parse_profile(raw: Any) -> dict[str, str]:

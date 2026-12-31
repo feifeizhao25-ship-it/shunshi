@@ -1,4 +1,4 @@
-# 顺时数据库配置
+# 暖时禾数据库配置
 # 阿里云 RDS MySQL
 
 DB_HOST = "shunshi-db.mysql.rds.aliyuncs.com"

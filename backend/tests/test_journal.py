@@ -1,5 +1,5 @@
 """
-顺时 - 日记与健康打卡端点测试
+暖时禾 - 日记与健康打卡端点测试
 test_journal.py
 包含 35+ 个测试用例，涵盖：
 - 创建日记条目 (happy path, validation)

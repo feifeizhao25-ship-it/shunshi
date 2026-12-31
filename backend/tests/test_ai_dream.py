@@ -1,4 +1,4 @@
-"""顺时 - AI解梦测试"""
+"""暖时禾 - AI解梦测试"""
 import pytest
 from app.security import verify_token
 

@@ -1,5 +1,5 @@
 """
-顺时 — 感恩日记 API (shunshi-gratitude)
+暖时禾 — 感恩日记 API (shunshi-gratitude)
 每日感恩记录、正念练习、积极心理培养 (PostgreSQL backed)
 """
 import uuid

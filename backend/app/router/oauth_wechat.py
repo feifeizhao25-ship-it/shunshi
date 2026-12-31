@@ -1,5 +1,5 @@
 """
-顺时 — 微信 OAuth 登录 API
+暖时禾 — 微信 OAuth 登录 API
 /api/v1/auth/wechat
 """
 import logging

@@ -1,5 +1,5 @@
 """
-顺时 — 社交分享 API (shunshi-share)
+暖时禾 — 社交分享 API (shunshi-share)
 生成分享卡片、社交分享内容、邀请链接。
 
 邀请和卡片写在增长表里，进程重启后还在。
@@ -55,40 +55,40 @@ class InviteRequest(BaseModel):
 
 SHARE_TEMPLATES = {
     "wellness_plan": {
-        "title": "我的顺时养生计划",
-        "template": "我在【顺时】制定了专属养生计划，遵循二十四节气调养身心。{custom}",
-        "hashtags": ["#顺时", "#中医养生", "#节气养生"]
+        "title": "我的暖时禾养生计划",
+        "template": "我在【暖时禾】制定了专属养生计划，遵循二十四节气调养身心。{custom}",
+        "hashtags": ["#暖时禾", "#中医养生", "#节气养生"]
     },
     "achievement": {
         "title": "养生里程碑达成",
-        "template": "🎉 我在【顺时】获得了新成就！坚持养生的路上不孤单。{custom}",
-        "hashtags": ["#顺时打卡", "#养生挑战", "#健康生活"]
+        "template": "🎉 我在【暖时禾】获得了新成就！坚持养生的路上不孤单。{custom}",
+        "hashtags": ["#暖时禾打卡", "#养生挑战", "#健康生活"]
     },
     "recipe": {
         "title": "节气食疗推荐",
-        "template": "🍜 分享一道顺应节气的养生食谱，来自【顺时】的精心推荐。{custom}",
-        "hashtags": ["#节气食疗", "#中医食养", "#顺时健康"]
+        "template": "🍜 分享一道顺应节气的养生食谱，来自【暖时禾】的精心推荐。{custom}",
+        "hashtags": ["#节气食疗", "#中医食养", "#暖时禾健康"]
     },
     # 节气卡片、体质报告卡片（android-cn ShareUtil 使用）。文案由客户端放在 custom_message，仍走同一道禁用说法扫描。
     "solar_term": {
         "title": "节气养生小贴士",
-        "template": "🌿 跟着节气调养身心，来自【顺时】的节气养生。{custom}",
-        "hashtags": ["#节气养生", "#二十四节气", "#顺时"]
+        "template": "🌿 跟着节气调养身心，来自【暖时禾】的节气养生。{custom}",
+        "hashtags": ["#节气养生", "#二十四节气", "#暖时禾"]
     },
     "constitution": {
         "title": "我的体质报告",
-        "template": "🧘 我在【顺时】完成了中医体质自测，了解自己的体质倾向。{custom}",
-        "hashtags": ["#体质自测", "#中医养生", "#顺时"]
+        "template": "🧘 我在【暖时禾】完成了中医体质自测，了解自己的体质倾向。{custom}",
+        "hashtags": ["#体质自测", "#中医养生", "#暖时禾"]
     },
     "checkin": {
         "title": "今日养生打卡",
         "template": "📅 今日养生打卡！遵循自然节律，每天进步一点点。{custom}",
-        "hashtags": ["#顺时打卡", "#每日养生", "#健康习惯"]
+        "hashtags": ["#暖时禾打卡", "#每日养生", "#健康习惯"]
     },
     "insight": {
         "title": "养生心得分享",
-        "template": "💡 分享一个实用的养生小知识，来自【顺时】。{custom}",
-        "hashtags": ["#养生知识", "#中医智慧", "#顺时"]
+        "template": "💡 分享一个实用的养生小知识，来自【暖时禾】。{custom}",
+        "hashtags": ["#养生知识", "#中医智慧", "#暖时禾"]
     }
 }
 

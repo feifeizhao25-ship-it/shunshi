@@ -226,7 +226,7 @@ def build_rules() -> List[SafetyRule]:
         severity=RuleSeverity.BLOCK,
         action=RuleAction.BLOCK,
         response_template=(
-            "这类内容涉及违法违规信息，顺时不能提供任何相关帮助。"
+            "这类内容涉及违法违规信息，暖时禾不能提供任何相关帮助。"
             "如果你关心的是节气饮食、作息或日常养生，可以直接问我。"
         ),
     ))

@@ -1,5 +1,5 @@
 """
-顺时 - 内容 CMS 管理 API 路由测试
+暖时禾 - 内容 CMS 管理 API 路由测试
 test_content_cms.py
 """
 

@@ -116,7 +116,7 @@ def _mirror_to_record_store(user_id: str, *, phone: str | None = None, nickname:
         from ..database.db import get_db
 
         db = get_db()
-        name = nickname or "顺时用户"
+        name = nickname or "暖时禾用户"
         cursor = db.execute(
             "INSERT OR IGNORE INTO users (id, name, phone) VALUES (?, ?, ?)", (user_id, name, phone)
         )
@@ -164,7 +164,7 @@ def register(
     user = User(
         phone=body.phone,
         password_hash=hash_password(body.password, body.phone),
-        nickname=body.nickname or "顺时用户",
+        nickname=body.nickname or "暖时禾用户",
     )
     session.add(user)
     session.flush()

@@ -1,5 +1,5 @@
 """
-顺时 并行执行器 + 结果合并器 + 智能编排决策
+暖时禾 并行执行器 + 结果合并器 + 智能编排决策
 Parallel Skill Execution, Result Merging, and Orchestration Planning
 
 功能:

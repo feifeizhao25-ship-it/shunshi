@@ -1,5 +1,5 @@
 """
-顺时 AI MiniMax 图片生成模块
+暖时禾 AI MiniMax 图片生成模块
 MiniMax Image Generation API
 
 功能: 生成健康报告图表、养生配图、中医体质图等

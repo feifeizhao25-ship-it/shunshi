@@ -1,4 +1,4 @@
-// 资料库页面（顺时 / 新能源智库 共用的一份实现，各自拷贝到自己的 lib/ 下）。
+// 资料库页面（暖时禾 / 新能源智库 共用的一份实现，各自拷贝到自己的 lib/ 下）。
 //
 // 数据是 assets 里的 JSON：每一条都带出处、文号、状态、读取日期和审核状态。
 // 审核门禁：默认只展示 review_status 为“已审核”的条目；“待审核”的条目只有在
@@ -366,7 +366,7 @@ class ReferenceLibraryPage extends StatefulWidget {
   /// 接了后端的产品传入：条目带展示规则、有「为你推荐」和推荐设置；连不上时退回 [assetPath] 的离线资料。
   final LibraryLiveApi? live;
 
-  /// 产品自己的正文字体（例如顺时的 NotoSansSC）；不传则沿用主题。
+  /// 产品自己的正文字体（例如暖时禾的 NotoSansSC）；不传则沿用主题。
   final String? fontFamily;
 
   /// 资料 JSON 在 assets 里的路径。

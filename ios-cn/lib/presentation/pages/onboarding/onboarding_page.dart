@@ -270,7 +270,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
       case _IllustrationType.chat:
         return Column(
           children: [
-            _mockBubble('你好，顺时', isUser: true, color: primaryColor),
+            _mockBubble('你好，暖时禾', isUser: true, color: primaryColor),
             const SizedBox(height: 8),
             _mockBubble('我会按今天的节气，给你作息和饮食的建议', isUser: false, color: primaryColor),
           ],

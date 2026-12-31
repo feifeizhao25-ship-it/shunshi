@@ -1,5 +1,5 @@
 """
-顺时 AI MiniMax 视频生成 API 路由
+暖时禾 AI MiniMax 视频生成 API 路由
 /api/v1/multimodal/videos
 
 作者: Claw 🦅

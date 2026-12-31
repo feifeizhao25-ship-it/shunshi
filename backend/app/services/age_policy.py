@@ -1,4 +1,4 @@
-"""未成年人与老年用户的对话策略（《人工智能拟人化互动服务管理暂行办法》与顺时红线）。
+"""未成年人与老年用户的对话策略（《人工智能拟人化互动服务管理暂行办法》与暖时禾红线）。
 
 - 未成年人（<18）不提供虚拟亲密关系类服务；最低使用年龄 16 周岁（2026-10-31 起所有产品、国内国际统一，
   由助手代用户决定，待法务复核），<16 不提供对话；
@@ -28,7 +28,7 @@ AGE_KEY = "profile:age"
 UNKNOWN, CHILD, MINOR, ADULT, SENIOR = "unknown", "child", "minor", "adult", "senior"
 
 MIN_AGE = 16  # 所有产品、国内国际统一的最低使用年龄
-CHILD_BLOCK_TEXT = "顺时的最低使用年龄是 16 周岁，未满 16 周岁暂时无法使用对话功能，请让监护人协助你。"
+CHILD_BLOCK_TEXT = "暖时禾的最低使用年龄是 16 周岁，未满 16 周岁暂时无法使用对话功能，请让监护人协助你。"
 CHILD_BLOCK_TEXT_EN = (
     "SEASONS is for people aged 16 and over, so chat isn't available yet. "
     "Please ask a parent or guardian to help you."

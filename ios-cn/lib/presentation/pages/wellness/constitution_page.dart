@@ -624,11 +624,11 @@ class _ConstitutionPageState extends State<ConstitutionPage> {
   }
 
   Future<void> _shareResult(ConstitutionResult r) async {
-    final text = '【顺时·节气生活习惯小结】\n\n'
+    final text = '【暖时禾·节气生活习惯小结】\n\n'
         '我的生活习惯倾向：${r.typeName} ${r.emoji}\n'
         '习惯概述：${r.description}\n\n'
         '习惯特点：\n${r.characteristics.map((c) => '  · $c').join('\n')}\n\n'
-        '—— 顺时 AI 节气生活助手';
+        '—— 暖时禾 AI 节气生活助手';
     await Clipboard.setData(ClipboardData(text: text));
     _showSnackBar('报告已复制到剪贴板');
   }
@@ -637,7 +637,7 @@ class _ConstitutionPageState extends State<ConstitutionPage> {
     try {
       final buffer = StringBuffer();
       buffer.writeln('╔══════════════════════════════════════╗');
-      buffer.writeln('║        顺时·节气生活习惯小结         ║');
+      buffer.writeln('║        暖时禾·节气生活习惯小结         ║');
       buffer.writeln('╚══════════════════════════════════════╝');
       buffer.writeln();
       buffer.writeln('报告编号：${r.resultId}');
@@ -686,13 +686,13 @@ class _ConstitutionPageState extends State<ConstitutionPage> {
       }
       buffer.writeln('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
       buffer.writeln();
-      buffer.writeln('  本报告由「顺时」AI节气生活助手生成');
+      buffer.writeln('  本报告由「暖时禾」AI节气生活助手生成');
       buffer.writeln('  仅供参考，不构成医疗建议');
       buffer.writeln('  如有健康问题请咨询专业中医师');
       buffer.writeln();
 
       final dir = await getApplicationDocumentsDirectory();
-      final file = File('${dir.path}/顺时体质报告_${r.typeName}.txt');
+      final file = File('${dir.path}/暖时禾体质报告_${r.typeName}.txt');
       await file.writeAsString(buffer.toString());
 
       if (mounted) _showSnackBar('报告已保存：${file.path}');

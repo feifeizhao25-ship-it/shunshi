@@ -1,5 +1,5 @@
 """
-顺时 - Skills API 路由测试
+暖时禾 - Skills API 路由测试
 test_skills.py
 """
 

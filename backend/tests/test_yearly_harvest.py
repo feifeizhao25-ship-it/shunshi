@@ -117,7 +117,7 @@ def test_harvest_writes_sectioned_candidates_and_leaves_production_untouched(tmp
     assert "1700毫升" in water["excerpt"] and water["principle_only"] is True
 
     text = _tree(out)
-    assert "# 顺时节气与膳食指南候选差异" in text
+    assert "# 暖时禾节气与膳食指南候选差异" in text
     assert "## 节气表" in text and "## 膳食指南一般原则" in text
     assert "本轮不写入" in text
     assert (out / "diff-report.md").exists() and (out / "diff-report.json").exists()

@@ -1,5 +1,5 @@
 """
-顺时 — 饮水追踪 API (shunshi-water-tracker)
+暖时禾 — 饮水追踪 API (shunshi-water-tracker)
 记录每日饮水量，提供科学补水建议 (PostgreSQL backed)
 """
 import uuid

@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - 游戏化/成就/积分模型
+暖时禾 ShunShi - 游戏化/成就/积分模型
 Covers: badges, points, checkins, leaderboard
 """
 from __future__ import annotations

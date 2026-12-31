@@ -4,7 +4,7 @@ class S {
   static const bool isZh = true;
 
   // 通用
-  static const String appName = '顺时';
+  static const String appName = '暖时禾';
   static const String loading = '加载中...';
   static const String error = '加载失败';
   static const String retry = '重试';
@@ -33,7 +33,7 @@ class S {
   static const String myFavorites = '我的收藏';
   static const String myAchievements = '养生成就';
   static const String settings = '设置';
-  static const String about = '关于顺时';
+  static const String about = '关于暖时禾';
   static const String feedback = '意见反馈';
   static const String subscription = '订阅管理';
 

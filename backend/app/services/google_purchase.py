@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - Google Play 购买验证服务
+暖时禾 ShunShi - Google Play 购买验证服务
 使用 Service Account 调用 Google Play Developer API
 
 生产环境: 需配置 GOOGLE_SERVICE_ACCOUNT_JSON 环境变量

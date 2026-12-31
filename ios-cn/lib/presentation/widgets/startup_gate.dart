@@ -84,7 +84,7 @@ class _StartupGateState extends State<StartupGate> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const Text(
-                    '顺时',
+                    '暖时禾',
                     style: TextStyle(fontSize: 28, color: Color(0xFF205C44)),
                   ),
                   const SizedBox(height: 24),

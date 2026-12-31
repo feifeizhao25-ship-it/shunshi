@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// 顺时颜色系统 V2.0 — "水墨画" 设计规范
+/// 暖时禾颜色系统 V2.0 — "水墨画" 设计规范
 ///
 /// 基于 ui参考-顺时/shunshi_zen_ritual/DESIGN.md
 /// Creative North Star: "The Digital Scroll"

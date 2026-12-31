@@ -47,7 +47,7 @@ void main() {
     SharedPreferences.setMockInitialValues({'auth_token': 'local-test'});
     await tester.pumpWidget(MaterialApp(theme: _dark, home: ChatPage(voiceInput: _Voice(), playback: _Playback())));
     await tester.pumpAndSettle();
-    final c = _contrast(_colorOf(tester, '顺时 AI 助手'), ShunShiColors.darkBackground);
+    final c = _contrast(_colorOf(tester, '暖时禾 AI 助手'), ShunShiColors.darkBackground);
     expect(c, greaterThanOrEqualTo(4.5), reason: 'contrast=$c');
   });
 

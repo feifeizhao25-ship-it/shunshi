@@ -1,5 +1,5 @@
 """
-顺时 AI Cache 系统
+暖时禾 AI Cache 系统
 AI Cache Layer + Redis 支持
 
 功能：
@@ -269,7 +269,7 @@ class UnifiedCache:
 
 class AICache:
     """
-    顺时 AI 缓存层
+    暖时禾 AI 缓存层
     
     缓存策略：
     - Key: hash(prompt + skill + user_stage)
@@ -397,7 +397,7 @@ def demo_cache():
     ]
     
     print("=" * 50)
-    print("顺时 AI Cache 演示")
+    print("暖时禾 AI Cache 演示")
     print(f"缓存后端: {cache.backend}")
     print("=" * 50)
     

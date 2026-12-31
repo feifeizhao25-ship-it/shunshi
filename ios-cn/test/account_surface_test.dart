@@ -37,7 +37,7 @@ void main() {
     expect(accountSurface(loggedIn: true, nickname: '小林', membershipActive: true, membershipPlanName: '家和版', beijingDay: DateTime(2026, 11, 11)).membership, '家和版');
     expect(accountSurface(loggedIn: true, nickname: '小林', membershipPending: true, beijingDay: DateTime(2026, 11, 11)).membership, '正在查询');
     expect(accountSurface(loggedIn: true, nickname: '小林', beijingDay: DateTime(2026, 11, 11)).membership, '状态待查询');
-    expect(accountName(loggedIn: true), '顺时用户');
+    expect(accountName(loggedIn: true), '暖时禾用户');
   });
 
   test('settings loader does not invent a member when logged out', () async {

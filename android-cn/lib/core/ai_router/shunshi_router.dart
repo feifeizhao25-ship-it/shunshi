@@ -8,7 +8,7 @@ import '../prompt/task_prompts.dart' show TaskType;
 import '../security/safety_filter.dart';
 import '../network/domestic_headers.dart';
 
-/// 顺时 AI Router - 生产级实现
+/// 暖时禾 AI Router - 生产级实现
 /// 
 /// 职责：
 /// 1. Prompt 组合管理

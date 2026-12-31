@@ -90,7 +90,7 @@ class NotificationService {
     const androidDetails = AndroidNotificationDetails(
       'shunshi_default',
       '默认通知',
-      channelDescription: '顺时默认通知渠道',
+      channelDescription: '暖时禾默认通知渠道',
       importance: Importance.high,
       priority: Priority.high,
       showWhen: true,

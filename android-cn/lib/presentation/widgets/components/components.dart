@@ -1,4 +1,4 @@
-/// 顺时核心组件库导出
+/// 暖时禾核心组件库导出
 library;
 
 export 'soft_card.dart';

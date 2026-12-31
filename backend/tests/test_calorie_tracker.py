@@ -1,4 +1,4 @@
-"""顺时 - 卡路里追踪测试"""
+"""暖时禾 - 卡路里追踪测试"""
 import pytest
 
 pytestmark = pytest.mark.signed_in

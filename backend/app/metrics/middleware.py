@@ -1,5 +1,5 @@
 """
-顺时 - Prometheus Metrics 中间件
+暖时禾 - Prometheus Metrics 中间件
 提供 HTTP 请求、LLM 调用、活跃用户等指标采集。
 
 指标列表：

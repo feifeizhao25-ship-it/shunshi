@@ -1,5 +1,5 @@
 """
-顺时 ShunShi — Sentry 错误追踪集成
+暖时禾 ShunShi — Sentry 错误追踪集成
 
 使用方法:
     在 main.py 启动时调用 init_sentry()

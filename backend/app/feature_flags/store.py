@@ -1,5 +1,5 @@
 """
-顺时 AI - Feature Flag 存储层
+暖时禾 AI - Feature Flag 存储层
 支持 SQLite 持久化 + 内存缓存，延迟 < 1ms
 
 作者: Claw 🦅

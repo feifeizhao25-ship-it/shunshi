@@ -47,7 +47,7 @@ def _extra(skill: str) -> str:
     if skill == "schedule-suggest":
         return "建议把入睡时间提前一点，按周看就可以。\n"
     if skill == "keyword-seo-aso":
-        return "关键词：节气、作息、早睡、顺时。应用商店描述也只写安排作息。\n"
+        return "关键词：节气、作息、早睡、暖时禾。应用商店描述也只写安排作息。\n"
     if skill == "referral-copy":
         return "把这个邀请码发给朋友，注册时填上就能记到你的名下。\n"
     if skill == "title-variants":

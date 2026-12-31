@@ -1,5 +1,5 @@
 """
-顺时 AI MiniMax TTS 语音合成 API 路由
+暖时禾 AI MiniMax TTS 语音合成 API 路由
 /api/v1/multimodal/speech
 
 作者: Claw 🦅

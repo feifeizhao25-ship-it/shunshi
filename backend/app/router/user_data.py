@@ -1,5 +1,5 @@
 """
-顺时 — 用户数据管理 API（GDPR/CCPA/PIPL 合规）
+暖时禾 — 用户数据管理 API（GDPR/CCPA/PIPL 合规）
 /api/v1/user-data
 
 提供数据导出、删除、下载功能，满足法规要求。

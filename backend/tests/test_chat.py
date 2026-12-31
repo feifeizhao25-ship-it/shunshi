@@ -178,7 +178,7 @@ def test_request_gateway_posts_scene_complete_with_tier_header(monkeypatch):
             sent["headers"] = headers
             return _FakeResponse(
                 200,
-                {"text": "你好，我是顺时。", "provider": "deepseek", "model": "deepseek-chat"},
+                {"text": "你好，我是暖时禾。", "provider": "deepseek", "model": "deepseek-chat"},
             )
 
     monkeypatch.setattr(chat_module.httpx, "AsyncClient", FakeClient)
@@ -187,7 +187,7 @@ def test_request_gateway_posts_scene_complete_with_tier_header(monkeypatch):
             "http://gw:8600/", {"scene": "chat", "messages": []}, tier="free"
         )
     )
-    assert text == "你好，我是顺时。"
+    assert text == "你好，我是暖时禾。"
     assert sent["url"] == "http://gw:8600/v1/scene/complete"
     assert sent["headers"] == {"X-Membership-Tier": "free"}
 

@@ -1,5 +1,5 @@
 """
-顺时 AI - 内容审核工作流测试
+暖时禾 AI - 内容审核工作流测试
 覆盖: 状态机、审核API、权限检查、会员分级、审核日志
 
 运行: pytest test/test_content_review.py -v

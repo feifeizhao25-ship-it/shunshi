@@ -1,5 +1,5 @@
 """
-顺时 - 认证系统测试
+暖时禾 - 认证系统测试
 test_auth.py
 """
 
@@ -125,7 +125,7 @@ class TestRegisterEndpoint:
             "password": "test123",
         })
         assert response.status_code == 200
-        assert response.json()["data"]["user"]["name"] == "用户"
+        assert response.json()["data"]["user"]["name"] == "暖时禾用户"
 
 
 class TestLoginEndpoint:

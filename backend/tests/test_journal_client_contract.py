@@ -1,4 +1,4 @@
-"""顺时 日记保存：四个 App 发的请求体必须被后端接受（后端是准绳）。
+"""暖时禾 日记保存：四个 App 发的请求体必须被后端接受（后端是准绳）。
 
 App 端 `journalEntryBody()`（lib/data/network/journal_payload.dart）发出的字段就是下面的 CLIENT_BODY；
 以前 App 发 `mood: '平和'`（字符串）+ `note`、没有 energy / sleep_quality，后端 422，日记存不下来。
