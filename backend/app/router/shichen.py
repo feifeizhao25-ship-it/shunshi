@@ -1,5 +1,5 @@
 """
-顺时 — 时辰养生 API (shunshi-shichen)
+暖时禾 — 时辰养生 API (shunshi-shichen)
 中国传统十二时辰与脏腑对应的养生指导
 """
 

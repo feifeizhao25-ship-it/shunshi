@@ -1,5 +1,5 @@
 """
-顺时 — 成就与激励系统 API (PostgreSQL backed)
+暖时禾 — 成就与激励系统 API (PostgreSQL backed)
 提供徽章库、积分等级、排行榜、每日打卡
 增加用户粘性和参与度
 """
@@ -68,7 +68,7 @@ LEVEL_SYSTEM = {
     "levels": [
         {"level": 1, "name": "初学者", "min_points": 0, "max_points": 100},
         {"level": 2, "name": "养生入门", "min_points": 101, "max_points": 300},
-        {"level": 3, "name": "顺时学者", "min_points": 301, "max_points": 600},
+        {"level": 3, "name": "暖时禾学者", "min_points": 301, "max_points": 600},
         {"level": 4, "name": "健康达人", "min_points": 601, "max_points": 1000},
         {"level": 5, "name": "养生大师", "min_points": 1001, "max_points": 999999},
     ]

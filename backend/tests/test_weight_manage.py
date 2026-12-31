@@ -1,4 +1,4 @@
-"""顺时 - 体重管理测试"""
+"""暖时禾 - 体重管理测试"""
 import pytest
 
 pytestmark = pytest.mark.signed_in

@@ -200,7 +200,7 @@ class _SplashPageState extends State<SplashPage>
                               colors: [primary, primaryLight],
                             ).createShader(bounds),
                             child: Text(
-                              '顺时',
+                              '暖时禾',
                               style: TextStyle(
                                 fontFamily: 'NotoSerifSC',
                                 fontSize: 34,

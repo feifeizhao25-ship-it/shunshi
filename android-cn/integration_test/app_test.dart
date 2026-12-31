@@ -1,5 +1,5 @@
 // integration_test/app_test.dart
-// E2E 集成测试 — 顺时 ShunShi 完整用户流程
+// E2E 集成测试 — 暖时禾 ShunShi 完整用户流程
 //
 // 运行方式:
 //   flutter test integration_test/app_test.dart

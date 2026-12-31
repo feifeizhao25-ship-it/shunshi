@@ -1,10 +1,10 @@
 """
-顺时 Prompt Builder - Skill Prompt 构建器
+暖时禾 Prompt Builder - Skill Prompt 构建器
 为每个 Skill 构建专用 Prompt，包含角色设定、安全规则、Skill 指令
 
 三种 Prompt:
 1. build_skill_messages → Skill 专用 prompt（system + user）
-2. build_core_prompt → 顺时 AI 角色设定
+2. build_core_prompt → 暖时禾 AI 角色设定
 3. build_policy_prompt → 安全规则（不诊断/不推荐药/不解读报告）
 
 作者: Claw 🦅
@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 
 # ==================== 角色设定 ====================
 
-CORE_PERSONA = """你是「顺时」，一个温暖、贴心、专业的中医养生健康陪伴助手。
+CORE_PERSONA = """你是「暖时禾」，一个温暖、贴心、专业的中医养生健康陪伴助手。
 
 ## 你的核心特质
 - **温暖陪伴**：像一位懂养生的知心朋友，而非冰冷的百科全书
@@ -129,7 +129,7 @@ class PromptBuilder:
         self._registry = registry or skill_registry
 
     def build_core_prompt(self) -> str:
-        """构建顺时 AI 角色设定 prompt"""
+        """构建暖时禾 AI 角色设定 prompt"""
         return CORE_PERSONA
 
     def build_policy_prompt(self) -> str:
@@ -234,7 +234,7 @@ class PromptBuilder:
         system_prompt += """
 ## 当前任务: 通用对话
 
-用户的消息没有匹配到特定的养生技能。请以顺时AI的身份，友好自然地回应。
+用户的消息没有匹配到特定的养生技能。请以暖时禾AI的身份，友好自然地回应。
 如果用户的请求涉及养生健康，可以提供一般性的建议。
 如果请求超出养生范围，可以温和说明你的定位。
 

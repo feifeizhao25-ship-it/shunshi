@@ -1,5 +1,5 @@
 """
-顺时 — 肝脏养护 API (shunshi-liver-care)
+暖时禾 — 肝脏养护 API (shunshi-liver-care)
 中医护肝方案、肝脏功能、护肝食疗
 """
 

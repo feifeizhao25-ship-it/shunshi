@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - 通知模型
+暖时禾 ShunShi - 通知模型
 包含 1 张表: Notification
 """
 from __future__ import annotations

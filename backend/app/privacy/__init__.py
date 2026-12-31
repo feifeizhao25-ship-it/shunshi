@@ -1,5 +1,5 @@
 """
-顺时 反监控系统 / 隐私保护系统
+暖时禾 反监控系统 / 隐私保护系统
 Anti-Surveillance & Privacy Protection System
 
 核心原则：

@@ -1,4 +1,4 @@
-"""Dedicated image mapping for CN 顺时 seed data."""
+"""Dedicated image mapping for CN 暖时禾 seed data."""
 from pathlib import Path
 import json
 import sqlite3

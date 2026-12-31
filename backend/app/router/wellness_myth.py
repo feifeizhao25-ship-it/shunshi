@@ -1,5 +1,5 @@
 """
-顺时 — 养生误区辟谣 API (shunshi-wellness-myth)
+暖时禾 — 养生误区辟谣 API (shunshi-wellness-myth)
 常见养生误区的科学辟谣和正确指导
 """
 

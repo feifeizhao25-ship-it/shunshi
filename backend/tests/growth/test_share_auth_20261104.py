@@ -91,7 +91,7 @@ def test_solar_term_and_constitution_cards_use_the_same_authenticated_endpoint(a
     r = anon.post("/api/v1/share/card", json={"type": card_type, "content": content, "custom_message": message, "platform": "wechat"}, headers=h)
     assert r.status_code == 200
     card = r.json()["data"]["card"]
-    assert message in card["text"] and "顺时" in card["text"]
+    assert message in card["text"] and "暖时禾" in card["text"]
     assert "%" in card["image_url"] and content not in card["image_url"]  # non-ASCII id is URL-quoted
     session = anon.app.state.session_factory()
     try:

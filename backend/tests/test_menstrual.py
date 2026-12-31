@@ -1,4 +1,4 @@
-"""顺时 - 月经期养护测试"""
+"""暖时禾 - 月经期养护测试"""
 import pytest
 
 pytestmark = pytest.mark.signed_in

@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - FCM 推送服务 (Android)
+暖时禾 ShunShi - FCM 推送服务 (Android)
 使用 firebase-admin-sdk
 支持: 注册 Token / 发送通知 / 批量发送 / 主题订阅
 
@@ -33,7 +33,7 @@ FCM_PROJECT_ID = os.getenv("FCM_PROJECT_ID", "")
 NOTIFICATION_TYPES = {
     "daily_rhythm": {
         "topic": "daily_rhythm",
-        "default_title": "顺时提醒",
+        "default_title": "暖时禾提醒",
         "sound": "gentle_chime.wav",
     },
     "seasonal": {

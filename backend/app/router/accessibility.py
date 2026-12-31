@@ -1,5 +1,5 @@
 """
-顺时 — 无障碍功能 API (shunshi-accessibility)
+暖时禾 — 无障碍功能 API (shunshi-accessibility)
 无障碍设置、字体大小、色彩对比、辅助功能
 """
 

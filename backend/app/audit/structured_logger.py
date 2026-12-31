@@ -1,5 +1,5 @@
 """
-顺时 AI 结构化日志系统
+暖时禾 AI 结构化日志系统
 Structured JSON Logging with daily rotation
 
 在原有 AuditLogger 基础上扩展：

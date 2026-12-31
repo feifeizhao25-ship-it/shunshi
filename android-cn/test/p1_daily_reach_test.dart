@@ -63,7 +63,7 @@ void main() {
       'mood': '焦虑',
     });
     expect(payload.desensitized, isTrue);
-    expect(payload.brand, '顺时');
+    expect(payload.brand, '暖时禾');
     expect(payload.summary.contains('2'), isTrue);
     final blob = '${payload.summary}${payload.lines}${payload.shareText}';
     expect(blob.contains('7.5'), isFalse);
@@ -98,7 +98,7 @@ void main() {
     expect(WidgetDeepLink.sanitize('/unknown'), isNull);
   });
 
-  testWidgets('海报卡片展示顺时标识和合规声明', (tester) async {
+  testWidgets('海报卡片展示暖时禾标识和合规声明', (tester) async {
     final payload = SharePosterPayload.fromReview(review: {
       'term': '冬至',
       'empty': true,
@@ -107,7 +107,7 @@ void main() {
     });
     await tester.pumpWidget(MaterialApp(home: Scaffold(body: SharePosterCard(payload: payload))));
     expect(find.byKey(const Key('share-poster-card')), findsOneWidget);
-    expect(find.text('顺时'), findsWidgets);
+    expect(find.text('暖时禾'), findsWidgets);
     expect(find.textContaining('不构成医疗诊断'), findsOneWidget);
     expect(find.textContaining('不会补写示例'), findsOneWidget);
   });

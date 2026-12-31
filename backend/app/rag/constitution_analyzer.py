@@ -193,7 +193,7 @@ def _get_constitution_description(key: str, lang: str) -> str:
 
 
 DISCLAIMER = "仅供参考，不构成医疗诊断"
-SOURCE_NOTE = "结果来自你本人提交的生活习惯自测记录，以及顺时自编简化问卷的计分说明。"
+SOURCE_NOTE = "结果来自你本人提交的生活习惯自测记录，以及暖时禾自编简化问卷的计分说明。"
 
 
 def build_timeline(records: list[dict], lang: str = "cn") -> dict:

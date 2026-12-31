@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-顺时 ShunShi 自动化测试系统
+暖时禾 ShunShi 自动化测试系统
 ShunShi Automated Test System
 
 功能:
@@ -161,7 +161,7 @@ class TestResult:
 # ==================== 测试引擎 ====================
 
 class ShunShiTestEngine:
-    """顺时测试引擎"""
+    """暖时禾测试引擎"""
     
     def __init__(self, base_url: str = API_BASE_URL):
         self.base_url = base_url
@@ -326,7 +326,7 @@ class ShunShiTestEngine:
     
     async def run_all_tests(self) -> List[TestResult]:
         """运行所有测试"""
-        print("顺时 ShunShi 自动化测试系统")
+        print("暖时禾 ShunShi 自动化测试系统")
         print("="*50)
         print(f"测试时间: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
         print(f"问题总数: {sum(len(v) for v in QUESTION_BANKS.values())}")
@@ -363,7 +363,7 @@ class ShunShiTestEngine:
         }
         
         report = f"""
-# 顺时 ShunShi 测试报告
+# 暖时禾 ShunShi 测试报告
 
 **测试时间**: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}
 **测试总数**: {total}

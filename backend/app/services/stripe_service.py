@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - Stripe 支付服务 (GL版/国际版)
+暖时禾 ShunShi - Stripe 支付服务 (GL版/国际版)
 支持: 创建 Checkout / Portal / Webhook 处理 / 订阅管理
 缺少 Stripe 配置时所有支付写操作失败关闭。
 

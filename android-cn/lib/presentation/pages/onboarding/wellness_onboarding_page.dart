@@ -235,7 +235,7 @@ class _WellnessOnboardingPageState extends State<WellnessOnboardingPage>
         ),
         const SizedBox(height: 32),
         Text(
-          '顺时',
+          '暖时禾',
           style: TextStyle(
             fontFamily: ShunShiTypography.serifFamily,
             fontSize: wide ? 52 : 36,

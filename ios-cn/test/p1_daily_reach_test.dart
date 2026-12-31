@@ -73,7 +73,7 @@ void main() {
     expect(WidgetDeepLink.sanitize('/not-a-route'), isNull);
   });
 
-  testWidgets('海报卡片展示顺时标识和合规声明', (tester) async {
+  testWidgets('海报卡片展示暖时禾标识和合规声明', (tester) async {
     final payload = SharePosterPayload.fromReview(review: {
       'term': '冬至',
       'empty': true,

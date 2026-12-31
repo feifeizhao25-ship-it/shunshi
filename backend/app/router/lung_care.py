@@ -1,5 +1,5 @@
 """
-顺时 — 肺部养护 API (shunshi-lung-care)
+暖时禾 — 肺部养护 API (shunshi-lung-care)
 中医护肺方案、润肺食疗、肺部功能锻炼
 """
 

@@ -1,5 +1,5 @@
 """
-顺时 Admin 后台聚合 API
+暖时禾 Admin 后台聚合 API
 提供仪表盘统计、配置管理等后台专属接口
 """
 from fastapi import APIRouter, Depends, Query

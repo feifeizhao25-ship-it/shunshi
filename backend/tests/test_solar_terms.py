@@ -1,5 +1,5 @@
 """
-顺时 - 节气系统 API 路由测试
+暖时禾 - 节气系统 API 路由测试
 test_solar_terms.py
 """
 

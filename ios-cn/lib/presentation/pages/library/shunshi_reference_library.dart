@@ -1,4 +1,4 @@
-// 顺时·官方资料库：药食同源、运动、睡眠、节气、消费避坑等，每条都对照官方文件整理。
+// 暖时禾·官方资料库：药食同源、运动、睡眠、节气、消费避坑等，每条都对照官方文件整理。
 // 数据：assets/library/reference_entries_v1.json；审核门禁和页面实现见 reference_library_page.dart。
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';

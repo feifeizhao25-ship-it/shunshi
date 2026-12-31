@@ -1,5 +1,5 @@
 """
-顺时 AI Token 预算 & 模型定价
+暖时禾 AI Token 预算 & 模型定价
 ShunShi AI Token Budget & Model Pricing
 
 定义用户等级对应的 token 预算和模型定价。

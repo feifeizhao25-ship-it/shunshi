@@ -1,5 +1,5 @@
 """
-顺时 AI LLM 客户端 - Deepseek 直连
+暖时禾 AI LLM 客户端 - Deepseek 直连
 Deepseek API Client (Official)
 
 支持的模型:

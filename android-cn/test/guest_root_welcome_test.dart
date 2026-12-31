@@ -26,7 +26,7 @@ void main() {
     expect(find.text('页面遇到了一点小问题'), findsNothing);
     expect(find.text('顺应天时，养身心'), findsOneWidget);
     expect(find.text('开始使用'), findsOneWidget);
-    expect(find.text('顺时'), findsWidgets);
+    expect(find.text('暖时禾'), findsWidgets);
     expect(find.text('用语音说'), findsNothing);
     expect(AppRouter.router.routerDelegate.currentConfiguration.error, isNull);
     expect(AppRouter.router.routerDelegate.currentConfiguration.uri.path, '/');

@@ -1,5 +1,5 @@
 """
-顺时 AI Router - 核心路由逻辑
+暖时禾 AI Router - 核心路由逻辑
 Model Router Core Logic
 
 作者: Claw 🦅
@@ -25,7 +25,7 @@ logger = logging.getLogger(__name__)
 
 class ModelRouter:
     """
-    顺时 AI 模型路由器
+    暖时禾 AI 模型路由器
     
     核心职责：
     1. 根据上下文选择最佳模型
@@ -266,7 +266,7 @@ def demo_routing():
     ]
     
     print("=" * 60)
-    print("顺时 AI Router 路由决策演示")
+    print("暖时禾 AI Router 路由决策演示")
     print("=" * 60)
     
     for i, ctx in enumerate(test_cases, 1):

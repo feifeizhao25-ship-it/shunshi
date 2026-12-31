@@ -1,5 +1,5 @@
 """
-顺时 — AI健康计划 API (shunshi-ai-wellness-plan)
+暖时禾 — AI健康计划 API (shunshi-ai-wellness-plan)
 AI生成个性化养生方案、动态调整计划
 """
 

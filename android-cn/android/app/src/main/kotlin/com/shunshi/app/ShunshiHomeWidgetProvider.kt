@@ -17,11 +17,11 @@ class ShunshiHomeWidgetProvider : AppWidgetProvider() {
     companion object {
         fun buildViews(context: Context): RemoteViews {
             val prefs = context.getSharedPreferences(HomeWidgetStore.PREFS, Context.MODE_PRIVATE)
-            val term = prefs.getString(HomeWidgetStore.KEY_TERM, "").orEmpty().ifBlank { "顺时" }
+            val term = prefs.getString(HomeWidgetStore.KEY_TERM, "").orEmpty().ifBlank { "暖时禾" }
             val oneThing = prefs.getString(HomeWidgetStore.KEY_ONE_THING, "").orEmpty()
-                .ifBlank { "打开顺时，看看今天的一件小事。" }
+                .ifBlank { "打开暖时禾，看看今天的一件小事。" }
             val streak = prefs.getString(HomeWidgetStore.KEY_STREAK_LABEL, "").orEmpty()
-                .ifBlank { "还没有连续记录。打开顺时，记下今天的一件小事。" }
+                .ifBlank { "还没有连续记录。打开暖时禾，记下今天的一件小事。" }
             val days = prefs.getInt(HomeWidgetStore.KEY_DAYS_TO_NEXT, 0)
             val route = prefs.getString(HomeWidgetStore.KEY_DEEP_LINK, "/solar") ?: "/solar"
 

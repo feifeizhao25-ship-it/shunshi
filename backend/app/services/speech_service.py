@@ -1,5 +1,5 @@
 """
-顺时 AI 语音服务 - 硅基流动 (SiliconFlow)
+暖时禾 AI 语音服务 - 硅基流动 (SiliconFlow)
 Speech Service: TTS + ASR via SiliconFlow API
 
 支持的模型:

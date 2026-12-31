@@ -27,7 +27,7 @@ class User(Base):
     id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
     phone: Mapped[Optional[str]] = mapped_column(String(16), unique=True, nullable=True)
     password_hash: Mapped[Optional[str]] = mapped_column(String(256), nullable=True)
-    nickname: Mapped[str] = mapped_column(String(64), default="顺时用户")
+    nickname: Mapped[str] = mapped_column(String(64), default="暖时禾用户")
     is_guest: Mapped[bool] = mapped_column(Boolean, default=False)
     created_at: Mapped[int] = mapped_column(Integer, default=now_ts)
 

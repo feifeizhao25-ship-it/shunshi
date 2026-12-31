@@ -1,5 +1,5 @@
 """
-顺时 — 日记 API（Diary）
+暖时禾 — 日记 API（Diary）
 Flutter 端调用 /api/v1/diary/* 端点，本路由桥接到 DiaryEntry 模型。
 """
 

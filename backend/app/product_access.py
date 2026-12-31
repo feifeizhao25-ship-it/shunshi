@@ -9,7 +9,7 @@
 - ``GET /api/v1/users/{user_id}/export`` —— 不登录就能导出任意用户的资料；
 - ``GET /api/v1/admin/dashboard`` 等整个 ``/api/v1/admin/*`` —— 后台统计、模型配置、
   LLM 调用记录；
-- ``POST /api/v1/notifications/broadcast`` —— 任何人都能以「顺时」的名义给全体用户推送；
+- ``POST /api/v1/notifications/broadcast`` —— 任何人都能以「暖时禾」的名义给全体用户推送；
 - ``POST /api/v1/coupon/issue``、``/gamification/award``、``/gifting/gift-cards/create``
   —— 任何人给任何人发券、发徽章、造礼品卡；
 - ``/api/v1/family/*`` 等大量接口用 ``user_id: str = "user-001"`` 当身份：

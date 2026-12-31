@@ -1,5 +1,5 @@
 """
-顺时 AI 统一配置中心
+暖时禾 AI 统一配置中心
 使用 pydantic-settings 管理所有环境变量
 """
 from pydantic_settings import BaseSettings

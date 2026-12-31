@@ -1,5 +1,5 @@
 """
-顺时 AI - Feature Flag 系统
+暖时禾 AI - Feature Flag 系统
 
 轻量级 Feature Flag，支持:
 - Prompt / Skill / 支付 / 内容灰度

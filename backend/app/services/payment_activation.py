@@ -82,7 +82,7 @@ def activate_verified_domestic_payment(
                 raise HTTPException(status_code=409, detail="原会员到期时间异常，请核对后重试")
             renewal_base = max(renewal_base, previous_end)
         expires_at = (renewal_base + timedelta(days=int(product["duration_days"]))).isoformat()
-        db.execute("INSERT OR IGNORE INTO users (id, name) VALUES (?, ?)", (order["user_id"], "顺时用户"))
+        db.execute("INSERT OR IGNORE INTO users (id, name) VALUES (?, ?)", (order["user_id"], "暖时禾用户"))
         db.execute(
             """INSERT OR REPLACE INTO subscriptions
             (id,user_id,plan,status,started_at,expires_at,auto_renew,platform,subscribed_at)

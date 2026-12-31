@@ -1,6 +1,6 @@
 // lib/presentation/pages/login/login_page.dart
 //
-// 顺时登录页 — 手机号验证码 / 邮箱 / 微信 / Apple / 游客
+// 暖时禾登录页 — 手机号验证码 / 邮箱 / 微信 / Apple / 游客
 // V2: 墨绿下划线Tab, 圆角16输入框, 渐变登录按钮, 虚线游客按钮, 圆形第三方图标
 
 import 'package:flutter/foundation.dart';
@@ -348,7 +348,7 @@ class _LoginPageState extends State<LoginPage>
                           colors: [primary, ShunshiColors.primaryLight],
                         ).createShader(bounds),
                         child: Text(
-                          '顺时',
+                          '暖时禾',
                           style: TextStyle(
                             fontFamily: 'NotoSerifSC',
                             fontSize: 28,

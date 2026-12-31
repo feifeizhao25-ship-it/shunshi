@@ -61,7 +61,7 @@ String solarTermSeasonLine([DateTime? beijingDay]) {
 String accountName({required bool loggedIn, String? nickname}) {
   if (!loggedIn) return '未登录';
   final name = nickname?.trim() ?? '';
-  return name.isEmpty ? '顺时用户' : name;
+  return name.isEmpty ? '暖时禾用户' : name;
 }
 
 String membershipLabel({
@@ -80,9 +80,10 @@ String membershipLabel({
 }
 
 /// Account record first, then the name saved during profile setup.
-bool _placeholderName(String name) => name.isEmpty || name == '顺时用户' || name == '游客';
+bool _placeholderName(String name) =>
+    name.isEmpty || name == '暖时禾用户' || name == '顺时用户' || name == '游客';
 
-/// 我的页用的名字。接口里的真名优先；接口只有「游客 / 顺时用户」时，用本机保存的昵称。
+/// 我的页用的名字。接口里的真名优先；接口只有「游客 / 暖时禾用户」时，用本机保存的昵称。
 String? profileDisplayName({String? userInfoJson, String? userName, String? remoteName}) {
   final remote = remoteName?.trim() ?? '';
   final local = accountNickname(userInfoJson: userInfoJson, userName: userName) ?? '';

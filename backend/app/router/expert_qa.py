@@ -1,5 +1,5 @@
 """
-顺时 — 专家问答 API (shunshi-expert-qa)
+暖时禾 — 专家问答 API (shunshi-expert-qa)
 中医专家在线问答、专家简介、问题提交 (PostgreSQL backed)
 """
 import uuid

@@ -1,5 +1,5 @@
 """
-顺时 — 桌面小组件 API (shunshi-widget)
+暖时禾 — 桌面小组件 API (shunshi-widget)
 iOS/Android桌面小组件数据接口
 """
 

@@ -134,7 +134,7 @@ class _MeditationFocusV2State extends State<MeditationFocusV2>
                   child: const Icon(Icons.arrow_back_ios_new, color: Colors.white54, size: 20),
                 ),
                 const SizedBox(width: 12),
-                Text('顺时', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 16, fontWeight: FontWeight.w600, color: Color(0xFF7c5cfc))),
+                Text('暖时禾', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 16, fontWeight: FontWeight.w600, color: Color(0xFF7c5cfc))),
                 const Spacer(),
                 GestureDetector(
                   onTap: () => _showSceneSelector(),

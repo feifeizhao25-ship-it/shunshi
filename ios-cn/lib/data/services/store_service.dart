@@ -13,7 +13,7 @@ import 'package:dio/dio.dart';
 import '../storage/storage_manager.dart';
 import '../../core/network/domestic_headers.dart';
 
-/// 应用内购服务 - 国内版（顺时）
+/// 应用内购服务 - 国内版（暖时禾）
 /// 支持 iOS StoreKit + Android Google Billing
 class StoreService {
   static final StoreService _instance = StoreService._();

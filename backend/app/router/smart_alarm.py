@@ -1,5 +1,5 @@
 """
-顺时 — 智能闹钟 API (shunshi-smart-alarm)
+暖时禾 — 智能闹钟 API (shunshi-smart-alarm)
 基于时辰和用户习惯的智能闹钟设置与推荐 (PostgreSQL backed)
 """
 import uuid

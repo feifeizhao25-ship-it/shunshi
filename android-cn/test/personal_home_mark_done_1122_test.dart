@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shunshi/presentation/widgets/personal_home_section.dart';
 import 'package:shunshi/presentation/widgets/personal_home_strings_zh.dart';
 
-/// 2026-11-22 顺时实测：首页连续天数 / 一周打卡条靠 /personalization/action/complete，
+/// 2026-11-22 暖时禾实测：首页连续天数 / 一周打卡条靠 /personalization/action/complete，
 /// 但客户端从来没调过它，进度永远是 0。卡片上加「做完了」，点了就记一次，再刷新首页。
 Map<String, dynamic> home({bool done = false, bool enabled = true}) => {
       'greeting': '晚上好',

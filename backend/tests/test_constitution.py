@@ -1,5 +1,5 @@
 """
-顺时 - 体质辨识 API 路由测试
+暖时禾 - 体质辨识 API 路由测试
 test_constitution.py
 """
 

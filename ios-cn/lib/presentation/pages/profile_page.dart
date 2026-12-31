@@ -562,7 +562,7 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
             ),
           ),
-          // 关于顺时
+          // 关于暖时禾
           InkWell(
             onTap: () {},
             child: Container(
@@ -580,7 +580,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   const SizedBox(width: ShunshiSpacing.md),
                   Expanded(
                     child: Text(
-                      '关于顺时',
+                      '关于暖时禾',
                       style: ShunshiTextStyles.body.copyWith(
                         color: _textPrimary(context),
                       ),

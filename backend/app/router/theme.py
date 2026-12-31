@@ -1,5 +1,5 @@
 """
-顺时 — 主题定制 API (shunshi-theme)
+暖时禾 — 主题定制 API (shunshi-theme)
 应用主题、节气主题、用户个性化外观设置
 """
 
@@ -87,9 +87,9 @@ BUILT_IN_THEMES = {
 }
 
 FONT_OPTIONS = [
-    {"id": "default", "name": "系统默认", "preview": "顺时养生"},
-    {"id": "round", "name": "圆润字体", "preview": "顺时养生"},
-    {"id": "classic", "name": "经典宋体", "preview": "顺时養生"},
+    {"id": "default", "name": "系统默认", "preview": "暖时禾养生"},
+    {"id": "round", "name": "圆润字体", "preview": "暖时禾养生"},
+    {"id": "classic", "name": "经典宋体", "preview": "暖时禾養生"},
 ]
 
 THEME_ALIASES = {

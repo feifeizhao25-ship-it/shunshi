@@ -14,7 +14,7 @@ from app.utils import solar_term_calendar
 
 POSITIONING = "跟着节气过日子的自我管理陪伴"
 DISCLAIMER = "以上内容仅供日常生活参考，不构成医疗诊断。"
-SOURCE_NOTE = "计划条目来自顺时现有节气生活资料，按当前节气编排。"
+SOURCE_NOTE = "计划条目来自暖时禾现有节气生活资料，按当前节气编排。"
 AI_LABEL = "【本内容由 AI 生成】"
 
 # 七日节奏：每天侧重不同，但仍落在作息、饮食、动作、心情四件事上。
@@ -319,7 +319,7 @@ def build_review_card(
         + DISCLAIMER
     )
     share = (
-        f"我在顺时记下了「{term}」的生活陪伴。"
+        f"我在暖时禾记下了「{term}」的生活陪伴。"
         f"{summary}这是跟着节气过日子的自我管理记录，仅供家人看看近况。"
     )
     empty = not all_done and bool(status.get("empty"))

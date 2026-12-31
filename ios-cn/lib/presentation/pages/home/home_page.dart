@@ -14,7 +14,7 @@ import 'widgets/home_skeleton.dart';
 import '../../../core/config/app_config.dart';
 import '../../../core/network/domestic_headers.dart';
 
-/// 顺时首页 V3 — 复刻"懂生活的人在帮你安排一天"
+/// 暖时禾首页 V3 — 复刻"懂生活的人在帮你安排一天"
 ///
 /// 结构（严格）：
 /// 1. 问候 — 动态，时辰感知

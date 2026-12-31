@@ -1,5 +1,5 @@
 """
-顺时 — 季节性过敏TCM预防与调节 API 测试
+暖时禾 — 季节性过敏TCM预防与调节 API 测试
 至少30个测试，包含全年12个月日历、4种过敏类型、预防方案周数参数、无效类型404
 """
 
@@ -242,7 +242,7 @@ def test_prevention_plan_stage_one():
 
     stage_1 = stages[0]
     assert "增强体表防御" in stage_1["objective"]
-    # 顺时不推荐中成药/方剂：原来断言「玉屏风散」在 core_formula 里，现在改为生活方式要点
+    # 暖时禾不推荐中成药/方剂：原来断言「玉屏风散」在 core_formula 里，现在改为生活方式要点
     assert "core_formula" not in stage_1
     assert "作息" in stage_1["core_focus"]
 

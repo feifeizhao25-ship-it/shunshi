@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - 跟进提醒模型
+暖时禾 ShunShi - 跟进提醒模型
 包含 1 张表: FollowUp
 """
 from __future__ import annotations

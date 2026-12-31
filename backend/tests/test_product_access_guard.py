@@ -241,7 +241,7 @@ def test_legacy_ai_chat_path_goes_to_domestic_chat(ctx, monkeypatch):
 
     async def fake_complete(messages, tier="free", **_):
         assert "SEASONS" not in messages[0]["content"]
-        assert "顺时" in messages[0]["content"]
+        assert "暖时禾" in messages[0]["content"]
         return "早点休息。"
 
     monkeypatch.setattr(chat_quota, "reserve", fake_reserve)

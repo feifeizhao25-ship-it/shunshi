@@ -14,7 +14,7 @@ void main() {
     print('✅ 1. App 启动成功');
     
     // 2. 测试首页
-    expect(find.text('顺时'), findsOneWidget);
+    expect(find.text('暖时禾'), findsOneWidget);
     print('✅ 2. 首页显示正常');
     
     await tester.pump(const Duration(milliseconds: 1600));

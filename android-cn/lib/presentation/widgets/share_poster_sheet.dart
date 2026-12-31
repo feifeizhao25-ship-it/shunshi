@@ -10,7 +10,7 @@ import '../../data/models/share_poster_payload.dart';
 import '../../design_system/theme.dart';
 import 'share_poster_share.dart';
 
-/// 中文图文海报：默认脱敏，带顺时与合规标识。
+/// 中文图文海报：默认脱敏，带暖时禾与合规标识。
 class SharePosterCard extends StatelessWidget {
   const SharePosterCard({super.key, required this.payload});
 
@@ -46,7 +46,7 @@ class SharePosterCard extends StatelessWidget {
                   color: const Color(0xFF2D5A3D),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Text('顺', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+                child: const Text('暖', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
               ),
               const SizedBox(width: 10),
               Expanded(

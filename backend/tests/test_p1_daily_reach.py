@@ -55,7 +55,7 @@ def test_share_card_includes_desensitized_poster(client):
     share = client.get("/api/v1/solar-companion/share-card", headers=CLOCK).json()["data"]
     poster = share["poster"]
     assert poster["desensitized"] is True
-    assert poster["brand"] == "顺时"
+    assert poster["brand"] == "暖时禾"
     assert poster["kind"] == "solar_review"
     assert "不构成医疗诊断" in poster["disclaimer"]
     blob = str(poster)

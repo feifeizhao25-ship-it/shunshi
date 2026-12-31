@@ -1,5 +1,5 @@
 """
-顺时 - 用户生命周期引擎
+暖时禾 - 用户生命周期引擎
 根据用户出生年份，识别生命阶段，提供个性化的养生建议。
 
 生命阶段定义：
@@ -704,7 +704,7 @@ class LifecycleEngine:
         if not term_data:
             return {
                 "solar_term": solar_term,
-                "focus": "顺时养生，因时制宜",
+                "focus": "暖时禾养生，因时制宜",
                 "suggestions": [],
             }
 

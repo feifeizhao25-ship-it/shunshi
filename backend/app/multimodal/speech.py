@@ -1,5 +1,5 @@
 """
-顺时 AI MiniMax TTS 语音合成模块
+暖时禾 AI MiniMax TTS 语音合成模块
 MiniMax Text-to-Speech API
 
 功能: 生成每日健康提示、冥想引导、运动指导音频

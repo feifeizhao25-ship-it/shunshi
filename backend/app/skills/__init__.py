@@ -1,5 +1,5 @@
 """
-顺时 Skill OS - 养生技能操作系统
+暖时禾 Skill OS - 养生技能操作系统
 
 模块导出:
 - SkillRegistry: 300+ 养生技能注册表

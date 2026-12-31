@@ -1,5 +1,5 @@
 """
-顺时 — 可穿戴设备集成 API (shunshi-wearable)
+暖时禾 — 可穿戴设备集成 API (shunshi-wearable)
 接入健康手环/手表数据，与TCM养生结合分析
 """
 

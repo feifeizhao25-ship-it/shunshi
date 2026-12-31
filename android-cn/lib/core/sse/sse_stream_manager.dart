@@ -312,7 +312,7 @@ class ModelFallbackChain {
     _currentModelIndex = 0;
   }
 
-  /// 顺时 CN 降级链
+  /// 暖时禾 CN 降级链
   static ModelFallbackChain get cnDefault => ModelFallbackChain(models: [
     'qwen-plus',
     'qwen-turbo',

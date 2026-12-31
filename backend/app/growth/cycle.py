@@ -367,7 +367,7 @@ def confirm_draft(session: Session, draft_id: str) -> GrowthDraft:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="顺时增长循环")
+    parser = argparse.ArgumentParser(description="暖时禾增长循环")
     parser.add_argument("--weekly", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)

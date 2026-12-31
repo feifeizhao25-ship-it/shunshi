@@ -1,5 +1,5 @@
 """
-顺时 — AI伴侣 (AI Companion)
+暖时禾 — AI伴侣 (AI Companion)
 提供个性化、持续关系构建的AI伴侣功能（不同于主聊天）。
 维护亲密度等级，提供季节性问候和个性化养护建议。
 """
@@ -335,7 +335,7 @@ async def wellness_checkin(request: CompanionCheckInRequest):
         if screened is not None and screened.should_block:
             return {"success": True, "data": decorate({
                 "companion_name": COMPANION_NAME,
-                "response": screened.override_response or "这类内容涉及违法违规信息，顺时不能提供任何相关帮助。",
+                "response": screened.override_response or "这类内容涉及违法违规信息，暖时禾不能提供任何相关帮助。",
                 "blocked": True,
                 "timestamp": datetime.now().isoformat(),
             }, request.user_id, _tracker)}

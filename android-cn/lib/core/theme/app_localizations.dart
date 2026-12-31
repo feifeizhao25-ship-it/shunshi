@@ -13,7 +13,7 @@ class AppLocalizations {
 
   static const Map<String, Map<String, String>> _localizedValues = {
     'zh': {
-      'app_title': '顺时',
+      'app_title': '暖时禾',
       'loading': '加载中...',
       'error': '出了点问题',
       'retry': '重试',
@@ -51,7 +51,7 @@ class AppLocalizations {
       'reflection_save': '保存反思',
       'profile_title': '我的',
       'subscribe_title': '选择你的方案',
-      'onboarding_welcome': '欢迎来到顺时',
+      'onboarding_welcome': '欢迎来到暖时禾',
       'onboarding_subtitle': '你的节气养生伴侣',
       'body_type_title': '体质',
       'wellness_title': '养生',

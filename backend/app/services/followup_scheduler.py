@@ -1,5 +1,5 @@
 """
-顺时 - Follow-up 调度器
+暖时禾 - Follow-up 调度器
 管理用户关怀跟进、签到提醒、情绪跟进等定时任务。
 
 Follow-up 类型：
@@ -476,7 +476,7 @@ class FollowUpScheduler:
             followup_type=FollowUpType.SUBSCRIPTION_EXPIRING,
             trigger_time=trigger_time,
             title="订阅即将到期",
-            content="您的顺时Pro订阅将于3天后到期，续费可继续享受专属养生服务。",
+            content="您的暖时禾Pro订阅将于3天后到期，续费可继续享受专属养生服务。",
         )
 
     def get_stats(self, user_id: Optional[str] = None) -> Dict[str, Any]:

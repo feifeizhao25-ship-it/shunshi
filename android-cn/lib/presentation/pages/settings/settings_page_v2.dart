@@ -337,7 +337,7 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
                     );
                   }),
               _buildDivider(isDark),
-              _buildNavTile(context, Icons.info_outline, '关于顺时',
+              _buildNavTile(context, Icons.info_outline, '关于暖时禾',
                   const [Color(0xFF90A4AE), Color(0xFFB0BEC5)],
                   trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                 Text('版本 1.0.0',
@@ -377,7 +377,7 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
           ),
           const SizedBox(height: 16),
           Center(
-              child: Text('顺时 · 节气作息陪伴',
+              child: Text('暖时禾 · 节气作息陪伴',
                   style: TextStyle(
                       fontSize: 10,
                       color: textTertiary,

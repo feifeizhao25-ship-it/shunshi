@@ -47,7 +47,7 @@ def chain():
 def sample_messages():
     """样本消息列表"""
     return [
-        ChatMessage(role=MessageRole.SYSTEM, content="你是顺时。"),
+        ChatMessage(role=MessageRole.SYSTEM, content="你是暖时禾。"),
         ChatMessage(role=MessageRole.USER, content="你好"),
     ]
 

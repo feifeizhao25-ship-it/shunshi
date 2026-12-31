@@ -63,7 +63,7 @@ class _WellnessDiaryPageState extends State<WellnessDiaryPage>
                     ),
                     const SizedBox(width: 12),
                     const Expanded(
-                      child: Text('早安, 顺时小伙伴', style: TextStyle(
+                      child: Text('早安, 暖时禾小伙伴', style: TextStyle(
                         fontSize: 20, fontWeight: FontWeight.w300, letterSpacing: -0.3,
                         color: ShunShiColors.primary,
                         fontFamily: ShunShiTypography.serifFamily,

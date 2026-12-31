@@ -319,7 +319,7 @@ class SystemPromptCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            '顺时养生 · ${_getTypeLabel(cardData['card_type'] ?? 'recipe')}',
+            '暖时禾养生 · ${_getTypeLabel(cardData['card_type'] ?? 'recipe')}',
             style: ShunshiTextStyles.caption.copyWith(color: ShunshiColors.textHint, fontSize: 11),
           ),
           Text('查看详情 →', style: ShunshiTextStyles.caption.copyWith(color: ShunshiColors.primary, fontSize: 11)),

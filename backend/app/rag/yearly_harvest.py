@@ -1,4 +1,4 @@
-"""顺时节气表与膳食指南的年度候选钩子。
+"""暖时禾节气表与膳食指南的年度候选钩子。
 
 节奏写在 HARVEST_CADENCE：每年 1 月 2 日 02:00（Asia/Shanghai）由人执行，
 核对新一年节气表；《中国居民膳食指南》修订发布后再执行同一命令。
@@ -200,7 +200,7 @@ def _render_report(report: dict, written: list[dict], sections: list[dict]) -> s
     for row in written:
         by_section.setdefault(row["section"], []).append(row)
     lines = [
-        "# 顺时节气与膳食指南候选差异",
+        "# 暖时禾节气与膳食指南候选差异",
         "",
         "- 日期：%s" % report["generated_at"],
         "- 节奏：每年 1 月 2 日 02:00（Asia/Shanghai）由人执行，核对新一年节气表；膳食指南修订发布后再执行同一命令。",

@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
-/// 2026-11-22 顺时国内网页版实测：节气 emoji 显示成方框，控制台 Roboto/emoji 回退字体 404。 flutter_bootstrap.js points
+/// 2026-11-22 暖时禾国内网页版实测：节气 emoji 显示成方框，控制台 Roboto/emoji 回退字体 404。 flutter_bootstrap.js points
 /// fontFallbackBaseUrl at assets/fallback_fonts/, which is not shipped, so the engine's
 /// Roboto download 404'd. The engine skips that download when the font manifest has Roboto.
 void main() {

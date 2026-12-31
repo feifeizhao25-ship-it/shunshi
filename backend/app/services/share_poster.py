@@ -9,7 +9,7 @@ from typing import Any
 
 from app.services.seasons_plans import DISCLAIMER, POSITIONING
 
-BRAND = "顺时"
+BRAND = "暖时禾"
 AI_LABEL = "【本内容由 AI 生成】"
 POSTER_NOTE = "海报默认脱敏，只展示节气与记录摘要，不含私密健康明细。"
 
@@ -60,7 +60,7 @@ def build_review_poster(card: dict[str, Any]) -> dict[str, Any]:
     previous_name = str(previous.get("previous_term") or "")
     if checkin_empty:
         summary = f"这个{term}还没有节气打卡记录。海报只统计真正记下的日子，不会补写示例。"
-        lines = ["打开顺时，记下今天的一件小事。"]
+        lines = ["打开暖时禾，记下今天的一件小事。"]
     else:
         summary = f"这个{term}，记下了 {count} 天。"
         lines = [f"真实打卡 {count} 天"]
@@ -71,7 +71,7 @@ def build_review_poster(card: dict[str, Any]) -> dict[str, Any]:
         elif previous_name:
             lines.append(f"上一节气「{previous_name}」的对照要等两边都有真实记录")
     share = (
-        f"我在顺时记下了「{term}」的生活陪伴。"
+        f"我在暖时禾记下了「{term}」的生活陪伴。"
         f"{summary}这是跟着节气过日子的自我管理记录，仅供家人看看近况。"
         f"{card.get('disclaimer') or DISCLAIMER}"
     )
@@ -111,7 +111,7 @@ def build_family_care_poster(care: dict[str, Any]) -> dict[str, Any]:
         "具体饮食、作息和禁忌仍以这位家人自己的习惯为准。",
     ]
     share = (
-        f"我在顺时记下了一份{term}节气关怀。"
+        f"我在暖时禾记下了一份{term}节气关怀。"
         f"{subtitle}。这是跟着节气过日子的自我管理陪伴，仅供家人看看近况。"
         f"{DISCLAIMER}"
     )

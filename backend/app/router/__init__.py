@@ -17,7 +17,7 @@ from . import settings
 
 
 """
-顺时 AI 路由索引
+暖时禾 AI 路由索引
 按业务域分组，便于维护和查找
 """
 

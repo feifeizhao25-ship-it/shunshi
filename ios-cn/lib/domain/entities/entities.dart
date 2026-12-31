@@ -1,5 +1,5 @@
 // lib/domain/entities/entities.dart
-// 顺时实体层导出入口
+// 暖时禾实体层导出入口
 
 export 'user.dart';
 export 'message.dart';

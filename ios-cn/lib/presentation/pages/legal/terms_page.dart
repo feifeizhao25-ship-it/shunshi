@@ -27,7 +27,7 @@ class TermsPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         children: [
-          _sectionTitle(context, '顺时用户协议'),
+          _sectionTitle(context, '暖时禾用户协议'),
           _body(
             '最后更新日期：2026年10月23日\n'
             '运营者：北京艾瑞见时科技有限公司。',
@@ -36,13 +36,13 @@ class TermsPage extends StatelessWidget {
           const SizedBox(height: 12),
           _sectionTitle(context, '一、服务描述'),
           _body(
-            '1.1 顺时是节气作息陪伴工具，由人工智能生成内容，不是真人，不提供医疗、诊断或治疗。应用提供：\n'
+            '1.1 暖时禾是节气作息陪伴工具，由人工智能生成内容，不是真人，不提供医疗、诊断或治疗。应用提供：\n'
             '• 按二十四节气安排作息的提示\n'
             '• 生活习惯记录\n'
             '• AI 对话（标明由 AI 生成）\n'
             '• 饮食、运动、穴位的生活建议，不作治疗依据\n'
             '• 家和版家庭席位内的共享（最多 3 人，含购买人）\n\n'
-            '1.2 本应用通过订阅制提供增值服务（顺时会员），具体权益以应用内说明为准。\n\n'
+            '1.2 本应用通过订阅制提供增值服务（暖时禾会员），具体权益以应用内说明为准。\n\n'
             '1.3 我们保留随时修改、暂停或终止任何服务功能的权利，并将提前通知用户。',
             textColor,
           ),

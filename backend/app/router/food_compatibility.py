@@ -1,5 +1,5 @@
 """
-顺时 — 食物相克 API (shunshi-food-compatibility)
+暖时禾 — 食物相克 API (shunshi-food-compatibility)
 常见食物相克组合查询及安全饮食建议
 """
 

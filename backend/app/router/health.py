@@ -1,5 +1,5 @@
 """
-顺时 ShunShi — 扩展健康检查 API
+暖时禾 ShunShi — 扩展健康检查 API
 /api/v1/health
 
 提供详细的健康状态，包括数据库、Redis、LLM 服务可用性。

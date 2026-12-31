@@ -1,5 +1,5 @@
 """
-顺时 AI Audit 日志系统
+暖时禾 AI Audit 日志系统
 AI Audit Logging System
 
 功能：
@@ -108,7 +108,7 @@ class AuditEvent:
 
 class AuditLogger:
     """
-    顺时 AI 审计日志
+    暖时禾 AI 审计日志
     
     功能：
     - 全量请求记录
@@ -298,7 +298,7 @@ def demo_audit():
     logger = AuditLogger()
     
     print("=" * 60)
-    print("顺时 AI Audit 系统演示")
+    print("暖时禾 AI Audit 系统演示")
     print("=" * 60)
     
     # 模拟请求

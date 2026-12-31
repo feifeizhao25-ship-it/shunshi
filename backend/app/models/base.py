@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - 数据库模型基础层
+暖时禾 ShunShi - 数据库模型基础层
 SQLAlchemy 2.0 声明式基类 + 通用 Mixin
 """
 from __future__ import annotations

@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - Apple 收据验证服务
+暖时禾 ShunShi - Apple 收据验证服务
 支持 Production + Sandbox 自动回退
 
 生产环境: 需配置 APPLE_SHARED_SECRET 环境变量

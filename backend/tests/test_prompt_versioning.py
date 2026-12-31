@@ -1,5 +1,5 @@
 """
-顺时 AI - Prompt 版本管理测试
+暖时禾 AI - Prompt 版本管理测试
 覆盖: 创建、更新、版本管理、回滚、删除、灰度、预览
 
 运行: pytest test/test_prompt_versioning.py -v
@@ -150,7 +150,7 @@ class TestGetPrompt:
     def test_get_prompt_presets(self, store):
         """预设 prompt 可用"""
         content = store.get_prompt("chat.system")
-        assert "顺时" in content
+        assert "暖时禾" in content
         assert len(content) > 50
 
     def test_get_prompt_preserves_registry_fallback(self, store):

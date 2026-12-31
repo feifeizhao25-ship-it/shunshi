@@ -1,5 +1,5 @@
 // lib/domain/entities/user.dart
-// 顺时用户实体 — 包含中医体质和家庭信息
+// 暖时禾用户实体 — 包含中医体质和家庭信息
 
 /// 会员等级
 enum SubscriptionTier {
@@ -26,7 +26,7 @@ enum ConstitutionType {
 /// 性别
 enum Gender { male, female, other, unknown }
 
-/// 顺时用户
+/// 暖时禾用户
 class User {
   final String id;
   final String? phone;

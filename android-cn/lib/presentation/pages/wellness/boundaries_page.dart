@@ -4,7 +4,7 @@ import '../../../core/theme/shunshi_colors.dart';
 import '../../../core/theme/shunshi_text_styles.dart';
 import '../../widgets/cn_back_button.dart';
 
-/// 顺时边界公示页 — 清楚告知用户产品边界
+/// 暖时禾边界公示页 — 清楚告知用户产品边界
 class BoundariesPage extends StatelessWidget {
   const BoundariesPage({super.key});
 
@@ -50,7 +50,7 @@ class BoundariesPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    '顺时不是什么',
+                    '暖时禾不是什么',
                     style: ShunshiTextStyles.heading.copyWith(fontSize: 22),
                   ),
                   const SizedBox(height: 8),
@@ -66,10 +66,10 @@ class BoundariesPage extends StatelessWidget {
             ),
             const SizedBox(height: 24),
 
-            // 顺时不提供
+            // 暖时禾不提供
             _SectionTitle(
               emoji: '❌',
-              title: '顺时不提供',
+              title: '暖时禾不提供',
               subtitle: '以下内容超出产品范围，可能对你的健康造成风险',
               color: const Color(0xFFE57373),
             ),
@@ -116,10 +116,10 @@ class BoundariesPage extends StatelessWidget {
 
             const SizedBox(height: 32),
 
-            // 顺时提供
+            // 暖时禾提供
             _SectionTitle(
               emoji: '✅',
-              title: '顺时提供',
+              title: '暖时禾提供',
               subtitle: '我们专注于让你生活得更好的方面',
               color: const Color(0xFF81C784),
             ),
@@ -215,7 +215,7 @@ class BoundariesPage extends StatelessWidget {
             // 底部
             Center(
               child: Text(
-                '顺时 · 祝你顺应自然，身心和谐',
+                '暖时禾 · 祝你顺应自然，身心和谐',
                 style: ShunshiTextStyles.caption.copyWith(
                   color: ShunshiColors.textHint,
                 ),

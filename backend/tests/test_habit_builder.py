@@ -1,4 +1,4 @@
-"""顺时 - 习惯养成测试"""
+"""暖时禾 - 习惯养成测试"""
 import pytest
 
 pytestmark = pytest.mark.signed_in

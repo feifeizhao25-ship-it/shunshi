@@ -283,7 +283,7 @@ class TestPostpartumPlan:
         assert "伤口" in cesarean_phase1["focus"]
 
     def test_postpartum_gives_medication_notice_not_formula(self):
-        """产后各阶段只给「用药请遵医嘱」提示，不再给生化汤、八珍汤等方剂建议（顺时不开处方）"""
+        """产后各阶段只给「用药请遵医嘱」提示，不再给生化汤、八珍汤等方剂建议（暖时禾不开处方）"""
         for delivery in ("natural", "cesarean"):
             data = client.get(f"/api/v1/maternity/postpartum/{delivery}").json()
             for phase in data["data"]["plan"]["plan"]:

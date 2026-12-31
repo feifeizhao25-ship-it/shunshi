@@ -1,4 +1,4 @@
-"""顺时 - 智能闹钟测试"""
+"""暖时禾 - 智能闹钟测试"""
 import pytest
 from app.security import verify_token
 

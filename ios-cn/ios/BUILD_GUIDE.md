@@ -1,4 +1,4 @@
-# 顺时 iOS 构建指南
+# 暖时禾 iOS 构建指南
 
 > 更新日期: 2026-03-12
 
@@ -9,7 +9,7 @@
 | 项目 | 值 |
 |------|-----|
 | Bundle ID | com.shunshi.app |
-| Display Name | 顺时 |
+| Display Name | 暖时禾 |
 | Min iOS Version | 12.0 |
 
 ---

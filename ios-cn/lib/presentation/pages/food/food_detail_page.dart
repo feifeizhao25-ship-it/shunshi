@@ -254,7 +254,7 @@ class FoodDetailPage extends StatelessWidget {
                               color: AppColors.primary(context), fontFamily: ShunShiTypography.sansFamily,
                             )),
                             const SizedBox(height: 2),
-                            Text('向AI顺时助手咨询个性化饮食建议', style: TextStyle(
+                            Text('向AI暖时禾助手咨询个性化饮食建议', style: TextStyle(
                               fontSize: 12, color: AppColors.textSecondary(context), fontFamily: ShunShiTypography.sansFamily,
                             )),
                           ]),

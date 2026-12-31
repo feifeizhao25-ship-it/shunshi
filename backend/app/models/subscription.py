@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - 会员支付相关模型
+暖时禾 ShunShi - 会员支付相关模型
 包含 3 张表: SubscriptionProduct, SubscriptionOrder, UserSubscription
 """
 from __future__ import annotations

@@ -1,5 +1,5 @@
 """
-顺时 AI - Feature Flag 系统测试
+暖时禾 AI - Feature Flag 系统测试
 覆盖: 存储、灰度、白名单、变体选择、API
 
 运行: pytest test/test_feature_flags.py -v

@@ -96,7 +96,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
                 _buildHeroSection(context, d),
                 // ── 节气内涵 ──
                 _buildInsightSection(d),
-                // ── 顺时生活方案 Bento Grid ──
+                // ── 暖时禾生活方案 Bento Grid ──
                 _buildBentoSection(d),
                 // ── 冥想音频卡 ──
                 _buildMeditationCard(d),
@@ -138,7 +138,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
                       Icon(Icons.share, size: 20, color: Colors.white),
                       SizedBox(width: 10),
                       Text(
-                        '分享这份顺时灵感',
+                        '分享这份暖时禾灵感',
                         style: TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
@@ -189,7 +189,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
                   ),
                 ),
                 const Text(
-                  '顺时',
+                  '暖时禾',
                   style: TextStyle(
                     fontSize: 20,
                     fontStyle: FontStyle.italic,
@@ -385,7 +385,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
               Container(width: 28, height: 1, color: ShunShiColors.apricot),
               const SizedBox(width: 12),
               Text(
-                '顺时生活方案',
+                '暖时禾生活方案',
                 style: TextStyle(
                   fontSize: 13,
                   letterSpacing: 3,

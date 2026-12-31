@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - 节气相关模型
+暖时禾 ShunShi - 节气相关模型
 包含 2 张表: SolarTerm, SolarTermContent
 """
 from __future__ import annotations

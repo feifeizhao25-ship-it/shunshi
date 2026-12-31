@@ -14,7 +14,7 @@ from app.services.solar_audience import filter_solar_term
 from app.utils import solar_term_calendar
 
 DISCLAIMER = "搭配建议只作日常饮食参考，不构成医疗诊断。"
-SOURCE_NOTE = "搭配来自顺时节气生活资料与现有食谱条目，待审核。"
+SOURCE_NOTE = "搭配来自暖时禾节气生活资料与现有食谱条目，待审核。"
 CARD_TITLE = "当季节气搭配"
 
 

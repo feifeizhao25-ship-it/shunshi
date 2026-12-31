@@ -654,7 +654,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
           '您提到的内容涉及健康安全风险。请您立即联系专业医疗机构或拨打：\n\n'
           '• 全国统一心理援助热线：12356\n'
           '• 急救电话：120，报警电话：110\n\n'
-          '顺时AI不能替代专业医疗诊断。',
+          '暖时禾AI不能替代专业医疗诊断。',
           style: TextStyle(
             fontSize: 15,
             color: ShunShiColors.textSecondary,
@@ -888,7 +888,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '顺时 AI 助手',
+                      '暖时禾 AI 助手',
                       style: TextStyle(
                         fontFamily: ShunShiTypography.sansFamily,
                         fontSize: 16,
@@ -1211,7 +1211,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
                           textInputAction: TextInputAction.send,
                           onSubmitted: (_) => _sendMessage(),
                           decoration: InputDecoration(
-                            hintText: '输入想和顺时聊的...',
+                            hintText: '输入想和暖时禾聊的...',
                             hintStyle: TextStyle(
                               fontFamily: ShunShiTypography.sansFamily,
                               fontSize: 15,

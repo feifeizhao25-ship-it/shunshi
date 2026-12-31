@@ -1,5 +1,5 @@
 // test/fixtures/api_responses.dart
-// 顺时测试用 Mock API 响应
+// 暖时禾测试用 Mock API 响应
 
 class ApiFixtures {
   ApiFixtures._();
@@ -98,7 +98,7 @@ class ApiFixtures {
   static const Map<String, dynamic> reflection = {
     'id': 'refl_001',
     'user_id': 'user_test_001',
-    'content': '今天感觉状态不错，跟着顺时的建议早睡早起，确实精神了很多。',
+    'content': '今天感觉状态不错，跟着暖时禾的建议早睡早起，确实精神了很多。',
     'mood': 'good',
     'sleep_hours': 8,
     'tags': ['睡眠', '早起'],

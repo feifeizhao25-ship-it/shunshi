@@ -1,5 +1,5 @@
 """
-顺时 — 社区 API (shunshi-community)
+暖时禾 — 社区 API (shunshi-community)
 用户养生社区、帖子、评论、点赞 (PostgreSQL backed)
 """
 import uuid

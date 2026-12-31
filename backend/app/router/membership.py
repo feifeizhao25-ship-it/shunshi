@@ -1,5 +1,5 @@
 """
-顺时 — 会员权益查询 (Membership)
+暖时禾 — 会员权益查询 (Membership)
 会员档位、价格、权益对比。只做展示，不自己定义档位和价格：
 - 档位与价格：app/router/subscription.py 的 SUBSCRIPTION_PLANS（与支付宝 / 微信 / Apple 实际收费的 SKU 同价）；
 - 对话额度、音频时长、家庭人数：app/entitlements_registry.json（chat_quota 等实际执行的就是它）。

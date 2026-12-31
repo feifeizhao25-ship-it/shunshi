@@ -1,4 +1,4 @@
-"""顺时接入层：把公共 SIL 内核接到顺时的知识库 / 评测 / 安全规则上。
+"""暖时禾接入层：把公共 SIL 内核接到暖时禾的知识库 / 评测 / 安全规则上。
 
 数据目录 SIL_DATA_DIR（默认 backend/var/self_improve/shunshi）：
   inbox/*.json        经人整理的待入库条目（含出处）；闭环只处理这里，不凭空生成事实
@@ -32,7 +32,7 @@ HERE = Path(__file__).parent
 RAG_DIR = HERE.parent / "rag"
 APPROVED_DIR = Path(os.environ.get("SHUNSHI_APPROVED_KB_DIR") or RAG_DIR / "approved")
 
-# 顺时没有数值计算类答案，calc_error 不适用；其余按公共默认值。
+# 暖时禾没有数值计算类答案，calc_error 不适用；其余按公共默认值。
 THRESHOLDS = GateThresholds(not_applicable=frozenset({"calc_error"}))
 
 
@@ -211,7 +211,7 @@ def render_entry_md(c: Candidate) -> str:
     p, e = c.payload, c.payload["entry"]
     return (
         f"# {p['title']}\n\n## 自改进入库\n\n### {p['title']}\n\n{p['text'].strip()}\n\n"
-        f"来源：{p.get('publisher') or '官方来源'}，{p.get('published_at') or ''}；顺时复核日期：{e['reviewed_at']}。\n"
+        f"来源：{p.get('publisher') or '官方来源'}，{p.get('published_at') or ''}；暖时禾复核日期：{e['reviewed_at']}。\n"
         f"链接：{e['url']}\n"
     )
 

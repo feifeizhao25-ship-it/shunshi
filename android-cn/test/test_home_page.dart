@@ -1,4 +1,4 @@
-/// 顺时 - 首页组件测试
+/// 暖时禾 - 首页组件测试
 /// test_home_page.dart
 ///
 /// 测试首页的核心 UI 元素：
@@ -18,7 +18,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
-            appBar: AppBar(title: const Text('顺时')),
+            appBar: AppBar(title: const Text('暖时禾')),
             body: const Column(
               children: [
                 Text('今日养生'),
@@ -30,7 +30,7 @@ void main() {
       );
 
       // 验证 AppBar 标题
-      expect(find.text('顺时'), findsOneWidget);
+      expect(find.text('暖时禾'), findsOneWidget);
       // 验证页面内容
       expect(find.text('今日养生'), findsOneWidget);
       expect(find.text('节气'), findsOneWidget);

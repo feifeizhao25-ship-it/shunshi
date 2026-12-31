@@ -1,5 +1,5 @@
 """
-顺时 — AI食材扫描 API (shunshi-ai-ingredient-scan)
+暖时禾 — AI食材扫描 API (shunshi-ai-ingredient-scan)
 扫描食材识别、营养分析、中医属性查询
 """
 

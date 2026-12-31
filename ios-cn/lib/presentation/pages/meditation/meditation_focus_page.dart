@@ -92,7 +92,7 @@ class _MeditationFocusPageState extends State<MeditationFocusPage>
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Row(children: [
-                    Text('顺时', style: TextStyle(
+                    Text('暖时禾', style: TextStyle(
                       fontSize: 16, fontWeight: FontWeight.w700,
                       color: AppColors.primary(context), fontFamily: ShunShiTypography.serifFamily,
                     )),

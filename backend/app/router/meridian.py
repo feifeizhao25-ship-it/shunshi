@@ -1,5 +1,5 @@
 """
-顺时 — 经络养生 API (shunshi-meridian)
+暖时禾 — 经络养生 API (shunshi-meridian)
 十四经络基础知识、经络养生方案、循经按摩指导
 """
 

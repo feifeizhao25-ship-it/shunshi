@@ -1,5 +1,5 @@
 """
-顺时 — 优惠券 API (shunshi-coupon)
+暖时禾 — 优惠券 API (shunshi-coupon)
 优惠券发放、核销、查询 (PostgreSQL backed)
 """
 import uuid

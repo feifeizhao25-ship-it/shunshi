@@ -1,5 +1,5 @@
 """
-顺时 Skill Orchestrator - Skill 编排引擎
+暖时禾 Skill Orchestrator - Skill 编排引擎
 串联意图识别 → Skill 查找 → 依赖排序 → Prompt 生成 → 模型调用 → Schema 校验
 
 执行流程:
@@ -329,7 +329,7 @@ class SkillOrchestrator:
             if kw in message:
                 return {
                     "response": (
-                        "我是顺时，一个养生健康陪伴助手。关于医疗诊断、"
+                        "我是暖时禾，一个养生健康陪伴助手。关于医疗诊断、"
                         "用药等问题，建议您咨询专业医生哦。我可以为您提供"
                         "日常养生调理方面的建议。"
                     ),

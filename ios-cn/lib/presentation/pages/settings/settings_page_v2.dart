@@ -244,7 +244,7 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
             ),
             ListTile(
               leading: Icon(Icons.info_outline, color: AppColors.primary(context), size: 20),
-              title: Text('关于顺时', style: TextStyle(fontSize: 15, color: AppColors.textPrimary(context))),
+              title: Text('关于暖时禾', style: TextStyle(fontSize: 15, color: AppColors.textPrimary(context))),
               trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                 Text('版本 1.0.0', style: TextStyle(fontSize: 13, color: AppColors.textTertiary(context))),
                 Icon(Icons.chevron_right, color: AppColors.textTertiary(context), size: 18),
@@ -267,7 +267,7 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
             ),
           ),
           const SizedBox(height: 16),
-          Center(child: Text('顺时 · 顺应节气的日常养生', style: TextStyle(fontSize: 10, color: AppColors.textTertiary(context), letterSpacing: 1))),
+          Center(child: Text('暖时禾 · 顺应节气的日常养生', style: TextStyle(fontSize: 10, color: AppColors.textTertiary(context), letterSpacing: 1))),
           const SizedBox(height: 32),
         ],
       ),

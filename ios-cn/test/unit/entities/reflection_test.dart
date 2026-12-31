@@ -10,7 +10,7 @@ void main() {
 
       expect(r.id, 'refl_001');
       expect(r.userId, 'user_test_001');
-      expect(r.content, contains('顺时'));
+      expect(r.content, contains('暖时禾'));
       expect(r.mood, MoodType.good);
       expect(r.sleepHours, 8);
       expect(r.tags, contains('睡眠'));

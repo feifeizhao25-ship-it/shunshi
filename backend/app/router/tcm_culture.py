@@ -1,5 +1,5 @@
 """
-顺时 — 中医文化 API (shunshi-tcm-culture)
+暖时禾 — 中医文化 API (shunshi-tcm-culture)
 中医文化科普、历史人物、经典古籍、文化故事
 """
 

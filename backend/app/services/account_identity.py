@@ -24,7 +24,7 @@ def ensure_core_identity(request, user_id):
             if session.get(User, user_id) is None:
                 # Never merge by an unverified email/phone, copy incompatible
                 # password hashes, or grant membership from legacy premium flags.
-                session.add(User(id=user_id, nickname=(row['name'] or '顺时用户')[:64], is_guest=False))
+                session.add(User(id=user_id, nickname=(row['name'] or '暖时禾用户')[:64], is_guest=False))
                 session.commit()
         db.commit()
     except HTTPException:

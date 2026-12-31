@@ -1,4 +1,4 @@
-"""顺时 - 食物相克测试"""
+"""暖时禾 - 食物相克测试"""
 import pytest
 
 pytestmark = pytest.mark.signed_in

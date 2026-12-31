@@ -1,4 +1,4 @@
-// 顺时 日记保存回归：客户端请求体必须符合后端 POST /api/v1/journal/entry 的契约（后端是准绳）。
+// 暖时禾 日记保存回归：客户端请求体必须符合后端 POST /api/v1/journal/entry 的契约（后端是准绳）。
 //
 // 后端 `JournalEntryRequest`：user_id 必填；mood / energy / sleep_quality 必填，1–5 整数；
 // 备注叫 `notes`（≤1000）；`tags` 是字符串列表；`date` 可选 YYYY-MM-DD。

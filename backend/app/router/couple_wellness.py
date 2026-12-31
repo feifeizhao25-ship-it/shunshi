@@ -1,5 +1,5 @@
 """
-顺时 — 夫妻养生 API (shunshi-couple-wellness)
+暖时禾 — 夫妻养生 API (shunshi-couple-wellness)
 夫妻共同养生方案、节气两人养生计划
 """
 

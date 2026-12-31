@@ -1,4 +1,4 @@
-"""Language gates for the four 顺时 / SEASONS apps.
+"""Language gates for the four 暖时禾 / SEASONS apps.
 
 * international apps (ios-global, android-global): no Chinese characters in any
   code reachable from main.dart, apart from comments and the 24 solar-term

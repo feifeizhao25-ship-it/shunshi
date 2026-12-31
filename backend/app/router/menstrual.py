@@ -1,5 +1,5 @@
 """
-顺时 — 月经期养护 API (shunshi-menstrual)
+暖时禾 — 月经期养护 API (shunshi-menstrual)
 月经周期追踪、各阶段养护建议、痛经调理 (PostgreSQL backed)
 """
 import uuid

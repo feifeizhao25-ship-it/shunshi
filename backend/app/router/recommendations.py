@@ -1,5 +1,5 @@
 """
-顺时 ShunShi - 智能推荐 API 路由
+暖时禾 ShunShi - 智能推荐 API 路由
 """
 
 from fastapi import APIRouter, Query

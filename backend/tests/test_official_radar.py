@@ -54,7 +54,7 @@ def test_fixture_writes_candidates_and_diff_report_without_network(tmp_path, mon
     assert report["sections"]["nhc-sps"] == ["ss-nhc-dangshen-9", "ss-nhc-dihuang-4"]
     assert report["sections"]["samr-tssps"] == ["ss-samr-yaoshi-2026"]
     text = (out / "diff-report.md").read_text(encoding="utf-8")
-    assert "# 顺时每月官方清单候选差异" in text
+    assert "# 暖时禾每月官方清单候选差异" in text
     assert "中国营养学会·膳食指南" in text
     assert "国家卫生健康委·食品安全标准与监测评估" in text
     assert "市场监管总局·特殊食品" in text

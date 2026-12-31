@@ -1,5 +1,5 @@
 """
-顺时 — 请求限流中间件
+暖时禾 — 请求限流中间件
 
 基于内存的滑动窗口限流（Sliding Window Rate Limiter）。
 不依赖 Redis，适合单实例部署；多实例部署时可替换为 Redis 后端。

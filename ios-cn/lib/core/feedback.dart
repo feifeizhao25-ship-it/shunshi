@@ -157,7 +157,7 @@ class _RateAppDialogState extends State<RateAppDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('评价顺时'),
+      title: const Text('评价暖时禾'),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

@@ -1,4 +1,4 @@
-"""持续改进任务（顺时）：金标准评测、陈旧扫描、雷达线索暂存、月报。全部默认关闭（SIL_ENABLED=0 时只返回 disabled）。
+"""持续改进任务（暖时禾）：金标准评测、陈旧扫描、雷达线索暂存、月报。全部默认关闭（SIL_ENABLED=0 时只返回 disabled）。
 
   python -m app.self_improve.run golden          [--force]   每周日 03:30：金标准问答，对比上次，退步的题进工作清单
   python -m app.self_improve.run stale           [--force]   每日 02:30：资料库/知识库/金标准出处的陈旧扫描（只读）
@@ -245,7 +245,7 @@ def run_monthly_report(now: Optional[datetime] = None, *, force: bool = False, m
     new_items = sum(len(json.loads(p.read_text("utf-8"))) for p in radar_dir.glob(f"items_{month.replace('-', '')}*.json")) if radar_dir.exists() else 0
     cands = [c.__dict__ for c in CandidateStore(data).list()] if (data / "candidates").exists() else []
     rep = MR.build_report(
-        "顺时 ShunShi" if env.get("SIL_REPORT_LANG", "zh") == "zh" else "SEASONS", month, golden_runs=runs, previous_golden=prev_runs[-1] if prev_runs else None,
+        "暖时禾 ShunShi" if env.get("SIL_REPORT_LANG", "zh") == "zh" else "SEASONS", month, golden_runs=runs, previous_golden=prev_runs[-1] if prev_runs else None,
         ledger_events=CandidateStore(data).ledger.entries() if (data / "candidates").exists() else [], review_log=review_log, stale=stale, candidates=cands,
         staged=RS.load_staged(data / "library_staged.jsonl"), pending_entries=sum(1 for e in entries if e.get("review_status") == "待审核"),
         radar_digests=len(digests), radar_new_items=new_items, sil_enabled=bool(cfg.enabled), lang=env.get("SIL_REPORT_LANG", "zh"), today=now.date())

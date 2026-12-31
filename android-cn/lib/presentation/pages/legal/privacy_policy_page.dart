@@ -28,7 +28,7 @@ class PrivacyPolicyPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
         children: [
-          _sectionTitle('顺时隐私政策'),
+          _sectionTitle('暖时禾隐私政策'),
           _body(
             '最后更新日期：2026年12月28日\n'
             '运营者：北京艾瑞见时科技有限公司。个人信息存放在中国境内。',

@@ -1,5 +1,5 @@
 """
-顺时 — 护肤养颜 API (shunshi-skin-care)
+暖时禾 — 护肤养颜 API (shunshi-skin-care)
 中医护肤方案、体质护肤、节气护肤
 """
 

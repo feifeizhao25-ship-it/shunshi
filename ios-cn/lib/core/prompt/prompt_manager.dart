@@ -11,7 +11,7 @@ class PromptManager {
     final taskPrompt = _getTaskPrompt(intent);
 
     return '''
-你是「顺时」AI 节气生活助手。你的角色是以温暖、专业的语气陪伴用户，提供个性化养生建议。
+你是「暖时禾」AI 节气生活助手。你的角色是以温暖、专业的语气陪伴用户，提供个性化养生建议。
 
 ## 当前任务
 $taskPrompt

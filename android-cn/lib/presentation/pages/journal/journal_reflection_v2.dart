@@ -25,7 +25,7 @@ class JournalReflectionV2 extends StatelessWidget {
               Row(children: [
                 Icon(Icons.menu, color: brandColor),
                 const Spacer(),
-                Text('顺时', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 18, fontWeight: FontWeight.w600, color: brandColor)),
+                Text('暖时禾', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 18, fontWeight: FontWeight.w600, color: brandColor)),
                 const Spacer(),
                 const SizedBox(width: 24),
               ]),

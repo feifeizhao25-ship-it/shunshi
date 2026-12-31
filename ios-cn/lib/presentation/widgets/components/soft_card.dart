@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/theme.dart';
 import '../../../design_system/app_colors.dart';
 
-/// 柔和卡片 — 顺时版
+/// 柔和卡片 — 暖时禾版
 ///
 /// 使用Shunshi设计系统，轻柔的按压反馈
 class SoftCard extends StatefulWidget {

@@ -253,7 +253,7 @@ class _PrivacyPageState extends State<PrivacyPage> {
               border: Border.all(color: ShunShiColors.borderGhost),
             ),
             child: const Text(
-              '顺时尊重并保护你的个人隐私。\n\n'
+              '暖时禾尊重并保护你的个人隐私。\n\n'
               '• 导出提供核心账户数据及国内支付、退款申请记录\n'
               '• 注销不会自动完成退款，支付与退款申请记录仍保留\n'
               '• 清空记忆需要服务端确认，操作失败可重试',

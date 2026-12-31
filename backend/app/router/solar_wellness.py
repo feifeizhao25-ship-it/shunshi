@@ -1,5 +1,5 @@
 """
-Solar Wellness API — 顺时养生 wellness endpoints
+Solar Wellness API — 暖时禾养生 wellness endpoints
 Provides: current solar term, daily advice, shichen info, context
 """
 

@@ -76,7 +76,7 @@ class _FamilyInvitePageState extends State<FamilyInvitePage> {
 
   void _shareCode() {
     // Use clipboard as simple share mechanism (no share_plus dependency)
-    final text = '我在使用「顺时」养生App，邀请你一起加入！邀请码：${_code ?? ''}';
+    final text = '我在使用「暖时禾」养生App，邀请你一起加入！邀请码：${_code ?? ''}';
     Clipboard.setData(ClipboardData(text: text));
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(

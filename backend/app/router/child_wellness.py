@@ -1,5 +1,5 @@
 """
-顺时 — 儿童养护 API (shunshi-child-wellness)
+暖时禾 — 儿童养护 API (shunshi-child-wellness)
 0-12岁儿童中医养护建议、季节调护、常见儿科问题调理
 """
 

@@ -1,5 +1,5 @@
 """
-顺时 AI MiniMax 图片生成 API 路由
+暖时禾 AI MiniMax 图片生成 API 路由
 /api/v1/multimodal/images
 
 作者: Claw 🦅

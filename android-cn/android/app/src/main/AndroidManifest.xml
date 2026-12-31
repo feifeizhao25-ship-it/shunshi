@@ -14,7 +14,7 @@
     <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION"/>
     <application
         android:usesCleartextTraffic="false"
-        android:label="顺时"
+        android:label="暖时禾"
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon">
         <activity
@@ -57,7 +57,7 @@
         <receiver
             android:name=".ShunshiHomeWidgetProvider"
             android:exported="true"
-            android:label="顺时今日">
+            android:label="暖时禾今日">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>

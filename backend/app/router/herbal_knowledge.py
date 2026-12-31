@@ -1,5 +1,5 @@
 """
-顺时 — 本草知识 API (shunshi-herbal-knowledge)
+暖时禾 — 本草知识 API (shunshi-herbal-knowledge)
 中药材基础知识、功效、用法、配伍禁忌
 """
 
@@ -8,7 +8,7 @@ from typing import Optional, List
 
 router = APIRouter(prefix="/api/v1/herbal", tags=["herbal-knowledge"])
 
-# 顺时不做处方：不给出药材的用量与服法。用量因人、因病、因炮制而异，须由执业中医师/药师开具。
+# 暖时禾不做处方：不给出药材的用量与服法。用量因人、因病、因炮制而异，须由执业中医师/药师开具。
 USAGE_NOTICE = "中医药文化科普，不是处方或用药建议；用量、服法与是否适合你，请咨询执业中医师或药师。"
 # 以前每味药材带 indications（「月经不调、闭经痛经」「久泻脱肛」等主治病症），属于疾病治疗用语
 # （广告法第 17 条：非医疗内容不得涉及疾病治疗）。改为「传统上用于……（文化科普）」+ 一句白话说明。

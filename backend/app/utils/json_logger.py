@@ -1,5 +1,5 @@
 """
-顺时 ShunShi — 结构化 JSON 日志
+暖时禾 ShunShi — 结构化 JSON 日志
 
 使用方法:
     from app.utils.json_logger import get_logger

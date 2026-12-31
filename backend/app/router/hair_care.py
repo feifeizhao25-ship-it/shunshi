@@ -1,5 +1,5 @@
 """
-顺时 — 护发养发 API (shunshi-hair-care)
+暖时禾 — 护发养发 API (shunshi-hair-care)
 中医护发方案、食疗、穴位按摩
 """
 

@@ -1,5 +1,5 @@
 """
-顺时 AI MiniMax 多模态模块
+暖时禾 AI MiniMax 多模态模块
 Multimodal capabilities via MiniMax API
 
 支持:

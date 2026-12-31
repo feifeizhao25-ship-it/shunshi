@@ -122,7 +122,7 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
                 padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                 child: Row(
                   children: [
-                    Text('顺时',
+                    Text('暖时禾',
                         style: TextStyle(
                           fontFamily: ShunShiTypography.serifFamily,
                           fontSize: 18,

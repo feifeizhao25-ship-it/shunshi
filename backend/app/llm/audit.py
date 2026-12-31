@@ -1,5 +1,5 @@
 """
-顺时 AI LLM 调用审计模块
+暖时禾 AI LLM 调用审计模块
 ShunShi AI LLM Call Audit
 
 为每次 LLM 调用记录完整审计信息，持久化到 SQLite。

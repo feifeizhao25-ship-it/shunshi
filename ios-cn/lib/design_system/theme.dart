@@ -1,4 +1,4 @@
-// Design System - 顺时 Flutter 专用
+// Design System - 暖时禾 Flutter 专用
 // 基于 Notion 风格设计系统：温暖中性色调、柔和圆角、纸质触感
 
 import 'package:flutter/material.dart';

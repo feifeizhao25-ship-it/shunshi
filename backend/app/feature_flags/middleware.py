@@ -1,5 +1,5 @@
 """
-顺时 AI - Feature Flag 中间件
+暖时禾 AI - Feature Flag 中间件
 将 feature flags 注入到 request.state，供路由使用
 
 作者: Claw 🦅

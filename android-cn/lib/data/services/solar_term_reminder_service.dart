@@ -67,7 +67,7 @@ class SolarTermReminderService {
     await _notifications.schedule(
       id: notificationId,
       title: title,
-      body: '明天是${reminder.term.name}，顺时已为你备好当季养生小建议。',
+      body: '明天是${reminder.term.name}，暖时禾已为你备好当季养生小建议。',
       scheduledTime: reminder.remindAt,
       payload: payload,
     );

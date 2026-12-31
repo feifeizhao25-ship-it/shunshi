@@ -1,4 +1,4 @@
-// 顺时 Flutter 集成测试 — 中国版 (ios-cn)
+// 暖时禾 Flutter 集成测试 — 中国版 (ios-cn)
 // 测试关键用户旅程：Onboarding / Home / Chat / Settings / Subscription
 //
 // 运行方式:
@@ -99,7 +99,7 @@ void main() {
       // 可能有问候语或建议卡片
       expect(
         find.textContaining('你好').evaluate().isNotEmpty ||
-        find.textContaining('顺时').evaluate().isNotEmpty ||
+        find.textContaining('暖时禾').evaluate().isNotEmpty ||
         find.textContaining('建议').evaluate().isNotEmpty,
         isTrue,
       );

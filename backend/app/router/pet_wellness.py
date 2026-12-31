@@ -1,5 +1,5 @@
 """
-顺时 — 宠物养生 API (shunshi-pet-wellness)
+暖时禾 — 宠物养生 API (shunshi-pet-wellness)
 宠物健康养护、中医兽医智慧、季节宠物护理
 """
 
@@ -135,7 +135,7 @@ async def get_overview():
     return {
         "success": True,
         "data": {
-            "message": "宠物是家庭的重要成员，顺时帮助您了解宠物在不同季节的养护需求",
+            "message": "宠物是家庭的重要成员，暖时禾帮助您了解宠物在不同季节的养护需求",
             "pet_types": ["dogs", "cats"],
             "key_principles": ["规律作息", "适度运动", "均衡营养", "定期检查", "情感关怀"]
         }

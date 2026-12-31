@@ -5,7 +5,7 @@ from app.services.memory_system import memory_system
 MEMOS=[{"type":"preference","content":"喜欢清淡饮食","created_at":"2026-10-01"}]
 
 def test_report_formats():
-    assert build_markdown("u1", MEMOS).decode().startswith("# 顺时")
+    assert build_markdown("u1", MEMOS).decode().startswith("# 暖时禾")
     docx=build_docx("u1", MEMOS)
     assert docx[:2]==b"PK" and len(docx)>500
     pdf=build_pdf("u1", MEMOS)

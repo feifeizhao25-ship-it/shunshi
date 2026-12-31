@@ -1,4 +1,4 @@
-"""顺时每月官方清单核对（中国营养学会 / 卫健委 / 市场监管总局）。
+"""暖时禾每月官方清单核对（中国营养学会 / 卫健委 / 市场监管总局）。
 
 节奏写在 OFFICIAL_LIST_CADENCE：每月 15 日 03:00（Asia/Shanghai）由人执行。
 只定义周期，不注册到 ``python -m app.self_improve.run serve``，也不读取新的云端密钥。
@@ -131,7 +131,7 @@ def _render_report(report: dict, written: list[dict], sections: list[dict]) -> s
     for row in written:
         by_section.setdefault(row["section"], []).append(row)
     lines = [
-        "# 顺时每月官方清单候选差异",
+        "# 暖时禾每月官方清单候选差异",
         "",
         "- 日期：%s" % report["generated_at"],
         "- 节奏：每月 15 日 03:00（Asia/Shanghai）由人执行，核对中国营养学会、国家卫生健康委、市场监管总局的公开清单。",

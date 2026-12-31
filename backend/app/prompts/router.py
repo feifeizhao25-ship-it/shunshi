@@ -1,5 +1,5 @@
 """
-顺时 AI - Prompt 管理路由
+暖时禾 AI - Prompt 管理路由
 CRUD + 版本管理 + 回滚 + 预览
 
 作者: Claw 🦅

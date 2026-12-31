@@ -1,5 +1,5 @@
 """
-顺时 12 核心 Skills 产品化封装
+暖时禾 12 核心 Skills 产品化封装
 Core Skills Product Wrapper
 
 将 361 个细粒度技能封装为 12 个产品级核心 Skills，统一 Schema 输出。
@@ -980,7 +980,7 @@ class CoreSkillExecutor:
         
         return CoreSkillOutput(
             skill="PresencePolicyDecider",
-            text="" if not decision["should_reach"] else "根据你的状态，顺时选择适时陪伴。",
+            text="" if not decision["should_reach"] else "根据你的状态，暖时禾选择适时陪伴。",
             safety_flag=SafetyFlag.NONE,
             presence_level=decision["presence_level"],
             contraindications=[],

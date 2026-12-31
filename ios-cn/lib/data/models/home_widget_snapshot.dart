@@ -26,18 +26,18 @@ class HomeWidgetSnapshot {
   final String date;
   final bool todayChecked;
 
-  static const emptyToday = '打开顺时，看看今天的一件小事。';
-  static const emptyStreak = '还没有连续记录。打开顺时，记下今天的一件小事。';
+  static const emptyToday = '打开暖时禾，看看今天的一件小事。';
+  static const emptyStreak = '还没有连续记录。打开暖时禾，记下今天的一件小事。';
 
   factory HomeWidgetSnapshot.unsigned({String solarTerm = '', String date = ''}) {
     return HomeWidgetSnapshot(
-      solarTerm: solarTerm.isEmpty ? '顺时' : solarTerm,
+      solarTerm: solarTerm.isEmpty ? '暖时禾' : solarTerm,
       daysToNext: 0,
       todayOneThing: emptyToday,
       streakDays: 0,
       streakLabel: '登录后显示你自己的连续记录',
       empty: true,
-      emptyHint: '登录并打开顺时后，小组件会显示你自己的节气陪伴，不会展示示例记录。',
+      emptyHint: '登录并打开暖时禾后，小组件会显示你自己的节气陪伴，不会展示示例记录。',
       deepLink: '/solar',
       date: date,
     );

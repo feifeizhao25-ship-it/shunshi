@@ -173,7 +173,7 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
                             onPressed: () => safePop(context),
                           ),
                           const Spacer(),
-                          Text('顺时', style: TextStyle(
+                          Text('暖时禾', style: TextStyle(
                             fontFamily: ShunShiTypography.serifFamily,
                             fontSize: 18, fontWeight: FontWeight.w600, color: AppColors.primary(context),
                           )),
