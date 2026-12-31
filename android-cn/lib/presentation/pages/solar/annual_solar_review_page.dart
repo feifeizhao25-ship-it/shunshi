@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/config/app_config.dart';
+import '../../../core/network/auth_copy.dart';
 import '../../../data/network/session.dart';
 import '../../../data/services/tts_player_service.dart';
 import '../../../design_system/app_colors.dart';
@@ -60,11 +61,11 @@ class _AnnualSolarReviewPageState extends State<AnnualSolarReviewPage> {
         _loading = false;
         if (_data == null) _error = '年度回顾暂时加载不出来，请稍后重试。';
       });
-    } catch (_) {
+    } catch (error) {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = '年度回顾暂时加载不出来，请稍后重试。';
+        _error = friendlyApiError(error, fallback: '年度回顾暂时加载不出来，请稍后重试。');
       });
     }
   }

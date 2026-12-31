@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/config/app_config.dart';
+import '../../../core/network/auth_copy.dart';
 import '../../../data/network/session.dart';
 import '../../../design_system/app_colors.dart';
 import '../../../core/network/domestic_headers.dart';
@@ -51,11 +52,11 @@ class _ConstitutionTimelinePageState extends State<ConstitutionTimelinePage> {
         _loading = false;
         if (_data == null) _error = '时间线暂时加载不出来，请稍后重试。';
       });
-    } catch (_) {
+    } catch (error) {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = '时间线暂时加载不出来，请稍后重试。';
+        _error = friendlyApiError(error, fallback: '时间线暂时加载不出来，请稍后重试。');
       });
     }
   }

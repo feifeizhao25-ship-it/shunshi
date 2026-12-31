@@ -186,3 +186,75 @@ def test_annual_review_requires_login():
 
     anonymous = TestClient(app)
     assert anonymous.get("/api/v1/solar-companion/annual-review").status_code == 401
+    missing = anonymous.get("/api/v1/solar-companion/rhythm-archive")
+    assert missing.status_code == 401
+    assert missing.json()["detail"] == "请先登录"
+
+
+def test_previous_term_window_for_dongzhi():
+    from datetime import date
+
+    from app.utils.solar_term_calendar import previous_term_window
+
+    window = previous_term_window(date(2026, 12, 23))
+    assert window["name"] == "大雪"
+    assert window["start"] == "2026-12-07"
+    assert window["end"] == "2026-12-21"
+
+
+def test_review_compares_real_previous_term_scores(client):
+    uid = client.default_user_id
+    previous = client.post(
+        "/api/v1/journal/entry",
+        json={"user_id": uid, "date": "2026-12-10", "mood": 2, "energy": 2, "sleep_quality": 2},
+        headers=CLOCK,
+    )
+    assert previous.status_code == 200, previous.text
+    current = client.post(
+        "/api/v1/journal/entry",
+        json={"user_id": uid, "date": "2026-12-23", "mood": 4, "energy": 5, "sleep_quality": 4},
+        headers=CLOCK,
+    )
+    assert current.status_code == 200, current.text
+    review = client.get("/api/v1/solar-companion/review", headers=CLOCK).json()["data"]
+    previous_term = review["previous_term"]
+    assert previous_term["previous_term"] == "大雪"
+    assert previous_term["can_compare"] is True
+    items = {item["key"]: item for item in previous_term["items"]}
+    assert items["mood"]["previous_average"] == 2
+    assert items["mood"]["current_average"] == 4
+    assert "不是疗效评估" in items["mood"]["summary"]
+    assert review["can_compare_previous_term"] is True
+    archive = client.get("/api/v1/solar-companion/rhythm-archive", headers=CLOCK).json()["data"]
+    assert archive["empty"] is False
+    assert archive["previous_term"]["can_compare"] is True
+    blob = json.dumps(archive, ensure_ascii=False)
+    assert "示例曲线" not in blob or "不会" in blob
+    for banned in ("排毒", "治疗", "疗效改善"):
+        assert banned not in blob
+
+
+def test_review_previous_term_empty_does_not_invent_scores(client):
+    uid = client.default_user_id
+    posted = client.post(
+        "/api/v1/journal/entry",
+        json={"user_id": uid, "date": "2026-12-23", "mood": 3, "energy": 3, "sleep_quality": 3},
+        headers=CLOCK,
+    )
+    assert posted.status_code == 200, posted.text
+    review = client.get("/api/v1/solar-companion/review", headers=CLOCK).json()["data"]
+    assert review["previous_term_empty"] is True
+    assert review["can_compare_previous_term"] is False
+    assert "不会补写" in review["previous_term_empty_message"]
+    archive = client.get("/api/v1/solar-companion/rhythm-archive", headers=CLOCK).json()["data"]
+    assert archive["empty"] is False
+    assert archive["milestones"]
+    assert archive["milestones"][0]["id"] == "first_record"
+
+
+def test_rhythm_archive_empty_guides_first_record(client):
+    archive = client.get("/api/v1/solar-companion/rhythm-archive", headers=CLOCK).json()["data"]
+    assert archive["empty"] is True
+    assert "不会补写示例" in archive["empty_message"]
+    assert archive["guide_first_record"]
+    assert archive["milestones"] == []

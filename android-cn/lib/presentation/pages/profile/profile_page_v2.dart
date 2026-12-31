@@ -3,6 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../design_system/theme.dart';
@@ -10,6 +11,7 @@ import '../../../data/network/api_client.dart';
 import '../../../data/storage/local_session.dart';
 import '../../../data/network/progress_api.dart';
 import '../../account/account_surface.dart';
+import '../../account/auth_session.dart';
 import '../../widgets/status_bar_area.dart';
 import 'health_sync_section.dart';
 
@@ -506,6 +508,7 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
                   onTap: () async {
                     await endLocalSession();
                     if (!context.mounted) return;
+                    ProviderScope.containerOf(context).read(authSessionProvider).markLoggedOut();
                     context.go('/login');
                   },
                 ),

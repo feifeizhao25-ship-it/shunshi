@@ -248,6 +248,9 @@ def build_review_card(
     plan: dict[str, Any],
     checkins: list[dict[str, Any]],
     status: dict[str, Any] | None = None,
+    previous_compare: dict[str, Any] | None = None,
+    streak_days: int = 0,
+    milestones: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     window = plan.get("window") or {}
     start = str(window.get("start") or "")
@@ -289,6 +292,27 @@ def build_review_card(
     else:
         status_line = status.get("need_more_message") or "已经列出你记下的状态，样本还不够做前后对照。"
         summary = summary + status_line
+    previous_compare = previous_compare or {
+        "empty": True,
+        "can_compare": False,
+        "previous_term": "",
+        "empty_title": "上一节气还没有可对照的状态记录",
+        "empty_message": "上一节气还没有睡眠、心情或精力记录。没有上一节气的真实记录时，这里不展示示例对照。",
+        "need_more_message": "",
+        "items": [],
+        "summary": "",
+    }
+    if previous_compare.get("can_compare") and previous_compare.get("summary"):
+        previous_line = "与上一节气对照：" + str(previous_compare.get("summary") or "")
+        summary = summary + previous_line
+    elif previous_compare.get("empty"):
+        previous_line = previous_compare.get("empty_message") or ""
+    else:
+        previous_line = previous_compare.get("need_more_message") or ""
+    milestones = list(milestones or [])
+    streak_days = max(int(streak_days or 0), 0)
+    if streak_days > 0:
+        summary = summary + f"目前已连续记下 {streak_days} 天。"
     speak = (
         f"这一节气我做到了什么。{summary}"
         + ("。" + "；".join(highlights) if highlights else "")
@@ -338,4 +362,18 @@ def build_review_card(
             for row in done_rows
         ],
         "window": window,
+        "previous_term": previous_compare,
+        "previous_term_empty": bool(previous_compare.get("empty")),
+        "previous_term_empty_title": previous_compare.get("empty_title") or "",
+        "previous_term_empty_message": previous_compare.get("empty_message") or "",
+        "can_compare_previous_term": bool(previous_compare.get("can_compare")),
+        "previous_term_summary": previous_line,
+        "streak_days": streak_days,
+        "streak_label": f"已连续记下 {streak_days} 天" if streak_days > 0 else "还没有连续记录",
+        "milestones": milestones,
+        "milestones_empty": not milestones,
+        "milestones_empty_message": (
+            "还没有达到节律里程碑。记下今天的一件小事或一条状态后，这里只展示你真正达到的节点。"
+            if not milestones else ""
+        ),
     }

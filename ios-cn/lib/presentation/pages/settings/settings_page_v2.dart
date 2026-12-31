@@ -2,6 +2,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/storage/local_session.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -10,6 +11,7 @@ import '../../../design_system/theme.dart';
 import '../../../data/services/notification_service.dart';
 import '../../../design_system/app_colors.dart';
 import '../../account/account_surface.dart';
+import '../../account/auth_session.dart';
 import '../../account/settings_account.dart';
 
 class SettingsPageV2 extends StatefulWidget {
@@ -258,6 +260,7 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
               onTap: () async {
                 await endLocalSession();
                 if (!context.mounted) return;
+                ProviderScope.containerOf(context).read(authSessionProvider).markLoggedOut();
                 context.go('/login');
               },
               child: Text('退出登录', style: TextStyle(fontSize: 15, color: Colors.red[400])),

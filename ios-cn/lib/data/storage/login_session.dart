@@ -1,5 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../network/session.dart';
+import 'local_session.dart';
 import 'storage_manager.dart';
 
 /// 把登录接口的两种响应形状收成本机登录态。
@@ -37,6 +39,11 @@ Future<String?> persistLoginSession(dynamic body, {String? phone}) async {
   final data = asStringKeyMap(body);
   final token = tokenFromLoginBody(data);
   final prefs = await SharedPreferences.getInstance();
+  final previousId = currentUserId();
+  final nextId = token == null ? null : userIdFromToken(token);
+  if (previousId != null && nextId != null && previousId != nextId) {
+    await clearAccountLocalCaches();
+  }
   if (token != null) {
     await StorageManager.user.saveToken(token);
     await StorageManager.user.setLoggedIn(true);

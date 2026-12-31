@@ -55,12 +55,21 @@ def build_review_poster(card: dict[str, Any]) -> dict[str, Any]:
     count = int(card.get("checkin_count") or 0)
     # P0 回看卡的 empty 还会看状态记录；海报只按真实打卡天数脱敏展示。
     checkin_empty = bool(card.get("checkin_empty")) if "checkin_empty" in card else count <= 0
+    streak = int(card.get("streak_days") or 0)
+    previous = card.get("previous_term") if isinstance(card.get("previous_term"), dict) else {}
+    previous_name = str(previous.get("previous_term") or "")
     if checkin_empty:
         summary = f"这个{term}还没有节气打卡记录。海报只统计真正记下的日子，不会补写示例。"
         lines = ["打开顺时，记下今天的一件小事。"]
     else:
         summary = f"这个{term}，记下了 {count} 天。"
         lines = [f"真实打卡 {count} 天"]
+        if streak > 0:
+            lines.append(f"已连续记下 {streak} 天")
+        if previous_name and card.get("can_compare_previous_term"):
+            lines.append(f"已留下与上一节气「{previous_name}」的真实记录对照")
+        elif previous_name:
+            lines.append(f"上一节气「{previous_name}」的对照要等两边都有真实记录")
     share = (
         f"我在顺时记下了「{term}」的生活陪伴。"
         f"{summary}这是跟着节气过日子的自我管理记录，仅供家人看看近况。"
@@ -82,6 +91,8 @@ def build_review_poster(card: dict[str, Any]) -> dict[str, Any]:
         "ai_generated": bool(card.get("ai_generated")),
         "ai_label": AI_LABEL if card.get("ai_generated") else "",
         "share_text": share,
+        "illustration_key": term,
+        "streak_days": streak if not checkin_empty else 0,
     }
 
 

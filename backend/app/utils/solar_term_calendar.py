@@ -111,3 +111,16 @@ def term_start(day: Optional[date] = None) -> date:
         rows = _approx_entries(day)
     index = bisect_right([d for d, _ in rows], day) - 1
     return rows[index][0]
+
+
+def previous_term_window(day: Optional[date] = None) -> dict:
+    """上一节气的名称与起止日期（含首尾两天）。"""
+    day = day or beijing_today()
+    current_start = term_start(day)
+    previous_end = current_start - timedelta(days=1)
+    previous_start = term_start(previous_end)
+    return {
+        "name": term_on(previous_end),
+        "start": previous_start.isoformat(),
+        "end": previous_end.isoformat(),
+    }
