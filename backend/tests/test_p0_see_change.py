@@ -225,9 +225,14 @@ def test_review_compares_real_previous_term_scores(client):
     assert items["mood"]["current_average"] == 4
     assert "不是疗效评估" in items["mood"]["summary"]
     assert review["can_compare_previous_term"] is True
+    assert "。；" not in previous_term["summary"]
+    assert "；睡眠" not in previous_term["summary"]
+    assert previous_term["summary"] not in review["summary"]
+    assert "与上一节气对照" not in review["summary"]
     archive = client.get("/api/v1/solar-companion/rhythm-archive", headers=CLOCK).json()["data"]
     assert archive["empty"] is False
     assert archive["previous_term"]["can_compare"] is True
+    assert archive["previous_term"]["summary"] not in archive["summary"]
     blob = json.dumps(archive, ensure_ascii=False)
     assert "示例曲线" not in blob or "不会" in blob
     for banned in ("排毒", "治疗", "疗效改善"):
@@ -250,6 +255,18 @@ def test_review_previous_term_empty_does_not_invent_scores(client):
     assert archive["empty"] is False
     assert archive["milestones"]
     assert archive["milestones"][0]["id"] == "first_record"
+
+
+def test_solar_checkin_streak_matches_profile_progress(client):
+    saved = client.post("/api/v1/solar-companion/checkin", json={"completed_items": ["rest"]})
+    assert saved.status_code == 200, saved.text
+    archive = client.get("/api/v1/solar-companion/rhythm-archive").json()["data"]
+    widget = client.get("/api/v1/widget/data/today").json()["data"]
+    me = client.get("/api/v1/gamification/me").json()
+    progress = me.get("data") or me
+    assert archive["streak_days"] >= 1
+    assert widget["streak_days"] == archive["streak_days"]
+    assert progress["streak_days"] == archive["streak_days"]
 
 
 def test_rhythm_archive_empty_guides_first_record(client):

@@ -64,7 +64,7 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
         setState(() {
           _wellnessDays = p.totalCheckinDays;
           _points = p.points;
-          // 「已记下 N 天」取服务端的连续天数 streakDays（日记、首页「做完了」都算），不再读本机的 checkin_days。
+          // 「已记下 N 天」取服务端的连续天数 streakDays（日记、首页「做完了」、节气打卡都算），不再读本机的 checkin_days。
           _checkinDays = p.streakDays;
           _serverProgress = true;
         });

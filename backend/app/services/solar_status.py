@@ -14,6 +14,14 @@ SCORE_LABELS = {
     "energy": "精力",
     "sleep_hours": "睡眠时长",
 }
+def join_zh_summaries(parts: list[str]) -> str:
+    """把多句中文说明接成一段，避免「。；」连用。"""
+    cleaned = [str(part).strip().rstrip("。；; ") for part in parts if str(part).strip()]
+    if not cleaned:
+        return ""
+    return "。".join(cleaned) + "。"
+
+
 EMPTY_STATUS = (
     "这一段时间还没有睡眠、心情或精力记录。"
     "去每日打卡或写一篇日记后，回看时才能对照你自己的状态。"
@@ -242,7 +250,7 @@ def compare_status(
             "early_days": len(early),
             "later_days": len(later),
             "items": comparison_items,
-            "summary": "；".join(item["summary"] for item in comparison_items),
+            "summary": join_zh_summaries([item["summary"] for item in comparison_items]),
         } if can_compare else None,
         "need_more_message": need_more,
     }
@@ -328,7 +336,7 @@ def compare_with_previous_term(
             f"已经看到「{previous_term}」和「{current_term}」的真实记录，"
             "但两个节气还凑不齐同一项分数，所以先列出记录，不做跨节气对照。"
         )
-    summary = "；".join(item["summary"] for item in items)
+    summary = join_zh_summaries([item["summary"] for item in items])
     return {
         "empty": False,
         "can_compare": can_compare,

@@ -244,6 +244,7 @@ class _WellnessCategoryPageState extends State<WellnessCategoryPage> {
                               title: item.name,
                               desc: item.desc,
                               tip: item.tip,
+                              pendingReview: (item.extra?['review_status']?.toString() ?? '待审核') != '已审核',
                               onTap: () => _onItemTap(item),
                             ),
                           );

@@ -134,6 +134,7 @@ class WellnessCategoryPage extends StatelessWidget {
                   title: item.name,
                   desc: item.desc,
                   tip: item.tip,
+                  pendingReview: true,
                   onTap: () => _showDetail(context, item),
                 ),
               );

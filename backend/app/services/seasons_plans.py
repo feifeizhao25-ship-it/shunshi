@@ -303,8 +303,8 @@ def build_review_card(
         "summary": "",
     }
     if previous_compare.get("can_compare") and previous_compare.get("summary"):
+        # 对照正文只放在 previous_term_summary / 中部对照区，避免和顶部 summary 重复。
         previous_line = "与上一节气对照：" + str(previous_compare.get("summary") or "")
-        summary = summary + previous_line
     elif previous_compare.get("empty"):
         previous_line = previous_compare.get("empty_message") or ""
     else:

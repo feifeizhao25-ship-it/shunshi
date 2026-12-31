@@ -86,6 +86,25 @@ class CategoryCover extends StatelessWidget {
   }
 }
 
+/// 统一「待审核」角标：放在标题下方，不压在配图上。
+class PendingReviewBadge extends StatelessWidget {
+  const PendingReviewBadge({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: const Key('library-pending-badge'),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF8E1),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: const Color(0xFFFFD54F)),
+      ),
+      child: const Text('待审核', style: TextStyle(fontSize: 11, color: Color(0xFF8D6E00), fontWeight: FontWeight.w600)),
+    );
+  }
+}
+
 class IllustratedCard extends StatelessWidget {
   final String? asset;
   final IconData fallbackIcon;
@@ -93,6 +112,7 @@ class IllustratedCard extends StatelessWidget {
   final String desc;
   final String tip;
   final VoidCallback? onTap;
+  final bool pendingReview;
   const IllustratedCard({
     super.key,
     required this.asset,
@@ -101,6 +121,7 @@ class IllustratedCard extends StatelessWidget {
     required this.desc,
     this.tip = '',
     this.onTap,
+    this.pendingReview = false,
   });
 
   Widget _placeholder() => Container(
@@ -147,6 +168,10 @@ class IllustratedCard extends StatelessWidget {
                       fontSize: 17, height: 1.35, fontWeight: FontWeight.w600, color: titleColor,
                       fontFamily: ShunShiTypography.serifFamily,
                     )),
+                    if (pendingReview) ...[
+                      const SizedBox(height: 6),
+                      const PendingReviewBadge(),
+                    ],
                     const SizedBox(height: 4),
                     Text(desc, maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, height: 1.55, color: bodyColor)),
                     if (tip.isNotEmpty) ...[
@@ -300,16 +325,7 @@ class LibraryCard extends StatelessWidget {
                     Text(title, style: TextStyle(fontSize: 17, height: 1.4, fontWeight: FontWeight.w600, color: titleColor, fontFamily: ShunShiTypography.serifFamily)),
                     if (pendingReview) ...[
                       const SizedBox(height: 6),
-                      Container(
-                        key: const Key('library-pending-badge'),
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFFF8E1),
-                          borderRadius: BorderRadius.circular(999),
-                          border: Border.all(color: const Color(0xFFFFD54F)),
-                        ),
-                        child: const Text('待审核', style: TextStyle(fontSize: 11, color: Color(0xFF8D6E00), fontWeight: FontWeight.w600)),
-                      ),
+                      const PendingReviewBadge(),
                     ],
                     if (desc.isNotEmpty) ...[
                       const SizedBox(height: 4),

@@ -693,7 +693,7 @@ async def register(request: RegisterRequest, settings: Settings = Depends(get_se
     db.execute("""
         INSERT INTO users (id, email, phone, name, password_hash, life_stage, created_at, updated_at)
         VALUES (?, ?, ?, ?, ?, 'exploration', ?, ?)
-    """, (user_id, request.email, request.phone, request.name or "用户", hash_password(request.password), now, now))
+    """, (user_id, request.email, request.phone, request.name or "暖时禾用户", hash_password(request.password), now, now))
     
     # Persist credentials first; if the core store is unavailable, login retries
     # the projection with the same stable identity instead of creating a new one.
@@ -717,7 +717,7 @@ async def register(request: RegisterRequest, settings: Settings = Depends(get_se
                 "id": user_id,
                 "email": request.email,
                 "phone": request.phone,
-                "name": request.name or "用户",
+                "name": request.name or "暖时禾用户",
                 "life_stage": "exploration"
             },
             "token": access_token,

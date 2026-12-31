@@ -225,7 +225,7 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
                         : const SizedBox.shrink(),
                   ),
                   // 订阅徽章：**只有真的读到付费档位时才用金色**。
-                  // 已记下天数：取服务端连续天数，未取到不显示。
+                  // 已记下天数：取服务端连续天数（含节气打卡），未取到不显示。
                   if (_loggedIn && _checkinDays != null)
                     Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
