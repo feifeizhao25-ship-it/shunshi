@@ -15,6 +15,7 @@ class SharePosterPayload {
     this.aiLabel = '',
     this.privacyNote = '海报默认脱敏，只展示节气与记录摘要，不含私密健康明细。',
     this.desensitized = true,
+    this.illustrationKey = '',
   });
 
   final String kind;
@@ -29,6 +30,7 @@ class SharePosterPayload {
   final String aiLabel;
   final String privacyNote;
   final bool desensitized;
+  final String illustrationKey;
 
   factory SharePosterPayload.fromReview({
     Map<String, dynamic>? review,
@@ -54,6 +56,7 @@ class SharePosterPayload {
       disclaimer: disclaimer,
       shareText: '我在顺时记下了「$term」的生活陪伴。$summary这是跟着节气过日子的自我管理记录，仅供家人看看近况。$disclaimer',
       aiLabel: review?['ai_generated'] == true ? '【本内容由 AI 生成】' : '',
+      illustrationKey: term,
     );
   }
 
@@ -98,6 +101,7 @@ class SharePosterPayload {
       aiLabel: data['ai_label']?.toString() ?? '',
       privacyNote: data['privacy_note']?.toString() ?? '海报默认脱敏，只展示节气与记录摘要，不含私密健康明细。',
       desensitized: data['desensitized'] != false,
+      illustrationKey: data['illustration_key']?.toString() ?? data['term']?.toString() ?? '',
     );
   }
 }

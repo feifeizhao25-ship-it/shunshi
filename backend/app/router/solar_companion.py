@@ -21,7 +21,13 @@ from app.services.seasons_plans import (
     parse_completed_items,
 )
 from app.services.solar_archive import load_archive
-from app.services.solar_status import compare_status, load_status_records
+from app.services.solar_status import (
+    compare_status,
+    compare_with_previous_term,
+    load_status_records,
+    rhythm_milestones,
+)
+from app.services.widget_snapshot import consecutive_streak
 from app.utils import solar_term_calendar
 
 router = APIRouter(prefix="/api/v1/solar-companion", tags=["节气陪伴"])
@@ -166,8 +172,86 @@ def _status_for_window(user_id: str, window: dict) -> dict:
 
 def _review_for(request: Request, user_id: str) -> dict:
     plan = _plan_for(request, None, None, user_id=user_id)
-    status = _status_for_window(user_id, plan.get("window") or {})
-    return build_review_card(plan, _checkins(user_id, plan["term"]), status=status)
+    window = plan.get("window") or {}
+    status = _status_for_window(user_id, window)
+    previous_window = solar_term_calendar.previous_term_window(_today(request))
+    previous_records = load_status_records(user_id, previous_window["start"], previous_window["end"])
+    current_records = load_status_records(
+        user_id,
+        str(window.get("start") or ""),
+        str(window.get("end") or ""),
+    ) if window.get("start") and window.get("end") else []
+    previous_compare = compare_with_previous_term(
+        current_records,
+        previous_records,
+        current_term=str(plan.get("term") or window.get("name") or ""),
+        previous_term=str(previous_window.get("name") or ""),
+    )
+    all_rows = _all_checkins(user_id)
+    streak = consecutive_streak(
+        [str(row.get("checkin_date")) for row in all_rows if row.get("checkin_date")],
+        _today(request),
+    )
+    milestones = rhythm_milestones(
+        streak_days=streak,
+        checkin_count=len(all_rows),
+        status_days=len(current_records) + len(previous_records),
+    )
+    return build_review_card(
+        plan,
+        _checkins(user_id, plan["term"]),
+        status=status,
+        previous_compare=previous_compare,
+        streak_days=streak,
+        milestones=milestones,
+    )
+
+
+def _rhythm_archive_for(request: Request, user_id: str) -> dict:
+    review = _review_for(request, user_id)
+    archive = _archive_for(request, user_id, None, None)
+    constitution = archive.get("constitution") or ""
+    empty = bool(review.get("empty")) and bool(review.get("status_empty")) and not constitution
+    if empty:
+        summary = (
+            "还没有个人节律档案。去记下今天的一件小事，或写一条睡眠、心情、精力后，"
+            "这里只汇总你自己的真实记录，不会补写示例。"
+        )
+    else:
+        summary = review.get("summary") or ""
+    speak = f"个人节律档案。{summary}{DISCLAIMER}"
+    return {
+        "title": "个人节律档案",
+        "term": review.get("term") or "",
+        "empty": empty,
+        "empty_title": "还没有个人节律档案" if empty else "",
+        "empty_message": summary if empty else "",
+        "summary": summary,
+        "review": review,
+        "constitution": constitution,
+        "constitution_label": constitution or "还没有体质自测记录",
+        "life_stage": archive.get("life_stage") or "",
+        "city": archive.get("city") or archive.get("province") or "",
+        "streak_days": review.get("streak_days") or 0,
+        "streak_label": review.get("streak_label") or "还没有连续记录",
+        "milestones": review.get("milestones") or [],
+        "milestones_empty": review.get("milestones_empty"),
+        "milestones_empty_message": review.get("milestones_empty_message") or "",
+        "previous_term": review.get("previous_term") or {},
+        "status": review.get("status") or {},
+        "status_empty": review.get("status_empty"),
+        "status_empty_message": review.get("status_empty_message") or "",
+        "speak_text": speak,
+        "voice_entry": "播报个人节律档案",
+        "share_title": review.get("share_title"),
+        "share_text": review.get("share_text"),
+        "positioning": POSITIONING,
+        "disclaimer": DISCLAIMER,
+        "ai_generated": False,
+        "source": "档案只汇总你自己的节气打卡、日记、每日状态和体质自测记录。",
+        "guide_first_record": "去记下今天的一件小事",
+        "guide_status": "去记下今天的睡眠、心情或精力",
+    }
 
 
 @router.get("/plan", summary="当前节气七日小计划")
@@ -298,6 +382,11 @@ async def share_card(request: Request, user_id: str = Depends(current_user)):
             "poster": poster,
         },
     }
+
+
+@router.get("/rhythm-archive", summary="个人节律档案")
+async def rhythm_archive(request: Request, user_id: str = Depends(current_user)):
+    return {"success": True, "data": _rhythm_archive_for(request, user_id)}
 
 
 @router.get("/annual-review", summary="年度节气回顾")

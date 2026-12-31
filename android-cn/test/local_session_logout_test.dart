@@ -77,6 +77,24 @@ void main() {
     expect(prefs.getString('theme_mode'), 'dark');
   });
 
+  test('logout clears constitution and health caches so the next account cannot see them', () async {
+    await boot({
+      'auth_token': _jwt('u-cache'),
+      'constitution_name': '气虚质',
+      'constitution_scores': '{"qi": 12}',
+      'health_sync_steps': 4321,
+      'health_sync_sleep_minutes': 390,
+      'theme_mode': 'dark',
+    });
+    await endLocalSession(client: Dio(BaseOptions(baseUrl: 'http://x.test'))..httpClientAdapter = _Adapter());
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('constitution_name'), isNull);
+    expect(prefs.getString('constitution_scores'), isNull);
+    expect(prefs.getInt('health_sync_steps'), isNull);
+    expect(prefs.getInt('health_sync_sleep_minutes'), isNull);
+    expect(prefs.getString('theme_mode'), 'dark');
+  });
+
   test('network failure still clears the local session', () async {
     final token = _jwt('u-2');
     await boot({'auth_token': token, 'user_name': '乙'});

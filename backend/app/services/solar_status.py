@@ -248,6 +248,124 @@ def compare_status(
     }
 
 
+def compare_with_previous_term(
+    current_records: list[dict[str, Any]],
+    previous_records: list[dict[str, Any]],
+    *,
+    current_term: str,
+    previous_term: str,
+) -> dict[str, Any]:
+    """对照本节气与上一节气里用户自己记下的分数。缺一边就不编造变化。"""
+    current = summarize_status(current_records)
+    previous = summarize_status(previous_records)
+    if not previous_records:
+        return {
+            "empty": True,
+            "can_compare": False,
+            "previous_term": previous_term,
+            "current_term": current_term,
+            "empty_title": "上一节气还没有可对照的状态记录",
+            "empty_message": (
+                f"上一节气「{previous_term}」还没有睡眠、心情或精力记录。"
+                "没有上一节气的真实记录时，这里不展示示例对照，也不会补写分数。"
+            ),
+            "need_more_message": "",
+            "items": [],
+            "summary": "",
+            "previous_recorded_days": 0,
+            "current_recorded_days": current["recorded_days"],
+        }
+    if not current_records:
+        return {
+            "empty": True,
+            "can_compare": False,
+            "previous_term": previous_term,
+            "current_term": current_term,
+            "empty_title": "本节气还没有可对照的状态记录",
+            "empty_message": (
+                f"「{previous_term}」留下了 {len(previous_records)} 天状态记录，"
+                f"但「{current_term}」还没有睡眠、心情或精力记录。"
+                "本节气记下状态后，才能和上一节气对照。没有记录时不会补写示例分数。"
+            ),
+            "need_more_message": "",
+            "items": [],
+            "summary": "",
+            "previous_recorded_days": previous["recorded_days"],
+            "current_recorded_days": 0,
+        }
+    items = []
+    for key, label in SCORE_LABELS.items():
+        previous_avg = previous["metrics"][key]["average"]
+        current_avg = current["metrics"][key]["average"]
+        if previous_avg is None or current_avg is None:
+            continue
+        delta = round(current_avg - previous_avg, 1)
+        unit = "小时" if key == "sleep_hours" else "分"
+        if abs(delta) < 0.05:
+            change = "两个节气记下的分数接近"
+        elif delta > 0:
+            change = f"本节气平均比上一节气高 {delta:g}{unit}"
+        else:
+            change = f"本节气平均比上一节气低 {abs(delta):g}{unit}"
+        items.append({
+            "key": key,
+            "label": label,
+            "previous_average": previous_avg,
+            "current_average": current_avg,
+            "delta": delta,
+            "previous_count": previous["metrics"][key]["count"],
+            "current_count": current["metrics"][key]["count"],
+            "summary": (
+                f"{label}：{previous_term}平均 {previous_avg:g}{unit}，"
+                f"{current_term}平均 {current_avg:g}{unit}。{change}。"
+                "这是你自己记下的分数，不是疗效评估。"
+            ),
+        })
+    can_compare = bool(items)
+    need_more = ""
+    if not can_compare:
+        need_more = (
+            f"已经看到「{previous_term}」和「{current_term}」的真实记录，"
+            "但两个节气还凑不齐同一项分数，所以先列出记录，不做跨节气对照。"
+        )
+    summary = "；".join(item["summary"] for item in items)
+    return {
+        "empty": False,
+        "can_compare": can_compare,
+        "previous_term": previous_term,
+        "current_term": current_term,
+        "empty_title": "",
+        "empty_message": "",
+        "need_more_message": need_more,
+        "items": items,
+        "summary": summary,
+        "previous_recorded_days": previous["recorded_days"],
+        "current_recorded_days": current["recorded_days"],
+        "previous_metrics": previous["metrics"],
+        "current_metrics": current["metrics"],
+    }
+
+
+def rhythm_milestones(*, streak_days: int, checkin_count: int, status_days: int) -> list[dict[str, Any]]:
+    """只根据真实连续记录和累计天数给出里程碑，没有达到就不写。"""
+    reached = []
+    if checkin_count >= 1 or status_days >= 1:
+        reached.append({
+            "id": "first_record",
+            "title": "记下了第一条节律记录",
+            "detail": "这是你自己留下的第一条打卡或状态记录。",
+        })
+    thresholds = (
+        (3, "连续记下 3 天", "连续三天留下了自己的记录。"),
+        (7, "连续记下 7 天", "连续七天留下了自己的记录。"),
+        (15, "连续记下 15 天", "连续十五天留下了自己的记录。"),
+    )
+    for days, title, detail in thresholds:
+        if streak_days >= days:
+            reached.append({"id": f"streak_{days}", "title": title, "detail": detail})
+    return reached
+
+
 def status_around(user_id: str, day: str, *, radius: int = 7) -> dict[str, Any]:
     """取某一天前后若干天的真实状态均值，供体质时间线叠加。"""
     try:
