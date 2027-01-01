@@ -20,7 +20,6 @@ class _SplashPageState extends State<SplashPage>
   // Logo animations
   late Animation<double> _fadeAnimation;
   late Animation<double> _scaleAnimation;
-  late Animation<double> _growthAnimation; // hand-drawn growth feel
   late Animation<double> _breathAnimation;
 
   // Progress bar
@@ -68,26 +67,6 @@ class _SplashPageState extends State<SplashPage>
       CurvedAnimation(
         parent: _mainController,
         curve: const Interval(0.0, 0.5),
-      ),
-    );
-
-    // Growth animation: simulates a hand-drawn "drawing" effect
-    // Uses rotation wobble + scale micro-oscillation
-    _growthAnimation = TweenSequence<double>([
-      TweenSequenceItem(
-        tween: Tween(begin: 0.0, end: 0.85)
-            .chain(CurveTween(curve: Curves.easeOutCubic)),
-        weight: 30,
-      ),
-      TweenSequenceItem(
-        tween: Tween(begin: 0.85, end: 1.0)
-            .chain(CurveTween(curve: Curves.elasticOut)),
-        weight: 70,
-      ),
-    ]).animate(
-      CurvedAnimation(
-        parent: _mainController,
-        curve: const Interval(0.0, 0.6),
       ),
     );
 
@@ -183,12 +162,11 @@ class _SplashPageState extends State<SplashPage>
                             child: SizedBox(
                               width: 96,
                               height: 96,
-                              child: CustomPaint(
-                                painter: _GrowthLogoPainter(
-                                  progress: _growthAnimation.value,
-                                  primaryColor: primary,
-                                  primaryLightColor: primaryLight,
-                                ),
+                              child: Image.asset(
+                                'assets/images/brand_mark.png',
+                                width: 96,
+                                height: 96,
+                                filterQuality: FilterQuality.high,
                               ),
                             ),
                           ),
@@ -282,127 +260,5 @@ class _SplashPageState extends State<SplashPage>
         );
       }),
     );
-  }
-}
-
-/// Custom painter that simulates a Lottie-style hand-drawn growth effect
-/// for the logo icon (leaf/eco shape)
-class _GrowthLogoPainter extends CustomPainter {
-  final double progress;
-  final Color primaryColor;
-  final Color primaryLightColor;
-
-  _GrowthLogoPainter({
-    required this.progress,
-    required this.primaryColor,
-    required this.primaryLightColor,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    if (progress <= 0) return;
-
-    // Background rounded rect with gradient
-    final rect = RRect.fromRectAndRadius(
-      Rect.fromCenter(center: center, width: size.width, height: size.height),
-      Radius.circular(20 * progress),
-    );
-
-    final paint = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [primaryColor, primaryLightColor],
-      ).createShader(rect.outerRect);
-
-    // Scale the drawing area with progress for "growth" feel
-    canvas.save();
-    canvas.translate(center.dx, center.dy);
-    canvas.scale(progress);
-    canvas.translate(-center.dx, -center.dy);
-
-    // Draw rounded rect background
-    canvas.drawRRect(rect, paint);
-
-    // Draw shadow glow
-    final shadowPaint = Paint()
-      ..color = primaryColor.withValues(alpha: 0.3 * progress)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 24);
-    canvas.drawRRect(rect, shadowPaint);
-
-    // Draw eco icon (leaf shape) at current progress
-    final iconPaint = Paint()
-      ..color = Colors.white
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.5
-      ..strokeCap = StrokeCap.round;
-
-    final fillPaint = Paint()
-      ..color = Colors.white.withValues(alpha: progress)
-      ..style = PaintingStyle.fill;
-
-    // Draw a stylized leaf that "grows"
-    _drawGrowingLeaf(canvas, center, 44 * progress, iconPaint, fillPaint);
-
-    canvas.restore();
-  }
-
-  void _drawGrowingLeaf(
-      Canvas canvas, Offset center, double size, Paint stroke, Paint fill) {
-    final leafProgress = (progress * 1.2).clamp(0.0, 1.0);
-    if (leafProgress <= 0) return;
-
-    final path = Path();
-    // Main leaf body
-    path.moveTo(center.dx, center.dy + size * 0.35);
-    path.quadraticBezierTo(
-      center.dx + size * 0.45 * leafProgress,
-      center.dy - size * 0.1,
-      center.dx,
-      center.dy - size * 0.4 * leafProgress,
-    );
-    path.quadraticBezierTo(
-      center.dx - size * 0.45 * leafProgress,
-      center.dy - size * 0.1,
-      center.dx,
-      center.dy + size * 0.35,
-    );
-
-    canvas.drawPath(path, stroke);
-
-    // Stem
-    final stemPath = Path();
-    stemPath.moveTo(center.dx, center.dy + size * 0.35);
-    stemPath.lineTo(center.dx, center.dy - size * 0.4 * leafProgress);
-    canvas.drawPath(stemPath, stroke);
-
-    // Small veins
-    if (leafProgress > 0.5) {
-      final veinProgress = (leafProgress - 0.5) * 2;
-      final veinStroke = Paint()
-        ..color = Colors.white.withValues(alpha: 0.6 * veinProgress)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.5
-        ..strokeCap = StrokeCap.round;
-
-      // Left vein
-      canvas.drawLine(
-        Offset(center.dx, center.dy),
-        Offset(center.dx - size * 0.15 * veinProgress, center.dy - size * 0.1 * veinProgress),
-        veinStroke,
-      );
-      // Right vein
-      canvas.drawLine(
-        Offset(center.dx, center.dy - size * 0.15),
-        Offset(center.dx + size * 0.15 * veinProgress, center.dy - size * 0.25 * veinProgress),
-        veinStroke,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _GrowthLogoPainter oldDelegate) {
-    return oldDelegate.progress != progress;
   }
 }

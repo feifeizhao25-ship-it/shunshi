@@ -322,25 +322,11 @@ class _LoginPageState extends State<LoginPage>
                   scale: _logoBreath,
                   child: Column(
                     children: [
-                      Container(
+                      Image.asset(
+                        'assets/images/brand_mark.png',
                         width: 72,
                         height: 72,
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [primary, ShunshiColors.primaryLight],
-                          ),
-                          borderRadius: BorderRadius.circular(20),
-                          boxShadow: [
-                            BoxShadow(
-                              color: primary.withValues(alpha: 0.25),
-                              blurRadius: 20,
-                              spreadRadius: 4,
-                            ),
-                          ],
-                        ),
-                        child: const Center(
-                          child: Icon(Icons.eco, size: 36, color: Colors.white),
-                        ),
+                        filterQuality: FilterQuality.high,
                       ),
                       const SizedBox(height: 14),
                       ShaderMask(
