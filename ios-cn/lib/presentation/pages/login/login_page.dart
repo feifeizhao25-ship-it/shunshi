@@ -16,6 +16,7 @@ import '../../../core/theme/shunshi_text_styles.dart';
 import '../../../data/network/api_client.dart';
 import '../../../data/network/sms_send_error.dart';
 import '../../../data/storage/login_session.dart';
+import '../../widgets/status_bar_area.dart';
 
 /// 登录方式
 enum _LoginMode { sms, password, email }
@@ -305,7 +306,7 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background(context),
-      body: SafeArea(
+      body: StatusBarArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(
             horizontal: ShunshiSpacing.pagePadding,

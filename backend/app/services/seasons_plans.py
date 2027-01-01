@@ -284,14 +284,6 @@ def build_review_card(
         summary = f"这个{term}，你记下了 {len(all_done)} 天。下面是你真正完成的日子和当时做到的小事。"
         by_date = {str(row.get("checkin_date")): row for row in done_rows}
         highlights = [_highlight_for(by_date[d]) for d in all_done if d in by_date]
-    if status.get("empty"):
-        status_line = status.get("empty_message") or ""
-    elif status.get("can_compare") and status.get("comparison"):
-        status_line = "这一节气前后，你自己记下的状态对照：" + str(status["comparison"].get("summary") or "")
-        summary = summary + status_line
-    else:
-        status_line = status.get("need_more_message") or "已经列出你记下的状态，样本还不够做前后对照。"
-        summary = summary + status_line
     previous_compare = previous_compare or {
         "empty": True,
         "can_compare": False,
@@ -302,9 +294,22 @@ def build_review_card(
         "items": [],
         "summary": "",
     }
-    if previous_compare.get("can_compare") and previous_compare.get("summary"):
-        # 对照正文只放在 previous_term_summary / 中部对照区，避免和顶部 summary 重复。
+    previous_ready = bool(previous_compare.get("can_compare") and previous_compare.get("summary"))
+    if status.get("empty"):
+        status_line = status.get("empty_message") or ""
+    elif status.get("can_compare") and status.get("comparison"):
+        status_line = "这一节气前后，你自己记下的状态对照：" + str(status["comparison"].get("summary") or "")
+        summary = summary + status_line
+    elif previous_ready:
+        # 上一节气已有可对照分数时，顶部摘要不再写「不做对照」。
+        status_line = ""
+    else:
+        status_line = status.get("need_more_message") or "已经列出你记下的状态，样本还不够做前后对照。"
+        summary = summary + status_line
+    if previous_ready:
         previous_line = "与上一节气对照：" + str(previous_compare.get("summary") or "")
+        if previous_line not in summary:
+            summary = summary + previous_line
     elif previous_compare.get("empty"):
         previous_line = previous_compare.get("empty_message") or ""
     else:

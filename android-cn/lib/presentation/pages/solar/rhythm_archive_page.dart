@@ -156,9 +156,7 @@ class _RhythmArchivePageState extends State<RhythmArchivePage> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
       children: [
-        Text(data['title']?.toString() ?? '个人节律档案', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.textPrimary(context))),
-        const SizedBox(height: 8),
-        Text(data['summary']?.toString() ?? '', key: const Key('archive-summary'), style: TextStyle(fontSize: 14, height: 1.6, color: AppColors.textSecondary(context))),
+        Text(_archiveSummaryText(data, previous), key: const Key('archive-summary'), style: TextStyle(fontSize: 14, height: 1.6, color: AppColors.textSecondary(context))),
         const SizedBox(height: 12),
         Text('体质档案：${data['constitution_label'] ?? '还没有体质自测记录'}', style: TextStyle(fontSize: 14, color: AppColors.textPrimary(context))),
         if ((data['city']?.toString() ?? '').isNotEmpty)
@@ -199,3 +197,23 @@ class _RhythmArchivePageState extends State<RhythmArchivePage> {
     );
   }
 }
+
+/// 有上一节气对照时展示真实对比摘要；只有确实没有对照数据才保留「暂无对照」说明。
+String archiveSummaryText(Map<String, dynamic> data, Map<String, dynamic> previous) {
+  var summary = data['summary']?.toString() ?? '';
+  final compare = previous['summary']?.toString() ?? '';
+  if (previous['can_compare'] == true && compare.trim().isNotEmpty) {
+    summary = summary
+        .replaceAll('已经看到你记下的状态，但前后两段还凑不齐同一项分数，所以先列出真实记录，不做对照。继续记录几天后，这里会显示前后对比。', '')
+        .replaceAll('已经列出你记下的状态，样本还不够做前后对照。', '')
+        .trim();
+    if (!summary.contains(compare)) {
+      final prefix = summary.isEmpty || summary.endsWith('。') ? '' : '。';
+      summary = '$summary$prefix与上一节气对照：$compare';
+    }
+  }
+  return summary;
+}
+
+String _archiveSummaryText(Map<String, dynamic> data, Map<String, dynamic> previous) =>
+    archiveSummaryText(data, previous);

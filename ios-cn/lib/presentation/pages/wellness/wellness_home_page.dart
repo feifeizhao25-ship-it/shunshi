@@ -96,7 +96,7 @@ class WellnessHomePage extends StatelessWidget {
                     childAspectRatio: 0.75,
                     children: [
                       _gridIcon(context, Icons.health_and_safety, '体质调养', () => context.push('/constitution')),
-                      _gridIcon(context, Icons.restaurant_menu, '节气食谱', () => context.push('/wellness-category/food_therapy')),
+                      _gridIcon(context, Icons.rice_bowl, '节气食谱', () => context.push('/wellness-category/food_therapy')),
                       _gridIcon(context, Icons.photo_camera_outlined, '拍照识食材', () => context.push('/ingredient-scan')),
                       _gridIcon(context, Icons.emoji_food_beverage, '养生茶饮', () => context.push('/wellness-category/tea')),
                       _gridIcon(context, Icons.architecture, '经络穴位', () => context.push('/wellness-category/acupressure')),
@@ -147,9 +147,8 @@ class WellnessHomePage extends StatelessWidget {
                         tag: currentSolarTermName() ?? '时令',
                         title: '时令食谱：当下吃什么',
                         desc: '按节气整理的食材与做法，点开能看到每一道的用料和步骤。',
-                        icon: Icons.restaurant_menu,
+                        image: 'assets/images/wellness/seasonal_food.jpg',
                         route: '/wellness-category/food_therapy',
-                        gradient: [ShunShiColors.apricotLight, AppColors.secondary(context)],
                       ),
                       const SizedBox(height: 16),
                       _editorCard(
@@ -157,9 +156,8 @@ class WellnessHomePage extends StatelessWidget {
                         tag: '功法',
                         title: '传统功法：八段锦、太极拳等',
                         desc: '动作舒缓的传统功法，附每次练习的时长和注意事项。',
-                        icon: Icons.self_improvement,
+                        image: 'assets/images/wellness/seasonal_exercise.jpg',
                         route: '/wellness-category/exercise',
-                        gradient: [ShunShiColors.primaryContainer, AppColors.primaryLight(context)],
                       ),
                       const SizedBox(height: 16),
                       _editorCard(
@@ -167,9 +165,8 @@ class WellnessHomePage extends StatelessWidget {
                         tag: '茶饮',
                         title: '养生茶饮：材料与冲泡方法',
                         desc: '常见茶饮的材料、用量和冲泡时间，一看就能照着做。',
-                        icon: Icons.emoji_food_beverage,
+                        image: 'assets/images/wellness/seasonal_tea.jpg',
                         route: '/wellness-category/tea',
-                        gradient: [ShunShiColors.apricotLight, ShunShiColors.apricot],
                       ),
                     ],
                   ),
@@ -215,9 +212,8 @@ class WellnessHomePage extends StatelessWidget {
     required String tag,
     required String title,
     required String desc,
-    required IconData icon,
+    required String image,
     required String route,
-    required List<Color> gradient,
   }) {
     return GestureDetector(
       onTap: () => context.push(route),
@@ -230,19 +226,13 @@ class WellnessHomePage extends StatelessWidget {
         ),
         child: Row(
           children: [
-            // 左侧色块 + 图标
-            Container(
-              width: 110,
-              height: 140,
-              decoration: BoxDecoration(
-                borderRadius: const BorderRadius.horizontal(left: Radius.circular(16)),
-                gradient: LinearGradient(
-                  colors: gradient,
-                  begin: Alignment.topLeft, end: Alignment.bottomRight,
-                ),
-              ),
-              child: Center(
-                child: Icon(icon, size: 36, color: Colors.white.withValues(alpha: 0.85)),
+            ClipRRect(
+              borderRadius: const BorderRadius.horizontal(left: Radius.circular(16)),
+              child: Image.asset(
+                image,
+                width: 110,
+                height: 140,
+                fit: BoxFit.cover,
               ),
             ),
             // Right content

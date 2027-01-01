@@ -89,7 +89,7 @@ class _WellnessHomePageState extends State<WellnessHomePage>
       backgroundImage: 'assets/images/acupressure.jpg',
     ),
     _WellnessCategory(
-      emoji: '🎯',
+      emoji: '🧘',
       title: '冥想放松',
       subtitle: '静心凝神',
       lightGradient: [Color(0xFF3B5998), Color(0xFF5A7ABF)],
@@ -326,12 +326,11 @@ class _WellnessHomePageState extends State<WellnessHomePage>
                       const SizedBox(height: 24),
 
                       // 3 Editor Cards
-      _editorCard(
+                      _editorCard(
                         tag: currentSolarTermName() ?? '时令',
                         title: '时令食谱：当下吃什么',
                         desc: '按节气整理的食材与做法，点开能看到每一道的用料和步骤。',
-                        icon: Icons.restaurant_menu,
-                        gradient: [ShunShiColors.apricotLight, ShunShiColors.secondary],
+                        image: 'assets/images/wellness/seasonal_food.jpg',
                         route: '/wellness-category/food_therapy',
                       ),
                       const SizedBox(height: 16),
@@ -339,8 +338,7 @@ class _WellnessHomePageState extends State<WellnessHomePage>
                         tag: '功法',
                         title: '传统功法：八段锦、太极拳等',
                         desc: '动作舒缓的传统功法，附每次练习的时长和注意事项。',
-                        icon: Icons.self_improvement,
-                        gradient: [ShunShiColors.primaryContainer, ShunShiColors.primaryLight],
+                        image: 'assets/images/wellness/seasonal_exercise.jpg',
                         route: '/wellness-category/exercise',
                       ),
                       const SizedBox(height: 16),
@@ -348,8 +346,7 @@ class _WellnessHomePageState extends State<WellnessHomePage>
                         tag: '茶饮',
                         title: '养生茶饮：材料与冲泡方法',
                         desc: '常见茶饮的材料、用量和冲泡时间，一看就能照着做。',
-                        icon: Icons.emoji_food_beverage,
-                        gradient: [ShunShiColors.apricotLight, ShunShiColors.apricot],
+                        image: 'assets/images/wellness/seasonal_tea.jpg',
                         route: '/wellness-category/tea',
                       ),
                     ],
@@ -545,8 +542,7 @@ class _WellnessHomePageState extends State<WellnessHomePage>
     required String tag,
     required String title,
     required String desc,
-    required IconData icon,
-    required List<Color> gradient,
+    required String image,
     required String route,
   }) {
     return GestureDetector(
@@ -562,25 +558,13 @@ class _WellnessHomePageState extends State<WellnessHomePage>
         ),
         child: Row(
           children: [
-            // 左侧色块 + 图标
-            Container(
-              width: 110,
-              height: 140,
-              decoration: BoxDecoration(
-                borderRadius:
-                    const BorderRadius.horizontal(left: Radius.circular(16)),
-                gradient: LinearGradient(
-                  colors: gradient,
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-              ),
-              child: Center(
-                child: Icon(
-                  icon,
-                  size: 36,
-                  color: Colors.white.withValues(alpha: 0.85),
-                ),
+            ClipRRect(
+              borderRadius: const BorderRadius.horizontal(left: Radius.circular(16)),
+              child: Image.asset(
+                image,
+                width: 110,
+                height: 140,
+                fit: BoxFit.cover,
               ),
             ),
             // Right content

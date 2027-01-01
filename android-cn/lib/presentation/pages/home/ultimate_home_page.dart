@@ -754,7 +754,7 @@ class _UltimateHomePageState extends State<UltimateHomePage>
                 ),
               ),
 
-              const SliverToBoxAdapter(child: SizedBox(height: 48)),
+              SliverToBoxAdapter(child: SizedBox(height: homeScrollBottomClearance(context))),
             ],
           ),
         ),
