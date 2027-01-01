@@ -35,7 +35,7 @@ void main() {
     testWidgets('「${entry.key}」页设置状态栏样式，滚动内容在状态栏下面（问题 44）', (tester) async {
       await _pump(tester, entry.value, Brightness.light);
       final region = tester.widget<AnnotatedRegion<SystemUiOverlayStyle>>(
-        find.byWidgetPredicate((w) => w is AnnotatedRegion<SystemUiOverlayStyle> && w.child is SafeArea),
+        find.byWidgetPredicate((w) => w is AnnotatedRegion<SystemUiOverlayStyle>),
       );
       expect(region.value.statusBarIconBrightness, Brightness.dark);
       final scroll = tester.getRect(find.byType(Scrollable).first);

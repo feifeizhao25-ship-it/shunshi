@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shunshi/data/storage/storage_manager.dart';
 import 'package:shunshi/presentation/pages/library/wellness_library_page.dart';
+import 'package:shunshi/presentation/pages/login/login_page.dart';
 import 'package:shunshi/presentation/pages/profile/profile_page_v2.dart';
 import 'package:shunshi/presentation/pages/wellness/wellness_home_page.dart';
 import 'package:shunshi/presentation/widgets/status_bar_area.dart';
@@ -37,13 +38,29 @@ void main() {
     testWidgets('「${entry.key}」页设置状态栏样式，滚动内容在状态栏下面（问题 44）', (tester) async {
       await _pump(tester, entry.value, Brightness.light);
       final region = tester.widget<AnnotatedRegion<SystemUiOverlayStyle>>(
-        find.byWidgetPredicate((w) => w is AnnotatedRegion<SystemUiOverlayStyle> && w.child is SafeArea),
+        find.byWidgetPredicate((w) => w is AnnotatedRegion<SystemUiOverlayStyle>),
       );
       expect(region.value.statusBarIconBrightness, Brightness.dark);
       final scroll = tester.getRect(find.byType(Scrollable).first);
       expect(scroll.top, greaterThanOrEqualTo(32), reason: '滚动区域不能伸进状态栏');
     });
   }
+
+  testWidgets('登录页滚动时品牌标志留在状态栏下面', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    tester.view.padding = FakeViewPadding.zero;
+    tester.view.viewPadding = const FakeViewPadding(top: 32);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(const MaterialApp(home: LoginPage()));
+    await tester.pump();
+    final logo = tester.getRect(find.byType(Image).first);
+    expect(logo.top, greaterThanOrEqualTo(32), reason: '登录页标志不能钻进状态栏');
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -240));
+    await tester.pump();
+    final scrolled = tester.getRect(find.byType(Scrollable).first);
+    expect(scrolled.top, greaterThanOrEqualTo(32), reason: '登录页滚动区域不能伸进状态栏');
+  });
 
   testWidgets('养生文库页浅色背景使用深色状态栏图标', (tester) async {
     SharedPreferences.setMockInitialValues({'auth_token': 'local-test'});

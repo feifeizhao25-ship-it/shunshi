@@ -25,6 +25,7 @@ import 'elder_home_text.dart';
 import '../../widgets/illustrated_widgets.dart';
 import 'home_clock.dart';
 import '../../widgets/personal_home_strings_zh.dart';
+import '../../widgets/status_bar_area.dart';
 
 // ═══════════════════════════════════════════════════════════════
 // 十二时辰数据模型（本地计算）
@@ -468,7 +469,7 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
       enabled: _elderMode,
       child: Scaffold(
       backgroundColor: bg,
-      body: SafeArea(
+      body: StatusBarArea(
         child: CustomScrollView(
           slivers: [
             // ═══════════════ TopAppBar ═══════════════
@@ -556,7 +557,7 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
               ),
             ),
 
-            const SliverToBoxAdapter(child: SizedBox(height: 48)),
+            SliverToBoxAdapter(child: SizedBox(height: homeScrollBottomClearance(context))),
           ],
         ),
       ),

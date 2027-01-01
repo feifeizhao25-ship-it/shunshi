@@ -227,12 +227,15 @@ def test_review_compares_real_previous_term_scores(client):
     assert review["can_compare_previous_term"] is True
     assert "。；" not in previous_term["summary"]
     assert "；睡眠" not in previous_term["summary"]
-    assert previous_term["summary"] not in review["summary"]
-    assert "与上一节气对照" not in review["summary"]
+    assert "与上一节气对照" in review["summary"]
+    assert previous_term["summary"] in review["summary"]
+    assert "不做对照" not in review["summary"]
     archive = client.get("/api/v1/solar-companion/rhythm-archive", headers=CLOCK).json()["data"]
     assert archive["empty"] is False
     assert archive["previous_term"]["can_compare"] is True
-    assert archive["previous_term"]["summary"] not in archive["summary"]
+    assert "与上一节气对照" in archive["summary"]
+    assert "不做对照" not in archive["summary"]
+    assert archive["previous_term"]["summary"] in archive["summary"]
     blob = json.dumps(archive, ensure_ascii=False)
     assert "示例曲线" not in blob or "不会" in blob
     for banned in ("排毒", "治疗", "疗效改善"):

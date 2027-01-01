@@ -54,6 +54,20 @@ void main() {
     expect(find.text('还没有个人节律档案'), findsOneWidget);
     expect(find.textContaining('不会补写示例'), findsOneWidget);
     expect(find.text('去记下今天的一件小事'), findsOneWidget);
+    expect(find.text('个人节律档案'), findsOneWidget);
+  });
+
+  testWidgets('有上一节气对照时摘要展示真实对比，不再写不做对照', (tester) async {
+    final dio = _dio((options) async {
+      return _json('{"success":true,"data":{"title":"个人节律档案","empty":false,"summary":"这个冬至，你记下了 1 天。已经看到你记下的状态，但前后两段还凑不齐同一项分数，所以先列出真实记录，不做对照。继续记录几天后，这里会显示前后对比。","speak_text":"回看","share_text":"分享","disclaimer":"以上内容仅供日常生活参考，不构成医疗诊断。","status_empty":false,"previous_term":{"can_compare":true,"summary":"心情：大雪平均 2分，冬至平均 4分。本节气平均比上一节气高 2分。这是你自己记下的分数，不是疗效评估。"},"streak_label":"已连续记下 1 天","milestones_empty":true,"milestones_empty_message":"还没有达到节律里程碑。"}}');
+    });
+    await tester.pumpWidget(MaterialApp(home: RhythmArchivePage(client: dio)));
+    await tester.pumpAndSettle();
+    expect(find.text('个人节律档案'), findsOneWidget);
+    expect(find.textContaining('不做对照'), findsNothing);
+    expect(find.byKey(const Key('archive-summary')), findsOneWidget);
+    expect(find.textContaining('大雪平均 2分'), findsWidgets);
+    expect(find.textContaining('冬至平均 4分'), findsWidgets);
   });
 
   testWidgets('节律档案 401 显示请先登录', (tester) async {

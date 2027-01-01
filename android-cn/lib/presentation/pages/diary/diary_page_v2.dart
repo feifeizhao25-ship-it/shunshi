@@ -12,6 +12,7 @@ import '../../../data/network/session.dart';
 import '../../../data/network/journal_payload.dart';
 import 'journal_score_row.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../widgets/status_bar_area.dart';
 
 class DiaryPageV2 extends StatefulWidget {
   const DiaryPageV2({super.key});
@@ -341,7 +342,7 @@ class _DiaryPageV2State extends State<DiaryPageV2> {
               ),
             ],
 
-            const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
+            SliverPadding(padding: EdgeInsets.only(bottom: pageScrollBottomClearance(context))),
           ],
         ),
       ),
