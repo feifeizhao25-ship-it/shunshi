@@ -326,11 +326,18 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
           const SizedBox(height: 12),
           Card(
             child: ListTile(
+              key: const Key('plan-option-free'),
               title: const Text('免费版'),
               subtitle: const Text('¥0 · 每天 20 次对话，基础养生内容'),
+              // 单选只看当前选择，不再用「当前是免费会员」来点亮，避免与所选套餐同时选中。
               trailing: Icon(
-                !paid ? Icons.radio_button_checked : Icons.radio_button_off,
+                _selected == 'free'
+                    ? Icons.radio_button_checked
+                    : Icons.radio_button_off,
               ),
+              onTap: _busy
+                  ? null
+                  : () => setState(() => _selected = 'free'),
             ),
           ),
           for (final plan in _plans.entries)
@@ -359,14 +366,9 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
             ),
           const SizedBox(height: 8),
           const Text('四档权益对比', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 10),
+          const _PlanCompareMatrix(),
           const SizedBox(height: 8),
-          const Text('免费版 ¥0：每天 20 次对话，基础养生内容', style: TextStyle(height: 1.55, letterSpacing: 0.2)),
-          const SizedBox(height: 6),
-          const Text('养心版 ¥28/月 · ¥280/年：每天 100 次对话 + 今日计划', style: TextStyle(height: 1.55, letterSpacing: 0.2)),
-          const SizedBox(height: 6),
-          const Text('颐养版 ¥68/月 · ¥680/年：每天 200 次对话 + 今日计划', style: TextStyle(height: 1.55, letterSpacing: 0.2)),
-          const SizedBox(height: 6),
-          const Text('家和版 ¥128/月 · ¥1280/年：每天 200 次对话，最多 3 人（含你自己）', style: TextStyle(height: 1.55, letterSpacing: 0.2)),
           if (!_loading && !_usingStorePrices) ...[
             const SizedBox(height: 8),
             Text(
@@ -446,4 +448,129 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
       ),
     );
   }
+}
+
+/// P2-2：四档权益对比改为分层矩阵。价格与权益文字沿用原有内容，不新增或改写价格。
+class _PlanCompareMatrix extends StatelessWidget {
+  const _PlanCompareMatrix();
+
+  static const _plans = [
+    _PlanColumn('免费版', '¥0', '¥0', '每天 20 次', '—', '—'),
+    _PlanColumn('养心版', '¥28/月', '¥280/年', '每天 100 次', '有', '—'),
+    _PlanColumn('颐养版', '¥68/月', '¥680/年', '每天 200 次', '有', '—'),
+    _PlanColumn('家和版', '¥128/月', '¥1280/年', '每天 200 次', '—', '最多 3 人'),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final border = AppColors.textTertiary(context).withValues(alpha: 0.18);
+    return Container(
+      key: const Key('plan-compare-matrix'),
+      decoration: BoxDecoration(
+        color: AppColors.surface(context),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: border),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          _row(
+            context,
+            label: '档位',
+            values: [for (final p in _plans) p.name],
+            header: true,
+          ),
+          _row(context, label: '月付', values: [for (final p in _plans) p.monthly]),
+          _row(context, label: '年付', values: [for (final p in _plans) p.yearly]),
+          _row(context, label: '对话', values: [for (final p in _plans) p.chats]),
+          _row(context, label: '今日计划', values: [for (final p in _plans) p.plan]),
+          _row(
+            context,
+            label: '家人共享',
+            values: [for (final p in _plans) p.family],
+            last: true,
+          ),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+            color: AppColors.background(context),
+            child: Text(
+              '家和版家庭共享最多 3 人（含你自己）。',
+              style: TextStyle(
+                fontSize: 11,
+                height: 1.45,
+                color: AppColors.textSecondary(context),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _row(
+    BuildContext context, {
+    required String label,
+    required List<String> values,
+    bool header = false,
+    bool last = false,
+  }) {
+    final line = AppColors.textTertiary(context).withValues(alpha: 0.14);
+    return Container(
+      decoration: BoxDecoration(
+        color: header
+            ? AppColors.primary(context).withValues(alpha: 0.08)
+            : Colors.transparent,
+        border: last ? null : Border(bottom: BorderSide(color: line)),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 9),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 58,
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textSecondary(context),
+              ),
+            ),
+          ),
+          for (final v in values)
+            Expanded(
+              child: Text(
+                v,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: header ? 12.5 : 12,
+                  height: 1.35,
+                  fontWeight: header ? FontWeight.w700 : FontWeight.w500,
+                  color: header
+                      ? AppColors.primary(context)
+                      : AppColors.textPrimary(context),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PlanColumn {
+  const _PlanColumn(
+    this.name,
+    this.monthly,
+    this.yearly,
+    this.chats,
+    this.plan,
+    this.family,
+  );
+  final String name;
+  final String monthly;
+  final String yearly;
+  final String chats;
+  final String plan;
+  final String family;
 }

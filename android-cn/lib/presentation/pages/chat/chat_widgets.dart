@@ -1,3 +1,4 @@
+import 'package:url_launcher/url_launcher.dart';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -404,6 +405,7 @@ class _SuggestionCardWidget extends StatelessWidget {
                       fontSize: 13,
                       color: ShunShiColors.textSecondary,
                       height: 1.5)),
+              if (card.type == 'crisis') const _CrisisDialRow(),
             ]),
       ),
     );
@@ -582,6 +584,55 @@ class _GradientSendButtonState extends State<GradientSendButton> {
         ),
       ),
     ),
+    );
+  }
+}
+
+/// 危机援助卡片上的拨打入口：直接唤起系统拨号，失败时提示手动拨打。
+class _CrisisDialRow extends StatelessWidget {
+  const _CrisisDialRow();
+
+  Future<void> _dial(BuildContext context, String number) async {
+    var ok = false;
+    try {
+      ok = await launchUrl(Uri(scheme: 'tel', path: number));
+    } catch (_) {
+      ok = false;
+    }
+    if (!ok && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('无法直接拨号，请手动拨打 $number')),
+      );
+    }
+  }
+
+  Widget _button(BuildContext context, String number, String label, Key key) {
+    return OutlinedButton.icon(
+      key: key,
+      onPressed: () => _dial(context, number),
+      icon: const Icon(Icons.call, size: 16),
+      label: Text('$label $number'),
+      style: OutlinedButton.styleFrom(
+        foregroundColor: const Color(0xFFB3261E),
+        side: const BorderSide(color: Color(0xFFE3A6A1)),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          _button(context, '12356', '心理援助', const Key('crisis-dial-12356')),
+          _button(context, '120', '急救', const Key('crisis-dial-120')),
+        ],
+      ),
     );
   }
 }

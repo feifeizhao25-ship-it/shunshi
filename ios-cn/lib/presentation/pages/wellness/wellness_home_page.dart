@@ -84,16 +84,17 @@ class WellnessHomePage extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 36),
+                  const SizedBox(height: 20),
 
-                  // ── 7宫格导航 ──
+                  // ── 8 宫格导航：紧凑 4×2，减少行距与底部留白，让「时令精选」在首屏露头 ──
                   GridView.count(
-                    crossAxisCount: 3,
+                    key: const Key('wellness-hall-grid'),
+                    crossAxisCount: 4,
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    mainAxisSpacing: 28,
-                    crossAxisSpacing: 16,
-                    childAspectRatio: 0.75,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 8,
+                    childAspectRatio: 0.86,
                     children: [
                       _gridIcon(context, Icons.health_and_safety, '体质调养', () => context.push('/constitution')),
                       _gridIcon(context, Icons.rice_bowl, '节气食谱', () => context.push('/wellness-category/food_therapy')),
@@ -107,7 +108,7 @@ class WellnessHomePage extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   ShunshiReferenceLibraryTile(onTap: () => context.push('/reference-library')),
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 24),
 
                   // ── 精选编辑 ──
                   Column(
@@ -189,15 +190,15 @@ class WellnessHomePage extends StatelessWidget {
       child: Column(
         children: [
           Container(
-            width: 60, height: 60,
+            width: 52, height: 52,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: disc,
               border: Border.all(color: (isDark ? ShunShiColors.darkBorder : AppColors.textTertiary(context)).withValues(alpha: 0.35)),
             ),
-            child: Icon(icon, size: 28, color: accent),
+            child: Icon(icon, size: 24, color: accent),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 6),
           Text(label, style: TextStyle(
             fontSize: 13, fontWeight: FontWeight.w500,
             color: labelColor,
