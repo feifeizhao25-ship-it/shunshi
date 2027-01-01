@@ -37,10 +37,10 @@ class ShunshiColors {
   static const Color onBackground = Color(0xFF1C1C19);
 
   // ── 文字 ──
-  static const Color textPrimary = Color(0xFF1C1C19);
-  static const Color textSecondary = Color(0xFF3F4E50);
-  static const Color textTertiary = Color(0xFF5A6567);
-  static const Color textHint = Color(0xFFB5BBBD);
+  static const Color textPrimary = Color(0xFF18181B);
+  static const Color textSecondary = Color(0xFF52525B);
+  static const Color textTertiary = Color(0xFF6B6B76);
+  static const Color textHint = Color(0xFFA1A1AA);
 
   // ── 辅助色：自然系 ──
   static const Color warm = Color(0xFFD4A574);
@@ -49,9 +49,9 @@ class ShunshiColors {
   static const Color blush = Color(0xFFD4A5A5);
 
   // ── 语义色：温和版 ──
-  static const Color success = Color(0xFF144227);
-  static const Color warning = Color(0xFFE8C87A);
-  static const Color error = Color(0xFFB85450);
+  static const Color success = Color(0xFF047857);
+  static const Color warning = Color(0xFFB45309);
+  static const Color error = Color(0xFFB91C1C);
 
   // ── Ghost Border（20%透明度） ──
   static const Color outline = Color(0xFF1C1C19);

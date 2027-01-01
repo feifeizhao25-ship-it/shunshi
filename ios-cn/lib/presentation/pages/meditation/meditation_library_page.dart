@@ -217,7 +217,7 @@ class _MeditationLibraryPageState extends State<MeditationLibraryPage> {
             Text(
               _disclaimer,
               style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 height: 1.6,
                 color: AppColors.textTertiary(context),
               ),
@@ -370,7 +370,7 @@ class _MeditationLibraryPageState extends State<MeditationLibraryPage> {
     return Text(
       text,
       style: TextStyle(
-        fontSize: 11,
+        fontSize: 12,
         fontWeight: highlight ? FontWeight.w700 : FontWeight.w400,
         color: highlight
             ? AppColors.primary(context)

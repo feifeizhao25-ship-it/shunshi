@@ -165,7 +165,7 @@ class _SleepReportPageState extends State<SleepReportPage> {
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text('💡', style: TextStyle(fontSize: 18)),
+                            const Icon(Icons.lightbulb_rounded, size: 18),
                             const SizedBox(width: 10),
                             Expanded(child: Text(s.toString(),
                                 style: TextStyle(fontSize: 14, color: AppColors.textPrimary(context), height: 1.5))),
@@ -261,7 +261,7 @@ class _SleepReportPageState extends State<SleepReportPage> {
                 showTitles: true,
                 reservedSize: 24,
                 getTitlesWidget: (v, _) => Text('${v.toInt()}',
-                    style: TextStyle(fontSize: 10, color: AppColors.textTertiary(context))),
+                    style: TextStyle(fontSize: 12, color: AppColors.textTertiary(context))),
               ),
             ),
             bottomTitles: AxisTitles(
@@ -273,7 +273,7 @@ class _SleepReportPageState extends State<SleepReportPage> {
                   return Padding(
                     padding: const EdgeInsets.only(top: 8),
                     child: Text('${d.month}/${d.day}',
-                        style: TextStyle(fontSize: 9, color: AppColors.textTertiary(context))),
+                        style: TextStyle(fontSize: 12, color: AppColors.textTertiary(context))),
                   );
                 },
               ),
@@ -306,7 +306,7 @@ class _SleepReportPageState extends State<SleepReportPage> {
       ),
       child: Column(
         children: [
-          Text('🌙', style: TextStyle(fontSize: 40)),
+          const Icon(Icons.bedtime_rounded, size: 40),
           SizedBox(height: 12),
           Text('再记录几天，就能解锁专属睡眠分析 ✨',
               style: TextStyle(fontSize: 15, color: AppColors.textTertiary(context)),

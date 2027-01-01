@@ -276,7 +276,7 @@ class _ConstitutionReportPageV3State extends State<ConstitutionReportPageV3> {
         ),
         const SizedBox(width: 12),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(category, style: TextStyle(fontSize: 11, color: AppColors.textTertiary(context))),
+          Text(category, style: TextStyle(fontSize: 12, color: AppColors.textTertiary(context))),
           Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context))),
         ])),
         Text(action, style: TextStyle(fontSize: 12, color: AppColors.primary(context), fontWeight: FontWeight.w500)),

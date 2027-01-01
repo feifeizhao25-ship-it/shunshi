@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../data/network/api_client.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../../design_system/t1_widgets.dart';
 /// 正念呼吸引导数据
 final List<Map<String, String>> _breathingSteps = [
   {'title': '调整姿势', 'desc': '找一个舒适的坐姿或仰卧位，轻轻闭上双眼'},
@@ -231,7 +232,7 @@ class _MoodPageState extends State<MoodPage> {
                       CircleAvatar(
                         radius: 28,
                         backgroundColor: Colors.pink[100],
-                        child: const Text('🤖', style: TextStyle(fontSize: 28)),
+                        child: const Icon(Icons.smart_toy_rounded, size: 28),
                       ),
                       const SizedBox(width: 16),
                       const Expanded(
@@ -263,7 +264,7 @@ class _MoodPageState extends State<MoodPage> {
                       CircleAvatar(
                         radius: 28,
                         backgroundColor: Colors.teal[100],
-                        child: const Text('🌬️', style: TextStyle(fontSize: 28)),
+                        child: const Icon(Icons.air_rounded, size: 28),
                       ),
                       const SizedBox(width: 16),
                       const Expanded(
@@ -303,7 +304,7 @@ class _MoodPageState extends State<MoodPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('🌬️ 正念呼吸引导'),
+        title: const Text('正念呼吸引导'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: _breathingSteps.map((step) => Padding(
@@ -371,7 +372,7 @@ class _MoodPageState extends State<MoodPage> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(data['icon'], style: const TextStyle(fontSize: 24)),
+            T1GlyphIcon(data['icon']?.toString(), size: 24),
             const SizedBox(width: 8),
             Text(
               _getMoodLabel(key),
@@ -415,7 +416,7 @@ class _MoodPageState extends State<MoodPage> {
               children: [
                 Row(
                   children: [
-                    Text(data['icon'], style: const TextStyle(fontSize: 28)),
+                    T1GlyphIcon(data['icon']?.toString(), size: 28),
                     const SizedBox(width: 12),
                     Text(data['title'], style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                   ],

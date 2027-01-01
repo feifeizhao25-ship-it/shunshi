@@ -4,6 +4,7 @@ import '../../../../core/theme/shunshi_text_styles.dart';
 import 'constitution_data.dart';
 import '../../../../design_system/app_colors.dart';
 import '../../../../design_system/style_theming.dart';
+import '../../../../design_system/t1_widgets.dart';
 
 /// 答题选项卡片
 class QuizOptionCard extends StatelessWidget {
@@ -135,7 +136,7 @@ class ConstitutionDetailView extends StatelessWidget {
     final d = detail;
     return SingleChildScrollView(padding: const EdgeInsets.all(20), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
-        Container(width: 56, height: 56, decoration: BoxDecoration(color: AppColors.primaryLight(context).withValues(alpha: 0.3), borderRadius: BorderRadius.circular(16)), child: Center(child: Text(d.emoji, style: const TextStyle(fontSize: 32)))),
+        Container(width: 56, height: 56, decoration: BoxDecoration(color: AppColors.primaryLight(context).withValues(alpha: 0.3), borderRadius: BorderRadius.circular(16)), child: Center(child: T1GlyphIcon(d.emoji, size: 32))),
         const SizedBox(width: 16),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(d.name, style: ShunshiTextStyles.greeting.themed(context)),

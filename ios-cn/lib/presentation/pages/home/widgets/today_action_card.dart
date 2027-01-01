@@ -86,7 +86,7 @@ class TodayActionCard extends StatelessWidget {
                   Icon(Icons.auto_awesome, size: 13, color: Colors.white),
                   const SizedBox(width: 5),
                   Text('$currentTerm · $shiChen时',
-                      style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600, letterSpacing: 0.8)),
+                      style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600, letterSpacing: 0.8)),
                 ],
               ),
             ),

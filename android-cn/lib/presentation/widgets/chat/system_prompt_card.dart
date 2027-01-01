@@ -2,6 +2,7 @@ import 'package:shunshi/core/utils/zh_labels.dart';
 import 'package:flutter/material.dart';
 import 'package:shunshi/core/theme/shunshi_colors.dart';
 import 'package:shunshi/core/theme/shunshi_text_styles.dart';
+import '../../../design_system/t1_widgets.dart';
 
 /// 系统提示卡片 - AI 在对话中发送的结构化卡片
 /// 支持食谱/穴位/运动/茶饮/睡眠建议
@@ -79,7 +80,7 @@ class SystemPromptCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 28)),
+          T1GlyphIcon(emoji, size: 28),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -320,9 +321,9 @@ class SystemPromptCard extends StatelessWidget {
         children: [
           Text(
             '暖时禾养生 · ${_getTypeLabel(cardData['card_type'] ?? 'recipe')}',
-            style: ShunshiTextStyles.caption.copyWith(color: ShunshiColors.textHint, fontSize: 11),
+            style: ShunshiTextStyles.caption.copyWith(color: ShunshiColors.textHint, fontSize: 12),
           ),
-          Text('查看详情 →', style: ShunshiTextStyles.caption.copyWith(color: ShunshiColors.primary, fontSize: 11)),
+          Text('查看详情 →', style: ShunshiTextStyles.caption.copyWith(color: ShunshiColors.primary, fontSize: 12)),
         ],
       ),
     );

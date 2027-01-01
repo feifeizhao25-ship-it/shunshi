@@ -833,7 +833,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
               child: Text(
                 '内容由AI生成，仅供作息与节气安排参考，\n不构成医疗诊断或治疗建议。',
                 key: const Key('chat-ai-disclaimer'),
-                style: TextStyle(fontSize: 11, height: 1.35, color: AppColors.textTertiary(context)),
+                style: TextStyle(fontSize: 12, height: 1.5, color: AppColors.textTertiary(context)),
                 textAlign: TextAlign.center,
               ),
             ),
@@ -879,7 +879,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
                   shape: BoxShape.circle,
                 ),
                 child: const Center(
-                  child: Text('🌱', style: TextStyle(fontSize: 18)),
+                  child: Icon(Icons.eco_rounded, size: 18, color: Colors.white),
                 ),
               ),
               const SizedBox(width: 12),
@@ -928,7 +928,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
                       const Text(
                         '会员',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: ShunShiColors.gold,
                         ),
@@ -947,7 +947,7 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
                       Text(
                         _membershipKnown ? '免费版' : '状态待查询',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.w500,
                           color: _membershipKnown
                               ? ShunShiColors.primary

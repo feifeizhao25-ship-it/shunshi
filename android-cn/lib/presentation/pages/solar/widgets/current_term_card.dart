@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'solar_term_data.dart';
+import '../../../../design_system/t1_widgets.dart';
 
 class CurrentTermCard extends StatelessWidget {
   final SolarTermInfo term;
@@ -25,7 +26,7 @@ class CurrentTermCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(children: [
-              Text(term.emoji, style: const TextStyle(fontSize: 28)),
+              T1GlyphIcon(term.emoji, size: 28),
               const SizedBox(width: 12),
               Text('今日节气：${term.name}', style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w600, color: Colors.white, height: 1.3)),
             ]),

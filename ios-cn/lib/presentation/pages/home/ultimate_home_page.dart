@@ -591,7 +591,7 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
               style: ShunShiTypography.headlineSmall.copyWith(
                 fontFamily: ShunShiTypography.serifFamily,
                 fontWeight: FontWeight.w700,
-                letterSpacing: -0.5,
+                letterSpacing: 0,
               ).themed(context),
             ),
           ]),
@@ -633,10 +633,10 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
         RichText(
           text: TextSpan(
             style: ShunShiTypography.displayLarge.copyWith(
-              fontSize: 34,
-              fontWeight: FontWeight.w900,
-              height: 1.15,
-              letterSpacing: -0.5,
+              fontSize: 30,
+              fontWeight: FontWeight.w700,
+              height: 38 / 30,
+              letterSpacing: 0,
             ).themed(context),
             children: [
               TextSpan(text: '${sc.name} · '),
@@ -670,9 +670,24 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
   }
 
   Widget _buildBentoGrid(ShiChenData sc) {
-    return Column(
-      children: sc.actions.map((action) => _buildBentoCard(action)).toList()
-        ..insert(1, const SizedBox(height: 16)),
+    final wide = MediaQuery.sizeOf(context).width >= 900;
+    if (!wide) {
+      return Column(
+        children: [
+          for (int i = 0; i < sc.actions.length; i++) ...[
+            if (i > 0) const SizedBox(height: 12),
+            _buildBentoCard(sc.actions[i]),
+          ],
+        ],
+      );
+    }
+    return Wrap(
+      spacing: 16,
+      runSpacing: 16,
+      children: [
+        for (final action in sc.actions)
+          SizedBox(width: 420, child: _buildBentoCard(action)),
+      ],
     );
   }
 

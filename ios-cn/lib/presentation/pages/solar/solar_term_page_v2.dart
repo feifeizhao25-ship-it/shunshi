@@ -13,6 +13,7 @@ import '../../../design_system/app_colors.dart';
 import 'solar_companion_section.dart';
 import '../home/elder_home_text.dart';
 import '../../../core/network/domestic_headers.dart';
+import '../../../design_system/t1_widgets.dart';
 import '../../widgets/status_bar_area.dart';
 
 /// 节气页没有数据 / 加载失败时的中文提示。
@@ -196,7 +197,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
                     padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Row(children: [
-                        Text(_term['emoji']?.toString() ?? '🌿', style: const TextStyle(fontSize: 32)),
+                        T1GlyphIcon(_term['emoji']?.toString(), size: 32),
                         const SizedBox(width: 12),
                         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text(_term['name']?.toString() ?? '节气', style: TextStyle(
@@ -245,7 +246,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
                           color: AppColors.primary(context).withValues(alpha: 0.06), borderRadius: BorderRadius.circular(14),
                         ),
                         child: Row(children: [
-                          Text(_next['emoji']?.toString() ?? '🌱', style: const TextStyle(fontSize: 24)),
+                          T1GlyphIcon(_next['emoji']?.toString(), size: 24),
                           const SizedBox(width: 12),
                           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text('下一个：${_next['name']}', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context))),
@@ -345,7 +346,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2> {
             Wrap(spacing: 6, children: tags.map((t) => Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(color: AppColors.primary(context).withValues(alpha: 0.06), borderRadius: BorderRadius.circular(8)),
-              child: Text(t, style: TextStyle(fontSize: 10, color: AppColors.primary(context), fontWeight: FontWeight.w500)),
+              child: Text(t, style: TextStyle(fontSize: 12, color: AppColors.primary(context), fontWeight: FontWeight.w500)),
             )).toList()),
           ],
         ]),

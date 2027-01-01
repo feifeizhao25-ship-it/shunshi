@@ -96,7 +96,7 @@ class AIBubble extends StatelessWidget {
                     Text(message.time,
                         style: TextStyle(
                             fontFamily: ShunShiTypography.sansFamily,
-                            fontSize: 11,
+                            fontSize: 12,
                             color: AppColors.textTertiary(context))),
                     if (chrome == VoiceChrome.handset) speaker,
                     const SizedBox(width: 8),
@@ -161,7 +161,7 @@ class UserBubble extends StatelessWidget {
                 Text(message.time,
                     style: TextStyle(
                         fontFamily: ShunShiTypography.sansFamily,
-                        fontSize: 11,
+                        fontSize: 12,
                         color: AppColors.textTertiary(context))),
               ],
             ),
@@ -351,7 +351,7 @@ class UpgradeNudge extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10)),
                 child: const Text('解锁',
                     style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: FontWeight.w600,
                         color: Colors.white))),
           ]),
@@ -441,12 +441,12 @@ class _SourcesWrap extends StatelessWidget {
                     child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Text('📚', style: TextStyle(fontSize: 12)),
+                          const Icon(Icons.menu_book_rounded, size: 16),
                           const SizedBox(width: 4),
                           Text(s,
                               style: TextStyle(
                                   fontFamily: ShunShiTypography.sansFamily,
-                                  fontSize: 11,
+                                  fontSize: 12,
                                   color: ShunShiColors.primary,
                                   fontWeight: FontWeight.w500)),
                         ]),

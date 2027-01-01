@@ -224,7 +224,7 @@ class _DiaryPageState extends State<DiaryPage> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text('${d.month}/${d.day}',
-                      style: TextStyle(fontSize: 10,
+                      style: TextStyle(fontSize: 12,
                           color: isSelected ? Colors.white70 : ShunShiColors.textTertiary)),
                   const SizedBox(height: 2),
                   Text('${d.day}',
@@ -264,7 +264,7 @@ class _DiaryPageState extends State<DiaryPage> {
               Text(_moodEmojis[i], style: const TextStyle(fontSize: 24)),
               const SizedBox(height: 4),
               Text(_moodLabels[i], style: TextStyle(
-                fontSize: 11,
+                fontSize: 12,
                 color: selected ? ShunShiColors.primary : ShunShiColors.textTertiary,
                 fontWeight: selected ? FontWeight.w600 : FontWeight.w400,
               )),
@@ -341,7 +341,7 @@ class _DiaryPageState extends State<DiaryPage> {
                   color: ShunShiColors.primary.withValues(alpha: 0.06),
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: Text(t, style: const TextStyle(fontSize: 11, color: ShunShiColors.primary)),
+                child: Text(t, style: const TextStyle(fontSize: 12, color: ShunShiColors.primary)),
               ),
             ).toList()),
           ],

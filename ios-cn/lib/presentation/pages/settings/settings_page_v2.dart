@@ -267,7 +267,7 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
             ),
           ),
           const SizedBox(height: 16),
-          Center(child: Text('暖时禾 · 顺应节气的日常养生', style: TextStyle(fontSize: 10, color: AppColors.textTertiary(context), letterSpacing: 1))),
+          Center(child: Text('暖时禾 · 顺应节气的日常养生', style: TextStyle(fontSize: 12, color: AppColors.textTertiary(context), letterSpacing: 1))),
           const SizedBox(height: 32),
         ],
       ),
@@ -298,7 +298,7 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
         const SizedBox(width: 8),
         Flexible(child: Text(title, style: TextStyle(fontSize: 14, color: AppColors.textPrimary(context)))),
       ]),
-      subtitle: Text(subtitle, style: TextStyle(fontSize: 11, color: AppColors.textTertiary(context))),
+      subtitle: Text(subtitle, style: TextStyle(fontSize: 12, color: AppColors.textTertiary(context))),
       activeThumbColor: AppColors.primary(context),
       contentPadding: EdgeInsets.zero,
     );

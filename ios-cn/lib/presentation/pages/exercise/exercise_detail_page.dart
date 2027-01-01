@@ -129,7 +129,7 @@ class _ExerciseDetailPageState extends State<ExerciseDetailPage>
                           '功法教程',
                           style: TextStyle(
                             fontFamily: ShunShiTypography.sansFamily,
-                            fontSize: 11,
+                            fontSize: 12,
                             color: Colors.white.withValues(alpha: 0.7),
                             letterSpacing: 1.5,
                           ),
@@ -419,10 +419,10 @@ class _ExerciseDetailPageState extends State<ExerciseDetailPage>
       ),
       const SizedBox(height: 4),
       Text(label, style: TextStyle(
-        fontSize: 11, color: color, fontWeight: FontWeight.w500, fontFamily: ShunShiTypography.sansFamily,
+        fontSize: 12, color: color, fontWeight: FontWeight.w500, fontFamily: ShunShiTypography.sansFamily,
       )),
       Text(time, style: TextStyle(
-        fontSize: 10, color: AppColors.textTertiary(context), fontFamily: ShunShiTypography.sansFamily,
+        fontSize: 12, color: AppColors.textTertiary(context), fontFamily: ShunShiTypography.sansFamily,
       )),
     ],
   );

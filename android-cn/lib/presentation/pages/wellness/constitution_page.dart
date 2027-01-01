@@ -13,6 +13,7 @@ import '../constitution/constitution_questions.dart';
 import 'widgets/constitution_data.dart';
 import 'widgets/constitution_widgets.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../../design_system/t1_widgets.dart';
 
 /// Result copy must not read as a constitution diagnosis.
 String habitPhrase(String value) =>
@@ -348,7 +349,7 @@ class _ConstitutionPageState extends State<ConstitutionPage> {
           return GestureDetector(
             onTap: () => _showDetail(type.key),
             child: Container(padding: const EdgeInsets.all(10), decoration: BoxDecoration(color: ShunshiColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: ShunshiColors.divider)), child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Container(width: 48, height: 48, decoration: BoxDecoration(color: ShunshiColors.primaryLight.withValues(alpha: 0.15), shape: BoxShape.circle), child: Center(child: Text(type.emoji, style: const TextStyle(fontSize: 26)))),
+              Container(width: 48, height: 48, decoration: BoxDecoration(color: ShunshiColors.primaryLight.withValues(alpha: 0.15), shape: BoxShape.circle), child: Center(child: T1GlyphIcon(type.emoji, size: 26))),
               const SizedBox(height: 8),
               Text(type.name, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: ShunshiColors.textPrimary)),
               const SizedBox(height: 4),
@@ -489,7 +490,7 @@ class _ConstitutionPageState extends State<ConstitutionPage> {
     return Container(width: double.infinity, padding: const EdgeInsets.fromLTRB(24, 32, 24, 28),
       decoration: BoxDecoration(gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [ShunshiColors.primary, ShunshiColors.primaryDark]), borderRadius: const BorderRadius.vertical(bottom: Radius.circular(24))),
       child: Column(children: [
-        Text(r.emoji, style: const TextStyle(fontSize: 56)),
+        const Icon(Icons.spa_rounded, size: 48, color: Colors.white),
         const SizedBox(height: 8),
         Text('你的生活习惯倾向', style: TextStyle(fontSize: 14, color: Colors.white.withValues(alpha: 0.8))),
         const SizedBox(height: 4),
@@ -505,7 +506,7 @@ class _ConstitutionPageState extends State<ConstitutionPage> {
   Widget _buildSection(String title, String icon, List<Widget> children) {
     return Container(margin: const EdgeInsets.fromLTRB(20, 0, 20, 0), padding: const EdgeInsets.all(16), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [Text(icon, style: const TextStyle(fontSize: 18)), const SizedBox(width: 8), Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: ShunshiColors.textPrimary))]),
+        Row(children: [Icon(t1IconForLabel(title), size: 20, color: ShunshiColors.primary), const SizedBox(width: 8), Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: ShunshiColors.textPrimary))]),
         const SizedBox(height: 14),
         ...children,
       ]),
@@ -515,7 +516,7 @@ class _ConstitutionPageState extends State<ConstitutionPage> {
   Widget _buildScoreBars(ConstitutionResult r) {
     return Container(margin: const EdgeInsets.fromLTRB(20, 0, 20, 0), padding: const EdgeInsets.all(16), decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        const Row(children: [Text('📊', style: TextStyle(fontSize: 18)), SizedBox(width: 8), Text('习惯倾向', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: ShunshiColors.textPrimary))]),
+        const Row(children: [Icon(Icons.bar_chart_rounded, size: 20, color: ShunshiColors.primary), SizedBox(width: 8), Text('习惯倾向', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: ShunshiColors.textPrimary))]),
         const SizedBox(height: 14),
         ...r.scores.map((s) {
           final name = s['name'] as String? ?? '';
@@ -531,7 +532,7 @@ class _ConstitutionPageState extends State<ConstitutionPage> {
             const SizedBox(width: 8),
             SizedBox(width: 28, child: Text(score.toStringAsFixed(0), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: isPrimary ? ShunshiColors.primaryDark : ShunshiColors.textPrimary))),
             const SizedBox(width: 4),
-            if (level == 'obvious') const Text('偏颇', style: TextStyle(fontSize: 10, color: ShunshiColors.earth)) else if (level == 'tendency') const Text('倾向', style: TextStyle(fontSize: 10, color: Color(0xFFD4956A))),
+            if (level == 'obvious') const Text('偏颇', style: TextStyle(fontSize: 12, color: ShunshiColors.earth)) else if (level == 'tendency') const Text('倾向', style: TextStyle(fontSize: 12, color: Color(0xFFD4956A))),
           ]));
         }),
       ]),

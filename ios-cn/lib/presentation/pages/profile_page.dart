@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/theme/theme.dart';
 import '../../../data/services/store_service.dart';
 import '../widgets/components/components.dart';
+import '../../design_system/t1_widgets.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -470,7 +471,7 @@ class _ProfilePageState extends State<ProfilePage> {
         ),
         child: Row(
           children: [
-            Text(item.emoji, style: const TextStyle(fontSize: 20)),
+            T1GlyphIcon(item.emoji, size: 20),
             const SizedBox(width: ShunshiSpacing.md),
             Expanded(
               child: Text(
@@ -489,7 +490,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       item.switchSubtitle!,
                       style: ShunshiTextStyles.overline.copyWith(
                         color: _textHint(context),
-                        fontSize: 11,
+                        fontSize: 12,
                       ),
                     ),
                   Switch(
@@ -546,7 +547,7 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
               child: Row(
                 children: [
-                  const Text('🗑', style: TextStyle(fontSize: 20)),
+                  const Icon(Icons.delete_outline_rounded, size: 20),
                   const SizedBox(width: ShunshiSpacing.md),
                   Expanded(
                     child: Text(
@@ -576,7 +577,7 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
               child: Row(
                 children: [
-                  const Text('📄', style: TextStyle(fontSize: 20)),
+                  const Icon(Icons.description_rounded, size: 20),
                   const SizedBox(width: ShunshiSpacing.md),
                   Expanded(
                     child: Text(

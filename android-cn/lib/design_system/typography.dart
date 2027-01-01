@@ -23,10 +23,10 @@ class SeasonsTypography {
   static const TextStyle bodySmall = TextStyle(fontSize: 12, fontWeight: FontWeight.w400);
   static const TextStyle labelLarge = TextStyle(fontSize: 14, fontWeight: FontWeight.w500);
   static const TextStyle labelMedium = TextStyle(fontSize: 12, fontWeight: FontWeight.w500);
-  static const TextStyle labelSmall = TextStyle(fontSize: 11, fontWeight: FontWeight.w500);
+  static const TextStyle labelSmall = TextStyle(fontSize: 12, fontWeight: FontWeight.w500);
 
   // Light theme styles
-  static const TextStyle h1Light = TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: Color(0xFF2D3748), letterSpacing: -0.5);
+  static const TextStyle h1Light = TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: Color(0xFF2D3748), letterSpacing: 0);
   static const TextStyle h2Light = TextStyle(fontSize: 24, fontWeight: FontWeight.w600, color: Color(0xFF2D3748));
   static const TextStyle h3Light = TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color: Color(0xFF2D3748));
   static const TextStyle h4Light = TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: Color(0xFF2D3748));
@@ -38,7 +38,7 @@ class SeasonsTypography {
   static const TextStyle quoteLight = TextStyle(fontSize: 16, fontWeight: FontWeight.w400, color: Color(0xFF4A5568), fontStyle: FontStyle.italic, height: 1.6);
 
   // Dark theme styles
-  static const TextStyle h1Dark = TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: Color(0xFFF7FAFC), letterSpacing: -0.5);
+  static const TextStyle h1Dark = TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: Color(0xFFF7FAFC), letterSpacing: 0);
   static const TextStyle h2Dark = TextStyle(fontSize: 24, fontWeight: FontWeight.w600, color: Color(0xFFF7FAFC));
   static const TextStyle h3Dark = TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color: Color(0xFFF7FAFC));
   static const TextStyle h4Dark = TextStyle(fontSize: 18, fontWeight: FontWeight.w600, color: Color(0xFFF7FAFC));
@@ -68,7 +68,7 @@ class SeasonsTextTheme {
     bodySmall: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: Color(0xFF4A5568)),
     labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color(0xFF2D3748)),
     labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Color(0xFF2D3748)),
-    labelSmall: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: Color(0xFF2D3748)),
+    labelSmall: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Color(0xFF2D3748)),
   );
 
   static const TextTheme darkTextTheme = TextTheme(
@@ -86,6 +86,6 @@ class SeasonsTextTheme {
     bodySmall: TextStyle(fontSize: 12, fontWeight: FontWeight.w400, color: Color(0xFFCBD5E0)),
     labelLarge: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: Color(0xFFF7FAFC)),
     labelMedium: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Color(0xFFF7FAFC)),
-    labelSmall: TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: Color(0xFFF7FAFC)),
+    labelSmall: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Color(0xFFF7FAFC)),
   );
 }

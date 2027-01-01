@@ -100,7 +100,7 @@ class PendingReviewBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
         border: Border.all(color: const Color(0xFFFFD54F)),
       ),
-      child: const Text('待审核', style: TextStyle(fontSize: 11, color: Color(0xFF8D6E00), fontWeight: FontWeight.w600)),
+      child: const Text('待审核', style: TextStyle(fontSize: 12, color: Color(0xFF8D6E00), fontWeight: FontWeight.w600)),
     );
   }
 }

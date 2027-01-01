@@ -206,7 +206,7 @@ class _JourneyDayCard extends StatelessWidget {
                 day.description!,
                 style: TextStyle(
                   color: textColor.withAlpha(179),
-                  fontSize: 11,
+                  fontSize: 12,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -224,7 +224,7 @@ class _JourneyDayCard extends StatelessWidget {
                   '关键日',
                   style: TextStyle(
                     color: Color(0xFFF57C00),
-                    fontSize: 9,
+                    fontSize: 12,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter/material.dart';
 import '../../../design_system/theme.dart';
+import '../../../design_system/t1_widgets.dart';
 
 /// 养生日记页
 class RecordsPage extends StatefulWidget {
@@ -106,10 +107,10 @@ class _RecordsPageState extends State<RecordsPage> {
       children: [
         Row(
           children: [
-            Text(emoji, style: const TextStyle(fontSize: 22)),
+            T1GlyphIcon(emoji, size: 22),
             const SizedBox(width: 10),
             Expanded(child: Text(date, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: ShunShiColors.textPrimary, fontFamily: ShunShiTypography.sansFamily))),
-            Text(tags, style: const TextStyle(fontSize: 11, color: ShunShiColors.textTertiary)),
+            Text(tags, style: const TextStyle(fontSize: 12, color: ShunShiColors.textTertiary)),
           ],
         ),
         const SizedBox(height: 8),

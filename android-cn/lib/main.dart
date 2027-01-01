@@ -68,7 +68,11 @@ class _ShunshiAppState extends State<ShunshiApp> {
           themeMode: _themeNotifier.mode,
           builder: (context, child) => CnTextScale.wrap(
             context: context,
-            child: ResponsiveFrame(child: child ?? const SizedBox.shrink()),
+            child: ResponsiveFrame(
+              routeListenable: AppRouter.router.routerDelegate,
+              currentPath: () => AppRouter.router.routerDelegate.currentConfiguration.uri.path,
+              child: child ?? const SizedBox.shrink(),
+            ),
           ),
         );
       },

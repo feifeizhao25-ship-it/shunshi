@@ -6,11 +6,11 @@ import '../../design_system/theme.dart';
 class CnReadable {
   CnReadable._();
 
-  static const double bodyHeight = 1.6;
-  static const double titleHeight = 1.45;
-  static const double letterSpacing = 0.25;
-  static const double sectionGap = 22;
-  static const double titleBodyGap = 10;
+  static const double bodyHeight = 25 / 15;
+  static const double titleHeight = 26 / 17;
+  static const double letterSpacing = 0;
+  static const double sectionGap = 16;
+  static const double titleBodyGap = 12;
 
   static bool hasText(dynamic value) {
     if (value == null) return false;
@@ -31,7 +31,7 @@ class CnReadable {
   static TextStyle body(BuildContext context, {Color? color, double fontSize = 15}) {
     return TextStyle(
       fontFamily: ShunShiTypography.sansFamily,
-      fontSize: fontSize,
+      fontSize: fontSize < 12 ? 12 : fontSize,
       height: bodyHeight,
       letterSpacing: letterSpacing,
       color: color ?? ShunShiColors.of(context).textSecondaryVal,
@@ -40,11 +40,11 @@ class CnReadable {
 
   static TextStyle title(BuildContext context, {double fontSize = 17}) {
     return TextStyle(
-      fontFamily: ShunShiTypography.serifFamily,
-      fontSize: fontSize,
+      fontFamily: ShunShiTypography.sansFamily,
+      fontSize: fontSize < 12 ? 12 : fontSize,
       fontWeight: FontWeight.w600,
       height: titleHeight,
-      letterSpacing: 0.2,
+      letterSpacing: 0,
       color: ShunShiColors.of(context).textPrimaryVal,
     );
   }

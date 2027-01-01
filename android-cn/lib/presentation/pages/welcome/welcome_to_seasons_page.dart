@@ -187,7 +187,7 @@ class _WelcomeToSeasonsPageState extends State<WelcomeToSeasonsPage> {
                 'By continuing, you agree to our Seasonal Living Principles and Privacy Policy.',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontSize: 11, color: ShunShiColors.textTertiary,
+                  fontSize: 12, color: ShunShiColors.textTertiary,
                   fontFamily: ShunShiTypography.sansFamily, height: 1.4,
                 ),
               ),

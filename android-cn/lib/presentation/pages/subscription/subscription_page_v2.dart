@@ -355,7 +355,7 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
           child: Text(
             '支付安全由支付宝/微信支付提供保障',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 11, color: ShunShiColors.textTertiary),
+            style: TextStyle(fontSize: 12, color: ShunShiColors.textTertiary),
           ),
         ),
       ),
@@ -407,7 +407,7 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
                       ? '已过期'
                       : (isActive && planId != 'free' ? '会员有效' : '免费版'),
                   style: const TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                   ),
@@ -588,7 +588,7 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
                       child: Text(
                         cell,
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: row.first == '档位' ? FontWeight.w600 : FontWeight.w400,
                         ),
                       ),
@@ -663,7 +663,7 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
                       child: const Text(
                         '推荐方案',
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
                         ),
@@ -682,7 +682,7 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
                       child: Text(
                         '支付前确认',
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           color: ShunShiColors.primary,
                           fontWeight: FontWeight.w600,
                         ),

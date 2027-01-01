@@ -377,17 +377,17 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
               Text(item['summary']?.toString() ?? '', style: TextStyle(fontSize: 12, height: 1.4, color: AppColors.textSecondary(context))),
               const SizedBox(height: 4),
               Row(children: [
-                SizedBox(width: 36, child: Text('前', style: TextStyle(fontSize: 11, color: AppColors.textTertiary(context)))),
+                SizedBox(width: 36, child: Text('前', style: TextStyle(fontSize: 12, color: AppColors.textTertiary(context)))),
                 Expanded(child: LinearProgressIndicator(value: (early / scale).clamp(0, 1), minHeight: 8, borderRadius: BorderRadius.circular(8))),
                 const SizedBox(width: 8),
-                Text(early.toStringAsFixed(1), style: const TextStyle(fontSize: 11)),
+                Text(early.toStringAsFixed(1), style: const TextStyle(fontSize: 12)),
               ]),
               const SizedBox(height: 4),
               Row(children: [
-                SizedBox(width: 36, child: Text('后', style: TextStyle(fontSize: 11, color: AppColors.textTertiary(context)))),
+                SizedBox(width: 36, child: Text('后', style: TextStyle(fontSize: 12, color: AppColors.textTertiary(context)))),
                 Expanded(child: LinearProgressIndicator(value: (later / scale).clamp(0, 1), minHeight: 8, borderRadius: BorderRadius.circular(8))),
                 const SizedBox(width: 8),
-                Text(later.toStringAsFixed(1), style: const TextStyle(fontSize: 11)),
+                Text(later.toStringAsFixed(1), style: const TextStyle(fontSize: 12)),
               ]),
             ]),
           );

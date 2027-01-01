@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/theme/theme.dart';
 import '../../widgets/components/components.dart';
+import '../../../design_system/t1_widgets.dart';
 
 /// 重新设计的 Onboarding 页面 — 3张核心价值展示
 /// 使用 PageView + dots indicator + SharedPreferences 持久化
@@ -257,7 +258,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
           // 模拟界面示意
           _buildMockUI(context, step.illustration),
           const SizedBox(height: 8),
-          Text('界面示意（示例内容，非真实数据）', style: TextStyle(fontSize: 11, color: Theme.of(context).hintColor)),
+          Text('界面示意（示例内容，非真实数据）', style: TextStyle(fontSize: 12, color: Theme.of(context).hintColor)),
         ],
       ),
     );
@@ -313,7 +314,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
       ),
       child: Text(
         text,
-        style: TextStyle(fontSize: 11, color: isUser ? color : Colors.grey[700]),
+        style: TextStyle(fontSize: 12, color: isUser ? color : Colors.grey[700]),
       ),
     );
   }
@@ -328,10 +329,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
       ),
       child: Column(
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 16)),
+          T1GlyphIcon(emoji, size: 16),
           const SizedBox(height: 4),
-          Text(label, style: TextStyle(fontSize: 9, color: Colors.grey[600])),
-          Text(value, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w600, color: color)),
+          Text(label, style: TextStyle(fontSize: 12, color: Colors.grey[600])),
+          Text(value, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: color)),
         ],
       ),
     );
@@ -346,7 +347,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
         shape: BoxShape.circle,
         border: Border.all(color: color.withValues(alpha: 0.2)),
       ),
-      child: Center(child: Text(emoji, style: const TextStyle(fontSize: 18))),
+      child: Center(child: T1GlyphIcon(emoji, size: 18)),
     );
   }
 }

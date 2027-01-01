@@ -33,12 +33,11 @@ class ShunShiColors {
   static const Color calm = Color(0xFF9BB8C9);
   static const Color warm = Color(0xFFD4A574);
   
-  // ── 文字色：不用纯黑，用 onBackground #1C1C19 ──
-  static const Color textPrimary = Color(0xFF1C1C19);
-  // 次要/辅助文字需在宣纸底上达到正文对比度，避免发灰看不清。
-  static const Color textSecondary = Color(0xFF3F4E50);
-  static const Color textTertiary = Color(0xFF5A6567);
-  static const Color textDisabled = Color(0xFFB5BBBD);
+  // ── 文字色：T1 三层灰阶 ──
+  static const Color textPrimary = Color(0xFF18181B);
+  static const Color textSecondary = Color(0xFF52525B);
+  static const Color textTertiary = Color(0xFF6B6B76);
+  static const Color textDisabled = Color(0xFFA1A1AA);
   
   // ── 边框（Ghost Border: 20% opacity，无硬线原则）──
   static const Color borderGhost = Color(0x331C1C19);
@@ -46,9 +45,9 @@ class ShunShiColors {
   static const Color divider = Color(0x1A1C1C19);
   
   // ── 状态色（温低饱和）──
-  static const Color success = Color(0xFF144227);
-  static const Color warning = Color(0xFFE8C87A);
-  static const Color error = Color(0xFFB85450);
+  static const Color success = Color(0xFF047857);
+  static const Color warning = Color(0xFFB45309);
+  static const Color error = Color(0xFFB91C1C);
   static const Color info = Color(0xFF6B8FAD);
 
   // ── 深色主题（禅意深色）──
@@ -121,10 +120,10 @@ class ShunShiColors {
     surfaceVal: surface,
     surfaceContainerLowVal: surfaceContainerLow,
     surfaceContainerLowestVal: surfaceContainerLowest,
-    textPrimaryVal: Color(0xFF1C1C19),
+    textPrimaryVal: Color(0xFF18181B),
     textSecondaryVal: textSecondary,
     textTertiaryVal: textTertiary,
-    textDisabledVal: Color(0xFFB5BBBD),
+    textDisabledVal: Color(0xFFA1A1AA),
     borderVal: Color(0x331C1C19),
     borderGhostVal: Color(0x331C1C19),
     dividerVal: Color(0x1A1C1C19),
@@ -192,87 +191,85 @@ class ShunShiTypography {
   // ── 正文字体：Noto Sans SC（Notion风格系统字体）──
   static const String sansFamily = 'NotoSansSC';
   
-  // Display 级 — 季节问候、大标题
+  // T1 五级字阶（默认按手机 390；电脑页用 T1Tokens.typeOf）
   static const TextStyle displayLarge = TextStyle(
-    fontSize: 36,
-    fontWeight: FontWeight.w300,
+    fontSize: 30,
+    fontWeight: FontWeight.w700,
     color: ShunShiColors.textPrimary,
-    height: 1.1,
-    letterSpacing: -0.5,
-    fontFamily: serifFamily,
+    height: 38 / 30,
+    letterSpacing: 0,
+    fontFamily: sansFamily,
   );
   
   static const TextStyle displayMedium = TextStyle(
     fontSize: 30,
-    fontWeight: FontWeight.w400,
-    color: ShunShiColors.textPrimary,
-    height: 1.15,
-    letterSpacing: -0.3,
-    fontFamily: serifFamily,
-  );
-  
-  // Headline 级 — 页面标题
-  static const TextStyle headlineLarge = TextStyle(
-    fontSize: 28,
     fontWeight: FontWeight.w700,
     color: ShunShiColors.textPrimary,
-    height: 1.2,
-    letterSpacing: -0.5,
-    fontFamily: serifFamily,
+    height: 38 / 30,
+    letterSpacing: 0,
+    fontFamily: sansFamily,
+  );
+  
+  static const TextStyle headlineLarge = TextStyle(
+    fontSize: 24,
+    fontWeight: FontWeight.w600,
+    color: ShunShiColors.textPrimary,
+    height: 32 / 24,
+    letterSpacing: 0,
+    fontFamily: sansFamily,
   );
   
   static const TextStyle headlineMedium = TextStyle(
     fontSize: 24,
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeight.w600,
     color: ShunShiColors.textPrimary,
-    height: 1.25,
-    letterSpacing: -0.3,
-    fontFamily: serifFamily,
+    height: 32 / 24,
+    letterSpacing: 0,
+    fontFamily: sansFamily,
   );
   
   static const TextStyle headlineSmall = TextStyle(
-    fontSize: 20,
+    fontSize: 17,
     fontWeight: FontWeight.w600,
     color: ShunShiColors.textPrimary,
-    height: 1.3,
-    fontFamily: serifFamily,
+    height: 26 / 17,
+    letterSpacing: 0,
+    fontFamily: sansFamily,
   );
   
-  // Title 级
   static const TextStyle titleLarge = TextStyle(
-    fontSize: 18,
-    fontWeight: FontWeight.w500,
+    fontSize: 17,
+    fontWeight: FontWeight.w600,
     color: ShunShiColors.textPrimary,
-    height: 1.45,
-    letterSpacing: 0.2,
+    height: 26 / 17,
+    letterSpacing: 0,
     fontFamily: sansFamily,
   );
   
   static const TextStyle titleMedium = TextStyle(
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: FontWeight.w600,
     color: ShunShiColors.textPrimary,
-    height: 1.45,
-    letterSpacing: 0.2,
+    height: 25 / 15,
+    letterSpacing: 0,
     fontFamily: sansFamily,
   );
   
-  // Body 级 — 正文
   static const TextStyle bodyLarge = TextStyle(
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: FontWeight.w400,
     color: ShunShiColors.textPrimary,
-    height: 1.6,
-    letterSpacing: 0.25,
+    height: 25 / 15,
+    letterSpacing: 0,
     fontFamily: sansFamily,
   );
   
   static const TextStyle bodyMedium = TextStyle(
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: FontWeight.w400,
     color: ShunShiColors.textPrimary,
-    height: 1.6,
-    letterSpacing: 0.25,
+    height: 25 / 15,
+    letterSpacing: 0,
     fontFamily: sansFamily,
   );
   
@@ -280,18 +277,17 @@ class ShunShiTypography {
     fontSize: 12,
     fontWeight: FontWeight.w400,
     color: ShunShiColors.textSecondary,
-    height: 1.55,
-    letterSpacing: 0.2,
+    height: 18 / 12,
+    letterSpacing: 0,
     fontFamily: sansFamily,
   );
   
-  // Label 级 — 高端印刷感，letter-spacing 加大
   static const TextStyle labelLarge = TextStyle(
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: FontWeight.w500,
     color: ShunShiColors.textPrimary,
-    height: 1.4,
-    letterSpacing: 0.5,
+    height: 25 / 15,
+    letterSpacing: 0,
     fontFamily: sansFamily,
   );
   
@@ -299,26 +295,26 @@ class ShunShiTypography {
     fontSize: 12,
     fontWeight: FontWeight.w500,
     color: ShunShiColors.textSecondary,
-    height: 1.4,
-    letterSpacing: 0.5,
+    height: 18 / 12,
+    letterSpacing: 0,
     fontFamily: sansFamily,
   );
   
   static const TextStyle caption = TextStyle(
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: FontWeight.w400,
     color: ShunShiColors.textTertiary,
-    height: 1.4,
-    letterSpacing: 0.3,
+    height: 18 / 12,
+    letterSpacing: 0,
     fontFamily: sansFamily,
   );
   
-  // Serif 辅助 — 用于卡片内标题
   static const TextStyle serifTitle = TextStyle(
-    fontSize: 20,
-    fontWeight: FontWeight.w700,
+    fontSize: 17,
+    fontWeight: FontWeight.w600,
     color: ShunShiColors.textPrimary,
-    height: 1.3,
+    height: 26 / 17,
+    letterSpacing: 0,
     fontFamily: serifFamily,
   );
   
@@ -326,7 +322,8 @@ class ShunShiTypography {
     fontSize: 15,
     fontWeight: FontWeight.w400,
     color: ShunShiColors.textSecondary,
-    height: 1.7,
+    height: 25 / 15,
+    letterSpacing: 0,
     fontFamily: serifFamily,
   );
 }
@@ -342,7 +339,7 @@ class ShunShiSpacing {
   static const double xxxl = 48;
   static const double breath = 64; // "呼吸"间距 — 大量留白
   
-  static const double screenPadding = 20;
+  static const double screenPadding = 16;
   static const double cardPadding = 16;
   static const double listItemPadding = 14;
 }
@@ -450,9 +447,7 @@ class ShunShiTheme {
         foregroundColor: ShunShiColors.textPrimary,
         elevation: 0,
         centerTitle: false,  // 左对齐，杂志风
-        titleTextStyle: ShunShiTypography.headlineSmall.copyWith(
-          fontFamily: ShunShiTypography.serifFamily,
-        ),
+        titleTextStyle: ShunShiTypography.headlineLarge,
       ),
       cardTheme: CardThemeData(
         color: ShunShiColors.surfaceContainerLowest,

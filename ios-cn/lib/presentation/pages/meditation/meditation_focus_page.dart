@@ -271,7 +271,7 @@ class _MeditationFocusPageState extends State<MeditationFocusPage>
           ),
           const SizedBox(height: 4),
           Text(a.name, style: TextStyle(
-            fontSize: 10,
+            fontSize: 12,
             color: selected ? AppColors.primary(context) : AppColors.textTertiary(context),
             fontFamily: ShunShiTypography.sansFamily,
           )),

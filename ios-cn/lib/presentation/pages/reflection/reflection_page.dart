@@ -291,7 +291,7 @@ class _SuccessView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('🌿', style: TextStyle(fontSize: 56)),
+            const Icon(Icons.spa_rounded, size: 48),
             const SizedBox(height: 20),
             Text(
               '已记录',

@@ -7,6 +7,7 @@ import '../../widgets/skeleton_loading.dart';
 import '../../widgets/cn_back_button.dart';
 import '../../widgets/illustrated_widgets.dart';
 import '../../../data/content/dedicated_image_map.dart';
+import '../../../design_system/t1_widgets.dart';
 /// 茶饮推荐页面
 class TeaPage extends StatefulWidget {
   const TeaPage({super.key});
@@ -251,7 +252,7 @@ class _TeaPageState extends State<TeaPage> {
             children: [
               Row(
                 children: [
-                  Text(tea['emoji'] ?? '🍵', style: const TextStyle(fontSize: 32)),
+                  T1GlyphIcon(tea['emoji'] ?? '🍵', size: 32),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(tea['title'] ?? '',
@@ -359,8 +360,7 @@ class _TeaCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Center(
-                              child: Text(tea['emoji'] ?? '🍵',
-                                  style: const TextStyle(fontSize: 28))),
+                              child: T1GlyphIcon(tea['emoji'] ?? '🍵', size: 28)),
                         );
                       }
                       return Image.asset(asset, width: 56, height: 56, fit: BoxFit.cover);
@@ -388,7 +388,7 @@ class _TeaCard extends StatelessWidget {
                               Expanded(
                                 child: Text(tags,
                                     style: TextStyle(
-                                        fontSize: 11, color: Colors.grey[600]),
+                                        fontSize: 12, color: Colors.grey[600]),
                                     overflow: TextOverflow.ellipsis),
                               ),
                             ],

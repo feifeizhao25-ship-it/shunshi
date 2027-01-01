@@ -109,7 +109,7 @@ class WellnessReportV2 extends StatelessWidget {
         const Spacer(),
         Text(value, style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: ShunShiColors.textPrimary)),
         Text(title, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: ShunShiColors.textSecondary)),
-        Text(note, style: TextStyle(fontSize: 10, color: ShunShiColors.textTertiary)),
+        Text(note, style: TextStyle(fontSize: 12, color: ShunShiColors.textTertiary)),
       ]),
     );
   }
@@ -129,7 +129,7 @@ class WellnessReportV2 extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: ShunShiColors.textPrimary)),
-            Text(subtitle, style: TextStyle(fontSize: 11, color: ShunShiColors.textTertiary)),
+            Text(subtitle, style: TextStyle(fontSize: 12, color: ShunShiColors.textTertiary)),
           ])),
           Icon(Icons.chevron_right, color: ShunShiColors.textTertiary, size: 18),
         ]),

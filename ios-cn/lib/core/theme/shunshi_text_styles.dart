@@ -18,7 +18,7 @@ class ShunshiTextStyles {
     fontWeight: FontWeight.w300,
     color: ShunshiColors.textPrimary,
     height: 1.4,
-    letterSpacing: -0.5,
+    letterSpacing: 0,
   );
 
   // ── Daily Insight：大号、留白 ──
@@ -94,7 +94,7 @@ class ShunshiTextStyles {
   // ── Overline：标注 ──
   /// 类别标签、小标注
   static const TextStyle overline = TextStyle(
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: FontWeight.w500,
     color: ShunshiColors.textHint,
     letterSpacing: 0.8,
@@ -116,7 +116,7 @@ class ShunshiTextStyles {
   );
 
   static const TextStyle labelSmall = TextStyle(
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: FontWeight.w500,
     color: ShunshiColors.textHint,
     letterSpacing: 0.5,

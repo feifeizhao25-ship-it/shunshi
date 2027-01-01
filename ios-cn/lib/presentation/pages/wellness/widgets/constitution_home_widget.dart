@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/shunshi_colors.dart';
 import '../../../../core/theme/shunshi_text_styles.dart';
 import 'constitution_data.dart';
+import '../../../../design_system/t1_widgets.dart';
 
 /// 节气生活习惯自测首页 Widget
 class ConstitutionHomeWidget extends StatelessWidget {
@@ -75,7 +76,7 @@ class ConstitutionHomeWidget extends StatelessWidget {
                           color: ShunshiColors.primaryLight.withValues(alpha: 0.15),
                           shape: BoxShape.circle,
                         ),
-                        child: Center(child: Text(type.emoji, style: const TextStyle(fontSize: 26))),
+                        child: Center(child: T1GlyphIcon(type.emoji, size: 26)),
                       ),
                       const SizedBox(height: 8),
                       Text(

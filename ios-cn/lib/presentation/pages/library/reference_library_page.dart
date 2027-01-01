@@ -341,7 +341,7 @@ class _Badge extends StatelessWidget {
     child: Text(
       label,
       style: TextStyle(
-        fontSize: 11,
+        fontSize: 12,
         color: filled ? Colors.white : color,
         fontWeight: FontWeight.w600,
       ),

@@ -254,7 +254,7 @@ class _ExerciseStepCard extends StatelessWidget {
                           Text(
                             step.duration,
                             style: TextStyle(
-                              fontSize: 10,
+                              fontSize: 12,
                               color: ShunShiColors.primary,
                               fontWeight: FontWeight.w500,
                             ),
@@ -278,7 +278,7 @@ class _ExerciseStepCard extends StatelessWidget {
                   Text(
                     '第$stepNumber式',
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: FontWeight.w500,
                       color: AppColors.textTertiary(context),
                       letterSpacing: 0.5,

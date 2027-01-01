@@ -216,7 +216,7 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(color: AppColors.primaryLight(context).withValues(alpha: 0.3)),
                               ),
-                              child: Text('🌿 ${snap.data}', style: TextStyle(
+                              child: Text('${snap.data}', style: TextStyle(
                                 fontSize: 12, color: AppColors.primary(context),
                                 fontWeight: FontWeight.w500,
                               )),
@@ -233,7 +233,7 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
                           color: ShunShiColors.apricotLight.withValues(alpha: 0.3),
                         borderRadius: BorderRadius.circular(999),
                       ),
-                      child: Text('🔥 已记下 $_checkinDays 天', style: const TextStyle(fontSize: 11, color: ShunShiColors.secondary, fontWeight: FontWeight.w500)),
+                      child: Text('已记下 $_checkinDays 天', style: const TextStyle(fontSize: 12, color: ShunShiColors.secondary, fontWeight: FontWeight.w500)),
                     ),
                   // 原来 `_subscriptionTier` 是一个写死的常量「免费用户」，
                   // 却被放进金色渐变里——既不反映真实档位，样式还在暗示身份。
@@ -249,7 +249,7 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
                       ),
                       child: Text(_subscriptionTier!, style: TextStyle(
                         color: _isPaidTier ? Colors.white : AppColors.textSecondary(context),
-                        fontSize: 11, fontWeight: FontWeight.bold,
+                        fontSize: 12, fontWeight: FontWeight.bold,
                       )),
                     ),
                 ],

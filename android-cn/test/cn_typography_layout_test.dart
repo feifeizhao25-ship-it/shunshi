@@ -25,8 +25,8 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   SharedPreferences.setMockInitialValues({});
 
-  test('系统大字号会被钳在 0.9 到 1.15 之间', () {
-    expect(CnTextScale.clamp(const TextScaler.linear(1.8)).scale(1), closeTo(1.15, 0.001));
+  test('系统大字号会被钳在 0.9 到 1.3 之间', () {
+    expect(CnTextScale.clamp(const TextScaler.linear(1.8)).scale(1), closeTo(1.3, 0.001));
     expect(CnTextScale.clamp(const TextScaler.linear(0.7)).scale(1), closeTo(0.9, 0.001));
     expect(CnTextScale.clamp(const TextScaler.linear(1.0)).scale(1), closeTo(1.0, 0.001));
   });

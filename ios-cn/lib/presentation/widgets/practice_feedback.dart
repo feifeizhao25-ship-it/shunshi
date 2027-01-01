@@ -20,7 +20,7 @@ Future<void> showPracticeFeedback(BuildContext context, {
         backgroundColor: ShunShiColors.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Column(children: [
-          const Text('🎉', style: TextStyle(fontSize: 36)),
+          const Icon(Icons.celebration_rounded, size: 36),
           const SizedBox(height: 8),
           Text('太棒了！你完成了$itemName', style: TextStyle(fontFamily: ShunShiTypography.sansFamily, fontSize: 16, fontWeight: FontWeight.w600, color: ShunShiColors.textPrimary), textAlign: TextAlign.center),
         ]),
@@ -77,7 +77,7 @@ Future<void> showPracticeFeedback(BuildContext context, {
       });
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('太棒了！已记录到你的养生日志 🎉'), duration: Duration(seconds: 2), backgroundColor: ShunShiColors.primary),
+          const SnackBar(content: Text('太棒了！已记录到你的养生日志'), duration: Duration(seconds: 2), backgroundColor: ShunShiColors.primary),
         );
       }
     } catch (_) {
@@ -104,7 +104,7 @@ class PracticeCompleteButton extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       child: ElevatedButton.icon(
         onPressed: () => showPracticeFeedback(context, itemId: itemId, itemName: itemName),
-        icon: const Text('🎉', style: TextStyle(fontSize: 18)),
+        icon: const Icon(Icons.celebration_rounded, size: 18),
         label: Text('我完成了！', style: TextStyle(fontFamily: ShunShiTypography.sansFamily, fontSize: 16, fontWeight: FontWeight.w600, color: Colors.white)),
         style: ElevatedButton.styleFrom(
           backgroundColor: ShunShiColors.primary,

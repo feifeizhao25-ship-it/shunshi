@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/shunshi_colors.dart';
 import '../../../core/theme/shunshi_text_styles.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../../design_system/t1_widgets.dart';
 
 /// 暖时禾边界公示页 — 清楚告知用户产品边界
 class BoundariesPage extends StatelessWidget {
@@ -249,7 +250,7 @@ class _SectionTitle extends StatelessWidget {
       children: [
         Row(
           children: [
-            Text(emoji, style: const TextStyle(fontSize: 24)),
+            T1GlyphIcon(emoji, size: 24),
             const SizedBox(width: 8),
             Text(
               title,
@@ -304,7 +305,7 @@ class _BoundaryCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 28)),
+          T1GlyphIcon(emoji, size: 28),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

@@ -6,6 +6,7 @@ import '../../../design_system/theme.dart';
 import '../../widgets/exercise_demo.dart';
 import '../../widgets/skeleton_loading.dart';
 import '../../../data/content/dedicated_image_map.dart';
+import '../../../design_system/t1_widgets.dart';
 
 /// 运动功法页面
 class ExercisePage extends StatefulWidget {
@@ -112,7 +113,7 @@ class _ExercisePageState extends State<ExercisePage> {
                     ..._categories.map((c) {
                       final isSelected = _selectedCategory == c['value'];
                       return FilterChip(
-                        label: Text('${c['emoji']} ${c['label']}'),
+                        label: Text('${c['label']}'),
                         selected: isSelected,
                         onSelected: (selected) {
                           setState(
@@ -207,10 +208,7 @@ class _ExercisePageState extends State<ExercisePage> {
             children: [
               Row(
                 children: [
-                  Text(
-                    exercise['emoji'] ?? '🧘‍♂️',
-                    style: const TextStyle(fontSize: 32),
-                  ),
+                  T1GlyphIcon(exercise['emoji'], size: 32),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
@@ -427,10 +425,7 @@ class _ExerciseThumb extends StatelessWidget {
             ? ColoredBox(
                 color: Colors.orange[100]!,
                 child: Center(
-                  child: Text(
-                    exercise['emoji'] ?? '🧘‍♂️',
-                    style: const TextStyle(fontSize: 28),
-                  ),
+                  child: T1GlyphIcon(exercise['emoji'], size: 28),
                 ),
               )
             : Image.asset(

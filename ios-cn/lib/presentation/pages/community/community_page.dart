@@ -217,7 +217,7 @@ class _CommunityPageState extends State<CommunityPage> {
                         color: ShunShiColors.secondary.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(8),
                       ),
-                      child: Text(card.tag, style: TextStyle(color: ShunShiColors.secondary, fontSize: 11)),
+                      child: Text(card.tag, style: TextStyle(color: ShunShiColors.secondary, fontSize: 12)),
                     ),
                   ],
                 ),

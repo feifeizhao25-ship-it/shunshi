@@ -103,9 +103,9 @@ class FoodCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
-                          '${food.seasonEmoji} ${food.seasonTag}',
+                          food.seasonTag,
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             color: _seasonColor,
                             fontWeight: FontWeight.w500,
                           ),
@@ -174,7 +174,7 @@ class FoodCard extends StatelessWidget {
       child: Text(
         text,
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 12,
           color: color,
           fontWeight: FontWeight.w500,
         ),
@@ -243,7 +243,7 @@ class FoodCard extends StatelessWidget {
                 Wrap(
                   spacing: 8,
                   children: [
-                    _buildBadge(context, '${food.seasonEmoji} ${food.seasonTag}', _seasonColor),
+                    _buildBadge(context, food.seasonTag, _seasonColor),
                     _buildBadge(context, food.category, ShunShiColors.primary),
                     _buildBadge(context, food.difficulty, ShunShiColors.secondary),
                   ],

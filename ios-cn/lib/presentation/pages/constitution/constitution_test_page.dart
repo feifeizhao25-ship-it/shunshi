@@ -344,7 +344,7 @@ class _ConstitutionTestFlowPageState extends State<ConstitutionTestFlowPage> {
                   )),
                   const SizedBox(width: 8),
                   SizedBox(width: 36, child: Text('${e.value}',
-                      style: const TextStyle(fontSize: 11, color: ShunShiColors.textTertiary))),
+                      style: const TextStyle(fontSize: 12, color: ShunShiColors.textTertiary))),
                 ]),
               );
             }),

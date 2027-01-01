@@ -28,7 +28,7 @@ class GreetingSection extends StatelessWidget {
           fontWeight: FontWeight.w700,
           color: AppColors.textPrimary(context),
           height: 1.2,
-          letterSpacing: -0.5,
+          letterSpacing: 0,
         ),
       ),
       const SizedBox(height: 4),

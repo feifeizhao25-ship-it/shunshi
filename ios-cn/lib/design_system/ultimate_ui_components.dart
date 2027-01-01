@@ -122,7 +122,7 @@ class ShunShiTextStyles {
   );
   
   static const TextStyle labelSmall = TextStyle(
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: FontWeight.w500,
     color: ShunShiColors.textHint,
     height: 1.3,

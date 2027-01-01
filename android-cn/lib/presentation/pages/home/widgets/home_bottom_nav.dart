@@ -44,7 +44,7 @@ class HomeBottomNav extends StatelessWidget {
               style: TextStyle(
                 fontFamily: ShunShiTypography.sansFamily,
                 color: active ? ShunShiColors.primary : AppColors.textTertiary(context),
-                fontSize: 10, fontWeight: active ? FontWeight.w600 : FontWeight.w400,
+                fontSize: 12, fontWeight: active ? FontWeight.w600 : FontWeight.w400,
               ),
             ),
           ],

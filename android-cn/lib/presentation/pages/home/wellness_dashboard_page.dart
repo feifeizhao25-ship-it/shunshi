@@ -43,11 +43,11 @@ class WellnessDashboardPage extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('早安，暖时禾小伙伴', style: ShunShiTypography.headlineSmall.copyWith(
-                            fontSize: 20, fontWeight: FontWeight.w300, letterSpacing: -0.3,
+                            fontSize: 20, fontWeight: FontWeight.w300, letterSpacing: 0,
                           )),
                           const SizedBox(height: 2),
                           Text(_currentShiChenLabel(), style: ShunShiTypography.caption.copyWith(
-                            fontSize: 11, letterSpacing: 1.5, color: ShunShiColors.secondary,
+                            fontSize: 12, letterSpacing: 1.5, color: ShunShiColors.secondary,
                           )),
                         ],
                       ),
@@ -104,7 +104,7 @@ class WellnessDashboardPage extends StatelessWidget {
                     // Title
                     const Text('春分', style: TextStyle(
                       fontSize: 42, fontWeight: FontWeight.w300, color: ShunShiColors.primary,
-                      height: 1.1, letterSpacing: -1, fontFamily: ShunShiTypography.serifFamily,
+                      height: 1.1, letterSpacing: 0, fontFamily: ShunShiTypography.serifFamily,
                     )),
                     const Text('春分', style: TextStyle(
                       fontSize: 16, fontWeight: FontWeight.w300, color: ShunShiColors.primary,
@@ -143,7 +143,7 @@ class WellnessDashboardPage extends StatelessWidget {
                 children: [
                   const Text('时令仪式', style: TextStyle(
                     fontSize: 24, fontWeight: FontWeight.w300, color: ShunShiColors.primary,
-                    letterSpacing: -0.5, fontFamily: ShunShiTypography.serifFamily,
+                    letterSpacing: 0, fontFamily: ShunShiTypography.serifFamily,
                   )),
                   GestureDetector(
                     onTap: () { ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('详情页开发中'), duration: Duration(seconds: 1))); },
@@ -216,7 +216,7 @@ class WellnessDashboardPage extends StatelessWidget {
                     const SizedBox(height: 8),
                     const Text('今日已完成 3 项习惯', style: TextStyle(
                       fontSize: 32, fontWeight: FontWeight.w300, color: ShunShiColors.primary,
-                      letterSpacing: -0.5, fontFamily: ShunShiTypography.serifFamily,
+                      letterSpacing: 0, fontFamily: ShunShiTypography.serifFamily,
                     )),
                     const SizedBox(height: 8),
                     const Text('持之以恒是连接心愿与健康的桥梁。继续加油。', style: TextStyle(
@@ -299,7 +299,7 @@ class WellnessDashboardPage extends StatelessWidget {
                                           borderRadius: BorderRadius.circular(6),
                                         ),
                                         child: const Text('食谱', style: TextStyle(
-                                          fontSize: 11, fontWeight: FontWeight.w700,
+                                          fontSize: 12, fontWeight: FontWeight.w700,
                                           color: ShunShiColors.primary, letterSpacing: 0.5,
                                         )),
                                       ),
@@ -345,7 +345,7 @@ class WellnessDashboardPage extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               const Text('哲学与平衡', style: TextStyle(
-                                fontSize: 11, fontWeight: FontWeight.w700,
+                                fontSize: 12, fontWeight: FontWeight.w700,
                                 color: ShunShiColors.secondary, letterSpacing: 1.5,
                               )),
                               const SizedBox(height: 12),
@@ -428,7 +428,7 @@ class WellnessDashboardPage extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const Text('疗愈之声', style: TextStyle(
-                                  fontSize: 11, fontWeight: FontWeight.w700,
+                                  fontSize: 12, fontWeight: FontWeight.w700,
                                   color: ShunShiColors.secondary, letterSpacing: 1.5,
                                 )),
                                 const SizedBox(height: 4),
@@ -472,7 +472,7 @@ class WellnessDashboardPage extends StatelessWidget {
                                           ),
                                           const SizedBox(height: 4),
                                           const Text('12:04 / 45:00', style: TextStyle(
-                                            fontSize: 11, color: ShunShiColors.secondary,
+                                            fontSize: 12, color: ShunShiColors.secondary,
                                           )),
                                         ],
                                       ),
@@ -510,7 +510,7 @@ class WellnessDashboardPage extends StatelessWidget {
                           ),
                           const SizedBox(height: 12),
                           const Text('《黄帝内经》', style: TextStyle(
-                            fontSize: 11, fontWeight: FontWeight.w700,
+                            fontSize: 12, fontWeight: FontWeight.w700,
                             color: ShunShiColors.secondary, letterSpacing: 2,
                           )),
                         ],

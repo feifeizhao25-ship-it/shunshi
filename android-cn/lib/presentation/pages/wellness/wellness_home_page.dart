@@ -5,13 +5,15 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../data/network/api_client.dart';
 import '../../../design_system/theme.dart';
+import '../../../design_system/t1_tokens.dart';
+import '../../../design_system/t1_widgets.dart';
 import '../../../core/solar_term/solar_term_table.dart';
 import '../library/shunshi_reference_library.dart';
 import '../../widgets/status_bar_area.dart';
 
 // ── 卡片数据模型 ──
 class _WellnessCategory {
-  final String emoji;
+  final IconData icon;
   final String title;
   final String subtitle;
   final List<Color> lightGradient;
@@ -20,7 +22,7 @@ class _WellnessCategory {
   final String? backgroundImage; // AI-generated image asset
 
   const _WellnessCategory({
-    required this.emoji,
+    required this.icon,
     required this.title,
     required this.subtitle,
     required this.lightGradient,
@@ -48,12 +50,12 @@ class _WellnessHomePageState extends State<WellnessHomePage>
   String _bannerTitle = '午时养心，宜静坐调息';
   String _bannerDesc = '心经当令，适合闭目养神 15 分钟，配合深呼吸舒缓心火。';
   String _bannerTag = currentSolarTermName() ?? '今日建议';
-  String _bannerEmoji = '🧘';
+  IconData _bannerIcon = Icons.self_improvement_rounded;
   bool _bannerReady = false; // 接口没返回今天的建议前不显示横幅，避免显示和当前时间不符的默认文案
 
   static const _categories = [
     _WellnessCategory(
-      emoji: '🍲',
+      icon: Icons.restaurant_rounded,
       title: '饮食调养',
       subtitle: '顺时而食',
       lightGradient: [Color(0xFF2D5A3D), Color(0xFF3E7A55)],
@@ -62,7 +64,7 @@ class _WellnessHomePageState extends State<WellnessHomePage>
       backgroundImage: 'assets/images/food_therapy.jpg',
     ),
     _WellnessCategory(
-      emoji: '🧘',
+      icon: Icons.self_improvement_rounded,
       title: '运动养生',
       subtitle: '动静相宜',
       lightGradient: [Color(0xFF4A7A9B), Color(0xFF6B8FAD)],
@@ -71,7 +73,7 @@ class _WellnessHomePageState extends State<WellnessHomePage>
       backgroundImage: 'assets/images/exercise.jpg',
     ),
     _WellnessCategory(
-      emoji: '🫖',
+      icon: Icons.emoji_food_beverage_rounded,
       title: '茶饮推荐',
       subtitle: '温润养人',
       lightGradient: [Color(0xFF8B6D3F), Color(0xFFB8935A)],
@@ -80,7 +82,7 @@ class _WellnessHomePageState extends State<WellnessHomePage>
       backgroundImage: 'assets/images/tea.jpg',
     ),
     _WellnessCategory(
-      emoji: '👆',
+      icon: Icons.back_hand_rounded,
       title: '穴位按摩',
       subtitle: '通经活络',
       lightGradient: [Color(0xFF6B5A8D), Color(0xFF8B7AAD)],
@@ -89,7 +91,7 @@ class _WellnessHomePageState extends State<WellnessHomePage>
       backgroundImage: 'assets/images/acupressure.jpg',
     ),
     _WellnessCategory(
-      emoji: '🧘',
+      icon: Icons.spa_rounded,
       title: '冥想放松',
       subtitle: '静心凝神',
       lightGradient: [Color(0xFF3B5998), Color(0xFF5A7ABF)],
@@ -98,7 +100,7 @@ class _WellnessHomePageState extends State<WellnessHomePage>
       backgroundImage: 'assets/images/meditation.jpg',
     ),
     _WellnessCategory(
-      emoji: '😴',
+      icon: Icons.bedtime_rounded,
       title: '睡眠改善',
       subtitle: '安神助眠',
       lightGradient: [Color(0xFF7A6B5A), Color(0xFF9E9080)],
@@ -190,9 +192,9 @@ class _WellnessHomePageState extends State<WellnessHomePage>
                     const Text(
                       '养生馆',
                       style: TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w300,
-                        letterSpacing: -0.3,
+                        fontSize: 24,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0,
                         color: ShunShiColors.primary,
                         fontFamily: ShunShiTypography.serifFamily,
                       ),
@@ -261,10 +263,10 @@ class _WellnessHomePageState extends State<WellnessHomePage>
                   GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      mainAxisSpacing: 16,
-                      crossAxisSpacing: 16,
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: T1Tokens.isDesktop(context) ? 3 : 2,
+                      mainAxisSpacing: T1Tokens.cardGap(context),
+                      crossAxisSpacing: T1Tokens.cardGap(context),
                       childAspectRatio: 0.82,
                     ),
                     itemCount: _categories.length,
@@ -303,20 +305,20 @@ class _WellnessHomePageState extends State<WellnessHomePage>
                               const Text(
                                 '时令精选',
                                 style: TextStyle(
-                                  fontSize: 28,
-                                  fontWeight: FontWeight.w700,
-                                  fontFamily: ShunShiTypography.serifFamily,
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.w600,
+                                  fontFamily: ShunShiTypography.sansFamily,
                                   color: ShunShiColors.primary,
-                                  letterSpacing: -0.5,
+                                  letterSpacing: 0,
                                 ),
                               ),
                               Text(
                                 '按当前节气',
                                 style: TextStyle(
-                                  fontSize: 11,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w500,
                                   color: ShunShiColors.secondary,
-                                  letterSpacing: 1.5,
+                                  letterSpacing: 0,
                                 ),
                               ),
                             ],
@@ -392,7 +394,7 @@ class _WellnessHomePageState extends State<WellnessHomePage>
             _bannerReady = t is String && t.trim().isNotEmpty;
             _bannerTitle = d['title'] as String? ?? _bannerTitle;
             _bannerDesc = d['description'] as String? ?? d['content'] as String? ?? _bannerDesc;
-            _bannerEmoji = d['emoji'] as String? ?? _bannerEmoji;
+            _bannerIcon = t1IconForLabel('${d['title'] ?? ''} ${d['emoji'] ?? ''}');
             if (solarTerm.isNotEmpty) {
               _bannerTag = '$solarTerm · $timeOfDay';
             }
@@ -446,10 +448,10 @@ class _WellnessHomePageState extends State<WellnessHomePage>
                       child: Text(
                         _bannerTag,
                         style: const TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: Colors.white,
-                          letterSpacing: 0.5,
+                          letterSpacing: 0,
                         ),
                       ),
                     ),
@@ -457,7 +459,7 @@ class _WellnessHomePageState extends State<WellnessHomePage>
                     const Text(
                       '今日建议',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         color: Colors.white70,
                         fontWeight: FontWeight.w500,
                       ),
@@ -479,7 +481,7 @@ class _WellnessHomePageState extends State<WellnessHomePage>
                 Text(
                   _bannerDesc,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 15,
                     color: Colors.white.withValues(alpha: 0.8),
                     height: 1.5,
                   ),
@@ -496,10 +498,7 @@ class _WellnessHomePageState extends State<WellnessHomePage>
               shape: BoxShape.circle,
             ),
             child: Center(
-              child: Text(
-                _bannerEmoji,
-                style: const TextStyle(fontSize: 26),
-              ),
+              child: Icon(_bannerIcon, size: 26, color: Colors.white),
             ),
           ),
         ],
@@ -590,7 +589,7 @@ class _WellnessHomePageState extends State<WellnessHomePage>
                               child: Text(
                                 tag,
                                 style: const TextStyle(
-                                  fontSize: 10,
+                                  fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: ShunShiColors.textPrimary,
                                 ),
@@ -725,9 +724,10 @@ class _WellnessCardState extends State<_WellnessCard> {
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Center(
-                        child: Text(
-                          widget.category.emoji,
-                          style: const TextStyle(fontSize: 22),
+                        child: Icon(
+                          widget.category.icon,
+                          size: 22,
+                          color: Colors.white,
                         ),
                       ),
                     ),
