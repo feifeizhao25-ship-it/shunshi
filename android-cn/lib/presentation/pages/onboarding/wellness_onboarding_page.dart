@@ -212,25 +212,11 @@ class _WellnessOnboardingPageState extends State<WellnessOnboardingPage>
         // Logo with breathing animation
         ScaleTransition(
           scale: _breath,
-          child: Container(
+          child: Image.asset(
+            'assets/images/brand_mark.png',
             width: wide ? 120 : 88,
             height: wide ? 120 : 88,
-            decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [ShunShiColors.primary, ShunShiColors.primaryLight],
-              ),
-              borderRadius: BorderRadius.circular(22),
-              boxShadow: [
-                BoxShadow(
-                  color: ShunShiColors.primary.withValues(alpha: 0.3),
-                  blurRadius: 20,
-                  spreadRadius: 4,
-                ),
-              ],
-            ),
-            child: Icon(Icons.eco, size: wide ? 60 : 44, color: Colors.white),
+            filterQuality: FilterQuality.high,
           ),
         ),
         const SizedBox(height: 32),

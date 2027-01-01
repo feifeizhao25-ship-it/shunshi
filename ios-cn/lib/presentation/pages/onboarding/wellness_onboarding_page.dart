@@ -145,15 +145,11 @@ class _WellnessOnboardingPageState extends State<WellnessOnboardingPage>
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         // Logo
-        Container(
-          width: _wide ? 120 : 88, height: _wide ? 120 : 88,
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: [AppColors.primary(context), AppColors.primaryLight(context)],
-            ),
-            borderRadius: BorderRadius.circular(_wide ? 28 : 22),
-          ),
-          child: Icon(Icons.eco, size: _wide ? 60 : 44, color: Colors.white),
+        Image.asset(
+          'assets/images/brand_mark.png',
+          width: _wide ? 120 : 88,
+          height: _wide ? 120 : 88,
+          filterQuality: FilterQuality.high,
         ),
         SizedBox(height: _wide ? 40 : 32),
         Text(

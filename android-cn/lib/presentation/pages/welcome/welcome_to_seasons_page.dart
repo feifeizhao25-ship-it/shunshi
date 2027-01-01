@@ -37,15 +37,11 @@ class _WelcomeToSeasonsPageState extends State<WelcomeToSeasonsPage> {
               const Spacer(flex: 2),
 
               // ── Brand ──
-              Container(
-                width: 72, height: 72,
-                decoration: BoxDecoration(
-                  color: ShunShiColors.primary.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Center(
-                  child: Text('🌿', style: const TextStyle(fontSize: 36)),
-                ),
+              Image.asset(
+                'assets/images/brand_mark.png',
+                width: 72,
+                height: 72,
+                filterQuality: FilterQuality.high,
               ),
               const SizedBox(height: 28),
               Text(

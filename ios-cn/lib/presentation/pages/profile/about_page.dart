@@ -27,14 +27,11 @@ class AboutPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const SizedBox(height: 20),
-            Container(
+            Image.asset(
+              'assets/images/brand_mark.png',
               width: 80,
               height: 80,
-              decoration: BoxDecoration(
-                color: ShunShiColors.primary.withValues(alpha: 0.1),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(Icons.eco, size: 44, color: ShunShiColors.primary),
+              filterQuality: FilterQuality.high,
             ),
             const SizedBox(height: 16),
             Text(

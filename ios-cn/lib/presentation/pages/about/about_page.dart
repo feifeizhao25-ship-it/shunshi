@@ -24,10 +24,12 @@ class AboutPage extends StatelessWidget {
         children: [
           // Logo + Name
           Center(child: Column(children: [
-            Container(width: 80, height: 80, decoration: BoxDecoration(
-              gradient: const LinearGradient(colors: [Color(0xFF144227), Color(0xFF2D7A4A)]),
-              borderRadius: BorderRadius.circular(20),
-            ), child: const Center(child: Text('🌿', style: TextStyle(fontSize: 36)))),
+            Image.asset(
+              'assets/images/brand_mark.png',
+              width: 80,
+              height: 80,
+              filterQuality: FilterQuality.high,
+            ),
             const SizedBox(height: 16),
             Text('暖时禾', style: TextStyle(fontFamily: ShunShiTypography.serifFamily, fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.textPrimary(context))),
             const SizedBox(height: 4),

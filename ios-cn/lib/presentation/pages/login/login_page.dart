@@ -319,16 +319,11 @@ class _LoginPageState extends State<LoginPage> {
               Center(
                 child: Column(
                   children: [
-                    Container(
+                    Image.asset(
+                      'assets/images/brand_mark.png',
                       width: 72,
                       height: 72,
-                      decoration: BoxDecoration(
-                        color: AppColors.primary(context).withValues(alpha: 0.15),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: const Center(
-                        child: Text('🌿', style: TextStyle(fontSize: 36)),
-                      ),
+                      filterQuality: FilterQuality.high,
                     ),
                     const SizedBox(height: 16),
                     Text('暖时禾', style: ShunshiTextStyles.greeting.copyWith(color: AppColors.textPrimary(context))),

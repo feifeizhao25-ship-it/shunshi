@@ -88,7 +88,6 @@ class _SplashPageState extends State<SplashPage>
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final primary = isDark ? ShunshiDarkColors.primary : AppColors.primary(context);
     final primaryLight =
         isDark ? ShunshiDarkColors.primaryLight : AppColors.primaryLight(context);
     final textPrimary =
@@ -131,29 +130,11 @@ class _SplashPageState extends State<SplashPage>
                     // 呼吸动画logo
                     Transform.scale(
                       scale: _breathAnimation.value,
-                      child: Container(
+                      child: Image.asset(
+                        'assets/images/brand_mark.png',
                         width: 96,
                         height: 96,
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [primary, primaryLight],
-                          ),
-                          borderRadius: BorderRadius.circular(20),
-                          boxShadow: [
-                            BoxShadow(
-                              color: primary.withValues(alpha: 0.3),
-                              blurRadius: 24,
-                              spreadRadius: 8,
-                            ),
-                          ],
-                        ),
-                        child: const Icon(
-                          Icons.eco,
-                          size: 44,
-                          color: Colors.white,
-                        ),
+                        filterQuality: FilterQuality.high,
                       ),
                     ),
                     const SizedBox(height: ShunshiSpacing.lg),
