@@ -9,6 +9,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../../design_system/theme.dart';
 
 class SleepSanctuaryPage extends StatefulWidget {
@@ -37,7 +38,10 @@ class _SleepSanctuaryPageState extends State<SleepSanctuaryPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    // P2-1：深蓝背景页使用浅色状态栏图标，保证 iOS 顶部时间、信号、电量为白色。
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
       backgroundColor: const Color(0xFF0F172A),
       body: SafeArea(
         child: Column(
@@ -241,6 +245,7 @@ class _SleepSanctuaryPageState extends State<SleepSanctuaryPage> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

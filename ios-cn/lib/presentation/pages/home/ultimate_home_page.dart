@@ -188,7 +188,7 @@ const _shiChenList = <ShiChenData>[
     icon: Icons.auto_awesome,
     actions: [
       BentoAction(icon: Icons.water_drop, title: '喝点温水', description: '晚饭前喝点温水。'),
-      BentoAction(icon: Icons.restaurant, title: '晚饭清淡', description: '晚饭少油少盐，吃完可以坐一会儿。'),
+      BentoAction(icon: Icons.rice_bowl_outlined, title: '晚饭清淡', description: '晚饭少油少盐，吃完可以坐一会儿。'),
     ],
   ),
   ShiChenData(

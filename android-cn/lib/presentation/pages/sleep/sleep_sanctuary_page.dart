@@ -9,6 +9,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../../design_system/theme.dart';
 import '../../widgets/cn_back_button.dart';
 
@@ -38,7 +39,10 @@ class _SleepSanctuaryPageState extends State<SleepSanctuaryPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    // P2-1：深蓝背景页使用浅色状态栏图标，保证 iOS 顶部时间、信号、电量为白色。
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
   appBar: AppBar(leading: CnBackButton(icon: const Icon(Icons.arrow_back_ios_new), onPressed: () => Navigator.of(context).pop()), elevation: 0),
       backgroundColor: const Color(0xFF0F172A),
       body: SafeArea(
@@ -244,6 +248,7 @@ class _SleepSanctuaryPageState extends State<SleepSanctuaryPage> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

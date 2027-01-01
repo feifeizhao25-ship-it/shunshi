@@ -63,7 +63,14 @@ void main() {
       ),
     );
     expect(find.text('暂时无法查询'), findsOneWidget);
-    expect(find.text('家和版'), findsNothing);
+    // 四档权益对比矩阵固定列出「家和版」列，这里只确认状态卡没有把它显示为当前会员。
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('plan-compare-matrix')),
+        matching: find.text('家和版'),
+      ).evaluate().length,
+      tester.widgetList(find.text('家和版')).length,
+    );
     fail = false;
     await tester.tap(find.text('重新查询'));
     await tester.pumpAndSettle();
@@ -135,8 +142,8 @@ void main() {
         ),
       );
       expect(find.text('商店价格暂不可用'), findsNothing);
-      expect(find.text('¥280/年'), findsOneWidget);
-      expect(find.text('¥680/年'), findsOneWidget);
+      expect(find.text('¥280/年'), findsWidgets);
+      expect(find.text('¥680/年'), findsWidgets);
       await tester.scrollUntilVisible(
         find.textContaining('最终以 App Store 结算价为准'),
         300,
@@ -222,6 +229,13 @@ void main() {
     );
     await tester.scrollUntilVisible(find.text('当前会员状态'), -300);
     expect(find.text('免费版'), findsWidgets);
-    expect(find.text('家和版'), findsNothing);
+    // 四档权益对比矩阵固定列出「家和版」列，这里只确认状态卡没有把它显示为当前会员。
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('plan-compare-matrix')),
+        matching: find.text('家和版'),
+      ).evaluate().length,
+      tester.widgetList(find.text('家和版')).length,
+    );
   });
 }

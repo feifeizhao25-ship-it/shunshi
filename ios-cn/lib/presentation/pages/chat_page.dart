@@ -305,9 +305,42 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
 
   // ── 发送消息 ──
 
+  /// 本地危机词命中时立即展示援助卡片（含 12356 / 120 拨打入口），不依赖登录与网络。
+  bool _interceptLocalCrisis(String text) {
+    if (AISafetyService.assessRisk(text) != RiskLevel.crisis) return false;
+    _controller.clear();
+    setState(() {
+      _chatError = null;
+      _messages.add(
+        ChatMessage(role: 'user', text: text, time: _fmt(DateTime.now())),
+      );
+      _messages.add(
+        ChatMessage(
+          role: 'ai',
+          text: AISafetyService.getCrisisResponse(RiskLevel.crisis),
+          cards: [
+            SuggestionCard(
+              type: 'crisis',
+              title: '紧急求助热线',
+              subtitle: '12356 · 全国统一心理援助热线',
+              icon: Icons.phone_in_talk,
+            ),
+          ],
+          time: _fmt(DateTime.now()),
+        ),
+      );
+    });
+    _saveConversation();
+    _scrollToBottom();
+    return true;
+  }
+
   Future<void> _sendMessage() async {
     final text = _controller.text.trim();
     if (text.isEmpty || _isLoading) return;
+    // P1-1：本地 0-token 危机识别必须先于登录态校验与任何网络请求，
+    // 未登录或断网时输入高危内容也要立刻给出援助卡片与拨打入口。
+    if (_interceptLocalCrisis(text)) return;
     if (_token.isEmpty) {
       setState(() => _chatError = '尚未完成登录，请稍后重试或登录账户。');
       return;

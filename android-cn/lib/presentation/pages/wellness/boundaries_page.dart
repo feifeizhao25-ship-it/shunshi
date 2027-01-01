@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import '../../../core/theme/shunshi_colors.dart';
 import '../../../core/theme/shunshi_text_styles.dart';
 import '../../widgets/cn_back_button.dart';
-import '../../../design_system/t1_widgets.dart';
 
 /// 暖时禾边界公示页 — 清楚告知用户产品边界
 class BoundariesPage extends StatelessWidget {
@@ -45,9 +44,15 @@ class BoundariesPage extends StatelessWidget {
               ),
               child: Column(
                 children: [
-                  Text(
-                    '🌿',
-                    style: const TextStyle(fontSize: 48),
+                  Container(
+                    width: 64,
+                    height: 64,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: ShunshiColors.primary.withValues(alpha: 0.10),
+                      border: Border.all(color: ShunshiColors.primary.withValues(alpha: 0.18)),
+                    ),
+                    child: Icon(Icons.shield_outlined, size: 32, color: ShunshiColors.primary),
                   ),
                   const SizedBox(height: 12),
                   Text(
@@ -69,14 +74,14 @@ class BoundariesPage extends StatelessWidget {
 
             // 暖时禾不提供
             _SectionTitle(
-              emoji: '❌',
+              icon: Icons.block_rounded,
               title: '暖时禾不提供',
               subtitle: '以下内容超出产品范围，可能对你的健康造成风险',
               color: const Color(0xFFE57373),
             ),
             const SizedBox(height: 12),
             _BoundaryCard(
-              emoji: '🏥',
+              icon: Icons.medical_services_outlined,
               title: '医疗诊断',
               description:
                   '我们不提供任何疾病的诊断服务。身体不适时请及时就医，咨询专业医生。AI 不能替代医学检查和诊断。',
@@ -84,7 +89,7 @@ class BoundariesPage extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             _BoundaryCard(
-              emoji: '💊',
+              icon: Icons.medication_outlined,
               title: '药物推荐',
               description:
                   '我们不推荐任何中西药物。用药需在医生指导下进行，擅自用药可能产生严重后果。',
@@ -92,7 +97,7 @@ class BoundariesPage extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             _BoundaryCard(
-              emoji: '🩺',
+              icon: Icons.monitor_heart_outlined,
               title: '症状分析',
               description:
                   '我们不解读体检报告中的异常指标，不提供"你可能有什么病"之类的推测。',
@@ -100,7 +105,7 @@ class BoundariesPage extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             _BoundaryCard(
-              emoji: '📊',
+              icon: Icons.bar_chart_rounded,
               title: '健康评分',
               description:
                   '我们不给你打分。健康是多维度的，不应该用一个数字来衡量。',
@@ -108,7 +113,7 @@ class BoundariesPage extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             _BoundaryCard(
-              emoji: '😰',
+              icon: Icons.sentiment_dissatisfied_outlined,
               title: '情绪评分',
               description:
                   '我们不评价你的情绪状态。情绪没有好坏之分，每种感受都值得被尊重。',
@@ -119,14 +124,14 @@ class BoundariesPage extends StatelessWidget {
 
             // 暖时禾提供
             _SectionTitle(
-              emoji: '✅',
+              icon: Icons.check_circle_outline_rounded,
               title: '暖时禾提供',
               subtitle: '我们专注于让你生活得更好的方面',
               color: const Color(0xFF81C784),
             ),
             const SizedBox(height: 12),
             _BoundaryCard(
-              emoji: '🍃',
+              icon: Icons.self_improvement_outlined,
               title: '生活方式建议',
               description:
                   '根据节气、体质和场景，提供饮食、运动、作息等生活方式建议，帮助你顺应自然节律。',
@@ -134,7 +139,7 @@ class BoundariesPage extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             _BoundaryCard(
-              emoji: '🌱',
+              icon: Icons.calendar_month_outlined,
               title: '节气养生指导',
               description:
                   '24节气的饮食安排、茶饮、运动导引、穴位保健和睡眠起居建议，与自然同步生活。',
@@ -142,7 +147,7 @@ class BoundariesPage extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             _BoundaryCard(
-              emoji: '💬',
+              icon: Icons.forum_outlined,
               title: '情绪陪伴',
               description:
                   '在你需要倾听时陪伴你，用温暖的方式回应，不评判、不催促、不诊断。',
@@ -150,7 +155,7 @@ class BoundariesPage extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             _BoundaryCard(
-              emoji: '😴',
+              icon: Icons.bedtime_outlined,
               title: '睡眠改善建议',
               description:
                   '基于中医理论和生活习惯，提供温和的睡眠改善方法，如泡脚、按摩、放松技巧等。',
@@ -158,7 +163,7 @@ class BoundariesPage extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             _BoundaryCard(
-              emoji: '🍵',
+              icon: Icons.emoji_food_beverage_outlined,
               title: '食疗与茶饮',
               description:
                   '根据体质推荐时令食材和食疗方案，适合日常养生的茶饮配方。',
@@ -179,7 +184,7 @@ class BoundariesPage extends StatelessWidget {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('⚠️', style: TextStyle(fontSize: 20)),
+                  const Icon(Icons.health_and_safety_outlined, size: 22, color: Color(0xFFE65100)),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -231,13 +236,13 @@ class BoundariesPage extends StatelessWidget {
 }
 
 class _SectionTitle extends StatelessWidget {
-  final String emoji;
+  final IconData icon;
   final String title;
   final String subtitle;
   final Color color;
 
   const _SectionTitle({
-    required this.emoji,
+    required this.icon,
     required this.title,
     required this.subtitle,
     required this.color,
@@ -250,7 +255,7 @@ class _SectionTitle extends StatelessWidget {
       children: [
         Row(
           children: [
-            T1GlyphIcon(emoji, size: 24),
+            Icon(icon, size: 22, color: color),
             const SizedBox(width: 8),
             Text(
               title,
@@ -277,13 +282,13 @@ class _SectionTitle extends StatelessWidget {
 }
 
 class _BoundaryCard extends StatelessWidget {
-  final String emoji;
+  final IconData icon;
   final String title;
   final String description;
   final Color color;
 
   const _BoundaryCard({
-    required this.emoji,
+    required this.icon,
     required this.title,
     required this.description,
     required this.color,
@@ -305,7 +310,15 @@ class _BoundaryCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          T1GlyphIcon(emoji, size: 28),
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon, size: 22, color: color),
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
