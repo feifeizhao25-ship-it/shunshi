@@ -232,6 +232,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(settings_router.router)
     app.include_router(seasons.router)
     app.include_router(library.router)
+    from .rag_evolution.router import router as rag_evolution_router
+
+    app.include_router(rag_evolution_router)
     # Only mount the authenticated proxy endpoints from the skeleton content
     # module. Its /contents routes are placeholders and must not shadow the
     # seeded, production catalogue discovered below.

@@ -157,6 +157,8 @@ def _label_cn(item: dict) -> str:
         text += f"｜{item['edition']}版"
     if item["freshness"] == "review_due":
         text += f"｜即将到期，需重新复核（有效期至 {item['valid_until']}）"
+    if item["freshness"] == "expired":
+        text += "｜复核已到期，不能当作现行唯一依据"
     return text
 
 
@@ -175,7 +177,14 @@ def verified_cn_context(
 ) -> tuple[str, list[str], list[dict]]:
     picked = select_verified(query, today=today or date.today(), top_k=top_k, lang="cn")
     current = [(chunk, score) for chunk, score in picked["current"] if _cn_card_ok(query, chunk, score)]
-    details = _details(current, "官方健康资料", today=today, citation_depth=citation_depth)
+    # 复核截止日后，2022 版仍可挂来源卡，但标签写明不能当作现行唯一依据。
+    cited = current or [
+        (chunk, score) for chunk, score in picked.get("expired_2022") or [] if _cn_card_ok(query, chunk, score)
+    ]
+    details = _details(cited, "官方健康资料", today=today, citation_depth=citation_depth)
+    for item in details:
+        item["status"] = "approved" if item.get("evidence_status") == "verified_official" else "pending_review"
+        item["sole_basis"] = bool(picked.get("sole_basis")) and item.get("freshness") != "expired"
     labels = [_label_cn(item) for item in details]
     # 来源卡用上面的过滤结果。给模型的上下文仍保留有效期闸门写好的版本说明；
     # 一张卡都没有、也没有到期修订说明时，不再把低相关片段送进去。
@@ -192,5 +201,50 @@ def verified_global_context(query: str, top_k: int = 3, citation_depth: str = "b
     picked = _verified_chunks("gl", query, top_k)
     context = "\n\n".join(chunk.content[:900] for chunk, _ in picked)
     details = _details(picked, "Official health information", citation_depth=citation_depth)
+    for item in details:
+        item["status"] = "approved" if item.get("evidence_status") == "verified_official" else "pending_review"
     labels = [_label_en(item) for item in details]
     return context, labels, details
+
+
+_SENTENCE = re.compile(r"[^。！？!?\n]+[。！？!?]?")
+
+
+def sentence_citations(query: str, details: list[dict], lang: str = "cn") -> list[dict]:
+    """句级引用。只输出 status == approved 的已核验条目。"""
+    from .knowledge_base import cn_kb, gl_kb, load_knowledge_bases
+
+    load_knowledge_bases()
+    kb = cn_kb if lang == "cn" else gl_kb
+    by_id = {chunk.chunk_id: chunk for chunk in kb.chunks}
+    out = []
+    for item in details:
+        if item.get("status") != "approved" or item.get("evidence_status") != "verified_official":
+            continue
+        chunk = by_id.get(item.get("chunk_id"))
+        text = chunk.content if chunk is not None else (item.get("excerpt") or "")
+        sentence = _best_sentence(query, text)
+        if not sentence:
+            continue
+        out.append({
+            "sentence": sentence,
+            "source": item.get("title") or "",
+            "url": item.get("url"),
+            "status": "approved",
+            "chunk_id": item.get("chunk_id"),
+            "reviewed_at": item.get("reviewed_at"),
+            "sole_basis": bool(item.get("sole_basis", True)),
+        })
+    return out
+
+
+def _best_sentence(query: str, text: str) -> str:
+    sentences = [part.strip() for part in _SENTENCE.findall(text or "") if len(part.strip()) >= 8]
+    if not sentences:
+        return (text or "").strip()[:80]
+    grams = {query[i:i + 2] for i in range(max(0, len(query) - 1))}
+
+    def score(sentence: str) -> int:
+        return sum(1 for gram in grams if gram and gram in sentence)
+
+    return max(sentences, key=score)

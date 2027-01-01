@@ -28,7 +28,6 @@ def edition_of(content: str, meta: dict | None = None) -> str:
 
 def select_verified(query: str, *, today: date, top_k: int = 3, lang: str = "cn") -> dict:
     """在全部得分里挑已核验片段，先按 valid_until 丢掉过期来源，再决定要不要附上 2022 版说明。"""
-    from .embedder import get_embedder
     from .knowledge_base import cn_kb, gl_kb, load_knowledge_bases
     from .retriever import is_expired
 
@@ -36,14 +35,18 @@ def select_verified(query: str, *, today: date, top_k: int = 3, lang: str = "cn"
     kb = cn_kb if lang == "cn" else gl_kb
     if not kb.loaded or not kb.chunks:
         raise RuntimeError("国内知识库未加载" if lang == "cn" else "International knowledge base not loaded")
-    ranked = get_embedder(lang).query(query, top_k=len(kb.chunks))
+    from .hybrid_search import hybrid_rank
+
+    ranked = hybrid_rank(kb, lang, query)
     window: list[tuple[object, float, bool]] = []
     for idx, score in ranked:
         if score < MIN_RELEVANCE:
-            break
+            continue
         chunk = kb.chunks[idx]
         meta = chunk.metadata
-        if meta.get("evidence_status") != "verified_official":
+        # 线上只收已核验条目。pending_review 与其它未批准状态一律不进窗口。
+        status = meta.get("status") or meta.get("evidence_status")
+        if meta.get("evidence_status") != "verified_official" or status in ("pending_review", "pending", "待审核"):
             continue
         window.append((chunk, float(score), is_expired(meta, today)))
         if len(window) >= top_k:

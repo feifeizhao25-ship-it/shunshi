@@ -82,7 +82,15 @@ class _RecipeDetailPageState extends State<RecipeDetailPage> {
                         borderRadius: BorderRadius.circular(T1Tokens.cardRadius(context)),
                         child: AspectRatio(
                           aspectRatio: 16 / 9,
-                          child: Image.asset(image, fit: BoxFit.contain, alignment: Alignment.center),
+                          child: Image.asset(
+                            image,
+                            fit: BoxFit.contain,
+                            alignment: Alignment.center,
+                            errorBuilder: (_, __, ___) => const ColoredBox(
+                              color: Color(0xFFF7F3EE),
+                              child: Center(child: Icon(Icons.image_not_supported_outlined)),
+                            ),
+                          ),
                         ),
                       ),
                     if (image != null) const SizedBox(height: 16),

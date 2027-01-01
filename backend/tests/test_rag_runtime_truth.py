@@ -11,7 +11,9 @@ def test_versioned_knowledge_files_load_and_fit_retriever():
     assert cn_kb.loaded and len(cn_kb.chunks) > 100
     assert gl_kb.loaded and len(gl_kb.chunks) > 100
 
-    results = retrieve("平衡膳食 少盐少油 食物多样", lang="cn", top_k=12)
+    # 膳食指南条目的复核截止日是 2026-12-31。过期后检索不再把它们当作现行来源。
+    # 仍在有效期内的已核验条目必须能被真实检索到。
+    results = retrieve("成年人每天睡多久", lang="cn", top_k=12)
     verified = [
         item
         for item in results

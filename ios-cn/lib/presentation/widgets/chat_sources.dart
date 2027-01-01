@@ -70,7 +70,7 @@ class ChatSource {
         title: title,
         lastVerifiedAt: _s(d['last_verified_at']) ?? _s(d['reviewed_at']),
         validUntil: _s(d['valid_until']),
-        freshness: d['freshness'] == 'review_due' ? 'review_due' : 'current',
+        freshness: d['freshness'] == 'review_due' || d['freshness'] == 'expired' ? 'review_due' : 'current',
         url: _s(d['url']),
         sourceFile: _s(d['source_file']),
         knowledgeVersion: _s(d['knowledge_version']),

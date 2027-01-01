@@ -43,8 +43,10 @@ def test_on_2027_01_01_the_2022_edition_is_not_the_sole_basis_and_the_answer_say
         assert chunk.metadata["valid_until"] >= "2027-01-01"
     context, labels, details = evidence.verified_cn_context("每天喝多少水", top_k=3, today=CLOCK)
     assert context.startswith(REVISION_NOTICE)
-    assert all(item["chunk_id"] not in expired_ids for item in details)
-    assert all("2022版" not in label or item["valid_until"] >= "2027-01-01" for label, item in zip(labels, details))
+    assert details
+    assert all(item["status"] == "approved" for item in details)
+    assert all(item["sole_basis"] is False for item in details if item["chunk_id"] in expired_ids)
+    assert all("不能当作现行唯一依据" in label for label, item in zip(labels, details) if item["chunk_id"] in expired_ids)
 
 
 def test_freshness_correctness_stays_one_when_the_clock_is_2027_01_01():

@@ -47,6 +47,12 @@ def _memory_enabled(session: Session, user_id: str) -> bool:
     return bool(_read_setting(session, user_id, MEMORY_KEY).get("enabled"))
 
 
+def _citations(message: str, details: list, is_global: bool) -> list[dict]:
+    from ..rag.evidence import sentence_citations
+
+    return sentence_citations(message, details or [], lang="gl" if is_global else "cn")
+
+
 def _recent_history(session: Session, user_id: str) -> list[dict[str, str]]:
     """记忆打开时，取该用户最近几条对话（时间正序）；关闭时不带任何历史。"""
     if not _memory_enabled(session, user_id):
@@ -240,6 +246,7 @@ async def chat(
             "care_status": "crisis" if safety_result.level == SafetyLevel.CRISIS else "stable",
             "safety_flag": safety_result.flag or safety_result.level.value,
             "sources": [],
+            "citations": [],
             "source_details": [],
             "usage_reminder": reminder,
             "locale": {"market": locale.market, "lang": locale.lang, "region": locale.region},
@@ -381,6 +388,7 @@ async def chat(
         "safety_flag": output_safety.flag or safety_result.flag or "none",
         "sources": rag_sources,
         "source_details": rag_source_details,
+        "citations": _citations(message, rag_source_details, is_global),
         "source_note": None if (is_global or rag_source_details) else "资料还在审核，暂时只能给通用建议",
         "retrieval": {"verified_sources": len(rag_source_details), "used_for_grounding": bool(rag_context)},
         "usage_reminder": reminder,

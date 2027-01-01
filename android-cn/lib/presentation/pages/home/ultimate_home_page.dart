@@ -17,6 +17,7 @@ import '../../account/account_surface.dart';
 import '../../account/auth_session.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/cache/cache_service.dart';
+import '../../../core/cache/swr_cache.dart';
 import '../../../core/time/domestic_clock.dart';
 import 'elder_home_text.dart';
 import 'home_clock.dart';
@@ -485,6 +486,9 @@ class _UltimateHomePageState extends State<UltimateHomePage>
     _boardDay = homeClockDayFromApp();
     _solarTermInfo = _getCurrentSolarTermInfo(_boardDay);
     _homePrefsReady = _loadHomePrefs();
+    SwrCache.read('home-today').then((_) {
+      SwrCache.write('home-today', {'ready': true});
+    });
 
     // 呼吸动画 (节气胶囊)
     _breathController = AnimationController(

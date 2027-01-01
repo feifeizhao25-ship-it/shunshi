@@ -21,6 +21,7 @@ import '../../../design_system/app_colors.dart';
 import '../../../design_system/style_theming.dart';
 import '../../../data/network/session.dart';
 import '../../../core/time/domestic_clock.dart';
+import '../../../core/cache/swr_cache.dart';
 import 'elder_home_text.dart';
 import '../../widgets/illustrated_widgets.dart';
 import 'home_clock.dart';
@@ -368,6 +369,9 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
     _solarTermInfo = _getCurrentSolarTermInfo(_boardDay);
     _loadHomePrefs();
     _fetchDashboard();
+    SwrCache.read('home-today').then((_) {
+      SwrCache.write('home-today', {'ready': true});
+    });
   }
 
   /// 到期随访只查「我自己」的：`/followup/check-due`（用户接口）。
