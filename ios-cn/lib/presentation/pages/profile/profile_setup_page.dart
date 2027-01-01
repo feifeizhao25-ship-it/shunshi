@@ -11,6 +11,7 @@ import '../../../data/network/api_client.dart';
 import '../../widgets/signup_source_card.dart';
 import '../../../design_system/app_colors.dart';
 import '../../../design_system/style_theming.dart';
+import '../../../design_system/t1_widgets.dart';
 
 /// 中医几种生活习惯
 // 和 android-cn 同一组选项。以前这里遍历的是「已选集合」，一开始是空的，
@@ -386,7 +387,7 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(emoji, style: const TextStyle(fontSize: 36)),
+            T1GlyphIcon(emoji, size: 36),
             const SizedBox(height: 8),
             Text(label,
                 style: ShunshiTextStyles.heading.copyWith(

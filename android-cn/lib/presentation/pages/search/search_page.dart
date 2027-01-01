@@ -313,7 +313,7 @@ class _SearchPageState extends State<SearchPage> {
                 color: ShunShiColors.primary.withValues(alpha: 0.08),
                 borderRadius: BorderRadius.circular(4),
               ),
-              child: Text(type, style: TextStyle(fontSize: 10, color: ShunShiColors.primary)),
+              child: Text(type, style: TextStyle(fontSize: 12, color: ShunShiColors.primary)),
             ),
           ],
         ),

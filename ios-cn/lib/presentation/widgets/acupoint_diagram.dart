@@ -230,7 +230,7 @@ class _AcupointDiagramCard extends StatelessWidget {
                         child: Text(
                           data.name,
                           style: TextStyle(
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: FontWeight.w600,
                             color: ShunShiColors.primary,
                           ),
@@ -270,7 +270,7 @@ class _AcupointDiagramCard extends StatelessWidget {
                           child: Text(
                             data.code,
                             style: TextStyle(
-                              fontSize: 10,
+                              fontSize: 12,
                               fontWeight: FontWeight.w500,
                               color: ShunShiColors.primary,
                             ),

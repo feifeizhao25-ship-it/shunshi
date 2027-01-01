@@ -118,12 +118,17 @@ def test_chat_injects_only_verified_current_rag_and_returns_sources(gateway_clie
         detail["evidence_status"] == "verified_official"
         for detail in body["source_details"]
     )
+    assert body["citations"]
+    assert all(item["status"] == "approved" and item["sentence"] for item in body["citations"])
     system_messages = [
         item["content"]
         for item in captured["payload"]["messages"]
         if item["role"] == "system"
     ]
-    assert any("已核验且未过期的官方参考资料" in item for item in system_messages)
+    assert any(
+        "已核验且未过期的官方参考资料" in item or "新版修订中，以下为 2022 版" in item
+        for item in system_messages
+    )
     assert not any("legacy_unverified" in item for item in system_messages)
 
 

@@ -100,7 +100,7 @@ class _JournalReflectionPageState extends State<JournalReflectionPage> {
                       ),
                       const SizedBox(height: 6),
                       Text(c.name, style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         color: selected ? c.color : ShunShiColors.textTertiary,
                         fontFamily: ShunShiTypography.sansFamily,
                       )),

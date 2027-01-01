@@ -188,7 +188,7 @@ class LiveBadgeChip extends StatelessWidget {
           borderRadius: BorderRadius.circular(6),
           border: Border.all(color: color.withValues(alpha: 0.5)),
         ),
-        child: Text(label, style: TextStyle(fontSize: 11, color: filled ? Colors.white : color, fontWeight: FontWeight.w600)),
+        child: Text(label, style: TextStyle(fontSize: 12, color: filled ? Colors.white : color, fontWeight: FontWeight.w600)),
       );
 }
 

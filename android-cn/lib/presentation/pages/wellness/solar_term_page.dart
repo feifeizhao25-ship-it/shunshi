@@ -68,7 +68,7 @@ class SolarTermPage extends StatelessWidget {
               if (isCurrent) Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(color: Colors.green, borderRadius: BorderRadius.circular(12)),
-                child: const Text('当前', style: TextStyle(color: Colors.white, fontSize: 10)),
+                child: const Text('当前', style: TextStyle(color: Colors.white, fontSize: 12)),
               ),
             ]),
             const SizedBox(height: 12),

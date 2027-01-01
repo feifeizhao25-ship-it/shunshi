@@ -234,7 +234,7 @@ class _WellnessHubPageState extends State<WellnessHubPage> {
                                   ),
                                   child: Text(p.tag, style: TextStyle(
                                     fontFamily: ShunShiTypography.sansFamily,
-                                    fontSize: 11,
+                                    fontSize: 12,
                                     color: ShunShiColors.primary,
                                     fontWeight: FontWeight.w600,
                                   )),

@@ -54,7 +54,7 @@ class ConstitutionResultWidget extends StatelessWidget {
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(24)),
       ),
       child: Column(children: [
-        Text(result.emoji, style: const TextStyle(fontSize: 56)),
+        const Icon(Icons.spa_rounded, size: 48, color: Colors.white),
         const SizedBox(height: 8),
         Text('你的生活习惯倾向',
             style: TextStyle(fontSize: 14, color: Colors.white.withValues(alpha: 0.8))),
@@ -100,7 +100,7 @@ class ConstitutionResultWidget extends StatelessWidget {
   Widget _buildScoreBars() {
     return _Section([
       const Row(children: [
-        Text('📊', style: TextStyle(fontSize: 18)),
+        Icon(Icons.bar_chart_rounded, size: 20, color: ShunshiColors.primary),
         SizedBox(width: 8),
         Text('习惯倾向',
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: ShunshiColors.textPrimary))
@@ -146,9 +146,9 @@ class ConstitutionResultWidget extends StatelessWidget {
                         color: isPrimary ? ShunshiColors.primaryDark : ShunshiColors.textPrimary))),
             const SizedBox(width: 4),
             if (level == 'obvious')
-              const Text('偏颇', style: TextStyle(fontSize: 10, color: ShunshiColors.earth))
+              const Text('偏颇', style: TextStyle(fontSize: 12, color: ShunshiColors.earth))
             else if (level == 'tendency')
-              const Text('倾向', style: TextStyle(fontSize: 10, color: Color(0xFFD4956A))),
+              const Text('倾向', style: TextStyle(fontSize: 12, color: Color(0xFFD4956A))),
           ]),
         );
       }),
@@ -257,14 +257,14 @@ class ConstitutionResultWidget extends StatelessWidget {
                 border: Border.all(color: const Color(0xFFE5A84B).withValues(alpha: 0.3)),
               ),
               child: Row(children: [
-                const Text('👑', style: TextStyle(fontSize: 20)),
+                const Icon(Icons.workspace_premium_rounded, size: 20),
                 const SizedBox(width: 10),
                 const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('查看日常安排',
                       style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF92400E))),
                   SizedBox(height: 2),
                   Text('饮食·茶饮·运动·穴位·四季日常安排',
-                      style: TextStyle(fontSize: 11, color: Color(0xFFB07937))),
+                      style: TextStyle(fontSize: 12, color: Color(0xFFB07937))),
                 ])),
                 Icon(Icons.chevron_right, color: const Color(0xFFD4956A).withValues(alpha: 0.6)),
               ]),

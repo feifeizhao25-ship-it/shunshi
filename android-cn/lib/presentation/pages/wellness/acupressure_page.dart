@@ -7,6 +7,7 @@ import '../../../data/network/api_client.dart';
 import '../../widgets/acupoint_diagram.dart';
 import '../../widgets/skeleton_loading.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../../design_system/t1_widgets.dart';
 
 /// 穴位保健页面
 class AcupressurePage extends StatefulWidget {
@@ -145,7 +146,7 @@ class _AcupressurePageState extends State<AcupressurePage> {
                       final isSelected =
                           _selectedCategory == c['value'];
                       return FilterChip(
-                        label: Text('${c['emoji']} ${c['label']}'),
+                        label: Text('${c['label']}'),
                         selected: isSelected,
                         onSelected: (selected) {
                           setState(() => _selectedCategory =
@@ -202,8 +203,7 @@ class _AcupressurePageState extends State<AcupressurePage> {
                   },
                   leading: CircleAvatar(
                     backgroundColor: Colors.purple[100],
-                    child: Text(point['emoji'] ?? '📍',
-                        style: const TextStyle(fontSize: 20)),
+                    child: T1GlyphIcon(point['emoji'] ?? '📍', size: 20),
                   ),
                   title: Text(point['title'] ?? '',
                       style: const TextStyle(fontWeight: FontWeight.bold)),

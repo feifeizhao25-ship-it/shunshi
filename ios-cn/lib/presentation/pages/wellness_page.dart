@@ -439,7 +439,7 @@ class _CategoryTabs extends StatelessWidget {
         unselectedLabelStyle: ShunshiTextStyles.buttonSmall,
         labelPadding: const EdgeInsets.symmetric(horizontal: 16),
         tabs: categories
-            .map((c) => Tab(text: '${c.emoji} ${c.label}'))
+            .map((c) => Tab(text: c.label))
             .toList(),
       ),
     );

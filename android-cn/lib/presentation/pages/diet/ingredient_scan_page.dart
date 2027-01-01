@@ -9,6 +9,8 @@ import '../../../core/config/app_config.dart';
 import '../../../core/network/api_client.dart';
 import '../../../data/services/image_upload_service.dart';
 import '../../../design_system/app_colors.dart';
+import '../../../design_system/t1_tokens.dart';
+import '../../../design_system/t1_widgets.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/network/domestic_headers.dart';
 import '../../../core/router/safe_pop.dart';
@@ -145,9 +147,16 @@ class _IngredientScanPageState extends State<IngredientScanPage> {
         ),
       ),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: EdgeInsets.all(T1Tokens.pagePad(context)),
         children: [
-          const Text('拍一张食材照片，或从相册选图。也可以补充文字说明，例如食材名称。'),
+          const T1PageHeader(
+            title: '先看识别结论',
+            subtitle: '拍一张照片，再核对名称和用法。',
+            icon: Icons.photo_camera_rounded,
+          ),
+          T1Card(
+            child: Text('拍一张食材照片，或从相册选图。也可以补充文字说明，例如食材名称。', style: T1Tokens.typeOf(context).body()),
+          ),
           const SizedBox(height: 16),
           Row(
             children: [

@@ -379,7 +379,7 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
           Center(
               child: Text('暖时禾 · 节气作息陪伴',
                   style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       color: textTertiary,
                       letterSpacing: 1))),
           const SizedBox(height: 32),
@@ -395,7 +395,7 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
       child: Text(
         title.toUpperCase(),
         style: TextStyle(
-          fontSize: 11,
+          fontSize: 12,
           fontWeight: FontWeight.w600,
           letterSpacing: 1.2,
           color: isDark
@@ -476,7 +476,7 @@ class _SettingsPageV2State extends State<SettingsPageV2> {
                       color: textPrimary)),
               const SizedBox(height: 2),
               Text(subtitle,
-                  style: TextStyle(fontSize: 11, color: textTertiary)),
+                  style: TextStyle(fontSize: 12, color: textTertiary)),
             ],
           ),
         ),

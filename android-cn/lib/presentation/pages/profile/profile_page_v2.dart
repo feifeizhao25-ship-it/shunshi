@@ -260,7 +260,7 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
                           child: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text('🌿', style: TextStyle(fontSize: 12)),
+                              const Icon(Icons.spa_rounded, size: 14, color: ShunShiColors.primary),
                               const SizedBox(width: 4),
                               Text(_constitution,
                                   style: TextStyle(
@@ -286,11 +286,11 @@ class _ProfilePageV2State extends State<ProfilePageV2> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text('🔥', style: TextStyle(fontSize: 11)),
+                        const Icon(Icons.local_fire_department_rounded, size: 14, color: ShunShiColors.secondary),
                         const SizedBox(width: 3),
                         Text('已记下 $_checkinDays 天',
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: ShunShiColors.secondary,
                               fontWeight: FontWeight.w500,
                             )),

@@ -376,6 +376,25 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2>
             ),
           ],
           const SizedBox(height: 20),
+          const Text('草稿，待主人定', style: TextStyle(fontSize: 12, color: Color(0xFF8A7340))),
+          const SizedBox(height: 8),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFBF6EA),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: const Color(0xFFE4D3A5)),
+            ),
+            child: const Row(
+              children: [
+                Icon(Icons.workspace_premium_outlined, color: Color(0xFF8A7340)),
+                SizedBox(width: 10),
+                Expanded(child: Text('尊享健康洞察', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Color(0xFF5C4A28)))),
+              ],
+            ),
+          ),
+          const SizedBox(height: 12),
           const Text('会员权益', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           const ImageBenefitTile(

@@ -53,8 +53,8 @@ class JournalScoreRow extends StatelessWidget {
       if (lowHint.isNotEmpty || highHint.isNotEmpty) ...[
         const SizedBox(height: 4),
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-          Text(lowHint, style: TextStyle(fontSize: 11, color: textColor.withOpacity(0.6))),
-          Text(highHint, style: TextStyle(fontSize: 11, color: textColor.withOpacity(0.6))),
+          Text(lowHint, style: TextStyle(fontSize: 12, color: textColor.withOpacity(0.6))),
+          Text(highHint, style: TextStyle(fontSize: 12, color: textColor.withOpacity(0.6))),
         ]),
       ],
     ]);

@@ -17,6 +17,7 @@ import '../../account/account_surface.dart';
 import '../../account/auth_session.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/cache/cache_service.dart';
+import '../../../core/cache/swr_cache.dart';
 import '../../../core/time/domestic_clock.dart';
 import 'elder_home_text.dart';
 import 'home_clock.dart';
@@ -485,6 +486,9 @@ class _UltimateHomePageState extends State<UltimateHomePage>
     _boardDay = homeClockDayFromApp();
     _solarTermInfo = _getCurrentSolarTermInfo(_boardDay);
     _homePrefsReady = _loadHomePrefs();
+    SwrCache.read('home-today').then((_) {
+      SwrCache.write('home-today', {'ready': true});
+    });
 
     // 呼吸动画 (节气胶囊)
     _breathController = AnimationController(
@@ -792,7 +796,7 @@ class _UltimateHomePageState extends State<UltimateHomePage>
               style: ShunShiTypography.headlineSmall.copyWith(
                 fontFamily: ShunShiTypography.serifFamily,
                 fontWeight: FontWeight.w700,
-                letterSpacing: -0.5,
+                letterSpacing: 0,
                 color: isDark ? ShunShiColors.darkTextPrimary : ShunShiColors.textPrimary,
               ),
             ),
@@ -832,7 +836,7 @@ class _UltimateHomePageState extends State<UltimateHomePage>
           timeDisplay,
           style: ShunShiTypography.labelMedium.copyWith(
             color: secondaryColor,
-            letterSpacing: 1.5,
+            letterSpacing: 0,
           ),
         ),
         const SizedBox(height: 6),
@@ -840,10 +844,10 @@ class _UltimateHomePageState extends State<UltimateHomePage>
         RichText(
           text: TextSpan(
             style: ShunShiTypography.displayLarge.copyWith(
-              fontSize: 34,
-              fontWeight: FontWeight.w900,
-              height: 1.15,
-              letterSpacing: -0.5,
+              fontSize: 30,
+              fontWeight: FontWeight.w700,
+              height: 38 / 30,
+              letterSpacing: 0,
               color: isDark ? ShunShiColors.darkTextPrimary : ShunShiColors.textPrimary,
             ),
             children: [
@@ -913,12 +917,23 @@ class _UltimateHomePageState extends State<UltimateHomePage>
 
   // ─── Bento 行动建议 (圆角20 + 微阴影 + press 反馈) ───
   Widget _buildBentoGrid(ShiChenData sc) {
-    return Column(
-      children: [
-        for (int i = 0; i < sc.actions.length; i++) ...[
-          if (i > 0) const SizedBox(height: 16),
-          _buildBentoCard(sc.actions[i]),
+    final wide = MediaQuery.sizeOf(context).width >= 900;
+    if (!wide) {
+      return Column(
+        children: [
+          for (int i = 0; i < sc.actions.length; i++) ...[
+            if (i > 0) const SizedBox(height: 12),
+            _buildBentoCard(sc.actions[i]),
+          ],
         ],
+      );
+    }
+    return Wrap(
+      spacing: 16,
+      runSpacing: 16,
+      children: [
+        for (final action in sc.actions)
+          SizedBox(width: 420, child: _buildBentoCard(action)),
       ],
     );
   }
@@ -1374,7 +1389,7 @@ class _TodayRecommendationCard extends StatelessWidget {
             Text(
               rec.subtitle,
               style: ShunShiTypography.bodySmall.copyWith(
-                fontSize: 11,
+                fontSize: 12,
                 color: isDark ? ShunShiColors.darkTextTertiary : ShunShiColors.textTertiary,
                 height: 1.4,
               ),
@@ -1390,7 +1405,7 @@ class _TodayRecommendationCard extends StatelessWidget {
               child: Text(
                 rec.tag,
                 style: ShunShiTypography.caption.copyWith(
-                  fontSize: 10,
+                  fontSize: 12,
                   color: rec.accentColor,
                   fontWeight: FontWeight.w600,
                 ),

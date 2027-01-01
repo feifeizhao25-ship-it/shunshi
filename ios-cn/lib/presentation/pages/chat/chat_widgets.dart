@@ -20,7 +20,7 @@ class AIBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final speaker = ReplySpeaker(chrome: chrome, speaking: speaking, onPressed: onSpeak);
     return Padding(padding: const EdgeInsets.only(bottom: 20), child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Container(width: 36, height: 36, decoration: BoxDecoration(color: AppColors.primary(context), shape: BoxShape.circle), child: const Center(child: Text('🌱', style: TextStyle(fontSize: 18)))),
+      Container(width: 36, height: 36, decoration: BoxDecoration(color: AppColors.primary(context), shape: BoxShape.circle), child: const Center(child: Icon(Icons.eco_rounded, size: 18, color: Colors.white))),
       const SizedBox(width: 12),
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (chrome == VoiceChrome.browser) speaker,
@@ -33,7 +33,7 @@ class AIBubble extends StatelessWidget {
           Padding(padding: const EdgeInsets.only(top: 10), child: _SourcesWrap(sources: message.sources!)),
         const SizedBox(height: 4),
         Row(children: [
-          Text(message.time, style: TextStyle(fontFamily: ShunShiTypography.sansFamily, fontSize: 11, color: AppColors.textTertiary(context))),
+          Text(message.time, style: TextStyle(fontFamily: ShunShiTypography.sansFamily, fontSize: 12, color: AppColors.textTertiary(context))),
           if (chrome == VoiceChrome.handset) speaker,
           const SizedBox(width: 8),
           if (onFeedback != null) GestureDetector(onTap: onFeedback, child: Icon(Icons.thumb_up_outlined, size: 16, color: AppColors.textTertiary(context))),
@@ -55,7 +55,7 @@ class UserBubble extends StatelessWidget {
         Container(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12), decoration: BoxDecoration(color: AppColors.primary(context), borderRadius: BorderRadius.circular(ShunShiRadius.lg)),
           child: Text(message.text, style: const TextStyle(fontSize: 15, color: Colors.white, height: 1.5))),
         const SizedBox(height: 4),
-        Text(message.time, style: TextStyle(fontFamily: ShunShiTypography.sansFamily, fontSize: 11, color: AppColors.textTertiary(context))),
+        Text(message.time, style: TextStyle(fontFamily: ShunShiTypography.sansFamily, fontSize: 12, color: AppColors.textTertiary(context))),
       ])),
     ]));
   }
@@ -68,7 +68,7 @@ class TypingIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(padding: const EdgeInsets.only(bottom: 20), child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Container(width: 36, height: 36, decoration: BoxDecoration(color: AppColors.primary(context), shape: BoxShape.circle), child: const Center(child: Text('🌱', style: TextStyle(fontSize: 18)))),
+      Container(width: 36, height: 36, decoration: BoxDecoration(color: AppColors.primary(context), shape: BoxShape.circle), child: const Center(child: Icon(Icons.eco_rounded, size: 18, color: Colors.white))),
       const SizedBox(width: 12),
       Container(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12), decoration: BoxDecoration(color: AppColors.surface(context), borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border(context))),
         child: Row(mainAxisSize: MainAxisSize.min, children: List.generate(3, (i) => Padding(padding: EdgeInsets.only(left: i > 0 ? 4 : 0), child: Container(width: 8, height: 8, decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.primary(context).withValues(alpha: 0.4))))))),
@@ -110,7 +110,7 @@ class UpgradeNudge extends StatelessWidget {
         Icon(Icons.auto_awesome, size: 18, color: ShunShiColors.gold),
         const SizedBox(width: 10),
         Expanded(child: Text('继续深度对话，开通会员一键解锁', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: ShunShiColors.gold, fontFamily: ShunShiTypography.sansFamily))),
-        Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: ShunShiColors.gold, borderRadius: BorderRadius.circular(10)), child: const Text('解锁', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: Colors.white))),
+        Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4), decoration: BoxDecoration(color: ShunShiColors.gold, borderRadius: BorderRadius.circular(10)), child: const Text('解锁', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white))),
       ]),
     ));
   }
@@ -146,9 +146,9 @@ class _SourcesWrap extends StatelessWidget {
       onTap: () { ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('参考来源：$s'), duration: const Duration(seconds: 2))); },
       child: Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5), decoration: BoxDecoration(color: AppColors.primary(context).withValues(alpha: 0.08), borderRadius: BorderRadius.circular(12), border: Border.all(color: AppColors.primary(context).withValues(alpha: 0.15))),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          const Text('📚', style: TextStyle(fontSize: 12)),
+          const Icon(Icons.menu_book_rounded, size: 16),
           const SizedBox(width: 4),
-          Text(s, style: TextStyle(fontFamily: ShunShiTypography.sansFamily, fontSize: 11, color: AppColors.primary(context), fontWeight: FontWeight.w500)),
+          Text(s, style: TextStyle(fontFamily: ShunShiTypography.sansFamily, fontSize: 12, color: AppColors.primary(context), fontWeight: FontWeight.w500)),
         ]),
       ),
     )).toList());

@@ -118,7 +118,7 @@ class _GrowthMilestonesV2State extends State<GrowthMilestonesV2> {
                   child: LinearProgressIndicator(value: _seasonProgress.clamp(0.0, 1.0), backgroundColor: Colors.white24, color: Color(0xFFE4C285), minHeight: 6),
                 ),
                 const SizedBox(height: 4),
-                Text('${(_seasonProgress * 100).toInt()}% TOWARDS HARVEST', style: TextStyle(fontSize: 11, color: Color(0xFFE4C285))),
+                Text('${(_seasonProgress * 100).toInt()}% TOWARDS HARVEST', style: TextStyle(fontSize: 12, color: Color(0xFFE4C285))),
               ]),
             ),
           )),
@@ -160,7 +160,7 @@ class _GrowthMilestonesV2State extends State<GrowthMilestonesV2> {
         Icon(icon, color: Color(0xFF533afd), size: 20),
         const SizedBox(height: 6),
         Text(value, style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppColors.textPrimary(context))),
-        Text(label, style: TextStyle(fontSize: 11, color: AppColors.textTertiary(context)), textAlign: TextAlign.center),
+        Text(label, style: TextStyle(fontSize: 12, color: AppColors.textTertiary(context)), textAlign: TextAlign.center),
       ]),
     );
   }

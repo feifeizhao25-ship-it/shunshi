@@ -9,6 +9,7 @@ import '../../../core/theme/seasons_colors.dart';
 import '../../../core/theme/seasons_spacing.dart';
 import '../../../core/theme/seasons_text_styles.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../../design_system/t1_widgets.dart';
 
 //
 
@@ -150,10 +151,7 @@ class _HeroSection extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             // Emoji
-            Text(
-              _seasonEmoji(season),
-              style: const TextStyle(fontSize: 52),
-            ),
+            T1GlyphIcon(_seasonEmoji(season), size: 52),
             const SizedBox(height: 20),
             // Season name — 32sp w200
             Text(
@@ -164,7 +162,7 @@ class _HeroSection extends StatelessWidget {
                 fontFamily: 'NotoSerifSC',
                 color: SeasonsColors.textPrimary,
                 height: 1.3,
-                letterSpacing: -0.5,
+                letterSpacing: 0,
               ),
               textAlign: TextAlign.center,
             ),
@@ -245,10 +243,7 @@ class _OtherSeasons extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      Text(
-                        _seasonEmoji(s),
-                        style: const TextStyle(fontSize: 22),
-                      ),
+                      T1GlyphIcon(_seasonEmoji(s), size: 22),
                       const SizedBox(width: 14),
                       Text(
                         _seasonDisplayName(s),

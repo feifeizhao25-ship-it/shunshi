@@ -167,7 +167,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                             decoration: BoxDecoration(color: color.withOpacity(0.1), borderRadius: BorderRadius.circular(4)),
-                            child: Text(_typeLabel(type), style: TextStyle(fontSize: 10, color: color, fontWeight: FontWeight.w500)),
+                            child: Text(_typeLabel(type), style: TextStyle(fontSize: 12, color: color, fontWeight: FontWeight.w500)),
                           ),
                           const Spacer(),
                           Icon(Icons.chevron_right, size: 16, color: ShunShiColors.textTertiary),

@@ -202,7 +202,7 @@ class _DebugErrorCardState extends State<_DebugErrorCard> {
                 widget.error.toString(),
                 style: ShunshiTextStyles.caption.copyWith(
                   fontFamily: 'monospace',
-                  fontSize: 11,
+                  fontSize: 12,
                   color: isDark
                       ? ShunshiDarkColors.textSecondary
                       : ShunshiColors.textSecondary,

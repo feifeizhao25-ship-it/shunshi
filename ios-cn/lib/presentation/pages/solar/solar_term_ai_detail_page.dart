@@ -282,7 +282,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
                   child: Text(
                     d.season,
                     style: TextStyle(
-                      fontSize: 10,
+                      fontSize: 12,
                       fontWeight: FontWeight.w500,
                       letterSpacing: 3,
                       color: Colors.white,
@@ -434,7 +434,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
               Text(
                 '饮食之道',
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   letterSpacing: 2,
                   color: ShunShiColors.primary,
                 ),
@@ -500,7 +500,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
                     Text(
                       tag,
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         color: ShunShiColors.secondary,
                       ),
                     ),
@@ -531,7 +531,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
               Text(
                 '起居之律',
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   letterSpacing: 2,
                   color: ShunShiColors.secondary,
                 ),
@@ -582,7 +582,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
               Text(
                 '功法练习',
                 style: TextStyle(
-                  fontSize: 11,
+                  fontSize: 12,
                   letterSpacing: 2,
                   color: ShunShiColors.primary.withValues(alpha: 0.7),
                 ),
@@ -640,7 +640,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
                     Text(
                       '静心冥想',
                       style: TextStyle(
-                        fontSize: 11,
+                        fontSize: 12,
                         letterSpacing: 2,
                         color: ShunShiColors.primary,
                       ),
@@ -650,7 +650,7 @@ class SolarTermAIDetailPage extends StatelessWidget {
                 Text(
                   d.meditationDuration,
                   style: TextStyle(
-                    fontSize: 10,
+                    fontSize: 12,
                     color: ShunShiColors.textSecondary.withValues(alpha: 0.6),
                   ),
                 ),

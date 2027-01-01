@@ -259,7 +259,7 @@ class _SleepPageState extends State<SleepPage> {
             ? Chip(
                 label: Text(
                   tip['category'],
-                  style: const TextStyle(fontSize: 10),
+                  style: const TextStyle(fontSize: 12),
                 ),
                 backgroundColor: Colors.indigo[50],
                 padding: EdgeInsets.zero,
@@ -352,7 +352,7 @@ class _SleepPageState extends State<SleepPage> {
                           child: Text(
                             '${i + 1}',
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: Colors.indigo[800],
                             ),
                           ),

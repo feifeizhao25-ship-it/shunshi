@@ -70,7 +70,7 @@ class _WellnessDiaryPageState extends State<WellnessDiaryPage>
                     const SizedBox(width: 12),
                     const Expanded(
                       child: Text('早安, 暖时禾小伙伴', style: TextStyle(
-                        fontSize: 20, fontWeight: FontWeight.w300, letterSpacing: -0.3,
+                        fontSize: 20, fontWeight: FontWeight.w300, letterSpacing: 0,
                         color: ShunShiColors.primary,
                         fontFamily: ShunShiTypography.serifFamily,
                       )),
@@ -95,7 +95,7 @@ class _WellnessDiaryPageState extends State<WellnessDiaryPage>
                   Row(
                     children: [
                       Text('$month月$day日 \u2022 谷雨', style: TextStyle(
-                        fontSize: 10, fontWeight: FontWeight.w500,
+                        fontSize: 12, fontWeight: FontWeight.w500,
                         color: ShunShiColors.secondary, letterSpacing: 1.5,
                       )),
                       const SizedBox(width: 12),
@@ -199,7 +199,7 @@ class _WellnessDiaryPageState extends State<WellnessDiaryPage>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label, style: TextStyle(
-            fontSize: 11, fontWeight: FontWeight.w500,
+            fontSize: 12, fontWeight: FontWeight.w500,
             color: ShunShiColors.textSecondary, letterSpacing: 1.5,
           )),
           const SizedBox(height: 16),
@@ -246,7 +246,7 @@ class _WellnessDiaryPageState extends State<WellnessDiaryPage>
           ),
           const SizedBox(height: 8),
           Text(label, style: TextStyle(
-            fontSize: 11,
+            fontSize: 12,
             color: selected ? ShunShiColors.primary : ShunShiColors.textSecondary,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w400,
           )),
@@ -343,7 +343,7 @@ class _WellnessDiaryPageState extends State<WellnessDiaryPage>
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: const Text('生成中...', style: TextStyle(
-                    fontSize: 9, color: Colors.white70, letterSpacing: 1.5,
+                    fontSize: 12, color: Colors.white70, letterSpacing: 1.5,
                   )),
                 ),
               ],

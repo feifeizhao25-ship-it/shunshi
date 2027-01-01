@@ -80,14 +80,14 @@ class _MembershipCardState extends State<MembershipCard> {
 
           // 权益列表
           ...[
-            ('💬', '更多每日对话次数'),
-            ('📅', '今日计划'),
-            ('🌿', '养心版 ¥28/月 · 颐养版 ¥68/月 · 家和版 ¥128/月'),
+            (Icons.chat_bubble_rounded, '更多每日对话次数'),
+            (Icons.event_note_rounded, '今日计划'),
+            (Icons.spa_rounded, '养心版 ¥28/月 · 颐养版 ¥68/月 · 家和版 ¥128/月'),
           ].map((item) => Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Row(
               children: [
-                Text(item.$1, style: const TextStyle(fontSize: 16)),
+                Icon(item.$1, size: 18, color: const Color(0xFF5D4037)),
                 const SizedBox(width: 10),
                 Text(
                   item.$2,
@@ -199,7 +199,7 @@ class TokenBalanceBar extends StatelessWidget {
                 child: const Text(
                   '升级',
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
                   ),

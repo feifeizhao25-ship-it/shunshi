@@ -1,0 +1,18 @@
+{
+  "sources": [
+    {
+      "id": "nhc-diet-principle",
+      "publisher": "国家卫生健康委员会",
+      "url": "https://www.nhc.gov.cn/",
+      "title": "清淡饮食一般原则",
+      "text": "国家卫生健康委员会公开资料建议培养清淡、不油腻的饮食习惯。这是一般饮食原则，不描述医疗功效。"
+    },
+    {
+      "id": "cnsoc-variety",
+      "publisher": "中国营养学会",
+      "url": "http://dg.cnsoc.org/",
+      "title": "食物多样",
+      "text": "中国居民膳食指南把食物多样、合理搭配写成一般原则。平均每天摄入多种食物，不代替个人化建议。"
+    }
+  ]
+}

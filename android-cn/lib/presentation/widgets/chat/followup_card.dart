@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shunshi/core/theme/shunshi_colors.dart';
 import 'package:shunshi/core/theme/shunshi_text_styles.dart';
+import '../../../design_system/t1_widgets.dart';
 
 /// Follow-up 跟进卡片 - AI 发送对话后的跟进提醒
 class FollowUpCard extends StatelessWidget {
@@ -46,7 +47,7 @@ class FollowUpCard extends StatelessWidget {
                     color: color.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: Text(emoji, style: const TextStyle(fontSize: 18)),
+                  child: T1GlyphIcon(emoji, size: 18),
                 ),
                 const SizedBox(width: 10),
                 Expanded(

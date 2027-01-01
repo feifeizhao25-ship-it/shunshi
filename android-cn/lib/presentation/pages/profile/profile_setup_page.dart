@@ -11,6 +11,7 @@ import '../../../core/theme/shunshi_text_styles.dart';
 import '../../../data/network/api_client.dart';
 import '../../widgets/signup_source_card.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../../design_system/t1_widgets.dart';
 
 /// 中医几种生活习惯
 const _healthConcernOptions = ['睡眠', '饮食', '走动', '情绪'];
@@ -409,7 +410,7 @@ class _ProfileSetupPageState extends State<ProfileSetupPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(emoji, style: const TextStyle(fontSize: 36)),
+            T1GlyphIcon(emoji, size: 36),
             const SizedBox(height: 8),
             Text(label,
                 style: ShunshiTextStyles.heading.copyWith(

@@ -355,7 +355,7 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
           child: Text(
             '支付安全由支付宝/微信支付提供保障',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 11, color: ShunShiColors.textTertiary),
+            style: TextStyle(fontSize: 12, color: ShunShiColors.textTertiary),
           ),
         ),
       ),
@@ -407,7 +407,7 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
                       ? '已过期'
                       : (isActive && planId != 'free' ? '会员有效' : '免费版'),
                   style: const TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
                   ),
@@ -588,7 +588,7 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
                       child: Text(
                         cell,
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           fontWeight: row.first == '档位' ? FontWeight.w600 : FontWeight.w400,
                         ),
                       ),
@@ -663,7 +663,7 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
                       child: const Text(
                         '推荐方案',
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
                         ),
@@ -682,7 +682,7 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
                       child: Text(
                         '支付前确认',
                         style: TextStyle(
-                          fontSize: 10,
+                          fontSize: 12,
                           color: ShunShiColors.primary,
                           fontWeight: FontWeight.w600,
                         ),
@@ -860,23 +860,44 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '会员尊享权益',
+          '尊享权益',
           style: TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.w600,
             color: ShunShiColors.textPrimary,
           ),
         ),
+        const SizedBox(height: 8),
+        const Text('草稿，待主人定', style: TextStyle(fontSize: 12, color: Color(0xFF8A7340))),
+        const SizedBox(height: 12),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: const Color(0xFFFBF6EA),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: const Color(0xFFE4D3A5)),
+          ),
+          child: const Row(
+            children: [
+              Icon(Icons.workspace_premium_outlined, color: Color(0xFF8A7340)),
+              SizedBox(width: 10),
+              Expanded(
+                child: Text('尊享健康洞察', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Color(0xFF5C4A28))),
+              ),
+            ],
+          ),
+        ),
         const SizedBox(height: 12),
         const ImageBenefitTile(
           asset: 'assets/images/wellness/ss_ben_ai.webp',
           title: 'AI 个性化方案',
-          desc: '按二十四节气安排当天作息，不是诊疗方案。',
+          desc: '按节气安排当天作息。',
         ),
         const ImageBenefitTile(
           asset: 'assets/images/wellness/ss_ben_library.webp',
           title: '完整内容库',
-          desc: '解锁当前已上架并持续更新的食养、作息与节气内容。',
+          desc: '食养、作息与节气内容。',
         ),
         const ImageBenefitTile(
           asset: 'assets/images/wellness/ss_ben_audio.webp',

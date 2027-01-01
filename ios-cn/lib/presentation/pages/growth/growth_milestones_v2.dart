@@ -65,7 +65,7 @@ class GrowthMilestonesV2 extends StatelessWidget {
                   child: LinearProgressIndicator(value: 0.85, backgroundColor: Colors.white24, color: Color(0xFFE4C285), minHeight: 6),
                 ),
                 const SizedBox(height: 4),
-                Text('85% TOWARDS HARVEST', style: TextStyle(fontSize: 11, color: Color(0xFFE4C285))),
+                Text('85% TOWARDS HARVEST', style: TextStyle(fontSize: 12, color: Color(0xFFE4C285))),
               ]),
             ),
           )),

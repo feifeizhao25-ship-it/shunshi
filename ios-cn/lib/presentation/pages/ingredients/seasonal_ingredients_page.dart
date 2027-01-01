@@ -120,18 +120,18 @@ class _SeasonalIngredientsPageState extends State<SeasonalIngredientsPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(children: [
-              Text('In Peak', style: TextStyle(fontSize: 11, color: const Color(0xFF22C55E), fontWeight: FontWeight.w600, fontFamily: ShunShiTypography.sansFamily)),
+              Text('In Peak', style: TextStyle(fontSize: 12, color: const Color(0xFF22C55E), fontWeight: FontWeight.w600, fontFamily: ShunShiTypography.sansFamily)),
               const Spacer(),
               const Icon(Icons.favorite_outline, size: 20, color: ShunShiColors.textTertiary),
             ]),
             const SizedBox(height: 8),
             Text(ing.name, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: ShunShiColors.textPrimary, fontFamily: ShunShiTypography.serifFamily)),
             const SizedBox(height: 10),
-            Text('Wellness Benefits', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: ShunShiColors.textTertiary, fontFamily: ShunShiTypography.sansFamily)),
+            Text('Wellness Benefits', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: ShunShiColors.textTertiary, fontFamily: ShunShiTypography.sansFamily)),
             const SizedBox(height: 4),
             Text(ing.benefits, style: TextStyle(fontSize: 13, color: ShunShiColors.textSecondary, height: 1.5, fontFamily: ShunShiTypography.sansFamily)),
             const SizedBox(height: 10),
-            Text('Body Type Alignment', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: ShunShiColors.textTertiary, fontFamily: ShunShiTypography.sansFamily)),
+            Text('Body Type Alignment', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: ShunShiColors.textTertiary, fontFamily: ShunShiTypography.sansFamily)),
             const SizedBox(height: 6),
             Wrap(spacing: 6, runSpacing: 6, children: ing.types.map((t) => Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),

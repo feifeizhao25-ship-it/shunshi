@@ -11,6 +11,7 @@ import '../../../core/theme/shunshi_spacing.dart';
 import '../../../core/theme/shunshi_text_styles.dart';
 import '../../widgets/components/gentle_button.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../../design_system/t1_widgets.dart';
 
 //
 
@@ -163,12 +164,7 @@ class _ReflectionPageState extends State<ReflectionPage> {
                         ),
                       ),
                       child: Center(
-                        child: Text(
-                          opt.emoji,
-                          style: TextStyle(
-                            fontSize: isSelected ? 28 : 24,
-                          ),
-                        ),
+                        child: T1GlyphIcon(opt.emoji, size: isSelected ? 28 : 24),
                       ),
                     ),
                   );

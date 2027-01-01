@@ -170,7 +170,7 @@ class _SleepSanctuaryPageState extends State<SleepSanctuaryPage> {
                             ),
                             const SizedBox(height: 4),
                             Text(l.name, style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: selected ? const Color(0xFF8B5CF6) : Colors.white38,
                               fontFamily: ShunShiTypography.sansFamily,
                             )),

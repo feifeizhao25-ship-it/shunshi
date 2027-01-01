@@ -130,7 +130,7 @@ class _DiaryReportPageState extends State<DiaryReportPage> {
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      const Text('💡', style: TextStyle(fontSize: 18)),
+                      const Icon(Icons.lightbulb_rounded, size: 18),
                       const SizedBox(width: 10),
                       Expanded(child: Text(s,
                           style: const TextStyle(fontSize: 14, color: ShunShiColors.textPrimary, height: 1.5))),
@@ -200,7 +200,7 @@ class _DiaryReportPageState extends State<DiaryReportPage> {
                             decoration: BoxDecoration(color: ShunShiColors.secondary, borderRadius: BorderRadius.circular(3))),
                         const SizedBox(height: 4),
                         Text(d['date']?.toString() ?? '',
-                            style: const TextStyle(fontSize: 9, color: ShunShiColors.textTertiary)),
+                            style: const TextStyle(fontSize: 12, color: ShunShiColors.textTertiary)),
                       ],
                     ),
                   ),
@@ -217,6 +217,6 @@ class _DiaryReportPageState extends State<DiaryReportPage> {
     Container(width: 8, height: 8,
         decoration: BoxDecoration(shape: BoxShape.circle, color: color)),
     const SizedBox(width: 4),
-    Text(label, style: const TextStyle(fontSize: 11, color: ShunShiColors.textTertiary)),
+    Text(label, style: const TextStyle(fontSize: 12, color: ShunShiColors.textTertiary)),
   ]);
 }

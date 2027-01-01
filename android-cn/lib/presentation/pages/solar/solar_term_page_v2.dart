@@ -17,6 +17,7 @@ import '../../../core/loading/loading_state_manager.dart';
 import '../../widgets/cn_back_button.dart';
 import 'solar_companion_section.dart';
 import '../home/elder_home_text.dart';
+import '../../../design_system/t1_widgets.dart';
 
 // ── 季节渐变色配置 ──
 
@@ -423,10 +424,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
                 tag: 'solar_term_${_term['name'] ?? 'unknown'}',
                 child: Material(
                   color: Colors.transparent,
-                  child: Text(
-                    _term['emoji']?.toString() ?? '🌿',
-                    style: const TextStyle(fontSize: 48),
-                  ),
+                  child: T1GlyphIcon(_term['emoji']?.toString(), size: 48),
                 ),
               ),
               const SizedBox(width: 16),
@@ -587,7 +585,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
                       Text(
                         '下一个节气',
                         style: TextStyle(
-                          fontSize: 11,
+                          fontSize: 12,
                           color: textTertiary,
                           letterSpacing: 0.5,
                         ),
@@ -595,8 +593,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          Text(_next['emoji']?.toString() ?? '🌱',
-                              style: const TextStyle(fontSize: 20)),
+                          T1GlyphIcon(_next['emoji']?.toString(), size: 20),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Column(
@@ -840,7 +837,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Center(
-                        child: Text(tab.emoji, style: const TextStyle(fontSize: 18)),
+                        child: T1GlyphIcon(tab.emoji, size: 18),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -882,7 +879,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
                               child: Text(
                                 t.toString(),
                                 style: TextStyle(
-                                  fontSize: 11,
+                                  fontSize: 12,
                                   color: primaryColor,
                                   fontWeight: FontWeight.w500,
                                 ),

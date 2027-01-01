@@ -287,7 +287,7 @@ class FoodDetailPage extends StatelessWidget {
       borderRadius: BorderRadius.circular(6),
     ),
     child: Text(text, style: TextStyle(
-      fontSize: 11, fontWeight: FontWeight.w600, color: Colors.white.withValues(alpha: 0.9),
+      fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white.withValues(alpha: 0.9),
       letterSpacing: 0.5, fontFamily: ShunShiTypography.sansFamily,
     )),
   );
@@ -320,7 +320,7 @@ class FoodDetailPage extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(label, style: TextStyle(
-        fontSize: 11, color: Colors.white60, fontFamily: ShunShiTypography.sansFamily,
+        fontSize: 12, color: Colors.white60, fontFamily: ShunShiTypography.sansFamily,
       )),
       const SizedBox(height: 2),
       Text(value, style: const TextStyle(

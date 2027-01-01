@@ -200,7 +200,7 @@ class TokenBalanceBar extends StatelessWidget {
                 child: const Text(
                   '升级',
                   style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     fontWeight: FontWeight.w600,
                     color: Colors.white,
                   ),

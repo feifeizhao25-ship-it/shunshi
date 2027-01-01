@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import '../../../design_system/theme.dart';
 import '../../../core/router/safe_pop.dart';
 import '../../../design_system/app_colors.dart';
+import '../../../design_system/t1_tokens.dart';
+import '../../../design_system/t1_widgets.dart';
 
 class PrivacyPolicyPage extends StatelessWidget {
   const PrivacyPolicyPage({super.key});
@@ -169,23 +171,40 @@ class PrivacyPolicyPage extends StatelessWidget {
 
   Widget _sectionTitle(BuildContext context, String text) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: 17,
-          fontWeight: FontWeight.w700,
-          fontFamily: ShunShiTypography.serifFamily,
-          color: AppColors.textPrimary(context),
+      padding: const EdgeInsets.only(bottom: 8, top: 8),
+      child: T1Card(
+        inset: true,
+        child: Row(
+          children: [
+            const T1IconTile(icon: Icons.article_rounded),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                text,
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 0,
+                  color: AppColors.textPrimary(context),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 
   Widget _body(String text, Color color) {
-    return Text(
-      text,
-      style: TextStyle(fontSize: 14, color: color, height: 1.8),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: T1Tokens.bodyMaxWidth),
+        child: Text(
+          text,
+          style: TextStyle(fontSize: 15, color: color, height: 25 / 15, letterSpacing: 0),
+        ),
+      ),
     );
   }
 }

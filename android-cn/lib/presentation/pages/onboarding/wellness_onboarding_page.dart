@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../design_system/theme.dart';
+import '../../../design_system/t1_widgets.dart';
 
 /// 极速引导页 — 3步完成，每步2-5秒
 class WellnessOnboardingPage extends StatefulWidget {
@@ -317,7 +318,7 @@ class _WellnessOnboardingPageState extends State<WellnessOnboardingPage>
               onTap: () => _selectConcern(c.label),
               child: Row(
                 children: [
-                  Text(c.emoji, style: const TextStyle(fontSize: 28)),
+                  T1GlyphIcon(c.emoji, size: 28),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(

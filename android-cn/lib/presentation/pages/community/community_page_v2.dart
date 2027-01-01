@@ -191,7 +191,7 @@ class _CommunityPageV2State extends State<CommunityPageV2> with SingleTickerProv
             if (type.isNotEmpty) Container(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
               decoration: BoxDecoration(color: Colors.orange.withOpacity(0.1), borderRadius: BorderRadius.circular(4)),
-              child: Text(type, style: TextStyle(fontSize: 10, color: Colors.orange)),
+              child: Text(type, style: TextStyle(fontSize: 12, color: Colors.orange)),
             ),
           ])),
           Icon(Icons.more_horiz, color: ShunShiColors.textTertiary, size: 18),

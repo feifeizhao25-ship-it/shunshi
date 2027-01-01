@@ -6,6 +6,7 @@ import '../../../design_system/theme.dart';
 import '../../../core/config/app_config.dart';
 import '../../../design_system/app_colors.dart';
 import '../../../core/network/domestic_headers.dart';
+import '../../../design_system/t1_widgets.dart';
 
 final _baseUrl = normalizeApiBaseUrl(AppConfig.apiBaseUrl);
 
@@ -74,7 +75,7 @@ class _DailyCheckinPageState extends State<DailyCheckinPage> {
       }, options: Options(headers: {'Authorization': 'Bearer $token'}));
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('记录成功！继续保持 💪'), duration: Duration(seconds: 2), backgroundColor: AppColors.primary(context)),
+          SnackBar(content: Text('记录成功！继续保持'), duration: Duration(seconds: 2), backgroundColor: AppColors.primary(context)),
         );
         safePop(context);
       }
@@ -106,7 +107,7 @@ class _DailyCheckinPageState extends State<DailyCheckinPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
-            Text(emoji, style: const TextStyle(fontSize: 24)),
+            T1GlyphIcon(emoji, size: 24),
             const SizedBox(width: 10),
             Text(label, style: TextStyle(fontFamily: ShunShiTypography.sansFamily, fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimary(context))),
             const Spacer(),

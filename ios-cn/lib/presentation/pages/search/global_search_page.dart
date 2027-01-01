@@ -242,7 +242,7 @@ class _GlobalSearchPageState extends State<GlobalSearchPage> {
         color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(6),
       ),
-      child: Text(labels[type] ?? type, style: TextStyle(fontSize: 11, color: color, fontWeight: FontWeight.w600)),
+      child: Text(labels[type] ?? type, style: TextStyle(fontSize: 12, color: color, fontWeight: FontWeight.w600)),
     );
   }
 }

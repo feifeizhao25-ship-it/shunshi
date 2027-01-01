@@ -6,7 +6,7 @@ class CnTextScale {
   CnTextScale._();
 
   static const double minScaleFactor = 0.9;
-  static const double maxScaleFactor = 1.15;
+  static const double maxScaleFactor = 1.3;
 
   static TextScaler clamp(TextScaler scaler) {
     return scaler.clamp(

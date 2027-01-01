@@ -213,7 +213,7 @@ class AchievementPage extends StatelessWidget {
           Text(
             badge.subtitle,
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 12,
               color: isUnlocked ? (badge.color ?? ShunShiColors.primary) : ShunShiColors.textTertiary,
               fontFamily: ShunShiTypography.sansFamily,
             ),

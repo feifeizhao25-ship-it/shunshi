@@ -181,7 +181,7 @@ class _FamilyHomePageState extends State<FamilyHomePage> {
               color: ShunShiColors.surfaceContainerLow,
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Center(child: Text(m['avatar'] ?? '👤', style: const TextStyle(fontSize: 22))),
+            child: const Center(child: Icon(Icons.person_rounded, size: 22)),
           ),
           const SizedBox(width: 14),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

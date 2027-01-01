@@ -6,6 +6,7 @@ import '../../../design_system/app_colors.dart';
 import '../../../design_system/theme.dart';
 import '../../../data/content/wellness_content.dart';
 import '../../widgets/cn_back_button.dart';
+import '../../../design_system/t1_widgets.dart';
 
 class _CategoryItem {
   final IconData icon;
@@ -261,7 +262,7 @@ class _ContentItemCardState extends State<_ContentItemCard> {
           children: [
             Row(
               children: [
-                Text(widget.item.emoji, style: const TextStyle(fontSize: 24)),
+                T1GlyphIcon(widget.item.emoji, size: 24),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(

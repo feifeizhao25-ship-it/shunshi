@@ -35,9 +35,10 @@ class StreakBadge extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              streakDays >= 30 ? '🏆' : streakDays >= 7 ? '🔥' : '🌱',
-              style: const TextStyle(fontSize: 14),
+            Icon(
+              streakDays >= 30 ? Icons.emoji_events_rounded : streakDays >= 7 ? Icons.local_fire_department_rounded : Icons.eco_rounded,
+              size: 16,
+              color: Colors.white,
             ),
             const SizedBox(width: 4),
             Text(

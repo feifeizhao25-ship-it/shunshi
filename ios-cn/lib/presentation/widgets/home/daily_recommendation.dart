@@ -2,6 +2,7 @@ import 'package:shunshi/core/utils/zh_labels.dart';
 import 'package:flutter/material.dart';
 import 'package:shunshi/core/theme/shunshi_colors.dart';
 import 'package:shunshi/core/theme/shunshi_text_styles.dart';
+import '../../../design_system/t1_widgets.dart';
 
 /// 每日个性化推荐卡片
 class DailyRecommendation extends StatelessWidget {
@@ -29,7 +30,7 @@ class DailyRecommendation extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           child: Row(
             children: [
-              Text('💡 今日推荐', style: ShunshiTextStyles.heading),
+              Text('今日推荐', style: ShunshiTextStyles.heading),
               const SizedBox(width: 8),
               if (constitution != null)
                 Container(
@@ -90,7 +91,7 @@ class _RecommendationItem extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
               alignment: Alignment.center,
-              child: Text(emoji, style: const TextStyle(fontSize: 24)),
+              child: T1GlyphIcon(emoji, size: 24),
             ),
             const SizedBox(width: 12),
             Expanded(

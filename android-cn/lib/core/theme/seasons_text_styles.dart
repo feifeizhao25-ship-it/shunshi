@@ -17,7 +17,7 @@ class SeasonsTextStyles {
     fontWeight: FontWeight.w200,
     color: SeasonsColors.textPrimary,
     height: 1.4,
-    letterSpacing: -0.3,
+    letterSpacing: 0,
   );
 
   // ── Daily Insight：大号、空气感 ──
@@ -87,7 +87,7 @@ class SeasonsTextStyles {
 
   // ── Overline ──
   static const TextStyle overline = TextStyle(
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: FontWeight.w400,
     color: SeasonsColors.textHint,
     letterSpacing: 1.0,
@@ -116,7 +116,7 @@ class SeasonsTextStyles {
   );
 
   static const TextStyle labelSmall = TextStyle(
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: FontWeight.w400,
     color: SeasonsColors.textHint,
     letterSpacing: 0.5,

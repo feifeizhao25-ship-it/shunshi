@@ -41,6 +41,9 @@ class DesktopShell extends StatelessWidget {
     this.title,
   });
 
+  /// Paths that are rendered inside [DesktopShell] on a wide window (the five main tabs).
+  static bool isShellPath(String path) => const ['/chat', '/today', '/solar', '/wellness', '/profile', '/home'].any((p) => path == p || path.startsWith('$p/'));
+
   static bool isWide(BuildContext context) => MediaQuery.sizeOf(context).width >= breakpoint;
 
   @override

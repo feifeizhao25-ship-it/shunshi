@@ -53,7 +53,7 @@ class _MembershipCenterPageState extends State<MembershipCenterPage> {
                           ),
                         ),
                         const Text('会员中心', style: TextStyle(
-                          fontSize: 22, fontWeight: FontWeight.w300, letterSpacing: -0.3,
+                          fontSize: 22, fontWeight: FontWeight.w300, letterSpacing: 0,
                           fontFamily: ShunShiTypography.serifFamily,
                           color: ShunShiColors.primary,
                         )),
@@ -148,7 +148,7 @@ class _MembershipCenterPageState extends State<MembershipCenterPage> {
                         ),
                         const SizedBox(width: 12),
                         Text('已有 1.2 万用户开通年度会员', style: TextStyle(
-                          fontSize: 11, fontWeight: FontWeight.w500,
+                          fontSize: 12, fontWeight: FontWeight.w500,
                           color: ShunShiColors.secondary,
                         )),
                       ],
@@ -182,7 +182,7 @@ class _MembershipCenterPageState extends State<MembershipCenterPage> {
                     ),
                     const SizedBox(height: 12),
                     Text('开通即代表您同意《会员服务协议》与《隐私政策》', style: TextStyle(
-                      fontSize: 9, color: ShunShiColors.secondary.withValues(alpha: 0.6),
+                      fontSize: 12, color: ShunShiColors.secondary.withValues(alpha: 0.6),
                     )),
                   ],
                 ),
@@ -284,7 +284,7 @@ class _MembershipCenterPageState extends State<MembershipCenterPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('PREMIUM MEMBERSHIP', style: TextStyle(
-                    fontSize: 9, fontWeight: FontWeight.w500, letterSpacing: 3,
+                    fontSize: 12, fontWeight: FontWeight.w500, letterSpacing: 3,
                     color: Colors.white.withValues(alpha: 0.8),
                   )),
                   const SizedBox(height: 4),
@@ -302,7 +302,7 @@ class _MembershipCenterPageState extends State<MembershipCenterPage> {
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: const Text('年付会员', style: TextStyle(
-                  fontSize: 10, fontWeight: FontWeight.w700, letterSpacing: 1,
+                  fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 1,
                   color: ShunShiColors.primary,
                 )),
               ),
@@ -327,7 +327,7 @@ class _MembershipCenterPageState extends State<MembershipCenterPage> {
                   ),
                   const SizedBox(width: 8),
                   Text('已为您定制 128 条健康建议', style: TextStyle(
-                    fontSize: 11,
+                    fontSize: 12,
                     color: ShunShiColors.apricotLight,
                   )),
                 ],
@@ -396,7 +396,7 @@ class _MembershipCenterPageState extends State<MembershipCenterPage> {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text('¥299', style: TextStyle(
-                          fontSize: 10, color: ShunShiColors.secondary,
+                          fontSize: 12, color: ShunShiColors.secondary,
                           decoration: TextDecoration.lineThrough,
                         )),
                         Row(
@@ -455,7 +455,7 @@ class _MembershipCenterPageState extends State<MembershipCenterPage> {
                         ],
                       ),
                       const SizedBox(height: 8),
-                      Text('按年付', style: TextStyle(fontSize: 9, color: ShunShiColors.secondary)),
+                      Text('按年付', style: TextStyle(fontSize: 12, color: ShunShiColors.secondary)),
                     ],
                   ),
                 ),
@@ -495,7 +495,7 @@ class _MembershipCenterPageState extends State<MembershipCenterPage> {
                         ],
                       ),
                       const SizedBox(height: 8),
-                      Text('3人（含你自己）', style: TextStyle(fontSize: 9, color: ShunShiColors.secondary)),
+                      Text('3人（含你自己）', style: TextStyle(fontSize: 12, color: ShunShiColors.secondary)),
                     ],
                   ),
                 ),

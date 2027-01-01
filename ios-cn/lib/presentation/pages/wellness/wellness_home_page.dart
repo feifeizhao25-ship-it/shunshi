@@ -44,7 +44,7 @@ class WellnessHomePage extends StatelessWidget {
                     ),
                     const SizedBox(width: 12),
                     Text('养生馆', style: TextStyle(
-                      fontSize: 20, fontWeight: FontWeight.w300, letterSpacing: -0.3,
+                      fontSize: 20, fontWeight: FontWeight.w300, letterSpacing: 0,
                       color: accent,
                       fontFamily: ShunShiTypography.serifFamily,
                     )),
@@ -129,10 +129,10 @@ class WellnessHomePage extends StatelessWidget {
                               Text('时令精选', style: TextStyle(
                                 fontSize: 28, fontWeight: FontWeight.w700,
                                 fontFamily: ShunShiTypography.serifFamily,
-                                color: AppColors.primary(context), letterSpacing: -0.5,
+                                color: AppColors.primary(context), letterSpacing: 0,
                               )),
                               Text('按当前节气', style: TextStyle(
-                                fontSize: 11, fontWeight: FontWeight.w500,
+                                fontSize: 12, fontWeight: FontWeight.w500,
                                 color: AppColors.secondary(context), letterSpacing: 1.5,
                               )),
                             ],
@@ -255,7 +255,7 @@ class WellnessHomePage extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(tag, style: TextStyle(
-                                fontSize: 10, fontWeight: FontWeight.w700,
+                                fontSize: 12, fontWeight: FontWeight.w700,
                                 color: AppColors.textPrimary(context),
                               )),
                             ),

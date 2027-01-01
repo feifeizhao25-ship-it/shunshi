@@ -21,6 +21,7 @@ import '../../../design_system/app_colors.dart';
 import '../../../design_system/style_theming.dart';
 import '../../../data/network/session.dart';
 import '../../../core/time/domestic_clock.dart';
+import '../../../core/cache/swr_cache.dart';
 import 'elder_home_text.dart';
 import '../../widgets/illustrated_widgets.dart';
 import 'home_clock.dart';
@@ -368,6 +369,9 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
     _solarTermInfo = _getCurrentSolarTermInfo(_boardDay);
     _loadHomePrefs();
     _fetchDashboard();
+    SwrCache.read('home-today').then((_) {
+      SwrCache.write('home-today', {'ready': true});
+    });
   }
 
   /// 到期随访只查「我自己」的：`/followup/check-due`（用户接口）。
@@ -591,7 +595,7 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
               style: ShunShiTypography.headlineSmall.copyWith(
                 fontFamily: ShunShiTypography.serifFamily,
                 fontWeight: FontWeight.w700,
-                letterSpacing: -0.5,
+                letterSpacing: 0,
               ).themed(context),
             ),
           ]),
@@ -633,10 +637,10 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
         RichText(
           text: TextSpan(
             style: ShunShiTypography.displayLarge.copyWith(
-              fontSize: 34,
-              fontWeight: FontWeight.w900,
-              height: 1.15,
-              letterSpacing: -0.5,
+              fontSize: 30,
+              fontWeight: FontWeight.w700,
+              height: 38 / 30,
+              letterSpacing: 0,
             ).themed(context),
             children: [
               TextSpan(text: '${sc.name} · '),
@@ -670,9 +674,24 @@ class _UltimateHomePageState extends State<UltimateHomePage> {
   }
 
   Widget _buildBentoGrid(ShiChenData sc) {
-    return Column(
-      children: sc.actions.map((action) => _buildBentoCard(action)).toList()
-        ..insert(1, const SizedBox(height: 16)),
+    final wide = MediaQuery.sizeOf(context).width >= 900;
+    if (!wide) {
+      return Column(
+        children: [
+          for (int i = 0; i < sc.actions.length; i++) ...[
+            if (i > 0) const SizedBox(height: 12),
+            _buildBentoCard(sc.actions[i]),
+          ],
+        ],
+      );
+    }
+    return Wrap(
+      spacing: 16,
+      runSpacing: 16,
+      children: [
+        for (final action in sc.actions)
+          SizedBox(width: 420, child: _buildBentoCard(action)),
+      ],
     );
   }
 

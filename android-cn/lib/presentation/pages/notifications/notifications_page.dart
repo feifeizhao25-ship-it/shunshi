@@ -104,7 +104,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                           Text(item['body'].toString(), style: TextStyle(fontSize: 13, color: ShunShiColors.textSecondary, height: 1.5)),
                         ],
                         const SizedBox(height: 4),
-                        Text(item['created_at']?.toString().substring(0, 16) ?? '', style: TextStyle(fontSize: 11, color: ShunShiColors.textTertiary)),
+                        Text(item['created_at']?.toString().substring(0, 16) ?? '', style: TextStyle(fontSize: 12, color: ShunShiColors.textTertiary)),
                       ])),
                       if (!isRead) Container(width: 8, height: 8, decoration: const BoxDecoration(color: ShunShiColors.primary, shape: BoxShape.circle)),
                     ]),

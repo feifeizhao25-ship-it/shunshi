@@ -316,7 +316,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
             _articleTag(item['category']?.toString() ?? type),
             if (item['duration'] != null) ...[
               const SizedBox(width: 8),
-              Text(item['duration'].toString(), style: TextStyle(fontSize: 11, color: AppColors.textTertiary(context))),
+              Text(item['duration'].toString(), style: TextStyle(fontSize: 12, color: AppColors.textTertiary(context))),
             ],
           ]),
           const SizedBox(height: 8),
@@ -345,7 +345,7 @@ class _DiscoverPageState extends State<DiscoverPage> {
       borderRadius: BorderRadius.circular(4),
     ),
     child: Text(text, style: TextStyle(
-      fontSize: 11, fontWeight: FontWeight.w500,
+      fontSize: 12, fontWeight: FontWeight.w500,
       color: AppColors.primary(context), fontFamily: ShunShiTypography.sansFamily,
     )),
   );

@@ -84,7 +84,7 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
               child: const Text(
                 '年付',
-                style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
               ),
             ),
           ],
