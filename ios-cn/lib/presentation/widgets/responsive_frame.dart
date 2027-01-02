@@ -45,15 +45,21 @@ class _ResponsiveFrameState extends State<ResponsiveFrame> {
 
   /// GoRouter notifies while it is being built, so a plain setState here raised "setState() called during build"
   /// (N-02/N-03). Rebuild after the current frame instead.
+  bool _routeRebuildScheduled = false;
+
+  /// GoRouter 会在自身构建过程中通知监听者，而首帧构建时调度阶段仍可能是 idle，
+  /// 只判断 persistentCallbacks 会漏掉这种情况：此时 setState 会在构建中把本节点重新标脏，
+  /// Debug 模式随即触发 '!_dirty' 断言，连带 Duplicate GlobalKey，整页落入错误卡片。
+  /// 因此路由变化一律合并到当前帧结束后再重建，并主动请求一帧，保证 idle 时也能执行。
   void _onRoute() {
-    if (!mounted) return;
-    if (SchedulerBinding.instance.schedulerPhase == SchedulerPhase.persistentCallbacks) {
-      SchedulerBinding.instance.addPostFrameCallback((_) {
-        if (mounted) setState(() {});
-      });
-    } else {
-      setState(() {});
-    }
+    if (!mounted || _routeRebuildScheduled) return;
+    _routeRebuildScheduled = true;
+    final binding = SchedulerBinding.instance;
+    binding.addPostFrameCallback((_) {
+      _routeRebuildScheduled = false;
+      if (mounted) setState(() {});
+    });
+    binding.scheduleFrame();
   }
 
   @override

@@ -315,7 +315,8 @@ class _LoginPageState extends State<LoginPage>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 48),
+              // 顶部留白：状态栏之下再留 16dp，呼吸缩放（最大 1.05）时 Logo 上边缘也不会被裁切
+              const SizedBox(height: 64),
 
               // ── Logo header (same as splash style) ──
               Center(

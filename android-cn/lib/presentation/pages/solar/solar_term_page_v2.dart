@@ -662,7 +662,7 @@ class _SolarTermPageV2State extends State<SolarTermPageV2>
     final tabs = <_WellnessTabConfig>[
       _WellnessTabConfig(
         label: '饮食',
-        icon: Icons.restaurant,
+        icon: Icons.rice_bowl_outlined,
         key: 'diet',
         emoji: '🍲',
       ),
