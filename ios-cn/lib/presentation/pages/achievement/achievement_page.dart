@@ -25,7 +25,7 @@ class AchievementBadge {
 
 const _badges = [
   AchievementBadge(icon: '🌅', title: '早起达人', subtitle: '10天达成', unlocked: true, color: Color(0xFFF59E0B)),
-  AchievementBadge(icon: '🌿', title: '节气使者', subtitle: '顺时而养', unlocked: true, color: Color(0xFF22C55E)),
+  AchievementBadge(icon: '🌿', title: '节气使者', subtitle: '暖时而养', unlocked: true, color: Color(0xFF22C55E)),
   AchievementBadge(icon: '⚡', title: '养生先锋', subtitle: '初窥门径', unlocked: true, color: Color(0xFF3B82F6)),
   AchievementBadge(icon: '📚', title: '百日功成', subtitle: '进阶解锁'),
   AchievementBadge(icon: '👨‍👩‍👧', title: '家庭守护', subtitle: '待解锁'),

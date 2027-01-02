@@ -205,6 +205,17 @@ class _IngredientScanPageState extends State<IngredientScanPage> {
             const SizedBox(height: 12),
             Text(_error!, key: const Key('scan-error'), style: TextStyle(color: Theme.of(context).colorScheme.error)),
           ],
+          if (data == null) ...[
+            const SizedBox(height: 20),
+            _IngredientScanGuide(
+              onPickSample: (name) {
+                setState(() {
+                  _note.text = name;
+                  _error = null;
+                });
+              },
+            ),
+          ],
           if (data != null) ...[
             const SizedBox(height: 20),
             if (_aiLabel != null)
@@ -279,6 +290,214 @@ class _SeasonalPairingCard extends StatelessWidget {
           ],
           const SizedBox(height: 8),
           Text(pairing['disclaimer']?.toString() ?? '搭配建议只作日常饮食参考，不构成医疗诊断。', style: const TextStyle(fontSize: 12)),
+        ],
+      ),
+    );
+  }
+}
+
+class _SampleIngredient {
+  const _SampleIngredient({
+    required this.name,
+    required this.tag,
+    required this.tip,
+    required this.asset,
+  });
+
+  final String name;
+  final String tag;
+  final String tip;
+  final String asset;
+}
+
+class _IngredientScanGuide extends StatelessWidget {
+  const _IngredientScanGuide({required this.onPickSample});
+
+  final ValueChanged<String> onPickSample;
+
+  static const _samples = <_SampleIngredient>[
+    _SampleIngredient(
+      name: '山药',
+      tag: '温和家常',
+      tip: '炖汤煮粥皆宜',
+      asset: 'assets/images/dedicated/food_yam_goji_porridge.jpg',
+    ),
+    _SampleIngredient(
+      name: '红枣',
+      tag: '甘润醇香',
+      tip: '泡茶煲汤常备',
+      asset: 'assets/images/dedicated/food_jujube_peanut_soup.jpg',
+    ),
+    _SampleIngredient(
+      name: '银耳',
+      tag: '清润爽滑',
+      tip: '慢炖甜羹佳选',
+      asset: 'assets/images/dedicated/food_lily_tremella_dessert.jpg',
+    ),
+    _SampleIngredient(
+      name: '枸杞',
+      tag: '清甜小粒',
+      tip: '冲泡焖煮方便',
+      asset: 'assets/images/dedicated/food_chrysanthemum_goji_tea.jpg',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final surface = AppColors.surface(context);
+    final textPrimary = AppColors.textPrimary(context);
+    final textSecondary = AppColors.textSecondary(context);
+    final primary = AppColors.primary(context);
+
+    return Column(
+      key: const Key('ingredient-scan-guide'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: surface,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: AppColors.borderGhost(context)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(Icons.tips_and_updates_outlined, size: 18, color: primary),
+                  const SizedBox(width: 6),
+                  Text('拍摄小贴士', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: textPrimary)),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: const [
+                  _ScanTipChip(icon: Icons.wb_sunny_outlined, label: '光线充足'),
+                  _ScanTipChip(icon: Icons.center_focus_strong_outlined, label: '主体居中'),
+                  _ScanTipChip(icon: Icons.edit_note_outlined, label: '可补名称'),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 18),
+        Text('当季常见食材参考', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: textPrimary)),
+        const SizedBox(height: 4),
+        Text('点选下方示例可快速填入名称，直接体验食性与搭配参考', style: TextStyle(fontSize: 13, color: textSecondary)),
+        const SizedBox(height: 12),
+        GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: _samples.length,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            mainAxisSpacing: 12,
+            crossAxisSpacing: 12,
+            childAspectRatio: 0.92,
+          ),
+          itemBuilder: (context, index) {
+            final item = _samples[index];
+            return Material(
+              color: surface,
+              borderRadius: BorderRadius.circular(14),
+              clipBehavior: Clip.antiAlias,
+              child: InkWell(
+                key: Key('scan-sample-${item.name}'),
+                onTap: () => onPickSample(item.name),
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: AppColors.borderGhost(context)),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: Image.asset(
+                            item.asset,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => Container(
+                              color: primary.withValues(alpha: 0.08),
+                              child: Icon(Icons.eco_outlined, color: primary),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Text(item.name, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: textPrimary)),
+                                const SizedBox(width: 6),
+                                Flexible(
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                    decoration: BoxDecoration(
+                                      color: primary.withValues(alpha: 0.1),
+                                      borderRadius: BorderRadius.circular(999),
+                                    ),
+                                    child: Text(
+                                      item.tag,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(fontSize: 11, color: primary, fontWeight: FontWeight.w500),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              item.tip,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontSize: 12, color: textSecondary),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _ScanTipChip extends StatelessWidget {
+  const _ScanTipChip({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final primary = AppColors.primary(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: primary.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 15, color: primary),
+          const SizedBox(width: 5),
+          Text(label, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: primary)),
         ],
       ),
     );

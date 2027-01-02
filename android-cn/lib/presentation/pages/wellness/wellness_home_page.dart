@@ -66,7 +66,7 @@ class _WellnessHomePageState extends State<WellnessHomePage>
     _WellnessCategory(
       icon: Icons.rice_bowl_rounded,
       title: '饮食调养',
-      subtitle: '顺时而食',
+      subtitle: '应季而食',
       lightGradient: [Color(0xFF2D5A3D), Color(0xFF3E7A55)],
       darkGradient: [Color(0xFF1A3D2A), Color(0xFF2A4D3A)],
       route: '/wellness-category/food_therapy',
