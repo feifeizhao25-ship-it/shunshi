@@ -583,13 +583,26 @@ class _SubscriptionPageV2State extends State<SubscriptionPageV2> {
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Row(
                 children: [
-                  for (final cell in row)
+                  for (var i = 0; i < row.length; i++)
                     Expanded(
-                      child: Text(
-                        cell,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: row.first == '档位' ? FontWeight.w600 : FontWeight.w400,
+                      // 首列是行标题，略窄；四个档位列等宽，并留出左右间距，
+                      // 「每天200次」这类较长文字不会和相邻列挤在一起。
+                      flex: i == 0 ? 4 : 5,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 3),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: i == 0 ? Alignment.centerLeft : Alignment.center,
+                          child: Text(
+                            row[i],
+                            maxLines: 1,
+                            softWrap: false,
+                            textAlign: i == 0 ? TextAlign.left : TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: row.first == '档位' ? FontWeight.w600 : FontWeight.w400,
+                            ),
+                          ),
                         ),
                       ),
                     ),

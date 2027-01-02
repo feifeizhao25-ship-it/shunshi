@@ -55,13 +55,31 @@ class _WellnessHomePageState extends State<WellnessHomePage>
 
   static const _categories = [
     _WellnessCategory(
-      icon: Icons.restaurant_rounded,
+      icon: Icons.health_and_safety_outlined,
+      title: '体质调养',
+      subtitle: '辨体质养生',
+      lightGradient: [Color(0xFF3F6B4F), Color(0xFF5C8A6B)],
+      darkGradient: [Color(0xFF24402F), Color(0xFF345640)],
+      route: '/constitution',
+      backgroundImage: 'assets/images/dedicated/category_constitution.jpg',
+    ),
+    _WellnessCategory(
+      icon: Icons.rice_bowl_rounded,
       title: '饮食调养',
       subtitle: '顺时而食',
       lightGradient: [Color(0xFF2D5A3D), Color(0xFF3E7A55)],
       darkGradient: [Color(0xFF1A3D2A), Color(0xFF2A4D3A)],
       route: '/wellness-category/food_therapy',
       backgroundImage: 'assets/images/food_therapy.jpg',
+    ),
+    _WellnessCategory(
+      icon: Icons.photo_camera_outlined,
+      title: '拍照识食材',
+      subtitle: '一拍知食性',
+      lightGradient: [Color(0xFF8A5A3B), Color(0xFFB07A52)],
+      darkGradient: [Color(0xFF523624), Color(0xFF6A4730)],
+      route: '/ingredient-scan',
+      backgroundImage: 'assets/images/dedicated/category_food_medicine.jpg',
     ),
     _WellnessCategory(
       icon: Icons.self_improvement_rounded,
@@ -259,15 +277,16 @@ class _WellnessHomePageState extends State<WellnessHomePage>
                     const SizedBox(height: 32),
                   ],
 
-                  // ── 2x3 渐变卡片网格 ──
+                  // ── 4×2 渐变卡片网格：8 个入口两行排满，消除底部不对称留白，与 iOS 端一致 ──
                   GridView.builder(
+                    key: const Key('wellness-hall-grid'),
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: T1Tokens.isDesktop(context) ? 3 : 2,
+                      crossAxisCount: 4,
                       mainAxisSpacing: T1Tokens.cardGap(context),
                       crossAxisSpacing: T1Tokens.cardGap(context),
-                      childAspectRatio: 0.82,
+                      childAspectRatio: 0.70,
                     ),
                     itemCount: _categories.length,
                     itemBuilder: (context, index) {
@@ -280,7 +299,9 @@ class _WellnessHomePageState extends State<WellnessHomePage>
                   ),
                   const SizedBox(height: 16),
                   ShunshiReferenceLibraryTile(onTap: () => context.push('/reference-library')),
-                  const SizedBox(height: 48),
+                  const SizedBox(height: 16),
+                  const _WellnessShortcutRow(),
+                  const SizedBox(height: 36),
 
                   // ── 精选编辑 ──
                   Column(
@@ -710,23 +731,24 @@ class _WellnessCardState extends State<_WellnessCard> {
               ),
               // ── Card content ──
               Padding(
-                padding: const EdgeInsets.all(ShunShiSpacing.cardPadding),
+                // 4×2 紧凑卡片：缩小内边距与图标，保证四列下标题完整显示
+              padding: const EdgeInsets.all(8),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     // Emoji icon
                     Container(
-                      width: 44,
-                      height: 44,
+                      width: 30,
+                      height: 30,
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(9),
                       ),
                       child: Center(
                         child: Icon(
                           widget.category.icon,
-                          size: 22,
+                          size: 17,
                           color: Colors.white,
                         ),
                       ),
@@ -738,8 +760,10 @@ class _WellnessCardState extends State<_WellnessCard> {
                       children: [
                         Text(
                           widget.category.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            fontSize: 17,
+                            fontSize: 12.5,
                             fontWeight: FontWeight.w600,
                             color: Colors.white,
                             fontFamily: ShunShiTypography.serifFamily,
@@ -749,8 +773,10 @@ class _WellnessCardState extends State<_WellnessCard> {
                         const SizedBox(height: 4),
                         Text(
                           widget.category.subtitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TextStyle(
-                            fontSize: 12,
+                            fontSize: 10,
                             color: Colors.white.withValues(alpha: 0.75),
                             fontWeight: FontWeight.w400,
                             letterSpacing: 0.3,
@@ -758,6 +784,98 @@ class _WellnessCardState extends State<_WellnessCard> {
                         ),
                       ],
                     ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 养生馆直达入口：助眠空间、养生日记。
+class _WellnessShortcutRow extends StatelessWidget {
+  const _WellnessShortcutRow();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: const [
+        Expanded(
+          child: _WellnessShortcutCard(
+            key: Key('wellness-entry-sleep-sanctuary'),
+            icon: Icons.nightlight_round,
+            title: '助眠空间',
+            subtitle: '睡前放松与陪伴',
+            route: '/sleep-sanctuary',
+            tint: Color(0xFF5C6BC0),
+          ),
+        ),
+        SizedBox(width: 12),
+        Expanded(
+          child: _WellnessShortcutCard(
+            key: Key('wellness-entry-diary'),
+            icon: Icons.menu_book_outlined,
+            title: '养生日记',
+            subtitle: '记下今天的身心',
+            route: '/diary',
+            tint: Color(0xFF8A6A3B),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _WellnessShortcutCard extends StatelessWidget {
+  const _WellnessShortcutCard({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.route,
+    required this.tint,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final String route;
+  final Color tint;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    return Material(
+      color: isDark ? ShunShiColors.darkSurfaceContainerLowest : ShunShiColors.surfaceContainerLowest,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: () => context.push(route),
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(12, 12, 10, 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: ShunShiColors.textTertiary.withValues(alpha: 0.10)),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(color: tint.withValues(alpha: 0.14), shape: BoxShape.circle),
+                child: Icon(icon, size: 19, color: tint),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: isDark ? ShunShiColors.darkTextPrimary : ShunShiColors.textPrimary)),
+                    const SizedBox(height: 2),
+                    Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, color: isDark ? ShunShiColors.darkTextSecondary : ShunShiColors.textSecondary)),
                   ],
                 ),
               ),

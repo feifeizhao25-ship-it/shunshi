@@ -805,6 +805,14 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
               ),
             ),
             const SizedBox(height: 14),
+            _IngredientScanEntry(
+              key: const Key('chat-plus-ingredient-scan'),
+              onTap: () {
+                Navigator.pop(context);
+                context.push('/ingredient-scan');
+              },
+            ),
+            const SizedBox(height: 18),
             Wrap(
               spacing: 10,
               runSpacing: 10,
@@ -1219,6 +1227,12 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
                   ),
                 ),
                 const SizedBox(width: 8),
+                // 拍照识食材：输入框旁常驻一级入口，一键直达 /ingredient-scan
+                _IngredientScanButton(
+                  key: const Key('chat-ingredient-scan-entry'),
+                  onTap: () => context.push('/ingredient-scan'),
+                ),
+                const SizedBox(width: 8),
                 Expanded(
                   child: AnimatedBuilder(
                     animation: _focusNode,
@@ -1300,6 +1314,95 @@ class _ChatPageState extends State<ChatPage> with TickerProviderStateMixin {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+
+/// 对话输入框旁的「拍照识食材」一级入口。
+class _IngredientScanButton extends StatelessWidget {
+  const _IngredientScanButton({super.key, required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final accent = isDark ? ShunShiColors.darkPrimary : ShunShiColors.primary;
+    final bg = isDark ? ShunShiColors.darkSurfaceContainerLowest : ShunShiColors.surfaceContainerLowest;
+    final border = isDark ? ShunShiColors.darkBorderGhost : ShunShiColors.borderGhost;
+    return Semantics(
+      button: true,
+      label: '拍照识食材',
+      child: Tooltip(
+        message: '拍照识食材',
+        child: Material(
+          color: bg,
+          shape: CircleBorder(side: BorderSide(color: border)),
+          child: InkWell(
+            customBorder: const CircleBorder(),
+            onTap: onTap,
+            child: SizedBox(
+              width: 40,
+              height: 40,
+              child: Icon(Icons.photo_camera_outlined, size: 20, color: accent),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 「+」快捷面板顶部的「拍照识食材」入口卡片。
+class _IngredientScanEntry extends StatelessWidget {
+  const _IngredientScanEntry({super.key, required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final accent = isDark ? ShunShiColors.darkPrimary : ShunShiColors.primary;
+    return Material(
+      color: isDark ? ShunShiColors.darkSurfaceContainerLowest : ShunShiColors.surface,
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: isDark ? ShunShiColors.darkBorderGhost : ShunShiColors.borderGhost),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: accent.withValues(alpha: 0.10),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(Icons.photo_camera_outlined, size: 22, color: accent),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('拍照识食材', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: isDark ? ShunShiColors.darkTextPrimary : ShunShiColors.textPrimary)),
+                    const SizedBox(height: 2),
+                    Text('拍下食材，看看性味与节气搭配建议', style: TextStyle(fontSize: 12, color: isDark ? ShunShiColors.darkTextSecondary : ShunShiColors.textSecondary)),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right, size: 20, color: accent),
+            ],
+          ),
+        ),
       ),
     );
   }

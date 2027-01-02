@@ -55,7 +55,7 @@ class AboutPage extends StatelessWidget {
             child: Column(children: [
               _featureRow(Icons.eco, '节气安排', '按二十四节气看一天的节奏'),
               const Divider(height: 20),
-              _featureRow(Icons.schedule, '时辰作息', '十二时辰只作息提醒'),
+              _featureRow(Icons.schedule, '时辰作息', '十二时辰作息提醒'),
               const Divider(height: 20),
               _featureRow(Icons.smart_toy, 'AI 对话', '内容由 AI 生成，不是真人'),
             ]),
@@ -68,6 +68,8 @@ class AboutPage extends StatelessWidget {
               _linkTile(context, '用户协议', Icons.description_outlined, '/terms-and-conditions'),
               const Divider(height: 1, indent: 16, endIndent: 16),
               _linkTile(context, '隐私政策', Icons.privacy_tip_outlined, '/privacy-policy'),
+              const Divider(height: 1, indent: 16, endIndent: 16),
+              _linkTile(context, '产品边界说明', Icons.verified_user_outlined, '/boundaries'),
             ]),
           ),
           const SizedBox(height: 24),

@@ -294,7 +294,7 @@ class _SolarCompanionSectionState extends State<SolarCompanionSection> {
   Widget _planItemCard({required String keyName, required String label, required String text}) {
     final icon = switch (keyName) {
       'rest' => Icons.bedtime_outlined,
-      'diet' => Icons.restaurant_outlined,
+      'diet' => Icons.rice_bowl_outlined,
       'movement' => Icons.directions_walk_rounded,
       'mood' => Icons.sentiment_satisfied_alt_rounded,
       _ => Icons.spa_outlined,

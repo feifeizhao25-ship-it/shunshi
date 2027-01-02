@@ -52,7 +52,7 @@ class AboutPage extends StatelessWidget {
             child: Column(children: [
               _featureRow(context, Icons.eco, '节气安排', '按二十四节气看一天的节奏'),
               const Divider(height: 20),
-              _featureRow(context, Icons.schedule, '时辰作息', '十二时辰只作息提醒'),
+              _featureRow(context, Icons.schedule, '时辰作息', '十二时辰作息提醒'),
               const Divider(height: 20),
               _featureRow(context, Icons.smart_toy, 'AI 对话', '内容由 AI 生成，不是真人'),
             ]),
