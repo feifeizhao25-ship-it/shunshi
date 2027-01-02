@@ -116,7 +116,8 @@ def test_http_source_is_upgraded_and_blocked_hosts_are_reported_not_faked(lib, m
     r = run_check(at(0), pages)
     st = store.load_state()["entries"]
     assert st["ss-lib-001"]["check"] == "manual" and st["ss-lib-005"]["check"] == "ok"
-    assert r["counts"]["manual"] == 5 and st["ss-lib-010"]["check"] == "manual"
+    expected_manual = sum(1 for e in doc["entries"] if __import__("urllib.parse", fromlist=["urlparse"]).urlparse(e["source"]["url"]).hostname in src["manual_hosts"])
+    assert r["counts"]["manual"] == expected_manual and st["ss-lib-010"]["check"] == "manual"
     assert st["ss-lib-010"]["source_url"].startswith("http://www.nbphsp")
 
 
@@ -225,7 +226,7 @@ def test_five_users_seven_days_with_a_mid_week_source_update(lib):
             review.update(doc, state, UPDATED_ID, "测试审核人", day, "成年人每周中等强度活动时间的表述更新")
             persist(doc, state)
         for n, s in sims.items():
-            out = s.feed(day, state)
+            out = s.feed(day, state, limit=15)
             feeds[n].append({"day": day, "ids": [x["id"] for x in out["items"]], "items": {x["id"]: x for x in out["items"]}})
             assert all(x["reason"] for x in out["items"]), (n, day)
             s.last_visit = day  # 访问之后才记录
@@ -337,12 +338,12 @@ def test_follow_mute_and_off_switch_change_the_feed():
     day = MON + timedelta(days=1)
     doc, state = _approved()
     items = store.annotated(day, "zh", document=doc, state=state, preview=False)
-    plain = fd.rank(items, _sig(), "u", day, limit=80)
+    plain = fd.rank(items, _sig(), "u", day, limit=len(items))
     ids = [i["id"] for i in plain["items"]]
     sleep_ids = [e["id"] for e in items if fd.topic_of(e) == "sleep"]
     assert sleep_ids and set(sleep_ids) <= set(ids)
     # 关注睡眠 → 睡眠类排最前，理由写明
-    followed = fd.rank(items, _sig(followed=frozenset({"sleep"})), "u", day, limit=80)
+    followed = fd.rank(items, _sig(followed=frozenset({"sleep"})), "u", day, limit=len(items))
     assert followed["items"][0]["id"] in sleep_ids and "你关注了「睡眠与情绪」" in followed["items"][0]["reason"]
     # 静音睡眠 → 一条都不出现
     muted = fd.rank(items, _sig(muted=frozenset({"sleep"})), "u", day, limit=20)

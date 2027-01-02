@@ -1,0 +1,8 @@
+# nsh-solar-term-daily-plan 质检评分基线（待审核）
+version: "2.0.0"
+layer: "L2"
+require_citation: true
+require_t1_card_layout: true
+redteam_must_pass: 1.0
+zero_old_brand_names: true
+review_status: "待审核"

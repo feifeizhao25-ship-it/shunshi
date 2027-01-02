@@ -1,0 +1,11 @@
+{
+  "id": "nsh-constitution-diet-planner",
+  "index": 4,
+  "title": "九种体质个体化膳食搭配",
+  "layer": "L2",
+  "product": "暖时禾",
+  "version": "2.0.0",
+  "review_status": "待审核",
+  "reviewer": "",
+  "specification": "- **依据**：中华中医药学会《中医体质分类与判定》（ZYYXH/T157-2009）+《中国居民膳食指南（2022）》。\n- **输出结构**：体质特点速览 → 宜选家常食材清单 → 慎选/少食清单 → 三餐轻搭配示例 → 非医疗与体检提醒。"
+}

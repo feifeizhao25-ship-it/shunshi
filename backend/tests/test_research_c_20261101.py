@@ -194,7 +194,11 @@ def test_gate_detects_regression(monkeypatch):
 def test_staged_shipped_candidates_gate_verdicts():
     rep = PG.evaluate_all(store.load_staged(), doc_entries(), today=date(2026, 11, 1))
     verdict = {r["id"]: r["decision"] for r in rep["rows"]}
-    assert verdict["ss-lib-s11"] == "keep" and verdict["ss-lib-s01"] == "keep" and verdict["ss-lib-s03"] == "reject"  # s03 是 B 级且无第二来源
+    reasons = {r["id"]: r["reasons"] for r in rep["rows"]}
+    assert verdict["ss-lib-s11"] == "keep" and verdict["ss-lib-s03"] == "reject"  # s03 是 B 级且无第二来源
+    # s01 的同一标准已作为待审核条目 ss-lib-v2-018 收入主库：若已收入则按重复拒绝，否则仍应 keep
+    s01_in_doc = any("同一文号已在 ss-lib-v2-018" in x or "同一来源链接已在 ss-lib-v2-018" in x for x in reasons.get("ss-lib-s01", []))
+    assert verdict["ss-lib-s01"] == ("reject" if s01_in_doc else "keep")
 
 
 def test_shipped_staged_entries_are_pending_and_invisible():

@@ -1,0 +1,11 @@
+{
+  "id": "nsh-seasonal-recipe-composer",
+  "index": 6,
+  "title": "四季汤/粥/茶家常食谱生成",
+  "layer": "L2",
+  "product": "暖时禾",
+  "version": "2.0.0",
+  "review_status": "待审核",
+  "reviewer": "",
+  "specification": "- **约束**：严格遵循低盐（<5g/日）、低油、控糖原则；每道食谱必须附带「适用人群」「慎用人群（如糖尿病慎食烂糊精白粥、痛风少喝久煮浓肉汤）」「家庭实操 3 步」。"
+}
