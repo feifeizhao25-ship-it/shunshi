@@ -24,16 +24,16 @@ class _DailyCheckInPageState extends State<DailyCheckInPage> {
   int _moodIndex = -1;
 
   static const _energyLevels = [
-    _Option('Stillness', Icons.bedtime),
+    _Option('沉静', Icons.bedtime),
     _Option('和缓流动', Icons.water),
     _Option('活力', Icons.bolt),
   ];
 
   static const _moods = [
-    _Option('Calm', Icons.filter_vintage),
-    _Option('Bright', Icons.light_mode),
-    _Option('Restless', Icons.air),
-    _Option('Grounded', Icons.terrain),
+    _Option('平静', Icons.filter_vintage),
+    _Option('明朗', Icons.light_mode),
+    _Option('微躁', Icons.air),
+    _Option('踏实', Icons.terrain),
   ];
 
   @override
@@ -64,7 +64,7 @@ class _DailyCheckInPageState extends State<DailyCheckInPage> {
             )),
             const SizedBox(height: 8),
             Text(
-              '"In the garden of the mind, every thought is a seed.\nChoose what you water today."',
+              '「心田如园，念念如种。\n今日愿浇灌一份安宁与从容。」',
               style: TextStyle(
                 fontSize: 14, color: ShunShiColors.textSecondary,
                 height: 1.7, fontStyle: FontStyle.italic,
@@ -83,7 +83,7 @@ class _DailyCheckInPageState extends State<DailyCheckInPage> {
               child: Row(children: [
                 const Icon(Icons.local_fire_department, size: 24, color: Color(0xFFF59E0B)),
                 const SizedBox(width: 12),
-                Text('12 Day Flow', style: TextStyle(
+                Text('已连续 12 天', style: TextStyle(
                   fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFFF59E0B),
                   fontFamily: ShunShiTypography.sansFamily,
                 )),

@@ -108,7 +108,7 @@ class _MeditationFocusPageState extends State<MeditationFocusPage>
             const Spacer(),
 
             // ── Title ──
-            Text('随呼吸，顺时而变', style: TextStyle(
+            Text('随呼吸，暖时而安', style: TextStyle(
               fontSize: 24, fontWeight: FontWeight.w700,
               color: AppColors.textPrimary(context), fontFamily: ShunShiTypography.serifFamily,
             )),
@@ -219,7 +219,7 @@ class _MeditationFocusPageState extends State<MeditationFocusPage>
                 child: OutlinedButton.icon(
                   onPressed: () {},
                   icon: const Icon(Icons.self_improvement, size: 18),
-                  label: Text('Check-in', style: TextStyle(
+                  label: Text('打卡', style: TextStyle(
                     fontSize: 15, fontWeight: FontWeight.w600, fontFamily: ShunShiTypography.sansFamily,
                   )),
                   style: OutlinedButton.styleFrom(

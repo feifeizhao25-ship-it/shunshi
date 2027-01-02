@@ -1497,3 +1497,137 @@ String? dedicatedImageFor({String? id, String? title, String? imageUrl}) {
 String categoryCoverAsset(String key) {
   return kCategoryCoverByKey[key] ?? kCategoryCoverByKey['general_wellness']!;
 }
+
+const List<String> _kSolarTermLibraryAssets = [
+  'assets/images/solar/lichun.webp',
+  'assets/images/solar/yushui.webp',
+  'assets/images/solar/jingzhe.webp',
+  'assets/images/solar/chunfen.webp',
+  'assets/images/solar/qingming.webp',
+  'assets/images/solar/guyu.webp',
+  'assets/images/solar/lixia.webp',
+  'assets/images/solar/xiaoman.webp',
+  'assets/images/solar/mangzhong.webp',
+  'assets/images/solar/xiazhi.webp',
+  'assets/images/solar/xiaoshu.webp',
+  'assets/images/solar/dashu.webp',
+  'assets/images/solar/liqiu.webp',
+  'assets/images/solar/chushu.webp',
+  'assets/images/solar/bailu.webp',
+  'assets/images/solar/qiufen.webp',
+  'assets/images/solar/hanlu.webp',
+  'assets/images/solar/shuangjiang.webp',
+  'assets/images/solar/lidong.webp',
+  'assets/images/solar/xiaoxue.webp',
+  'assets/images/solar/daxue.webp',
+  'assets/images/solar/dongzhi.webp',
+  'assets/images/solar/xiaohan.webp',
+  'assets/images/solar/dahan.webp',
+];
+
+int _stableAssetHash(String input) {
+  var hash = 2166136261;
+  for (final code in input.codeUnits) {
+    hash ^= code;
+    hash = (hash * 16777619) & 0x7fffffff;
+  }
+  return hash;
+}
+
+List<String> _libraryPoolFor({
+  required String category,
+  required String type,
+  required String title,
+  required String desc,
+}) {
+  final text = '$category $type $title $desc'.toLowerCase();
+  if (RegExp(r'茶|花茶|代茶|饮|冲泡|枸杞|菊花|陈皮|玫瑰|姜茶|tea').hasMatch(text)) {
+    return kDedicatedAssets.where((p) => p.startsWith('assets/images/dedicated/tea_')).toList();
+  }
+  if (RegExp(r'睡眠|入睡|失眠|安眠|作息|午休|熬夜|sleep').hasMatch(text)) {
+    return kDedicatedAssets.where((p) => p.startsWith('assets/images/dedicated/sleep_')).toList();
+  }
+  if (RegExp(r'运动|八段锦|太极|散步|拉伸|站桩|五禽戏|锻炼|movement|exercise').hasMatch(text)) {
+    return kDedicatedAssets.where((p) => p.startsWith('assets/images/dedicated/exercise_')).toList();
+  }
+  if (RegExp(r'冥想|静心|呼吸|情绪|舒缓|放松|正念|减压|mindfulness|meditation|emotion').hasMatch(text)) {
+    return kDedicatedAssets.where((p) => p.startsWith('assets/images/dedicated/emotion_')).toList();
+  }
+  if (RegExp(r'穴位|按揉|艾灸|经络|足三里|三阴交|合谷|内关|涌泉|acup').hasMatch(text)) {
+    return kDedicatedAssets.where((p) => p.startsWith('assets/images/dedicated/acu_')).toList();
+  }
+  if (RegExp(r'节气|立春|雨水|惊蛰|春分|清明|谷雨|立夏|小满|芒种|夏至|小暑|大暑|立秋|处暑|白露|秋分|寒露|霜降|立冬|小雪|大雪|冬至|小寒|大寒|seasonal|solar').hasMatch(text)) {
+    return [
+      ..._kSolarTermLibraryAssets,
+      ...kDedicatedAssets.where((p) => p.startsWith('assets/images/dedicated/solar_food_')),
+    ];
+  }
+  if (RegExp(r'食谱|饮食|汤|粥|食材|膳食|煲汤|煮粥|山药|红枣|银耳|莲子|绿豆|nutrition|recipe|diet|food').hasMatch(text)) {
+    return kDedicatedAssets
+        .where((p) =>
+            p.startsWith('assets/images/dedicated/food_') ||
+            p.startsWith('assets/images/dedicated/solar_food_'))
+        .toList();
+  }
+  return kDedicatedAssets.where((p) => p.startsWith('assets/images/dedicated/library_')).toList();
+}
+
+/// 为养生文库列表分配「一卡一图」且与页头封面不重复的专属本地配图。
+List<String> resolveLibraryCardAssets(
+  List<Map<String, dynamic>> items, {
+  String? headerAsset,
+}) {
+  final blocked = <String>{
+    if (headerAsset != null && headerAsset.isNotEmpty) headerAsset,
+    kCategoryCoverByKey['general_wellness']!,
+  };
+  final used = <String>{};
+  final generalPool = [
+    ...kDedicatedAssets.where((p) => p.startsWith('assets/images/dedicated/library_')),
+    ..._kSolarTermLibraryAssets,
+    ...kDedicatedAssets.where((p) => !blocked.contains(p)),
+  ];
+
+  String pickFrom(List<String> pool, int seed) {
+    if (pool.isEmpty) return '';
+    final start = seed % pool.length;
+    for (var i = 0; i < pool.length; i++) {
+      final candidate = pool[(start + i) % pool.length];
+      if (!blocked.contains(candidate) && !used.contains(candidate)) {
+        used.add(candidate);
+        return candidate;
+      }
+    }
+    return '';
+  }
+
+  return items.map((item) {
+    final id = (item['id'] ?? '').toString();
+    final title = (item['title'] ?? '').toString();
+    final desc = (item['summary'] ?? item['body'] ?? '').toString();
+    final category = (item['category'] ?? '').toString();
+    final type = (item['type'] ?? '').toString();
+    final imageUrl = (item['image_url'] ?? item['image'])?.toString();
+
+    final exact = dedicatedImageFor(id: id, title: title, imageUrl: imageUrl);
+    if (exact != null && !blocked.contains(exact) && !used.contains(exact)) {
+      used.add(exact);
+      return exact;
+    }
+
+    final seed = _stableAssetHash(id.isNotEmpty ? id : '$category|$title');
+    final topicPool = _libraryPoolFor(
+      category: category,
+      type: type,
+      title: title,
+      desc: desc,
+    );
+    final picked = pickFrom(topicPool, seed);
+    if (picked.isNotEmpty) return picked;
+
+    final fallback = pickFrom(generalPool, seed);
+    if (fallback.isNotEmpty) return fallback;
+
+    return generalPool[seed % generalPool.length];
+  }).toList();
+}

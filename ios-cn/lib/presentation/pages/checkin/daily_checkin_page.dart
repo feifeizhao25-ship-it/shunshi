@@ -24,16 +24,16 @@ class _DailyCheckInPageState extends State<DailyCheckInPage> {
   int _moodIndex = -1;
 
   static const _energyLevels = [
-    _Option('Stillness', Icons.bedtime),
-    _Option('Gentle Flow', Icons.water),
-    _Option('Vibrant', Icons.bolt),
+    _Option('沉静', Icons.bedtime),
+    _Option('和缓流动', Icons.water),
+    _Option('活力', Icons.bolt),
   ];
 
   static const _moods = [
-    _Option('Calm', Icons.filter_vintage),
-    _Option('Bright', Icons.light_mode),
-    _Option('Restless', Icons.air),
-    _Option('Grounded', Icons.terrain),
+    _Option('平静', Icons.filter_vintage),
+    _Option('明朗', Icons.light_mode),
+    _Option('微躁', Icons.air),
+    _Option('踏实', Icons.terrain),
   ];
 
   @override
@@ -54,13 +54,13 @@ class _DailyCheckInPageState extends State<DailyCheckInPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // ── Header ──
-            Text('Morning Stillness', style: TextStyle(
+            Text('晨间静心', style: TextStyle(
               fontSize: 28, fontWeight: FontWeight.w700,
               color: ShunShiColors.textPrimary, fontFamily: ShunShiTypography.serifFamily,
             )),
             const SizedBox(height: 8),
             Text(
-              '"In the garden of the mind, every thought is a seed.\nChoose what you water today."',
+              '「心田如园，念念如种。\n今日愿浇灌一份安宁与从容。」',
               style: TextStyle(
                 fontSize: 14, color: ShunShiColors.textSecondary,
                 height: 1.7, fontStyle: FontStyle.italic,
@@ -79,12 +79,12 @@ class _DailyCheckInPageState extends State<DailyCheckInPage> {
               child: Row(children: [
                 const Icon(Icons.local_fire_department, size: 24, color: Color(0xFFF59E0B)),
                 const SizedBox(width: 12),
-                Text('12 Day Flow', style: TextStyle(
+                Text('已连续 12 天', style: TextStyle(
                   fontSize: 16, fontWeight: FontWeight.w700, color: const Color(0xFFF59E0B),
                   fontFamily: ShunShiTypography.sansFamily,
                 )),
                 const Spacer(),
-                Text('Current Streak', style: TextStyle(
+                Text('当前连续打卡', style: TextStyle(
                   fontSize: 12, color: ShunShiColors.textTertiary,
                   fontFamily: ShunShiTypography.sansFamily,
                 )),
@@ -93,19 +93,19 @@ class _DailyCheckInPageState extends State<DailyCheckInPage> {
             const SizedBox(height: 28),
 
             // ── How is energy flowing ──
-            Text('How is your energy flowing today?', style: TextStyle(
+            Text('今天的精神状态如何？', style: TextStyle(
               fontSize: 18, fontWeight: FontWeight.w700,
               color: ShunShiColors.textPrimary, fontFamily: ShunShiTypography.serifFamily,
             )),
             const SizedBox(height: 4),
-            Text('Take a quiet moment to listen to your internal landscape.', style: TextStyle(
+            Text('静心片刻，感受当下的身心节奏。', style: TextStyle(
               fontSize: 13, color: ShunShiColors.textSecondary,
               fontFamily: ShunShiTypography.sansFamily,
             )),
             const SizedBox(height: 20),
 
             // ── Energy Level ──
-            Text('Energy Level', style: TextStyle(
+            Text('精力水平', style: TextStyle(
               fontSize: 14, fontWeight: FontWeight.w600,
               color: ShunShiColors.textSecondary, fontFamily: ShunShiTypography.sansFamily,
             )),
@@ -114,7 +114,7 @@ class _DailyCheckInPageState extends State<DailyCheckInPage> {
             const SizedBox(height: 24),
 
             // ── Current Mood ──
-            Text('Current Mood', style: TextStyle(
+            Text('当前心情', style: TextStyle(
               fontSize: 14, fontWeight: FontWeight.w600,
               color: ShunShiColors.textSecondary, fontFamily: ShunShiTypography.sansFamily,
             )),
@@ -132,7 +132,7 @@ class _DailyCheckInPageState extends State<DailyCheckInPage> {
               child: ElevatedButton(
                 onPressed: _energyIndex >= 0 && _moodIndex >= 0 ? () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Check-in saved'), duration: Duration(seconds: 2)),
+                    const SnackBar(content: Text('打卡已保存'), duration: Duration(seconds: 2)),
                   );
                   Navigator.pop(context);
                 } : null,
@@ -143,7 +143,7 @@ class _DailyCheckInPageState extends State<DailyCheckInPage> {
                   elevation: 0,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
-                child: Text('Complete Check-in', style: TextStyle(
+                child: Text('完成打卡', style: TextStyle(
                   fontSize: 16, fontWeight: FontWeight.w600, fontFamily: ShunShiTypography.sansFamily,
                 )),
               ),

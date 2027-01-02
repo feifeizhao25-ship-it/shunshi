@@ -152,7 +152,7 @@ class _SplashPageState extends State<SplashPage>
 
                     // Slogan
                     Text(
-                      '顺时而养 · 自然而安',
+                      '暖时而养 · 自然而安',
                       style: ShunshiTextStyles.caption.copyWith(
                         color: textSecondary,
                         letterSpacing: 2,

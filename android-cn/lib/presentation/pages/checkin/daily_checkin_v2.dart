@@ -48,7 +48,7 @@ class _DailyCheckinV2State extends State<DailyCheckinV2> {
                 fontSize: 28, fontWeight: FontWeight.bold, color: ShunShiColors.textPrimary,
               )),
               const SizedBox(height: 8),
-              Text('"In the garden of the mind, every thought is a seed. Choose what you water today."',
+              Text('「心田如园，念念如种。今日愿浇灌一份安宁与从容。」',
                 style: TextStyle(fontSize: 13, color: ShunShiColors.textTertiary, fontStyle: FontStyle.italic, height: 1.5)),
               const SizedBox(height: 20),
 
@@ -62,7 +62,7 @@ class _DailyCheckinV2State extends State<DailyCheckinV2> {
                 child: Row(children: [
                   Icon(Icons.local_fire_department, color: Colors.white, size: 20),
                   const SizedBox(width: 8),
-                  Text('12 Day Flow', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white)),
+                  Text('已连续 12 天', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Colors.white)),
                   const Spacer(),
                   Text('当前连续', style: TextStyle(fontSize: 12, color: Colors.white70)),
                 ]),
@@ -77,7 +77,7 @@ class _DailyCheckinV2State extends State<DailyCheckinV2> {
               Text('静心片刻，倾听内在的声音。',
                 style: TextStyle(fontSize: 13, color: ShunShiColors.textTertiary)),
               const SizedBox(height: 12),
-              Text('Energy Level', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: ShunShiColors.textSecondary)),
+              Text('精力水平', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: ShunShiColors.textSecondary)),
               const SizedBox(height: 8),
               Wrap(spacing: 8, children: ['和缓流动', 'Stillness', '活力'].map((e) =>
                 GestureDetector(
@@ -99,12 +99,12 @@ class _DailyCheckinV2State extends State<DailyCheckinV2> {
               const SizedBox(height: 20),
 
               // Mood
-              Text('Current Mood', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: ShunShiColors.textSecondary)),
+              Text('当前心情', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: ShunShiColors.textSecondary)),
               const SizedBox(height: 8),
               Wrap(spacing: 8, children: [
-                ('Calm', Icons.filter_vintage, Color(0xFF533afd)),
-                ('Bright', Icons.light_mode, Color(0xFFFF9800)),
-                ('Reflective', Icons.water_drop, Color(0xFF2196F3)),
+                ('平静', Icons.filter_vintage, Color(0xFF533afd)),
+                ('明朗', Icons.light_mode, Color(0xFFFF9800)),
+                ('静思', Icons.water_drop, Color(0xFF2196F3)),
               ].map((m) =>
                 GestureDetector(
                   onTap: () => setState(() => _mood = m.$1),
@@ -144,7 +144,7 @@ class _DailyCheckinV2State extends State<DailyCheckinV2> {
               const SizedBox(height: 12),
               Center(child: TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: Text('Skip for now', style: TextStyle(color: ShunShiColors.textTertiary)),
+                child: Text('暂不打卡', style: TextStyle(color: ShunShiColors.textTertiary)),
               )),
             ],
           ),

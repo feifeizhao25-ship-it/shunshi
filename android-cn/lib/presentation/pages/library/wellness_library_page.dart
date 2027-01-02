@@ -286,18 +286,30 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
                                   title: '这个分类下还没有内容',
                                   message: '换一个分类看看，或稍后再来。我们会陆续整理并审核新的养生内容。',
                                 ))
-                              : Column(
-                                  children: _filtered.map((item) => Padding(
-                                    padding: const EdgeInsets.only(bottom: 10),
-                                    child: _buildContentCard(
-                                      item: item,
-                                      icon: _iconForType(item['type']),
-                                      category: (item['category'] ?? '').toString(),
-                                      title: item['title'] ?? '未命名',
-                                      desc: item['subtitle'] ?? item['description']?.toString().substring(0, (item['description']?.toString().length ?? 50).clamp(0, 80)) ?? '',
-                                      color: _colorForCategory(item['category']),
-                                    ),
-                                  )).toList(),
+                              : Builder(
+                                  builder: (context) {
+                                    final cardAssets = resolveLibraryCardAssets(
+                                      _filtered,
+                                      headerAsset: ShunshiArt.libraryCover,
+                                    );
+                                    return Column(
+                                      children: _filtered.asMap().entries.map((entry) {
+                                        final item = entry.value;
+                                        return Padding(
+                                          padding: const EdgeInsets.only(bottom: 10),
+                                          child: _buildContentCard(
+                                            item: item,
+                                            asset: cardAssets[entry.key],
+                                            icon: _iconForType(item['type']),
+                                            category: (item['category'] ?? '').toString(),
+                                            title: item['title'] ?? '未命名',
+                                            desc: item['subtitle'] ?? item['description']?.toString().substring(0, (item['description']?.toString().length ?? 50).clamp(0, 80)) ?? '',
+                                            color: _colorForCategory(item['category']),
+                                          ),
+                                        );
+                                      }).toList(),
+                                    );
+                                  },
                                 ),
                     ),
                   ),
@@ -331,6 +343,7 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
 
   Widget _buildContentCard({
     required Map<String, dynamic> item,
+    required String asset,
     required IconData icon, required String category,
     required String title, required String desc, required Color color,
   }) {
@@ -338,12 +351,7 @@ class _WellnessLibraryPageState extends State<WellnessLibraryPage> {
     final pending = status != '已审核' && status != 'reviewed';
     final id = (item['id'] ?? '').toString();
     return LibraryCard(
-      asset: dedicatedImageFor(
-            id: id,
-            title: title,
-            imageUrl: (item['image_url'] ?? item['image'])?.toString(),
-          ) ??
-          libraryCategoryCover(category),
+      asset: asset,
       categoryLabel: libraryCategoryLabel(category),
       icon: icon,
       title: title,
