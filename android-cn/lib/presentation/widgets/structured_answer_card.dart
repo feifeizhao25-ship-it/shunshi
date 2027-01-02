@@ -33,7 +33,7 @@ class StructuredCardModel {
   final String disclaimer;
 
   static const String defaultDisclaimer =
-      '以上内容为暖时禾节气养生与生活调理参考，不替代执业医师面诊或医疗诊断。';
+      '以上内容为暖时禾节气生活与作息参考，不替代执业医师面诊或医疗诊断。';
 
   static StructuredCardModel parse(String raw) {
     final trimmed = raw.trim();
@@ -51,7 +51,7 @@ class StructuredCardModel {
                 secs.add(
                   StructuredCardSection(
                     icon: item['icon']?.toString() ?? 'leaf',
-                    title: item['title']?.toString() ?? '调理要点',
+                    title: item['title']?.toString() ?? '生活要点',
                     bullets: (item['bullets'] as List?)?.map((e) => e.toString()).take(5).toList() ?? <String>[],
                   ),
                 );
@@ -76,7 +76,7 @@ class StructuredCardModel {
         .map((e) => e.replaceFirst(RegExp(r'^[-*•\s]+'), '').trim())
         .where((e) => e.isNotEmpty)
         .toList();
-    final headline = lines.isNotEmpty ? lines.first : '暖时禾节气调理建议';
+    final headline = lines.isNotEmpty ? lines.first : '暖时禾节气生活建议';
     final bullets = lines.length > 1 ? lines.sublist(1).take(5).toList() : (lines.isNotEmpty ? lines : ['保持规律作息与温和饮食']);
     return StructuredCardModel(
       headline: headline,

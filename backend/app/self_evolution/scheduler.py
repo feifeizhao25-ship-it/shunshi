@@ -106,8 +106,16 @@ class SelfEvolutionScheduler:
         return [asdict(item) for item in self._pending_review]
 
     async def start(self) -> None:
-        if not self.enabled or self._task is not None:
+        if not self.enabled:
             return
+        loop = asyncio.get_running_loop()
+        if self._task is not None and not self._task.done():
+            owner = self._task.get_loop()
+            if owner is loop or not owner.is_closed():
+                # 已在当前循环运行，或由另一个仍存活的循环（如嵌套的测试客户端）持有。
+                return
+        # 上一个循环已关闭且任务未正常停止：丢弃失效任务，在当前循环重新启动。
+        self._task = None
         self._stop_event = asyncio.Event()
 
         async def _loop() -> None:
@@ -121,14 +129,21 @@ class SelfEvolutionScheduler:
         self._task = asyncio.create_task(_loop())
 
     async def stop(self) -> None:
+        task = self._task
+        if task is None:
+            return
+        if task.get_loop() is not asyncio.get_running_loop():
+            # 任务属于另一个事件循环（嵌套 TestClient 各自有独立循环）。
+            # 跨循环 await 会抛 "attached to a different loop"，这里交给所属循环停止。
+            return
         if self._stop_event is not None:
             self._stop_event.set()
-        if self._task is not None:
-            try:
-                await self._task
-            except asyncio.CancelledError:
-                pass
-            self._task = None
+        try:
+            await task
+        except asyncio.CancelledError:
+            pass
+        self._task = None
+        self._stop_event = None
 
     def status(self) -> dict[str, Any]:
         total_pawl = len(self._pawl_history)

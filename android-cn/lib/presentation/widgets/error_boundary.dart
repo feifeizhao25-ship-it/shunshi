@@ -69,7 +69,7 @@ class CalmErrorCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 const Text(
-                  '这一块暂时显示不出来，您可以返回或重新加载。',
+                  '这一块暂时显示不出来，请返回后再试，或点「重新加载」。',
                   key: Key('calm-error-message'),
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Color(0xFF6B5E50), fontSize: 14, height: 1.5),
