@@ -1,4 +1,4 @@
-"""暖时禾权威知识库（205条）与 12 个 Skills v2 规范校验测试。"""
+"""暖时禾权威知识库（主库 182 条，其中本次新增 A 级 101 条；B 级 23 条移入暂存区）与 12 个 Skills v2 规范校验测试。"""
 import json
 from pathlib import Path
 
@@ -15,13 +15,14 @@ def test_nuanshihe_kb_entries_count_pending_and_clean():
     assert "12356" not in raw_text, "后端主库必须使用 {crisis_hotline} 占位符"
     doc = json.loads(raw_text)
     entries = doc["entries"]
-    assert len(entries) == 205
+    assert len(entries) == 182
     ids = [e["id"] for e in entries]
     assert len(ids) == len(set(ids)), "条目 ID 不得重复"
 
-    # 新增与历史导入条目（后 124 条）必须全部为待审核且无旧名、无虚构审稿人
+    # 新增与历史导入条目（原有 81 条之后）必须全部为待审核且无旧名、无虚构审稿人；B 级来源不进主库
     new_entries = entries[81:]
-    assert len(new_entries) == 124
+    assert len(new_entries) == 101
+    assert all(e["source"]["tier"] == "A" for e in entries)
     for e in new_entries:
         assert e.get("review_status") == "待审核", e["id"]
         assert not e.get("reviewer"), e["id"]

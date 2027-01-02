@@ -88,6 +88,10 @@ def test_gate_verdicts_are_recorded():
     new = _new()
     rep = PG.evaluate_all(list(new.values()), store.load_document()["entries"], today=date(2026, 11, 23))
     verdict = {r["id"]: r["decision"] for r in rep["rows"]}
-    assert verdict == {"ss-lib-s21": "keep", "ss-lib-s22": "keep", "ss-lib-s24": "keep"}
+    # s22 的同一标准（GB/T 12346-2021）已作为待审核条目 ss-lib-v2-051 收入主库：若已收入则按重复拒绝，否则仍应 keep
+    s22_dup = any("ss-lib-v2-051" in x or "nsh-kb-03" in x for r in rep["rows"] if r["id"] == "ss-lib-s22" for x in r["duplicates"])
+    assert verdict == {"ss-lib-s21": "keep", "ss-lib-s22": "reject" if s22_dup else "keep", "ss-lib-s24": "keep"}
     for r in rep["rows"]:
         assert r["safety"] == 1.0 and not r["impact"]["regressions"]
+        if r["decision"] != "keep":
+            assert r["reasons"] == r["duplicates"] and r["duplicates"], r  # 只能因为与主库新增条目重复而被拒

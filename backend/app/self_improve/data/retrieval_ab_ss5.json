@@ -23,7 +23,7 @@
   },
   "note": "只出对比报告，不切换线上默认检索。BM25 用现有词面索引，食材名和节气名仍走这条精确匹配。",
   "k": 8,
-  "corpus_entries": 88,
+  "corpus_entries": 212,
   "sets": {
     "golden": {
       "n": 165,
@@ -32,7 +32,7 @@
         "status": "ran",
         "n_scored": 120,
         "hits": 119,
-        "recall_at_1": 0.925,
+        "recall_at_1": 0.8917,
         "recall_at_8": 0.9917,
         "misses": [
           "ss-g-105"
