@@ -149,9 +149,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             recovery_task = asyncio.create_task(payment_recovery_loop(app, recovery_stop))
             from .services.erasure_recovery import erasure_recovery_loop
             erasure_task = asyncio.create_task(erasure_recovery_loop(app, recovery_stop))
+        from .self_evolution.scheduler import get_evolution_scheduler
+        evolution_scheduler = get_evolution_scheduler()
+        await evolution_scheduler.start()
         try:
             yield
         finally:
+            await evolution_scheduler.stop()
             recovery_stop.set()
             if recovery_task is not None:
                 await recovery_task
@@ -235,6 +239,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     from .rag_evolution.router import router as rag_evolution_router
 
     app.include_router(rag_evolution_router)
+    from .self_evolution.router import router as self_evolution_router
+    from .routers.vip_memory import router as vip_memory_router
+    app.include_router(self_evolution_router)
+    app.include_router(vip_memory_router)
     # Only mount the authenticated proxy endpoints from the skeleton content
     # module. Its /contents routes are placeholders and must not shadow the
     # seeded, production catalogue discovered below.
