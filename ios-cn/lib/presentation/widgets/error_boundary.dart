@@ -1,4 +1,4 @@
-/// 全局错误处理 — 捕获 Flutter 框架未处理的异常
+/// 全局错误处理 — 捕获 Flutter 框架与平台未处理异常，零红屏优雅降级（对齐 Figma 极简暖白规范）
 library;
 
 import 'dart:ui';
@@ -7,8 +7,11 @@ import 'package:flutter/material.dart';
 
 class AppErrorHandler {
   static VoidCallback? onReload;
+  static VoidCallback? onBack;
 
-  static void init() {
+  static void init({VoidCallback? onReloadCallback, VoidCallback? onBackCallback}) {
+    if (onReloadCallback != null) onReload = onReloadCallback;
+    if (onBackCallback != null) onBack = onBackCallback;
     FlutterError.onError = (details) {
       FlutterError.presentError(details);
       debugPrint('FlutterError: ${details.exceptionAsString()}');
@@ -17,15 +20,19 @@ class AppErrorHandler {
       debugPrint('Unhandled: $error');
       return true;
     };
-    ErrorWidget.builder = (details) => CalmErrorCard(onReload: onReload);
+    ErrorWidget.builder = (details) => CalmErrorCard(
+          onReload: onReload,
+          onBack: onBack,
+        );
   }
 }
 
-/// 构建失败时的平静卡片，代替红色错误屏。不依赖 Theme，避免卡片自己再抛错。
+/// 构建失败时的平静降级卡片，代替默认红色错误屏。不依赖 Theme，避免卡片自身再抛错。
 class CalmErrorCard extends StatelessWidget {
-  const CalmErrorCard({super.key, this.onReload});
+  const CalmErrorCard({super.key, this.onReload, this.onBack});
 
   final VoidCallback? onReload;
+  final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context) {
@@ -33,24 +40,64 @@ class CalmErrorCard extends StatelessWidget {
       textDirection: TextDirection.ltr,
       child: Material(
         key: const Key('calm-error-card'),
-        color: const Color(0xFFF6F1E8),
+        color: const Color(0xFFFBF9F5),
         child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
+          child: Container(
+            margin: const EdgeInsets.all(24),
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFFFFF),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: const Color(0xFFECE7DD)),
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
+                const Icon(
+                  Icons.spa_outlined,
+                  size: 36,
+                  color: Color(0xFF8C7A65),
+                ),
+                const SizedBox(height: 14),
                 const Text(
-                  '这一块暂时显示不出来。请返回后再试一次。',
+                  '页面加载遇到小状况',
+                  style: TextStyle(
+                    color: Color(0xFF2F2821),
+                    fontSize: 17,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  '这一块暂时显示不出来，您可以返回或重新加载。',
                   key: Key('calm-error-message'),
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Color(0xFF3E3428), fontSize: 16, height: 1.5),
+                  style: TextStyle(color: Color(0xFF6B5E50), fontSize: 14, height: 1.5),
                 ),
-                const SizedBox(height: 12),
-                TextButton(
-                  key: const Key('calm-error-reload'),
-                  onPressed: onReload ?? () {},
-                  child: const Text('重新加载', style: TextStyle(color: Color(0xFF3E3428))),
+                const SizedBox(height: 18),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    TextButton(
+                      key: const Key('calm-error-back'),
+                      onPressed: onBack ?? () {},
+                      child: const Text('返回', style: TextStyle(color: Color(0xFF6B5E50))),
+                    ),
+                    const SizedBox(width: 12),
+                    TextButton(
+                      key: const Key('calm-error-reload'),
+                      onPressed: onReload ?? () {},
+                      style: TextButton.styleFrom(
+                        backgroundColor: const Color(0xFF3E3428),
+                        foregroundColor: const Color(0xFFFFFFFF),
+                        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                      ),
+                      child: const Text('重新加载'),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -61,7 +108,7 @@ class CalmErrorCard extends StatelessWidget {
   }
 }
 
-/// 错误边界 Widget — 包裹子组件，捕获渲染错误
+/// 错误边界 Widget — 包裹子组件，提供温和重试
 class ErrorBoundary extends StatefulWidget {
   final Widget child;
   const ErrorBoundary({super.key, required this.child});
@@ -76,21 +123,7 @@ class _ErrorBoundaryState extends State<ErrorBoundary> {
   @override
   Widget build(BuildContext context) {
     if (_hasError) {
-      return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.error_outline, size: 48, color: Colors.grey),
-            const SizedBox(height: 16),
-            const Text('页面加载出错', style: TextStyle(fontSize: 16, color: Colors.grey)),
-            const SizedBox(height: 12),
-            TextButton(
-              onPressed: () => setState(() => _hasError = false),
-              child: const Text('重试'),
-            ),
-          ],
-        ),
-      );
+      return CalmErrorCard(onReload: () => setState(() => _hasError = false));
     }
     return widget.child;
   }
