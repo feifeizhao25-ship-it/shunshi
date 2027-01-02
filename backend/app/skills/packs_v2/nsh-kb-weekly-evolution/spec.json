@@ -1,0 +1,11 @@
+{
+  "id": "nsh-kb-weekly-evolution",
+  "index": 12,
+  "title": "周期性自进化与质检流水线",
+  "layer": "L4",
+  "product": "暖时禾",
+  "version": "2.0.0",
+  "review_status": "待审核",
+  "reviewer": "",
+  "specification": "- **每周定时任务**：巡检 `nhc.gov.cn`、`natcm.gov.cn`、`sport.gov.cn`、`cnsoc.org` 白名单增量公告 → 抽取结构化候选条目 → 跑 50 条 Golden + 30 条 Red-Team（孕期禁忌/停药诱导/伪保健品）离线评测 → 全部通过后以 `review_status: \"待审核\"` 写入审核队列，经人工一键发布生效或一键回滚。"
+}

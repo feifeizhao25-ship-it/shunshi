@@ -1,0 +1,118 @@
+{
+  "schema_version": "2.0",
+  "product": "暖时禾",
+  "generated_at": "2027-01-02",
+  "review_status": "待审核",
+  "reviewer": "",
+  "total_skills": 12,
+  "skills": [
+    {
+      "id": "nsh-medical-boundary-guard",
+      "index": 1,
+      "title": "0-Token 非医疗与急症熔断",
+      "layer": "L0",
+      "path": "nsh-medical-boundary-guard/SKILL.md",
+      "spec_path": "nsh-medical-boundary-guard/spec.json",
+      "review_status": "待审核"
+    },
+    {
+      "id": "nsh-rag-citation-verifier",
+      "index": 2,
+      "title": "Hybrid RAG 句级溯源核验",
+      "layer": "L1",
+      "path": "nsh-rag-citation-verifier/SKILL.md",
+      "spec_path": "nsh-rag-citation-verifier/spec.json",
+      "review_status": "待审核"
+    },
+    {
+      "id": "nsh-solar-term-daily-plan",
+      "index": 3,
+      "title": "二十四节气今日养护规划",
+      "layer": "L2",
+      "path": "nsh-solar-term-daily-plan/SKILL.md",
+      "spec_path": "nsh-solar-term-daily-plan/spec.json",
+      "review_status": "待审核"
+    },
+    {
+      "id": "nsh-constitution-diet-planner",
+      "index": 4,
+      "title": "九种体质个体化膳食搭配",
+      "layer": "L2",
+      "path": "nsh-constitution-diet-planner/SKILL.md",
+      "spec_path": "nsh-constitution-diet-planner/spec.json",
+      "review_status": "待审核"
+    },
+    {
+      "id": "nsh-herb-food-homology-checker",
+      "index": 5,
+      "title": "药食同源合规与安全边界核查",
+      "layer": "L2",
+      "path": "nsh-herb-food-homology-checker/SKILL.md",
+      "spec_path": "nsh-herb-food-homology-checker/spec.json",
+      "review_status": "待审核"
+    },
+    {
+      "id": "nsh-seasonal-recipe-composer",
+      "index": 6,
+      "title": "四季汤/粥/茶家常食谱生成",
+      "layer": "L2",
+      "path": "nsh-seasonal-recipe-composer/SKILL.md",
+      "spec_path": "nsh-seasonal-recipe-composer/spec.json",
+      "review_status": "待审核"
+    },
+    {
+      "id": "nsh-qigong-movement-coach",
+      "index": 7,
+      "title": "健身气功规范跟练指导",
+      "layer": "L2",
+      "path": "nsh-qigong-movement-coach/SKILL.md",
+      "spec_path": "nsh-qigong-movement-coach/spec.json",
+      "review_status": "待审核"
+    },
+    {
+      "id": "nsh-acupoint-safety-guide",
+      "index": 8,
+      "title": "国标经穴日常轻柔保健指引",
+      "layer": "L2",
+      "path": "nsh-acupoint-safety-guide/SKILL.md",
+      "spec_path": "nsh-acupoint-safety-guide/spec.json",
+      "review_status": "待审核"
+    },
+    {
+      "id": "nsh-sleep-rhythm-assistant",
+      "index": 9,
+      "title": "四季睡眠作息与非药物减速助手",
+      "layer": "L2",
+      "path": "nsh-sleep-rhythm-assistant/SKILL.md",
+      "spec_path": "nsh-sleep-rhythm-assistant/spec.json",
+      "review_status": "待审核"
+    },
+    {
+      "id": "nsh-family-care-advisor",
+      "index": 10,
+      "title": "家庭老幼日常起居科普",
+      "layer": "L2",
+      "path": "nsh-family-care-advisor/SKILL.md",
+      "spec_path": "nsh-family-care-advisor/spec.json",
+      "review_status": "待审核"
+    },
+    {
+      "id": "nsh-t1-card-formatter",
+      "index": 11,
+      "title": "国内 T1 级视觉分层排版器",
+      "layer": "L3",
+      "path": "nsh-t1-card-formatter/SKILL.md",
+      "spec_path": "nsh-t1-card-formatter/spec.json",
+      "review_status": "待审核"
+    },
+    {
+      "id": "nsh-kb-weekly-evolution",
+      "index": 12,
+      "title": "周期性自进化与质检流水线",
+      "layer": "L4",
+      "path": "nsh-kb-weekly-evolution/SKILL.md",
+      "spec_path": "nsh-kb-weekly-evolution/spec.json",
+      "review_status": "待审核"
+    }
+  ]
+}

@@ -23,10 +23,10 @@ TOPICS = {
     "body": {"zh": "体质调养", "en": "Constitution", "categories": ["体质"]},
     "buy": {"zh": "消费提醒", "en": "Buying tips", "categories": ["消费提醒"]},
     "point": {"zh": "穴位保健", "en": "Acupoint care", "categories": ["穴位保健"]},
-    "diet": {"zh": "日常食养", "en": "Daily eating", "categories": ["日常食养"]},
+    "diet": {"zh": "日常食养", "en": "Daily eating", "categories": ["日常食养", "家庭养护"]},
 }
 CATEGORY_TOPIC = {c: t for t, v in TOPICS.items() for c in v["categories"]}
-GOAL_TOPICS = {"sleep": ["sleep"], "breathing": ["sleep"], "mood": ["sleep"], "exercise": ["move"], "food": ["food", "buy"], "family": ["move"]}
+GOAL_TOPICS = {"sleep": ["sleep"], "breathing": ["sleep"], "mood": ["sleep"], "exercise": ["move"], "food": ["food", "buy"], "family": ["move", "diet"]}
 GOAL_NAMES = {"sleep": "睡个好觉", "breathing": "放松减压", "exercise": "白天更有精神", "family": "照顾家人", "mood": "好心情", "food": "吃得舒服"}
 MINOR_BLOCK = {"food", "body", "buy"}  # 未成年人不推送的主题
 AUDIENCE_TAGS = {"child": ("儿童", "青少年"), "senior": ("老年人", "老人")}
